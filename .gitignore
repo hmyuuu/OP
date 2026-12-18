@@ -1,0 +1,16 @@
+# drafts that must not be published
+**/issue.md
+**/issue_draft.md
+**/ISSUE_DRAFT.md
+# Python and OS files
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# compiled search programs (build from the .c files)
+problems/PC-011808-weighted-2-design-bases/d1u_exact
+problems/PC-011808-weighted-2-design-bases/d1u_ls
+problems/PC-011808-weighted-2-design-bases/cyclo_c
+problems/PC-011808-weighted-2-design-bases/runs/d1u_ls
+# private orchestration local mount / scratch
+orchestration/local/

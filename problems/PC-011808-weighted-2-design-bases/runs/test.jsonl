@@ -1,0 +1,2 @@
+{"A": [6], "B": [6], "status": "UNSAT-by-2-torsion-bound"}
+{"A": [6], "B": [7], "nvars": 309, "nclauses": 1285, "seconds": 0.0, "status": "SAT", "f": [[0], [1], [4], [6], [5], [2]]}

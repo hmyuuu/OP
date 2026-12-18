@@ -1,0 +1,7 @@
+# d1u_sym.py 21 n 20 1 0 (even maps f(-x)=f(x)), timeout 1200 s each
+{"n": 29, "status": "UNKNOWN after 1200 s"}
+{"n": 28, "status": "UNKNOWN after 1200 s"}
+{"n": 27, "status": "UNKNOWN after 1200 s"}
+{"n": 30, "status": "UNKNOWN after 1200 s"}
+
+[exited with code 0]

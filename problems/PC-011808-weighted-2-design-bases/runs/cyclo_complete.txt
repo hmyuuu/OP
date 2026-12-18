@@ -1,0 +1,24 @@
+# Complete cyclotomic searches (h >= 2), d = 20 and 21. Prime q: cyclo_c (cyclo.c). Prime-power q: cyclo.py.
+# d = 21, q = 23, 27, 32: gcd(21, q-1) = 1, so no h >= 2 exists.
+$ cyclo_c 20 23 2 600
+{"d":20,"q":23,"h":2,"found":0,"complete":true,"nodes":3415479,"seconds":0.08}
+$ cyclo_c 20 29 2 600
+{"d":20,"q":29,"h":2,"found":0,"complete":true,"nodes":92120533,"seconds":2.38}
+$ cyclo_c 20 29 4 600
+{"d":20,"q":29,"h":4,"found":0,"complete":true,"nodes":29485,"seconds":0.00}
+$ cyclo_c 20 31 2 600
+{"d":20,"q":31,"h":2,"found":1,"complete":true,"nodes":7773405,"seconds":0.20,"f":[1,3,23,7,2,6,15,14,4,12,30,28,8,24,29,25,16,17,27,19]}
+$ cyclo_c 21 29 7 600
+{"d":21,"q":29,"h":7,"found":0,"complete":true,"nodes":617,"seconds":0.00}
+$ cyclo_c 21 31 3 600
+{"d":21,"q":31,"h":3,"found":0,"complete":true,"nodes":631561,"seconds":0.02}
+$ python cyclo.py 20 25 2
+{"d": 20, "q": 25, "h": 2, "B": [5, 5], "found": 0, "nodes": 10885993, "seconds": 6.14, "complete": true, "f": null}
+$ python cyclo.py 20 25 4
+{"d": 20, "q": 25, "h": 4, "B": [5, 5], "found": 0, "nodes": 6265, "seconds": 0.0, "complete": true, "f": null}
+$ python cyclo.py 20 27 2
+{"d": 20, "q": 27, "h": 2, "B": [3, 3, 3], "found": 0, "nodes": 30408171, "seconds": 17.86, "complete": true, "f": null}
+$ python cyclo.py 21 25 3
+{"d": 21, "q": 25, "h": 3, "B": [5, 5], "found": 0, "nodes": 77377, "seconds": 0.05, "complete": true, "f": null}
+$ cyclo_c 21 37 3 600
+{"d":21,"q":37,"h":3,"found":1,"complete":true,"nodes":56877,"seconds":0.00,"f":[1,2,9,21,23,4,27,26,15,12,28,6,30,36,10,20,16,25,8,3,11]}

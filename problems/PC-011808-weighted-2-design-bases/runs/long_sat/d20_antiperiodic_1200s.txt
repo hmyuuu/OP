@@ -1,0 +1,6 @@
+# d1u_sym.py 20 n 1 n-1 0 10 0 (f(x+10) = -f(x)), timeout 1200 s each
+{"d": 20, "n": 21, "u": 1, "m": 20, "v": 10, "w": 0, "seconds": 239.49, "status": "UNSAT"}
+{"d": 20, "n": 27, "status": "UNKNOWN after 1200 s"}
+{"d": 20, "n": 25, "status": "UNKNOWN after 1200 s"}
+
+[exited with code 0]

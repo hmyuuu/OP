@@ -1,0 +1,4 @@
+{"A": [2, 10], "B": [2, 2, 6], "status": "UNSAT-by-2-torsion-bound"}
+{"A": [2, 10], "B": [21], "status": "UNKNOWN", "seconds": 300.0}
+{"A": [2, 10], "B": [22], "status": "UNKNOWN", "seconds": 300.0}
+{"A": [2, 10], "B": [23], "status": "UNKNOWN", "seconds": 300.0}

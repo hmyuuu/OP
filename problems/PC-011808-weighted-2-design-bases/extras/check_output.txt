@@ -1,0 +1,40 @@
+# verify.py and sidon_check.py output, 2026-12-18T16:56Z
+$ python verify.py submission/d20_F31_cyclotomic.json
+{"d": 20, "A": [20], "B": [31], "num_bases": 32, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.1294663955889606e-17, "design_residual_frobenius": 2.8704623943893923e-16, "unitarity_error": 2.0705478029870736e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d20_Z31_v2.json
+{"d": 20, "A": [20], "B": [31], "num_bases": 32, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.118561063628331e-17, "design_residual_frobenius": 2.872939023559585e-16, "unitarity_error": 2.066719001379242e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d20_Z31_antiperiodic.json
+{"d": 20, "A": [20], "B": [31], "num_bases": 32, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 2.346876129748897e-17, "design_residual_frobenius": 3.263874469637738e-16, "unitarity_error": 2.0593907668373994e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d21_Z31_even.json
+{"d": 21, "A": [21], "B": [31], "num_bases": 32, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.3537857075858007e-17, "design_residual_frobenius": 3.1178021877235387e-16, "unitarity_error": 2.18252205749517e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d33_F61_cyclotomic.json
+{"d": 33, "A": [33], "B": [61], "num_bases": 62, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.2593538692425849e-17, "design_residual_frobenius": 3.4296769572771935e-16, "unitarity_error": 2.758815231646576e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d34_F79_cyclotomic.json
+{"d": 34, "A": [34], "B": [79], "num_bases": 80, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.455467380781761e-17, "design_residual_frobenius": 4.0560795719426164e-16, "unitarity_error": 3.821138683119412e-15, "probabilities_sum": 1.0, "valid": true}
+$ python verify.py submission/d38_F97_cyclotomic.json
+{"d": 38, "A": [38], "B": [97], "num_bases": 98, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.61313326127086e-17, "design_residual_frobenius": 4.024745682679954e-16, "unitarity_error": 3.2034100933507235e-15, "probabilities_sum": 1.0000000000000002, "valid": true}
+$ python verify.py submission/d14_Z20.json
+{"d": 14, "A": [14], "B": [20], "num_bases": 21, "d1u_exact": true, "max_solutions_per_(a,b)": 1, "design_residual_max_entry": 1.3860637311685324e-17, "design_residual_frobenius": 2.2591123524932376e-16, "unitarity_error": 1.0241922579636405e-15, "probabilities_sum": 0.9999999999999998, "valid": true}
+$ python sidon_check.py submission/*.json
+{"file": "d14_Z20.json", "points": 14, "ordered_differences": 182, "distinct": 182, "sidon": true}
+{"file": "d20_F31_cyclotomic.json", "points": 20, "ordered_differences": 380, "distinct": 380, "sidon": true}
+{"file": "d20_Z31_antiperiodic.json", "points": 20, "ordered_differences": 380, "distinct": 380, "sidon": true}
+{"file": "d20_Z31_v2.json", "points": 20, "ordered_differences": 380, "distinct": 380, "sidon": true}
+{"file": "d21_Z31_even.json", "points": 21, "ordered_differences": 420, "distinct": 420, "sidon": true}
+{"file": "d33_F61_cyclotomic.json", "points": 33, "ordered_differences": 1056, "distinct": 1056, "sidon": true}
+{"file": "d34_F79_cyclotomic.json", "points": 34, "ordered_differences": 1122, "distinct": 1122, "sidon": true}
+{"file": "d38_F97_cyclotomic.json", "points": 38, "ordered_differences": 1406, "distinct": 1406, "sidon": true}
+$ python check_qian.py d p   (construction of issue #2999; (38,37) is the reviewer's extension; (33,31) is a negative control)
+{"d": 34, "p": 37, "bases": 75, "residual_max": 2.484295546195421e-16, "unitarity": 2.9343289382741176e-13, "prob_sum": 1.0, "valid": true}
+{"d": 38, "p": 41, "bases": 83, "residual_max": 3.2287384931738387e-16, "unitarity": 3.7708335237310616e-13, "prob_sum": 1.0, "valid": true}
+{"d": 38, "p": 37, "bases": 75, "residual_max": 2.3070124562209443e-16, "unitarity": 4.1455615104565727e-13, "prob_sum": 1.0, "valid": true}
+{"d": 20, "p": 23, "bases": 47, "residual_max": 3.248729009697376e-16, "unitarity": 1.376850263737662e-13, "prob_sum": 1.0, "valid": true}
+{"d": 21, "p": 23, "bases": 47, "residual_max": 2.5230957521690537e-16, "unitarity": 1.4082841691408239e-13, "prob_sum": 1.0, "valid": true}
+{"d": 33, "p": 37, "bases": 75, "residual_max": 3.0748986634580555e-16, "unitarity": 3.0912625028292967e-13, "prob_sum": 1.0, "valid": true}
+{"d": 33, "p": 31, "bases": 63, "residual_max": 0.0008912655971479512, "unitarity": 4.636929077479054e-13, "prob_sum": 1.0, "valid": false}
+
+## Negative control (one value of d14_Z20.json changed; both checkers must reject it)
+$ python verify.py controls/d14_Z20_one_value_changed.json
+{"d": 14, "A": [14], "B": [20], "num_bases": 21, "d1u_exact": false, "max_solutions_per_(a,b)": 2, "design_residual_max_entry": 0.004761904761904762, "design_residual_frobenius": 0.026937401188058957, "unitarity_error": 1.0214089537861736e-15, "probabilities_sum": 0.9999999999999998, "valid": false}
+$ python sidon_check.py controls/d14_Z20_one_value_changed.json
+{"file": "d14_Z20_one_value_changed.json", "points": 14, "ordered_differences": 182, "distinct": 166, "sidon": false}
