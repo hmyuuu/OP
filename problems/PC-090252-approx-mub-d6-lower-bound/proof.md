@@ -274,16 +274,16 @@ $$
 $$
 Here $K_2=2880,\ K_3=69120$. These inequalities are uniform in the sample, so they also hold at the attained optimum. No tiny floating-point gap needs to be added to a decimal approximation of the floor.
 
-Run the [standalone checker](verify_all.py) with Python 3.10 or later. It needs only the standard library. [Saved output](verification_output.txt) includes the following commands and exit statuses.
+Run the [standalone checker](verify_all.py) with Python 3.10 or later. It needs only the standard library. Verbatim output of the passing run is saved in [verification_output.txt](verification_output.txt).
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -IB verify_all.py
-OMP_NUM_THREADS=1 python3 -IB verify_all.py --control support
-OMP_NUM_THREADS=1 python3 -IB verify_all.py --control overclaim
-OMP_NUM_THREADS=1 python3 -IB verify_all.py --control zero
+OMP_NUM_THREADS=1 python3 -IS verify_all.py
+OMP_NUM_THREADS=1 python3 -IS verify_all.py --control support
+OMP_NUM_THREADS=1 python3 -IS verify_all.py --control overclaim
+OMP_NUM_THREADS=1 python3 -IS verify_all.py --control multiplicity
 ~~~
 
-The first command must exit 0. Each control must exit 1. The first inserts $W=U=2e_1$ and its negative, violating the shear bound. The second requests an unsupported $10^{47}$ exponent in the hand estimate. Its rejection makes no assertion about whether such a stronger theorem is true. The third tries to use positive-root separation at zero.
+The first command must exit 0. Each control must exit 1. The first inserts $W=U=2e_1$ and its negative, violating the shear bound. The second requests an unsupported $10^{47}$ exponent in the hand estimate. Its rejection makes no assertion about whether such a stronger theorem is true. The third injects an inflated multiplicity $K=2881$ (instead of $2880$) and checks that the verifier rejects it.
 
 The checker also exercises small critical-value eliminations. For $f=m+(z+z^{-1})^2+t(z^3-z^{-3})-y$ with $m=1,0$, the Sylvester determinant after clearing $z^{-3}$ in $f,Df$ starts with $16t^2(y-m)^2(y-m-4)^2$. The parameter here is formal and may be taken imaginary for reality on the circle. For $f=1+t(z+z^{-1})-y$ the unperturbed minimum is attained everywhere and the leading coefficient is $-(1-y)^2$ at order two. Integer determinants and exact interpolation check these identities.
 
