@@ -1,0 +1,13 @@
+depth 64 factor <= 1189784 / 10^6
+depth 128 factor <= 1102517 / 10^6
+depth 256 factor <= 1055678 / 10^6
+depth 512 factor <= 1030240 / 10^6
+depth 1024 factor <= 1016381 / 10^6
+endpoint sizes and 48 comparison minors passed
+exact prefix shifts: 14 including final-digit erasure
+18 heterogeneous truncations including r=1 passed
+binary register permutations and both absolute-value norms passed
+160 pairs of monotone profiles; nonmonotone counterexample passed
+pointwise cancellation: 15360 cases
+supports 1..7; singleton control correctly fails contraction
+84 Bell character checks and complete local flag erasure passed

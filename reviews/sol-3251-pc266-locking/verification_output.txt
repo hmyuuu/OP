@@ -1,0 +1,9 @@
+[0] skipped local pinned clone check (clone DelicateNorman/pc-266-fraction at a31d1f8 into ext/pc-266-fraction to replay check.py)
+[1] eq.(4) by SVD for all (a,c); S and T product eigenbases built from the stated readouts
+[2] exact block factor 1-(1-2^{1-s})/8 for s=1,2,3 (k=1); <=15/16 iff s>=2
+[3] k=1,M=2,m=1, 6 random assignments: traces of (5), eq.(6) exactly, (8a),(8b),(9) as PSD; mutation H=omega (F dropped) violates (8a) each time
+[4] L_r-(r-1)V +- dA >= 0 for r<=40, d<=2^10 (using V, not I); mutation (d+1)^2->d^2 fails 3 cases
+[5] erasing the last digit of xi_(i+1,t) gives xi_(i,t-1) exactly (17 cases, b=2,3,4); non-geometric weights 1/(j+1) break it in 11 cases
+[6] constants: 4*15^22<16^22, 260*5^32<6^32, (3) for b=2,4, t<=8, three k each; (15/16)^(m/4)q^M<=1/d
+[7] common step: 2000 random profile pairs meet max quotient <= C^(2/t)
+PASS

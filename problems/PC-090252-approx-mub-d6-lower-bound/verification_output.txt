@@ -1,0 +1,41 @@
+PC-90252 | exact integer/rational audit | OMP_NUM_THREADS=1
+Inputs accepted as theorems: Cárdenes Wuttig–Tindall and sparse resultant facts.
+The proof supplies the universal arguments. External certificates are not rerun.
+toy m=1  first t-order=2  coefficient=16*(y-1)^2*(y-5)^2
+toy m=0  first t-order=2  coefficient=16*(y-0)^2*(y-4)^2
+toy continuous minimum  first t-coefficient=-(1-y)^2
+
+g=2  n=42  residual counts=[8, 12, 35]  ||P||_1=1256188 <= 1262908
+  |supp(P)|=302971  |selector support|=33441 <= 111290
+  |A|=331521  supplemental exponents=28550
+  Gaussian integer evaluation=12748  all 120 retained-row permutations passed
+  support tests passed  max l1=12  all 42 signed axes present
+  resultant row bounds (value: count)={1587710: 1, 214120: 32, 606462: 4, 1466430: 1, 24926: 4, 48350: 1}
+  sum(rows)=12479882 <= 34282379 <= 43*2^20
+  direct product bits=759  analytic budget=860
+  volume ratio=1685799464281/9999143795921280  double integral check passed
+  normalized volume upper bound=6050132037205764679325272642403519220940800000000
+  transfer C=23955879600  multiplicity=2880
+  sufficient exponent (analytic)=903318324999471809760370568136636550348800000019
+  sufficient exponent (direct)=797230940319301283265257280483380397342720000019
+  coarse volume=18824140478195882763135366627380086544793600000000  gap > 2^(-10^52) using one root only
+  PASS  gap > 2^(-10^48)  old exponent / new exponent = 10^19
+  PASS  gap > 2^(-8*10^47)  exponent ratio = 1.25 * 10^19
+
+g=3  n=58  residual counts=[12, 18, 75]  ||P||_1=3623412 <= 3642612
+  |supp(P)|=863251  |selector support|=49561 <= 165974
+  |A|=907401  supplemental exponents=44150
+  Gaussian integer evaluation=19268  all 120 retained-row permutations passed
+  support tests passed  max l1=16  all 58 signed axes present
+  resultant row bounds (value: count)={4530814: 1, 416392: 32, 416672: 16, 1184142: 4, 2879630: 1, 1169886: 4, 2864350: 1}
+  sum(rows)=39682202 <= 126670367 <= 59*2^22
+  direct product bits=1123  analytic budget=1298
+  normalized volume upper bound=937685951202574353913774479393610271693527714059849050357760000000000000
+  transfer C=51261044400  multiplicity=69120
+  sufficient exponent (analytic)=8804371850845931071904508638982249223511277292026071089152000000000019
+  sufficient exponent (direct)=7617341747688736975153130355606368164871467179464774909952000000000019
+  PASS  gap > 2^(-10^70)  old exponent / new exponent = 10^22
+  PASS  gap > 2^(-8*10^69)  exponent ratio = 1.25 * 10^22
+
+All finite checks passed.
+PASS

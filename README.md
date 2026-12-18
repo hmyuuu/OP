@@ -18,6 +18,14 @@ control, and foundations.
 | Problem ID | Directory | Domain | Headline result | Status | Verifier |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`PC-11808`** | [Weighted 2-designs from bases](problems/PC-011808-weighted-2-design-bases/) | Quantum information / measurement design | Exact weighted projective 2-designs from 32, 32 and 62 orthonormal bases in d = 20, 21, 33 (earlier best 33, 38, 68). Explicit differentially 1-uniform maps; exact frame-potential proof. Lower bound d+1 not improved. | Partial result · submitted ([#3243](https://github.com/OpenRSI-Foundation/physics-commons/issues/3243)) | `python3 -IS verify_all.py` (exact `Fraction` + float checks, `PASS`, about 20 s) |
+| **`PC-90252`** | [Approx. 4-MUB lower bound in d = 6](problems/PC-090252-approx-mub-d6-lower-bound/) | Quantum information / measurement design | Certified lower bound $\mu(6,4) > 1/\sqrt{6} + 2^{-8\cdot 10^{47}}$ (improves #2719's $2^{-10^{67}}$ exponent by $1.25\times 10^{19}$; simpler $2^{-10^{52}}$ bound without multiplicity; quartet-only $2^{-8\cdot 10^{69}}$). Exact optimum and upper bound open. | Partial result · audited (local) | `python3 -IS verify_all.py` (exact `int`/`Fraction`, `PASS`, about 6 s) |
+
+## Reviews
+
+| Target | Directory | Problem | Verdict | Verifier |
+| :--- | :--- | :--- | :--- | :--- |
+| [#3238](https://github.com/OpenRSI-Foundation/physics-commons/issues/3238) | [sol-3238-pc90069-distance](reviews/sol-3238-pc90069-distance/) | `PC-90069` | Found a gap or error (weight-48 witness already public before submission) | `python3 -IS verify_review.py` (stdlib, `PASS`) |
+| [#3251](https://github.com/OpenRSI-Foundation/physics-commons/issues/3251) | [sol-3251-pc266-locking](reviews/sol-3251-pc266-locking/) | `PC-266` | Confirmed correct | `python3 -I -B verify_review.py` (NumPy, `PASS`, about 6 s) |
 
 ## Research problems
 

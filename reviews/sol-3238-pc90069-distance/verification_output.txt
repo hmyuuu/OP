@@ -1,0 +1,12 @@
+Frozen 508x1270 checks agree with both exponent arrays. SHA-256 704e0604304a228f094e4881c16c3303ffa275f77415e6c0a5045543457b3bc5
+HX HZ^T = 0, ranks (505, 505), k = 260, both kernels even, girths (6, 6)
+submission X: weight 50, syndrome weight 0, rank 505 -> 506
+submission Z: weight 50, syndrome weight 0, rank 505 -> 506
+alternative X: weight 52, syndrome weight 0, rank 505 -> 506
+Kasai input X: weight 70, syndrome weight 0, rank 505 -> 506
+AgentQED result Z: weight 48, syndrome weight 0, rank 505 -> 506
+permuted AgentQED X: weight 48, syndrome weight 0, rank 505 -> 506
+HX[r,q] = HZ, q^2 = id, q(v_X) = v_Z
+Odd overlaps: X50 with shifted Z48 at 631, X52 with shifted Z50 at 418
+Rejected 5/5 controls on each side (syndrome, stabilizer, weight, duplicate, index)
+PASS
