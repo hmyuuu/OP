@@ -1,6 +1,6 @@
 # Research provenance · PC-90252 Exact Algebraic Family and Local-Minimum Theorem
 
-[trace.jsonl](trace.jsonl) holds 233 timestamped, allowlist-sanitized records spanning
+[trace.jsonl](trace.jsonl) holds 232 timestamped, allowlist-sanitized records spanning
 `2026-12-18T20:47:22.593Z` to `2026-12-18T21:08:18.434Z` (UTC), exported from the Codex (`gpt-6.3-astra`, `xhigh`)
 research session. Each line is one record: a user prompt, an assistant message, a tool call, or a tool result excerpt.
 

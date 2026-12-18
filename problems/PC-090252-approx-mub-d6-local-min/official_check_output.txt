@@ -1,0 +1,23 @@
+Independent recomputation, decimal input, mpmath dps = 50
+mu = 0.42153516540862679124066321676368308238876652862392 max Gram error = 6.681911775e-52
+90 dps decimal recheck = 0.4215351654086267912406632167636830823887665286239245229812423419103688 max Gram error = 1.04222786001e-74
+Analytic c = (1+sqrt(33))/16 = 0.4215351654086267912406632167636830823887665286239245229812423419103688
+Excess over cutoff = 0.0000001654086267912406632167637
+Overlap multiplicities: 18 small, 108 unbiased, 90 tight
+Negative control rejected: corrupted entry - unitarity limit exceeded
+Negative control rejected: repeated unitary basis - unexpected overlap spectrum
+Negative control rejected: missing columns - shape
+Negative control rejected: duplicate key - duplicate JSON key
+Negative control rejected: non-finite - forbidden JSON number NaN
+Negative control rejected: rounding to 6 decimals - strict cutoff not beaten
+Pinned repository 7890cdfa42bc554f8d438a0cc832273fa0311e89 manifest OK
+Official L0–L3 ladder strictly monotone on all three instances
+L0_haar.json numpy mu 0.8235622878678338 err 4.440892098500626e-16 mpmath 50 mu 0.8235622878678337 err 3.9700104399884474e-16
+L1_baseline.json numpy mu 0.6666666666666667 err 4.440892098500626e-16 mpmath 50 mu 0.6666666666666667 err 4.3780632235420946e-16
+L2_challenger.json numpy mu 0.4666438801173434 err 6.27461734993745e-16 mpmath 50 mu 0.4666438801173435 err 6.042928554193522e-16
+L3_challenger.json numpy mu 0.4215351654088613 err 4.791355229691893e-16 mpmath 50 mu 0.42153516540886127 err 5.526370551233566e-16
+orbit_reference.json numpy mu 0.42153516540862684 err 2.220446049250313e-16 mpmath 50 mu 0.4215351654086268 err 1.2955191676241666e-16
+Five-file ladder negative control rejected as expected. All files valid. Only d=6 decreases at the last step.
+Both auxiliaries are unchanged from L3.
+STATUS: ALGEBRAIC_INSIGHT
+PASS

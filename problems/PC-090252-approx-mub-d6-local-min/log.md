@@ -9,9 +9,13 @@
   - Verdict: `APPROVE_GRADE_A`, `P0_COUNT: 0`, `P1_COUNT: 0`, `BLOCKERS: none`.
   - Independently verified all exact algebraic identities in SymPy, the 120-digit 4th basis $H$, `arXiv:1103.1025` PDF Eqs. (2)–(3), (5)–(6), (11), (21), all remainder constants, degree $\le 8$ interpolation (0/1830 mismatches), integer Schur sharpness at $k=0$, L3 polar distance ($d \approx 5.3\times 10^{-7}$), perturbation tests (min ratio $0.01876$ vs. theorem $0.001$), and negative controls.
   - Flagged 4 non-blocking polish items (a)–(d).
-- **2026-12-19:** Pre-staging polish.
+- **2026-12-18 (UTC, pre-staging polish):**
   - (a) Added `sys.path.insert(0, str(HERE))` in `verify_all.py`, `exact_phase.py`, `exact_tube.py`, and `align_l3.py` so isolated mode (`python3 -I` / `-IS`) imports local modules cleanly.
   - (b) Tightened the inflated-quadratic negative control at $k=0$ from `96 * N^4` (`1.0`) to `33 * N^4` (`33/96 = 11/32 = 0.34375`, testing `1.09375` vs. true min eigenvalue $\approx 1.0833$).
   - (c) Wired the duplicate-key and `NaN` negative controls in `verify_all.py` end-to-end through `read(...)` using temporary JSON files.
-  - (d) Clarified `-2\pi/3` rephasing sign and `"distance 1/125 from the family for the starting triple"` wording in `proof.md`.
-  - Made `align_l3.py` and `make_reference.py` read bundled `inputs/L3_challenger.json` (SHA-256 verified) by default, fixed GitHub MathJax syntax (`\mathrm`, `\Vert`, `\lbrace`/`\rbrace`) across `proof.md` and `literature.md`, added `PASS` line to `verify_all.py`, regenerated `verification_output.txt`, exported allowlist-sanitized `trace/trace.jsonl`, and sealed `SHA256SUMS`.
+  - (d) Clarified $-2\pi/3$ rephasing sign and `"distance 1/125 from the family for the starting triple"` wording in `proof.md`.
+  - Made `align_l3.py` and `make_reference.py` read bundled `inputs/L3_challenger.json` (SHA-256 verified) by default, added `PASS` line to `verify_all.py`, regenerated `verification_output.txt`, exported allowlist-sanitized `trace/trace.jsonl`, and sealed `SHA256SUMS`.
+- **2026-12-18 (UTC, post-packaging intake audit fixes):**
+  - Converted all `$$` display blocks in `proof.md`, `literature.md`, and `README.md` to blank-line-delimited ```` ```math ```` fences; replaced inline `\,` with `\thinspace` and `y_*` with `y_\ast` so every Markdown file renders cleanly in GitHub GFM.
+  - Corrected the Raynal–Lü–Englert title ("The four most distant bases") and Eqs. (21)/(22) labels in `sources.md`; added Karlsson (`arXiv:1003.4177`) and Szöllősi (`arXiv:0811.3930`) cited in `literature.md`.
+  - Added `official_check_output.txt` (verbatim `verify_all.py --official` output against pinned `7890cdf`), updated `proof.md` Reproduction section and `README.md` to match, added `sys.path` guard to `make_reference.py`, and re-exported `trace/trace.jsonl` excluding one local build-tool stderr line.

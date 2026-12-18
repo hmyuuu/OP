@@ -2,8 +2,14 @@
 
 import json
 import re
+import sys
+from pathlib import Path
 
 import mpmath as mp
+
+_HERE = str(Path(__file__).resolve().parent)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 
 from verify_all import HERE, ID, PIN, REF, REPO, TIERS, construct
 
