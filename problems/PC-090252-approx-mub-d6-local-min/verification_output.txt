@@ -1,0 +1,29 @@
+Independent recomputation, decimal input, mpmath dps = 50
+mu = 0.42153516540862679124066321676368308238876652862392 max Gram error = 6.681911775e-52
+90 dps decimal recheck = 0.4215351654086267912406632167636830823887665286239245229812423419103688 max Gram error = 1.04222786001e-74
+Analytic c = (1+sqrt(33))/16 = 0.4215351654086267912406632167636830823887665286239245229812423419103688
+Excess over cutoff = 0.0000001654086267912406632167637
+Overlap multiplicities: 18 small, 108 unbiased, 90 tight
+Negative control rejected: corrupted entry - unitarity limit exceeded
+Negative control rejected: repeated unitary basis - unexpected overlap spectrum
+Negative control rejected: missing columns - shape
+Negative control rejected: duplicate key - duplicate JSON key
+Negative control rejected: non-finite - forbidden JSON number NaN
+Negative control rejected: rounding to 6 decimals - strict cutoff not beaten
+EXACT scaled Gram checks, 6x6 slice nonsingular, 90x54 rank 51, kernel dimension 3
+EXACT weighted differential vanishes. Positive leading minors up to positive rational factors
+  (2805, 0, 0, -421)
+  (1949, 0, 0, -333)
+  (11133, 0, 0, -1837)
+EXACT transverse local minimum checks passed
+EXACT phase restriction dimension 45
+EXACT phase restriction dimension 30
+EXACT phase restriction dimension 24
+EXACT image ranks L, R, T, [L R], [R T] [6, 6, 6, 6, 12]
+EXACT phase certificate passed
+EXACT positive Bernstein matrices on k=12 tan(phi/2) intervals [(-4, 0), (0, 4)]
+EXACT uniform transverse quadratic bound > 3/4
+Negative control rejected: inflated quadratic lower bound
+EXACT rational L3 fit: all Gram defects < 1e-15 and cyclic entry errors < 2.5e-7
+STATUS: ALGEBRAIC_INSIGHT
+PASS

@@ -1,0 +1,9 @@
+survey 13200 logged minimum 0.42153598088536 below decimal cutoff 0
+probes 12000 logged minimum 0.42153598088792 below decimal cutoff 0
+stabilizers 6000 logged minimum 0.42153591234052 below decimal cutoff 0
+lifts 9600 logged minimum 0.42153632365752 below decimal cutoff 0
+anti 8500 logged minimum 0.4215359808844187 below decimal cutoff 0
+deflate 10000 logged minimum 0.4215351654086284 below decimal cutoff 0
+  numerical triple fits {'orbit': 7540, 'outside': 2460}
+Total trial count 59300
+Polished representatives 23 best score 0.42153516540862734
