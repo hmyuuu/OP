@@ -1,0 +1,17 @@
+witness: {"count": 5, "cross": 864, "d": 12, "orthogonality": 264}
+classification: {"classes": 428, "dephased_12": 5136, "dephased_6": 3840, "edges": 702, "four_cliques": 0, "orbits": [288, 288], "triangles": 576}
+six_pair_deformations: representatives A and B remain 5 MUBs
+rank12[p=31,z=6]: [{"kernel": 21, "linear_rank": 445, "remaining": 18, "restricted_rank": 213, "symmetric": 231}, {"kernel": 20, "linear_rank": 446, "remaining": 18, "restricted_rank": 192, "symmetric": 210}]
+rank12[p=7,z=3]: [{"kernel": 21, "linear_rank": 445, "remaining": 18, "restricted_rank": 213, "symmetric": 231}, {"kernel": 21, "linear_rank": 445, "remaining": 18, "restricted_rank": 213, "symmetric": 231}]
+obstruction12: nonzero_weights=434 scale_bits=167 target=((2, 9), (3, 8))
+soundness_control: column of A(w_3) satisfies 396/396 eqs on first 4 bases, fails 132/132 on 5th
+control[repeated_column]: REJECTED as expected (nonorthogonal)
+control[phase_copy]: REJECTED as expected (not unbiased)
+control[bad_phase_True]: REJECTED as expected (phase vector)
+control[bad_phase_0.0]: REJECTED as expected (phase vector)
+control[bad_phase_6]: REJECTED as expected (phase vector)
+control[bad_phase_-1]: REJECTED as expected (phase vector)
+control[tampered_obstruction12]: REJECTED as expected (identity failed)
+control[invalid_prime_root]: REJECTED as expected (choose a supported prime)
+Scope: proves strong unextendibility of all 576 twelfth-root F_6 x F_2 five-MUB quintuples and their 6-parameter matched-pair rotation families (including the published 1-parameter theta-family); does NOT bound unrestricted N(12) (5 <= N(12) <= 13 remains open).
+PASS

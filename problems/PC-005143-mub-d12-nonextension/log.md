@@ -1,0 +1,25 @@
+# Work Log · PC-5143 Dimension-12 Strong Unextendibility
+
+- **2026-12-18 (20:07–20:24 UTC):** Derivation and exact implementation (Codex `gpt-6.3-astra`, `xhigh`).
+  - Verified the sixth-root five-MUB construction from `arXiv:2609.40311` Eqs. (8)–(10) exactly modulo $\Phi_6$.
+  - Implemented exhaustive twelfth-root bent-vector enumeration on $G = \mathbb{Z}_6 \times \mathbb{Z}_2$ using exact $\mathbb{Z}[e^{i\pi/6}]$ Parseval pruning (`5,136` dephased twelfth-root, `3,840` sixth-root, `428` character classes, `702` edges, `576` triangles, `0` four-cliques, two disjoint orbits of `288`).
+  - Formulated the 466-coordinate degree-4 linearization with six matched-pair sum constraints, proved the 18-dimensional $\mathbb{Z}[\zeta]$ kernel at $s=0$, and certified remaining dimension $\le 18$ modulo $p = 31$ ($\zeta \mapsto 6$) and $p = 7$ ($\zeta \mapsto 3$).
+  - Constructed and verified the redundant 434-term integer identity certificate (`obstruction12.json`, 167-bit scale $N$) for representative A's one-parameter $\theta$-deformation (row pair `(1, 6)`).
+  - The original exploratory session began under `PC-259` (also checking dimensions 6, 10, and 36, concluding `STATUS: PARTIAL_PROTOTYPE`); those other-dimension components are excluded from this `PC-5143` entry.
+- **2026-12-18 (22:27–23:09 UTC):** Independent read-only cross-model audit (Claude Code Opus 5.5, `xhigh`).
+  - Independently re-implemented the exhaustive search, full symmetry-group closure (confirming two orbits of 288), sparse modular elimination at three new primes ($p = 37, 61, 10^9 + 9$), exact 434-term $\mathbb{Z}[\zeta]$ expansion, and soundness/negative controls.
+  - Additionally certified all **576/576** triangles directly at $p = 10^9 + 9$ (288 giving `445/21/213`, 288 giving `446/20/192`), removing any reliance on the orbit reduction.
+  - Confirmed `P0 = 0` on the mathematics and confirmed novelty (0 issues and 0 accepted contributions for `PC-5143`; no prior strong-unextendibility proof in `arXiv:2609.40311`, QArena, `arXiv:2610.12180`, or arXiv sweep since `2026-09-25`).
+  - Flagged three packaging blockers: (1) isolate $d=12$-only materials for `PC-5143` (dropping $d=6,10,36$), (2) add `sys.path` guards so `python3 -IS` imports sibling modules cleanly, and (3) add `README.md`, `proof.md`, `log.md`, `sources.md`, `verification_output.txt`, and sanitized `trace/`.
+- **2026-12-18 (UTC, repackaging for `PC-5143`, Google Gemini assistance):**
+  - Isolated strictly $d=12$ code and data (`d12.json`, `obstruction12.json`, `check_witness.py`, `witnesses.py`, `linear.py`, `enumerate12.py`, `rank12.py`, `check_obstruction.py`, `rebuild_obstruction.py`), added `sys.path` guards for `python3 -IS -W error`, and wrote standalone `verify_all.py` with positive soundness control and 8 negative-control mutations.
+  - Added `proof.md` (with explicit theorem statement and Published vs. New section), `README.md`, `log.md`, `sources.md`, sanitized `trace/trace.jsonl` (235 records), `trace/README.md`, verbatim `verification_output.txt`, and `SHA256SUMS`.
+  - Verified `OMP_NUM_THREADS=1 python3 -IS -W error verify_all.py` (`PASS`) and `OMP_NUM_THREADS=1 python3 -IS -W error rebuild_obstruction.py` (`obstruction12.json reproduced`).
+- **2026-12-18 (23:22–23:40 UTC, post-packaging intake audit, Claude Code Opus 5.5, `xhigh`):**
+  - Confirmed `P0 = 0`, 17/17 hashes, byte-identical `-IS -W error` replay (Python 3.12 and 3.14), `obstruction12.json` reconstruction, 0 GFM math errors, monotone 235-record trace with zero leaks, and 18/18 issue-form compliance.
+  - Flagged one P1 wording defect (`proof.md` Theorem item 2) plus minor P2 polish items, all fixed below:
+    - Restricted "preserves mutual unbiasedness" in `proof.md` Theorem item 2 to within-pair unitaries $U_\ell$ fixing $(1,1)$ (noting strong unextendibility holds for arbitrary $U_\ell$).
+    - Clarified $w_0 = 1$ normalization for the 576-quintuple count in `proof.md` and `README.md`.
+    - Updated `verify_all.py` step 3 to apply nonzero rotations `(1, 2, 3, 4, 5, 1)` to all six matched pairs.
+    - Corrected `v2` dates for `arXiv:2410.23997` (`2026-03-26`) and `arXiv:2611.21188` (`2026-11-27`), and added `arXiv:2611.06917` to `sources.md`.
+    - Noted the `PC-259` exploratory origin and corrected the trace record-type list in `trace/README.md`, and disclosed repackaging/formatting assistance in `README.md` and `log.md`.
