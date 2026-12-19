@@ -1,0 +1,11 @@
+PASS exact recurrence, Wronskians, reversed blocks and 765 window identities
+PASS negative control rejected a flipped H[3,0] sign
+PASS dyadic partition and one-sided strips for 1 <= h <= 120
+PASS parity cycles and centered Fourier differences for 1259 coprime pairs
+PASS exact continued-fraction separation tests on 2624 return windows
+PASS cross-kernel norm < 2.110 for separations 8, 1, 1
+PASS Gauss transfer bounds P(id)/w < 0.66, P(id*w)/w < 0.405, P(g) < 2.55
+PASS normalized log integral > 1471711 / 1000000
+PASS exponent conversion (133/1000) / (133/1000 + 119/100) = 133/1323 > 1/10
+PASS negative control rejected a claimed integral certificate > 2
+PASS all finite checks. The infinite arguments and cited results require mathematical review.
