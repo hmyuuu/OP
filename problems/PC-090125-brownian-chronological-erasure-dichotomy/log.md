@@ -1,0 +1,7 @@
+# Work Log — PC-90125
+
+- **2026-12-19 11:52 UTC:** Read Physics Commons issue `#1704` (PC-90125), pinned proposal notes (`0af2dde`), Zhan (`doi:10.1007/s00220-011-1234-9`), Berestycki–Sauzedde (`arXiv:2602.04673v1`), Cai (`arXiv:2607.18070v2`), Cai–Croydon–Li–Shiraishi (`arXiv:2612.24071`), Gao–Li–Liu–Qian (`arXiv:2507.20324v2`), and Cai–Xie (`arXiv:2512.09683v2`).
+- **2026-12-19 12:03 UTC:** Established the Cartesian-product homeomorphism at clean Brownian cut times and applied the Cai–Xie regeneration structure to prove the zero–one dichotomy ($|\mathcal{A}(B)| = 1$ a.s. or continuum with dense Cantor sets near $0$).
+- **2026-12-19 12:12 UTC:** Proved the quantitative scaling limit $K_\varepsilon / \log\log(1/\varepsilon) \Rightarrow (q/3)E$ with convergence of all positive moments, zero-dimensionality of the Hausdorff closure, and continuous recovery of the retained time set.
+- **2026-12-19 12:20 UTC:** Proved the sharp $n^{-3/4+o(1)}$ prefix-instability bound for discrete random-walk suffixes killed on exiting a radius- $n$ disk; built and ran standalone stdlib verifier `verify_all.py` (`{3: 4, 4: 38, 5: 728}` connected graphs, `8` weighted networks, `3,280` walk reversals, `52,480` prefix replacements, `240` perimeter routings, 1 negative control rejected).
+- **2026-12-19 12:26 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified (`570/570` blocks in `proof.md`, 0 errors), trace exported (`300` sanitized records), checksums sealed.

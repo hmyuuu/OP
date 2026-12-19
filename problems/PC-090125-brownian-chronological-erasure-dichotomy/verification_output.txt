@@ -1,0 +1,7 @@
+PASS paired stacks = first-hit erasure = rooted forest, connected graphs {3: 4, 4: 38, 5: 728}
+PASS 8 weighted networks, largest paired transient system 35
+PASS negative control rejected, unrestricted UST substitution failed (1 versus 2/3)
+PASS reversal and suffix checks on 3280 walks and 52480 prefix replacements
+PASS same-start perimeter routing, 240 cases
+PASS dependent mark and size, truncated expected count 136283/59049
+Finite identities only. No estimate of the Brownian ambiguity probability.
