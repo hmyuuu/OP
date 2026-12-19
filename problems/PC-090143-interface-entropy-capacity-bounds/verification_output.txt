@@ -1,0 +1,11 @@
+REJECTED negative control - twice the strip coefficient at a homogeneous cut
+PASS entropy rate, sharp strip normalization and abstract family
+REJECTED negative control - opposite normal contribution to constraint
+PASS symbolic Ricci, four Einstein combinations, scalar projection and turn
+PASS stable Schur correction including indefinite bare mass
+PASS near-transparent tail and Janus background identities
+REJECTED negative control - arithmetic instead of harmonic arc length
+PASS angular trial and two-sided matching identities
+PASS spectral recurrence signs, 225 nodes, mesh and tails
+CERTIFIED 406637418866/10^12 < A_* < 406637418867/10^12
+PASS all checks (analytic estimates and physical hypotheses are in proof.md)
