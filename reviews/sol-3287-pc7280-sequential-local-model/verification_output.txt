@@ -1,0 +1,37 @@
+Python 3.12.14 NumPy 2.5.5 SymPy 1.14.0 mpmath 1.3.0
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+Independent exact checks
+rho at v=37/100: 211/400 once, 63/400 three times
+partial transpose at v=37/100: -11/400 once, 137/400 three times
+Exact Pauli identity, 5th-root moments, plane average and all 7 vertices of (9) OK
+REJECT single-angle auxiliary normals: mixed moment would be I/2 instead of zero
+Density gap >= 9271/100132500 > 9/100000
+Both rotated supports give (10) exactly; degree in r = 2
+P0: Sturm roots of rational minorant minus 1/3000 on [-1,1] = 0, endpoints positive
+P1: Sturm roots of rational minorant minus 1/3000 on [-1,1] = 0, endpoints positive
+P2: Sturm roots of rational minorant minus 1/3000 on [-1,1] = 0, endpoints positive
+F > 1/3000 throughout disk, second gap > 64/823875
+Row 0: discriminant margin 140238111, endpoint lower bounds [51174277/625, 100182877/625]
+Row 1: discriminant margins 3757814400, 95835128396
+Row 2: discriminant margins 138385439, 232539653996
+REJECT all 15 individual table +1 mutations and cross-term sign reversal in (10)
+REJECT b=1.111 at rim x=0.9: density gap 241/2500000 -> -2009/2500000
+REJECT j+/-1 at (0,1): second gap -0.147644775 < 0
+Exact perspective square, tangent lengths and projection signs (-,-,+,+) OK
+Independent geometry and causal checks
+REJECT reverse inclusion (7): split +/-y, support 0.8442 > parent 0.0732
+REJECT future-dependent parent: both child moments pass, per-label conservation misses by 0.01
+441 lifts from vertices, centers and edges incl. pure/repeated/tiny branches; 512-step path OK
+Independent adaptive instrument checks
+Alice: 18 zero-effect branches; memory dimensions [2, 3, 4]
+Bob: 18 zero-effect branches, 5 zero transitions from live hidden states
+REJECT dropping post-measurement flip: same POVM, different next joint prefix by 0.315
+REJECT shifted Bob labels: max error 0.0844364
+v=0.37: 133 x 133 = 17689 pairs, max absolute errors joint 8.33e-17, conditional 5.55e-16, Bob memory 5.59e-16
+v=0: 133 x 133 = 17689 pairs, max absolute errors joint 5.55e-17, conditional 6.66e-16, Bob memory 7.78e-16
+v=0.33333333: 133 x 133 = 17689 pairs, max absolute errors joint 1.67e-16, conditional 5.55e-16, Bob memory 6.66e-16
+v=0.3656: 133 x 133 = 17689 pairs, max absolute errors joint 1.11e-16, conditional 6.66e-16, Bob memory 5.62e-16
+70756 comparisons OK incl. feedback, stopping, coarse/fine filters and both update orders
+Azimuth quadrature (64 nodes): semicircle and Bob +X = 0.202890136845, max feedback density error 1.67e-16
+Azimuth quadrature (128 nodes): semicircle and Bob +X = 0.202890136845, max feedback density error 1.67e-16
+PASS: all checks completed
