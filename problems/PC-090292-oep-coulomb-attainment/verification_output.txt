@@ -1,0 +1,9 @@
+Hydrogen orbitals, Coulomb integrals and shell inequalities passed
+Core gap = 464/6561   Four-electron shell margin = 10013/419904
+N=3  exact trial splitting in (72558, 72559) x 10^-6
+     residual < 7 x 10^-6, exact OEP linear splitting > 63458 x 10^-6
+     negative control rejected (w + 1/r, residual bound)
+N=4  exact trial splitting in (88096, 88097) x 10^-6
+     residual < 13 x 10^-6, exact OEP linear splitting > 71196 x 10^-6
+     negative control rejected (w + 1/r, residual bound)
+PASS: finite rational checks only. Analytic arguments are in the proof.
