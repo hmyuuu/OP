@@ -1,0 +1,14 @@
+Scope: exact polynomial identities and exponent checks only.
+The analytic estimates and the contact question are not machine-certified.
+PASS two mobility factors give -p g h_t
+REJECTED opposite sign for the mobility derivative - 3 nonzero coefficients
+PASS area law with the transported part removed
+PASS full principal identity including the total derivative
+REJECTED suppress the singular mobility term - 3 nonzero coefficients
+REJECTED reverse the sign of the squared-slope term - 2 nonzero coefficients
+PASS coercive form in the three radii
+PASS remainder of the coercive form
+PASS removal of H'' from the mixed product
+PASS inverse fourth moment, cleared denominators
+REJECTED omit the transport divergence - 1 nonzero coefficients
+PASS dyadic exponents: uniform trace 7/32 and inverse moment lower growth 5/16 > 1/16
