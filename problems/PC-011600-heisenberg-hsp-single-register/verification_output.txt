@@ -1,0 +1,54 @@
+Exact subgroup enumeration p=2: [(1, 1), (2, 5), (4, 3), (8, 1)]
+Exact subgroup enumeration p=3: [(1, 1), (3, 13), (9, 4), (27, 1)]
+Exact subgroup enumeration p=5: [(1, 1), (5, 31), (25, 6), (125, 1)]
+Exact cosets, dephasing and phase translation p=3: PASS
+Exact fixed spacing, false slopes and final rotation p=3: PASS
+Exact Fourier frequencies, paired phases, moments and slope test p=3: PASS
+Exact cosets, dephasing and phase translation p=5: PASS
+Exact fixed spacing, false slopes and final rotation p=5: PASS
+Exact Fourier frequencies, paired phases, moments and slope test p=5: PASS
+Exact cosets, dephasing and phase translation p=7: PASS
+Exact fixed spacing, false slopes and final rotation p=7: PASS
+Exact Fourier frequencies, paired phases, moments and slope test p=7: PASS
+Exact cosets, dephasing and phase translation p=11: PASS
+Exact fixed spacing, false slopes and final rotation p=11: PASS
+Exact Fourier frequencies, paired phases, moments and slope test p=11: PASS
+Exact cosets, dephasing and phase translation p=13: PASS
+Exact fixed spacing, false slopes and final rotation p=13: PASS
+Exact Fourier frequencies, paired phases, moments and slope test p=13: PASS
+Exact p=3 phase-grid ML success with fair ties m=4: 22/27
+Exact p=3 phase-grid ML success with fair ties m=12: 456839/472392
+Exact p=3 phase-grid ML success with fair ties m=24: 148326231829/148769467776
+Exact p=3 adaptive tree: max joint likelihood 24, optimal decoding success 2909/6561
+Exact residue edges, all shifts and block lengths p=3: PASS
+Exact parity matching, cyclic imbalance and halving p=3: PASS
+Exact residue edges, all shifts and block lengths p=5: PASS
+Exact parity matching, cyclic imbalance and halving p=5: PASS
+Exact residue edges, all shifts and block lengths p=7: PASS
+Exact parity matching, cyclic imbalance and halving p=7: PASS
+Exact residue edges, all shifts and block lengths p=11: PASS
+Exact parity matching, cyclic imbalance and halving p=11: PASS
+Exact residue edges, all shifts and block lengths p=13: PASS
+Exact parity matching, cyclic imbalance and halving p=13: PASS
+Exact residue edges, all shifts and block lengths p=17: PASS
+Exact parity matching, cyclic imbalance and halving p=17: PASS
+Exact residue edges, all shifts and block lengths p=31: PASS
+Exact parity matching, cyclic imbalance and halving p=31: PASS
+Exact residue edges, all shifts and block lengths p=61: PASS
+Exact parity matching, cyclic imbalance and halving p=61: PASS
+Exact residue edges, all shifts and block lengths p=101: PASS
+Exact parity matching, cyclic imbalance and halving p=101: PASS
+Exact residue edges, all shifts and block lengths p=257: PASS
+Exact parity matching, cyclic imbalance and halving p=257: PASS
+Exact square-root subroutine on all nonzero squares of the tested odd primes: PASS
+Numerical block-unitary test p=31 L=4: max tested mean error 0.08314327
+Numerical block-unitary test p=101 L=13: max tested mean error 0.02046047
+Numerical block-unitary test p=257 L=31: max tested mean error 0.00810591
+Exact exponent checks: 3905 batch schedules, storage and coupling PASS
+Numerical phase cumulants C=0.3068528194 V=0.2898681337
+REJECTED negative control: wrong sign of translation - shift leaves a nonconstant phase
+REJECTED negative control: omitted quadratic frequency - frequency collision
+REJECTED negative control: doubled edge projectors - edge weights exceed identity
+REJECTED negative control: same-parity pairing - antipodal predictions not orthogonal
+REJECTED negative control: missing determinant sign - inconsistent shear on a coset
+PASS: all finite checks passed and all five negative controls failed as expected.
