@@ -1,0 +1,34 @@
+Proposition 7(c) | normalized even traces W2..W10
+  G5: triangles=4, wedges=40, W=(14, 528, 30010, 2176660, 186799374)
+  G6: triangles=3, wedges=34, W=(14, 528, 30010, 2176660, 187065334)
+Negative controls
+  rejected low-moment collision as full answer (different W10)
+  rejected same graph twice (same triangle count)
+  rejected raw trace substituted for W4 (normalization)
+  rejected omit the triangle term (wrong W4)
+  rejected loop (loop)
+  rejected reverse duplicate (repeated edge)
+  rejected out-of-range label (endpoint out of range)
+  rejected boolean (non-integer endpoint)
+  rejected float (non-integer endpoint)
+  rejected weighted edge (invalid edge shape)
+  rejected nonpositive order (invalid order)
+  rejected extra field (expected n,G,H)
+  rejected repeated JSON key (duplicate JSON key)
+  rejected printed n=9 count of (W2,W4) classes (7308 exceeds 6205)
+Corollary 4 | W4 verified on every labelled graph of order 2..5
+Theorem 9 | distinct even-trace prefixes through 2,4,6,8,10
+  n=1: (1, 1, 1, 1, 1), Burnside=1
+  n=2: (2, 2, 2, 2, 2), Burnside=2
+  n=3: (4, 4, 4, 4, 4), Burnside=4
+  n=4: (7, 11, 11, 11, 11), Burnside=11
+  n=5: (11, 32, 34, 34, 34), Burnside=34
+  n=6: (16, 111, 156, 156, 156), Burnside=156
+  n=7: (22, 341, 1022, 1044, 1044), Burnside=1044
+  n=8: (29, 856, 10118, 12341, 12346), Burnside=12346
+  n=9: (37, 1838, 101654, 274295, 274668), Burnside=274668
+  Table 1 n=9 as printed: (37, 7308, 234228, 274642, 274668)
+  DISCREPANCY: columns r=2,3,4. Separation at r=5 confirmed.
+  W2..W8 non-singleton classes=371, graphs directly checked=744
+  W2,W4 independently checked by edge/wedge/triangle counts.
+PASS | finite checks through n=9 only. General question unresolved.
