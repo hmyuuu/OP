@@ -1,0 +1,2 @@
+# Optional only, for --pinned-dir. The standalone checks use Python 3.10+ stdlib.
+numpy==2.3.5
