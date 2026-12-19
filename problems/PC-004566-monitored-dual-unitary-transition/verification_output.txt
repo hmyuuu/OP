@@ -1,0 +1,13 @@
+Local checks passed: 2 dual gates, 3 PVMs, 24 spreading outcomes.
+NEGATIVE CONTROL rejected ordinary identity gate - bad space unitarity
+NEGATIVE CONTROL rejected unsigned SWAP - data X fails to deposit Z
+NEGATIVE CONTROL rejected truncated bulk PVM - incomplete measurement
+Four sites, 64 masks, 10914 nonzero records, 13008 refinements.
+All 9 proper interval spectra and Born weights passed per applicable case.
+Records with all flags explicitly read: 5333. Coherent records: 1688.
+Exact reduced-state comparisons with coherent exterior flags: 6044.
+Direct brickwork enumeration passed: 336 top and bottom weights.
+Absorbing-chain rational solves passed: 120 strip probabilities.
+Series, moments, reversal and step enumeration passed: 600 coefficients.
+Density and curvature checks passed for c=1/4, 1/3, 2/5 on both sides and at pc.
+All exact finite checks passed.
