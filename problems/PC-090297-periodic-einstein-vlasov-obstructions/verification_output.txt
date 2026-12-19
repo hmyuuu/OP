@@ -1,0 +1,15 @@
+PASS - frozen-field algebra and canonical transport
+PASS - moving-profile transport and polynomial pair identity
+PASS - Lorentz moments, mass derivative and boosted Hessian
+PASS - reflection split, level-graph bracket and angular constraint
+EXPECTED FAIL (negative control) - missing second radial pressure in (E)
+PASS - curvature reduction, edge identity and outward first integral
+EXPECTED FAIL (negative control) - reversed moving-boundary sign
+EXPECTED FAIL (negative control) - z^4 replacing z^5 in motion cost
+PASS - angular divergence, local remainder, moving flux and motion weight
+PASS - compactness derivatives, travel coordinate and collar power 2/5
+EXPECTED FAIL (negative control) - omitted radial Jacobian in shell pressure
+PASS - exact shell moments, scaling, limiting ODE and transverse exit
+PASS - static transport moment and remaining Einstein equation
+PASS - all exact algebra checks, 4 incorrect variants rejected
+Scope: formal identities only. The analytic proof is in proof.md.
