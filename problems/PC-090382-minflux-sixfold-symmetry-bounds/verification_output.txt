@@ -1,17 +1,24 @@
 PC-90382 / exact rational and outward integer-interval verification
+  1 <= r_t and |r_t - r_f| <= 189/15125000 < 1/80000 for a <= 1
   sector 0 normalized ceiling [0.063155, 0.063156]
   sector 2 normalized ceiling [0.055078, 0.055079]
   sector 3 normalized ceiling [0.003858, 0.003859]
   sector 1 normalized score > 0.07, sector and series checks PASS
 Global comparison on 0 < a <= 1
-  upper bounds in units of 1e-4: {'x0': 2683, 'y0': 6003, 'z0': 3, 'A00': 11856, 'D00': 5562, 'A01': 8204, 'D01': 4172, 'delta': 681, 'eps': 22, 'x2': 2051, 'y2': 4563, 'z2': 4843, 'A20': 9057, 'D20': 4386, 'A21': 6353, 'D21': 3273, 'x3': 420, 'y3': 1439, 'z3': 1484, 'J': 14775, 'u': 2772, 'v': 2474, 'R': 11827}
-  F G B H Z D = [0.16106, 0.16107] [0.00604, 0.00605] [0.27879, 0.27880] [0.02258, 0.02259] [0.17629, 0.17630] [0.22553, 0.22554]
-  chart 0 split, infeasible, trace, direction = [3676, 42, 1561, 2074] depth 22
+  upper bounds in units of 1e-4: {'x0': 2683, 'y0': 6003, 'z0': 3, 'A00': 11856, 'D00': 5562, 'A01': 8204, 'D01': 4172, 'delta': 681, 'eps_f': 22, 'x2': 2051, 'y2': 4563, 'z2': 4843, 'A20': 9057, 'D20': 4386, 'A21': 6353, 'D21': 3273, 'x3': 420, 'y3': 1439, 'z3': 1484, 'J': 14775, 'u': 2772, 'v': 2474, 'R': 11827, 'eps': 23}
+  corrected residual bound before rounding <= 1760681/800000000 < 0.002201
+  F G B H Z D = [0.16106, 0.16107] [0.00604, 0.00605] [0.27879, 0.27880] [0.02258, 0.02259] [0.17629, 0.17630] [0.22556, 0.22557]
+  chart 0 split, infeasible, trace, direction = [3678, 42, 1561, 2076] depth 22
   chart 1 split, infeasible, trace, direction = [8, 1, 0, 8] depth 7
   PASS: no earlier loss through a=1
 Monotonicity and even part on [1,1.471]
   lower bounds on three numerators and derivative tests (units 1e-4): 826 1776 3348 314 1424 3296
   even perturbation bound (units 1e-4): 7862
+a = 1.000000000  fixed point image [0.40417877201341562, 0.40417877201341570]
+  X, Y, Z = [0.9271961206548, 0.9271961206549] [0.7859113890496, 0.7859113890497] [0.9271950806683, 0.9271950806684]
+  Z - X = [-0.00000103998654264, -0.00000103998654255]
+  r_f, r_t = [1.179771833789157, 1.179771833789158] [1.179770510501879, 1.179770510501880]
+  FAILING CONTROL: using r_f for z_M in (12) contradicts Y*z_M = Z
 a = 1.470656127  fixed point image [0.1457111524852, 0.1457111524877]
   X, Y, Z = [0.8478502645662, 0.8478502645683] [0.5631021334619, 0.5631021334640] [0.8478086671945, 0.8478086671967]
   optimal sector score = [0.0619995419072, 0.0619995419082]
