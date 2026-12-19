@@ -1,0 +1,21 @@
+Scope: exterior disk baseline and certificate format only. The general shape inequality requires a proof or counterexample.
+Exact disk checks, moment depth 96
+Fields: R alpha x_lo x_hi E_lo E_hi
+PASS zero 2 -1/2 0 0 0 0
+PASS zero 1 -3/4 0 0 0 0
+PASS negative 1 -5/4 0.461986557916 0.461986557917 -0.213431579696 -0.213431579695
+PASS negative 1 -2 1.331579218358 1.331579218359 -1.773103214766 -1.773103214762
+PASS negative 2 -1 1.331579218358 1.331579218359 -0.443275803692 -0.443275803690
+PASS negative 1 -5 4.430300748328 4.430300748329 -19.627564720645 -19.627564720635
+REJECT wrong sign of coupling - zero level requires four zeros
+REJECT spurious threshold mode - zero level requires four zeros
+REJECT missed negative mode - invalid positive root bracket
+REJECT bracket too far right - left endpoint not certified below target
+REJECT bracket too far left - right endpoint not certified above target
+REJECT omitted radius scaling - energy does not enclose transformed bracket
+REJECT wrong energy sign - invalid negative energy bracket
+REJECT nonpositive radius - radius must be positive
+REJECT extra field - expected R alpha x_lo x_hi E_lo E_hi
+REJECT nonfinite input - invalid rational
+REJECT zero denominator - invalid rational
+PASS 6 baselines and 11 negative controls
