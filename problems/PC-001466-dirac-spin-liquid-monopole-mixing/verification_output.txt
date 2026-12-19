@@ -1,0 +1,41 @@
+Geometry, flux cores, signed translations, Fourier functional: OK
+Negative control rejected a missing phase: six directed links
+Static pair N=12 configurations=924
+  anchor norms 0.0001716851 0.0002354927
+  D total -5.167933023624   pair-D +0.187045817212   Ritz-D -0.000129358300
+  |overlap| 0.1978315604 |residual element| 0.0049462275
+  certified total energy and shifts within 1e-10
+  exhaustive floating estimator agrees with integer contraction
+Static pair N=18 configurations=48620
+  anchor norms 1.968694e-06 1.663688e-06
+  D total -7.882208435674   pair-D +0.560504091683   Ritz-D -0.000016688888
+  |overlap| 0.2373719721 |residual element| 0.0030624691
+  certified total energy and shifts within 1e-10
+N=48 sign_steps=14 local=(-19.965154636, -20.097781573) +/- 1e-8, rounded amplitude floors (3.878e-11, 3.198e-11)
+  certified gain in full pulse span > 1e-18 J
+N=108 sign_steps=15 local=(-44.308078266, -44.816147692) +/- 1e-8, rounded amplitude floors (5.393e-24, 6.557e-24)
+  certified gain in full pulse span > 1e-34 J
+N=192 sign_steps=15 local=(-79.181778910, -79.319375286) +/- 1e-8, rounded amplitude floors (1.217e-41, 5.02e-42)
+  certified gain in full pulse span > 1e-58 J
+All rigorous checks passed.
+48-site static VMC. Independent chains, burn, measurements, stride: 24 4800 18000 8
+  finished 6 chains, maximum discrepancy 1.02e-10
+  finished 12 chains, maximum discrepancy 1.02e-10
+  finished 18 chains, maximum discrepancy 1.02e-10
+  finished 24 chains, maximum discrepancy 1.02e-10
+  acceptance 0.21136   max refreshed relative discrepancy 1e-10   node visits 183
+  point estimates and chain jackknife standard errors (not bounds)
+  E_D/N               -0.429312854   0.000041939
+  E_M-E_D              0.538351408   0.002381570
+  Re S                 0.215052242   0.001649924
+  Im S                -0.000255102   0.001981782
+  Re C                -0.018834288   0.001424250
+  Im C                 0.000661598   0.001014010
+  fixed-D             -0.000637870   0.000085253
+  Ritz-D              -0.000649217   0.000098149
+  Re cross mismatch   -0.002058540   0.001174205
+  Im cross mismatch    0.000156254   0.001611642
+  Im E_M              -0.000685195   0.002131917
+  norm^2 ratio         1.015386398   0.004652748
+  half chains: pair-D +0.5370326  Re C -0.0203105  fixed-D -0.0007270
+  half chains: pair-D +0.5396692  Re C -0.0173567  fixed-D -0.0005486
