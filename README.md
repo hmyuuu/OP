@@ -117,6 +117,7 @@ Verified results and work in progress on open research problems.
 | PC-14700 | [Single-qubit blind verification threshold](problems/PC-014700-single-qubit-blind-verification-threshold/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Positive physical noise threshold $`p_* > 0`$ for composable blind BQP verification with a single-qubit equatorial receive-and-measure client and Clifford-only server |
 | PC-90407 | [CMS 2016 dimuon Z resolution](problems/PC-090407-cms-dimuon-resolution/) | Record | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | 11,024-bin per-muon table accepted by v1.1 checker at $S = 1.1817 \pm 0.0098\ \mathrm{GeV}$ ($2.458\%$, $9.51\sigma$); tracking-only control $1.2037\ \mathrm{GeV}$ ($3.34\sigma$) |
 | PC-2584 | [Planar Ge Andreev spin pulses](problems/PC-002584-planar-ge-andreev-spin-pulses/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Finite-ramp Ramsey control theorem ($`P_{\mathrm{flip}} > 0.999999999`$), sharp $(D/F)^2$ high-frequency transfer bound, and calibration/noise thresholds |
+| PC-14960 | [Finite-key DI-QKD with outcome-dependent sifting](problems/PC-014960-finite-key-diqkd-outcome-sifting/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Finite-key composable DI-QKD ($\le 2^{-64}$ errors) with both outcome-dependent discard lists, certified 87.5%-loss regions, and exact sifting-gap comparison |
 
 ## Reviews
 
