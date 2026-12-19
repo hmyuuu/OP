@@ -1,0 +1,26 @@
+Depth | p | w | floor(10^8 times slack) | obstruction at p - 10^-6
+3 | 0.199666 | 0.226324 | 273 | w_min > graph limit
+4 | 0.273874 | 0.030424 | 1244 | w_min > graph limit
+5 | 0.327377 | 0 | 1827 | slope >= 1
+6 | 0.354554 | 0 | 3699 | slope >= 1
+7 | 0.369281 | 0 | 5279 | slope >= 1
+8 | 0.378337 | 0 | 4734 | slope >= 1
+9 | 0.384376 | 0 | 11719 | slope >= 1
+10 | 0.388637 | 0 | 21194 | slope >= 1
+11 | 0.391771 | 0 | 10020 | slope >= 1
+12 | 0.394153 | 0 | 33611 | slope >= 1
+13 | 0.396009 | 0 | 33859 | slope >= 1
+14 | 0.397486 | 0 | 30315 | slope >= 1
+15 | 0.398682 | 0 | 27836 | slope >= 1
+16 | 0.399665 | 0 | 49281 | slope >= 1
+All depths | p = 40695027/100000000 | h slack = 1218708114490765816317677/200000000000000000000000000000000 | v slack = 11758306084693039083682323/400000000000000000000000000000000
+Forward graph | limiting threshold in (0.40695026, 0.40695027)
+Dependent graph | 104 outcomes | 215 trees | 57 marked-set bounds
+Magic projection | r=0,1,2 counts = [32, 896, 3168] | exact zero coherences = 45184
+p = 1/2 | E[2^-r] = 159/512 | collision = 459/1024 | collision^3 <= 1/4
+15-to-1 | cosets by number of representatives = {1: 448, 2: 420, 4: 140, 8: 15, 16: 1} | r=1 singleton pairs = 4830 of 15360
+REJECTED as expected | reduce w at depth 3 | terminal PPT certificate
+REJECTED as expected | increase w at depth 3 | terminal slope
+REJECTED as expected | wrong uniform bound | uniform cone slack
+REJECTED as expected | odd triple | triple overlap
+PASS | finite certificates and exhaustive examples | 4 negative controls
