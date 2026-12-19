@@ -1,0 +1,10 @@
+  sample certificate: M=128, d^2=1/128, t=1/1024, K=549755813888
+PASS 9 same-shell 3D pairs, exact residuals, (1)-(6), full displacement identities
+PASS 3 purely horizontal narrow-band interactions
+PASS negative control: purely 2D monochromatic pair rejected (insufficient transverse beat power)
+PASS negative control: reversed two-point sign rejected (two-point divergence coefficient)
+PASS 8 sharpness triads, energy conservation, threshold and thermal exponents
+PASS octave estimate (8a), geometric columns through N=64, powers in (8b)
+PASS negative control: interchanged lag observations rejected (negative X_a)
+PASS disk constants, 5 lag pairs and 15 two-atom inversions by rational enclosure
+PASS all finite checks. No turbulence statistics or limiting hypotheses assumed verified.
