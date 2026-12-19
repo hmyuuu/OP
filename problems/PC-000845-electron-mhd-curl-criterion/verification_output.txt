@@ -1,0 +1,13 @@
+PASS  curl, transport and scalar energy identities on unrestricted jets
+PASS  all 15 fourth partials, principal cancellation and cutoff term
+PASS  commutator orders [(1, 4), (2, 3)]
+NEGATIVE CONTROL rejected: discarding the weighted Hall boundary term
+PASS  weight derivative in [5,13], kernel powers -3/2 and -1/2, band cutoffs
+PASS  weighted interpolation, commutator pairing and M^5 threshold
+NEGATIVE CONTROL rejected: threshold M^4 absorbing M^2
+PASS  signs in upper bound for Y' on the whole radius derivative interval
+PASS  harmonic core, shell and lacunary examples
+PASS  flux divergence, planar components and slow residual powers 1 and 2
+NEGATIVE CONTROL rejected: wrong sign in slow divergence correction
+PASS  divergence correction, residual sqrt(epsilon), decay and kernel powers
+All exact algebra checks passed. Analytic estimates require the proof.
