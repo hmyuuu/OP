@@ -1,0 +1,17 @@
+Geometry OK: 32 distinct momenta, alpha=5/13, W=37/2.
+Uniform analytic bounds OK for 0 < g <= 1e-12.
+T=1, coefficients times 10^6: K_A, W K_B, S, V, S+V
+Omega=1: [1778.157240, 1778.157241] [571.803293, 571.803294] [34.307118, 34.307119] [-112.103338, -112.103337] [-77.796219, -77.796218]
+Omega=8: [1065.563204, 1065.563205] [481.851600, 481.851601] [18.200942, 18.200943] [72.019598, 72.019599] [90.220541, 90.220542]
+Omega=1: leading Tc coefficient [-0.011702033, -0.011702032] finite-g (Tc-1)/g^2 [-0.01171174, -0.01169266]
+Omega=8: leading Tc coefficient [0.013570886, 0.013570887] finite-g (Tc-1)/g^2 [0.01356098, 0.01358119]
+T=[1.005, 1.005]: 10^6 (S_L-S_H) [8.389396, 8.389397] active variant [5.446826, 8.925831]
+T=[1.020, 1.020]: 10^6 (S_L-S_H) [-14.748382, -14.748381] active variant [-6.874476, -6.205277]
+eta=[0.10, 0.10]: area difference at g=0 [-0.117297, -0.072999]
+eta=[0.25, 0.25]: area difference at g=0 [0.067291, 0.089776]
+Vertex signs certified on [1.005, 1.020].
+Direct sums at T=[1.000, 1.000]: 10^6 (S_L-S_H) [14.476, 17.733]
+Direct sums at T=[1.005, 1.005]: 10^6 (S_L-S_H) [6.760, 10.016]
+Direct sums at T=[1.020, 1.020]: 10^6 (S_L-S_H) [-16.378, -13.121]
+Negative control alpha=1 rejected: vertex reversal
+PASS
