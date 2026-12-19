@@ -1,0 +1,17 @@
+Shadow polynomial gaps: 320 192 192 96 96 32 32 0 0 0 0 32
+K >= 33: A3 + A4 <= 742/747 (A normalized by K^2)
+Bound checks: pure K <= 41, unrestricted K <= 42
+Control: u=1/8 passes the rank-42 scalar inequality.
+CWS K=41: weighted trace-square sum would be >=342 and <=246.
+Rank-32 example: 529/529 KL checks, 91 weight-three logical Paulis. Stabilizer weights: [(0, 1), (4, 1), (7, 8), (8, 24), (9, 24), (10, 6)]
+Failing control: rejected commuting rank-six checks with an undetected error.
+Syndrome branches checked: [('five distinct', 3521), ('four or more sites', 2345), ('three sites', 7), ('zero syndrome', 1008)]
+Three-check exclusion: character, cube, parity and rank tests passed.
+Positive controls: two internal triples and a four-pair matching recovered.
+Affine dimension 7: all three size-10 tests failed as required. Size-9 control passes.
+Slice size 18 normalized leaves 2658 isometry representatives 5
+  Crossing matchings 76915 origin direction sets 38 compatible completions 0
+Slice size 20 normalized leaves 24 isometry representatives 1
+  Crossing matchings 27792 origin direction sets 0 compatible completions 0
+No nine translates of a four-dimensional stabilizer code.
+All exact checks passed.
