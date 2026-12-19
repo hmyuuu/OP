@@ -1,0 +1,10 @@
+PASS 3+9 component difference ratios for slow powers: 3/2 -1/2
+PASS 3+9 half mixture: a=6 b=39 f'''(1)=255, height bounds, power arithmetic
+PASS marked-arc formula through 9 pairs, 59279 marked matchings
+EXPECTED REJECTION: splitting the exterior at the marked arc
+PASS 3+9 trees = 69 norm, C, R, dissipation and energy/reaction through order 8
+  E coefficients at t^1,3,5,7: -6, 90, -23949/10, 1427247/20
+PASS 2+5 trees = 52 norm, C, R, dissipation and energy/reaction through order 8
+  E coefficients at t^1,3,5,7: -3, 11, -69, 101141/210
+EXPECTED REJECTION: doubling the response memory coefficient
+PASS all finite exact checks. Infinite-time estimates require the proof.
