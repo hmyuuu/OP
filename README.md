@@ -126,6 +126,7 @@ Verified results and work in progress on open research problems.
 | PC-8344 | [Replica boundary monitored criticality](problems/PC-008344-replica-boundary-monitored-criticality/) | Partial | [#3818](https://github.com/OpenRSI-Foundation/physics-commons/issues/3818) | Normalized replica measurement classification on GHZ/stabilizer states, exact BCC exponents ($1/3, 2, 5$) in triangular Clifford model, and sharp $L^{-2/3}$ dephasing crossover |
 | PC-9986 | [Noisy all-to-all sampling & distillation](problems/PC-009986-noisy-circuit-sampling-distillation/) | Partial | [#3820](https://github.com/OpenRSI-Foundation/physics-commons/issues/3820) | Unconditional poly-time classical sampling at $p \ge 0.40695027$ (all poly depths) and $p \ge 0.199666$ ($d=3$), plus exponential nonadaptive magic-state fidelity obstruction |
 | PC-1357 | [Inverse Mpemba across 1st-order transition](problems/PC-001357-mpemba-lattice-heating/) | Partial | [#3824](https://github.com/OpenRSI-Foundation/physics-commons/issues/3824) | Reversible 2D lattice model with latent heat $`>3.8`$, $`>99.95\%`$ cold-first win for $L \ge 32$, limiting ratio $`>19.53`$, and 128/128 simulated heating pairs |
+| PC-1358 | [Microscopic Mpemba across 2nd-order transition](problems/PC-001358-mpemba-spin-ordering/) | Partial | [#3825](https://github.com/OpenRSI-Foundation/physics-commons/issues/3825) | Reversible spin model with cooling onset times 1.6288 vs. 4.1114, inverse heating ordering, and $`>99.8\%`$ certified separation at $N=4{,}096$ |
 
 ## Reviews
 
