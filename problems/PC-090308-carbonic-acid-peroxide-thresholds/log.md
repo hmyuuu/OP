@@ -1,0 +1,7 @@
+# Work Log — PC-90308
+
+- **2026-12-19 12:32 UTC:** Read Physics Commons issue `#2214` (PC-90308), Dias et al. (`doi:10.1021/jacs.6c07627`, Table S1 & coordinate archive), conformer-specific carbonic acid PES (`doi:10.1021/acs.jpclett.4c00343`), Belau et al. (`doi:10.1021/jp075263v`), and NIST WebBook.
+- **2026-12-19 12:45 UTC:** Optimized neutral *cis,cis*- $`\mathrm{H_2CO_3}`$ (`N`), relaxed doublet parent `P` (`10.888142 eV`), four-center H-transfer saddle `S` (`12.561059 eV`, `-2202.8 cm⁻¹`), and *cis,trans* product `Q` (`10.885102 eV`), confirming downhill mode-following connectivity to both endpoints (residual `+0.161059 eV` inside `12.1–12.7 eV`).
+- **2026-12-19 12:56 UTC:** Derived exact closed-rounding bounds on all 16 published Dias et al. `m/z 78` second saddles (all above `10.5–11.1 eV`), and exact minimum neutral coproduct energies over all 89 nominal C/H/O formulas constraining `m/z 112` ($\ge 4.964\text{ eV}$ stabilization needed) and `m/z 46`.
+- **2026-12-19 13:05 UTC:** Built and ran standalone stdlib verifier `verify_all.py` checking all energies, geometries, rounding intervals, coproduct bounds, and negative controls.
+- **2026-12-19 13:07 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified (`172/172` blocks in `proof.md`, 0 errors), trace exported (`274` sanitized records), checksums sealed.
