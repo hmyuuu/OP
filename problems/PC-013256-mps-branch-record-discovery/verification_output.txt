@@ -1,0 +1,14 @@
+PASS local quench | 128 pre/post amplitudes agree with dense reference
+PASS MPS | n=12, D=2, pairs=66, triples=4, branches=16, <Z[0] X[4]>=-19992/105625
+  exhaustive small control | total=1, mean=-19992/105625, all copies confirmed
+PASS MPS | n=108, D=2, pairs=5778, triples=36, branches=68719476736, <Z[0] X[4]>=-19992/105625
+  4096 sampled paths | each probability exact, sample mean=-202419/1081600, absolute error=57477/27040000
+PASS rational pinching | H=X+Z, matched-copy residual=0, idempotent
+REJECT ignoring a dropped representative's witness | actual 1/4, false target 0 | invalid claim rejected
+REJECT Bell Z then X common eigenstate test | actual 1/2, false target 0 | invalid claim rejected
+REJECT pruning with all three copies probed | actual 0, false target 24/25 | invalid claim rejected
+PASS imperfect | mismatch^2=1/401, TV=1/401, squared vector error=2/401
+PASS imperfect | mismatch^2=1/40001, TV=1/40001, squared vector error=2/40001
+PASS imperfect | mismatch^2=1/4000001, TV=1/4000001, squared vector error=2/4000001
+PASS grid | accepting multiplicities 1,0,4, unique norm=1, bit error=49/625
+PASS all exact checks and negative controls
