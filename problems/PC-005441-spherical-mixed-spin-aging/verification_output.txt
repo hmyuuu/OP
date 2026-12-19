@@ -1,0 +1,28 @@
+p=2  s=9  lambda=857/1000
+  a                      [0.60869029688263, 0.60869029688264]
+  chi(1-)                [0.40807829325038, 0.40807829325039]
+  X upper                [1.49200149416194, 1.49200149416195]
+  affine degree 9: 6 strictly negative, 4 endpoint zeros
+  X lower at a-          [0.89434594516980, 0.89434594516981]
+  e predicted            [-1.1606573020, -1.1606573019]
+  e single line          [-1.2248468613, -1.2248468612]
+  E_alg                  [-1.1628120517, -1.1628120516]
+  e predicted - E_alg    [0.0021547496, 0.0021547497]
+  limsup mass bound      [0.5049316736, 0.5049316737]
+  energy upper bound     [-0.9798655854, -0.9798655853]
+  negative control rejected (single line): majorization violated at q=1/2
+p=3  s=12  lambda=829/1000
+  a                      [0.64060687409035, 0.64060687409036]
+  chi(1-)                [0.26945467705535, 0.26945467705536]
+  X upper                [1.36906423262767, 1.36906423262768]
+  affine degree 12: 9 strictly negative, 4 endpoint zeros
+  affine degree 12: 10 strictly negative, 3 endpoint zeros
+  X lower                [1.34670350153079, 1.34670350153080]
+  e predicted            [-1.2936137682, -1.2936137681]
+  e single line          [-1.2944249172, -1.2944249171]
+  E_alg                  [-1.2974099536, -1.2974099535]
+  e predicted - E_alg    [0.0037961854, 0.0037961855]
+  limsup mass bound      [0.3410501792, 0.3410501793]
+  energy upper bound     [-1.0501100637, -1.0501100636]
+  negative control rejected (single line): majorization violated at q=16/25
+PASS: static certificates and bounds. No test of dynamical limit hypotheses.
