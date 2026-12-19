@@ -1,0 +1,15 @@
+PC-7672 | exact rational checks | single process, single thread
+Primal counting and dual formula agree for 33 exact spin/drive pairs.
+n=1, a=1, F=1/3
+n=2, a=1/8, F=35970305939/36008628370
+n=3, a=1, F=5584459/7618485
+n=4, a=6, F=6278538761387/4920837380018
+Negative control rejected (single lowering implies Poisson) -- finite spin F differs from 1
+Weak drive | n=1..5, a=1/1000 | scaled correction within 1/50000 of -3
+Resonant example | 0.49 <= u <= 0.51, n >= 32 | fold and stable side checked
+Bounds on |F-1| | DC < 2e-45 | rectangular counts < 1e-19 | spectrum < 3e-12
+Preprint (57)/(54) at u=1/2 lies between -0.02646 and -0.02645.
+Synthetic calibration | q=3/2, F=17/19 | residual/mean=51/38 | corrected=3/2
+Negative control rejected (using bare gas drag for the response) -- wrong gain
+Negative control rejected (using a doubled spectrum without conversion) -- wrong spectral convention
+All checks passed.
