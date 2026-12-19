@@ -1,0 +1,9 @@
+PASS  stress divergence, interface traction, radial and strip identities
+PASS  five-dimensional barriers, commutator and gradient constants
+PASS  polar cap angular component and leading flux coefficient
+PASS  cubic field, dipole sign, all matrix entries and cone certificates
+PASS  cutoff derivatives, Hardy absorption, wall and projection constants
+PASS  cylinder trace square, magnetic dominance and luminosity budgets
+PASS  negative control rejected (uncorrected matrix on the full quadrant)
+PASS  negative control rejected (reversed quadratic jump)
+All finite checks passed. The PDE and limiting arguments are analytic.
