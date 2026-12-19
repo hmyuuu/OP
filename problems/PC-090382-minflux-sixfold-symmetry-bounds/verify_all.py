@@ -2,8 +2,8 @@
 
 Sections in proof.md:
   1-2   kernels, uniform_checks
-  3     norm_cell, norm_table, cover
-  4-5   stability (uniform), upper_checks (two point evaluations)
+  3     support_parameters, norm_cell, norm_table, cover
+  4-5   stability, upper_checks (ratio control and two sign tests)
   6     sphere_control (limit of the weighted relaxation)
 """
 
@@ -128,7 +128,17 @@ def kernels(m, N):
                 yield n, l, coeff(k, j)
 
 
+def support_parameters(X, Y, Z, s):
+    # (6) uses the field. The tangential coefficient in (12) uses Z.
+    rf, rt = X / Y, Z / Y
+    u = 1 - 1 / (1 + s * X**2)
+    v = 1 - 1 / (1 + 6 * s * X**2 / 7)
+    tau = 1 - u - v
+    return rf, rt, u, v, tau, tau / rf
+
+
 # Analytic bounds for all radii, including sector exclusion.
+GAP = Q(1, 80000)  # strict upper bound on |r_t - r_f| for a <= 1
 
 
 def uniform_checks():
@@ -174,9 +184,13 @@ def uniform_checks():
     assert alias(A, lambda n, l: abs(n - 1)) < Q(".017")
     assert alias(1, lambda n, l: 1) < Q(".0007")
     assert alias(1, lambda n, l: l) < Q(".0035")
+    assert alias(1, lambda n, l: abs(n)) < Q(".0035")
     assert 1 - A * A / 8 > Q(".72")
     assert 1 - 3 * A * A / 8 + 5 * A**4 / 192 - 7 * A**6 / 9216 > Q(".30")
     assert Q(1, 4) - A * A / 48 > Q(".20")
+    assert Q(".285") * Q(".717") > Q(".015") * Q(".003")
+    assert Q(".285") > Q(".017")
+    assert A / 4 < Q(".37") and 3 * A / 4 < Q("1.11")
 
     # Principal integrals at A, lower alternating truncation.
     def mainmoment(kind):
@@ -200,8 +214,16 @@ def uniform_checks():
         ".55"
     )
     assert 4 * A * A * Q("1.003") ** 2 / 9 < 1
+    # Both f_1 and h_1 have principal part f_0. The larger combined
+    # alias bound .030 covers both comparisons with the radial moment.
+    assert Q(".20") * (1 - eta**2 / 2) > Q(".030") / A**2
+    # For z <= 1 the principal lower bounds are .625 and .875.
     assert Q(".0035") / (Q(".625") - Q(".0035")) < Q(".006")
+    assert Q(".0007") / (Q(".875") - Q(".0007")) < Q(".006")
     assert Q(".006") ** 2 / 2 + Q(".006") * Q(".0035") + Q("1e-8") < Q(".00012")
+    gap = Q(".006") * (Q(".0035") + Q(".0007")) * q / Q(".55")
+    assert gap == Q(189, 15125000) and gap < GAP
+    print("  1 <= r_t and |r_t - r_f| <=", gap, "<", GAP, "for a <= 1")
     # Scores are divided by 192*a^2/567.
     s = 4 * A * A / 9
     x = Q(".84")
@@ -246,6 +268,7 @@ def uniform_checks():
     )
     rad = Q("1e-4")
     assert 2 * 24 * rad / (1 - 24 * rad) / Q(".55") < Q(".01")
+    assert Q("1.01") ** 2 - 1 < Q(".021") < 1 - Q(".97")
     assert Q("1.01") ** 2 < Q("1.03")
     assert Q("1.01") * (Q("1.015") / Q(".55") + Q(".01")) < Q("1.90")
     assert (Q("1.03") ** 2 + Q("1.90") ** 2) / Q(".97") ** 2 < 6
@@ -290,15 +313,16 @@ def quad_rule():
     return L
 
 
-def trig():
-    # cos/sin of 2*pi*j/64. Products integrated below are even and pi-periodic.
+def trig(size):
+    # cos/sin of 2*pi*j/size. Products integrated below are even and pi-periodic.
+    assert size in (64, 128)
     c = I(0)
-    for _ in range(4):
+    for _ in range(size.bit_length() - 3):
         c = ((1 + c) / 2).sqrt()
     s = (1 - c * c).sqrt()
     a, b = I(1), I(0)
     C = []
-    for j in range(17):
+    for j in range(size // 4 + 1):
         C.append((a, b))
         a, b = c * a - s * b, c * b + s * a
 
@@ -307,14 +331,14 @@ def trig():
         return a, b if j >= 0 else -b
 
     return [
-        (1 if j in (0, 16) else 2, {0: (I(1), I(0)), 1: C[j], -1: pair(-j)})
-        for j in range(17)
+        (1 if j in (0, size // 4) else 2, {0: (I(1), I(0)), 1: C[j], -1: pair(-j)})
+        for j in range(size // 4 + 1)
     ]
 
 
-def angular_rule():
+def angular_rule(size):
     nodes = []
-    for wt, D in trig():
+    for wt, D in trig(size):
         c, s = D[1]
         a, b = c, s
         for j in range(2, 10):
@@ -326,8 +350,8 @@ def angular_rule():
 
 
 # Uniform bounds for the analytic integrands of the upper test.
-def errors():
-    A = Q(1471, 1000)
+def errors(A, lo, hi, size, panels, allowance):
+    assert 0 < lo < hi and (1 + hi) * 4 < 7
 
     # From total order 25, sum over all Fourier indices at each
     # order, including a factor l for one derivative.
@@ -343,37 +367,39 @@ def errors():
         err = 2 * f * tail(A * rad * f)
         var = err
         for n, l, b in kernels(1, 24):
-            amp = abs(b) * A ** (l - 1) * (l + Q(15, 100))
+            amp = abs(b) * A ** (l - 1) * (l + hi)
             var += amp * (
                 rad ** (l - 1) - 1
                 if n == 1
                 else rad ** (l - 1) * zeta ** abs((1 - n) // 3)
             )
         # lower bound on n=1 K at real r by alternating series
-        assert 1 + Q(14, 100) - (3 + Q(14, 100)) * A * A / 8 > Q(1, 4)
+        assert 1 + lo - (3 + lo) * A * A / 8 > Q(1, 4)
         base = (
             1
-            + Q(14, 100)
-            - (3 + Q(14, 100)) * A * A / 8
-            + (5 + Q(14, 100)) * A**4 / 192
-            - (7 + Q(14, 100)) * A**6 / 9216
+            + lo
+            - (3 + lo) * A * A / 8
+            + (5 + lo) * A**4 / 192
+            - (7 + lo) * A**6 / 9216
         )
         # the polynomial is decreasing in (ar)^2
-        assert 2 * (5 + Q(14, 100)) * A**2 / 192 < (3 + Q(14, 100)) / 8
+        assert 2 * (5 + lo) * A**2 / 192 < (3 + lo) / 8
         assert base - var > Q(1, 5), (base, var)
         for m in [1, 4]:
             bound = err + sum(
                 abs(b) * A ** (l - 1) * l * rad ** (l - 1) * zeta ** abs((1 - n) // 3)
                 for n, l, b in kernels(m, 24)
             )
-            assert bound < 6
-    assert 4 * 7**2 * 6**2 * 5**3 < 10**6
+            assert bound < 4
+    assert 4 * 7**2 * 4**2 * 5**3 < 10**6
     # Angular alias error, radial polynomial tail & moment errors.
-    eps = 2 * 10**6 * Q(1, 2**64 - 1) + 10**6 * (3 * Q(2, 5) ** 48 + Q(2, 10**24)) / (
-        1 - Q(2, 5)
-    )
-    assert eps < Q(10, 10**13)
-    return I("1e-12")
+    ratio = Q(8, panels)
+    assert 0 < ratio < 1
+    eps = 2 * 10**6 * Q(1, 2**size - 1) + 10**6 * (
+        3 * ratio**48 + Q(2, 10**24)
+    ) / (1 - ratio)
+    assert eps < allowance
+    return I(allowance)
 
 
 def buildseries(a):
@@ -387,18 +413,28 @@ def buildseries(a):
     return series
 
 
-def upper(a, t0, rule, nodes, err, positive):
-    # t0 brackets a solution of the scalar equation
-    left, right = Q(t0) - Q(1, 10**11), Q(t0) + Q(1, 10**11)
-    assert Q(14, 100) < left < right < Q(15, 100)
+def moments(a, t0, rule, control=False):
+    # A finer rule at a=1 resolves Z-X; the two sign tests use the
+    # original 20-panel, 64-angle certificate.
+    if control:
+        A, lo, hi = Q(1), Q(".40"), Q(".41")
+        size, panels, tol, radius = 128, 25, Q("2e-17"), Q("1e-15")
+    else:
+        A, lo, hi = Q("1.471"), Q(".14"), Q(".15")
+        size, panels, tol, radius = 64, 20, Q("1e-12"), Q("1e-11")
+    left, right = Q(t0) - radius, Q(t0) + radius
+    assert 0 < a <= A and lo < left < right < hi
     t = I(left, right)
+    err = errors(A, lo, hi, size, panels, tol)
+    nodes = angular_rule(size)
+    assert sum(w for w, _ in nodes) == size // 2
     total = [I(0) for _ in range(9)]
     tail = I("1e-18")
     ser = buildseries(a)
     pairs = [(i, j) for i in range(3) for j in range(i, 3)]
-    for cell in range(20):
+    for cell in range(panels):
         for node, wt in rule:
-            r = (2 * cell + 1 + node) / 40
+            r = (2 * cell + 1 + node) / (2 * panels)
             powers = [I(1)]
             for _ in range(23):
                 powers.append(powers[-1] * r)
@@ -434,21 +470,44 @@ def upper(a, t0, rule, nodes, err, positive):
                 val = val[:3] + [val[i + 3] * val[j + 3] * inv for i, j in pairs]
                 for i, v in enumerate(val):
                     sums[i] += v * sw
-            f = 3 * r * r * wt / (20 * 32)
+            f = 3 * r * r * wt / (panels * (size // 2))
             for i, v in enumerate(sums):
                 total[i] += v * f
     X, Y, Z, *mom = [x.widen(err) for x in total]
-    s = I(4 * a * a / 9)
-    u = 1 - 1 / (1 + s * X * X)
-    v = 1 - 1 / (1 + 6 * s * X * X / 7)
-    tau = 1 - u - v
-    target = tau * Y / X
+    rf, rt, u, v, _, target = support_parameters(X, Y, Z, I(4 * a * a / 9))
     scaled = a * 10**9
     assert scaled.denominator == 1
     whole, frac = divmod(scaled.numerator, 10**9)
-    print(f"a = {whole}.{frac:09d}  fixed point image", target.show(), flush=True)
+    print(
+        f"a = {whole}.{frac:09d}  fixed point image",
+        target.show(17 if control else 13),
+        flush=True,
+    )
     assert target.l > I(left).h and target.h < I(right).l
     print("  X, Y, Z =", X.show(), Y.show(), Z.show())
+    return X, Y, Z, rf, rt, u, v, mom
+
+
+def ratio_control(rule):
+    # At P=P_* and phi=0, (12) requires Y*z_M=Z. Test the same
+    # support_parameters routine as norm_cell on disjoint enclosures.
+    X, Y, Z, rf, rt, *_ = moments(Q(1), ".404178772013416", rule, True)
+    print("  Z - X =", (Z - X).show(17))
+    print("  r_f, r_t =", rf.show(15), rt.show(15))
+    assert (Z - X).h < 0 and 0 < (rf - rt).l and (rf - rt).h < I(GAP).l
+    assert rt.l >= S
+
+    def consistent(z_main):
+        residual = Y * z_main - Z
+        return residual.l <= 0 <= residual.h
+
+    assert consistent(rt) and not consistent(rf)
+    print("  FAILING CONTROL: using r_f for z_M in (12) contradicts Y*z_M = Z")
+
+
+def upper(a, t0, rule, positive):
+    X, Y, Z, _, _, u, v, mom = moments(a, t0, rule)
+    pairs = [(i, j) for i in range(3) for j in range(i, 3)]
     B = I(192 * a * a / 567) * (X * Y) ** 2 * (1 - u) * (1 - v)
     print("  optimal sector score =", B.show())
     G = [[I(0)] * 3 for _ in range(3)]
@@ -470,7 +529,7 @@ def upper(a, t0, rule, nodes, err, positive):
     minor = c - cor(V, V)
     det = minor * (1 - cor(W, W)) - cor(W, V) ** 2
     print("  Schur minor and determinant =", minor.show(), det.show())
-    assert minor.l > 0
+    assert minor.l > I(".51").h
     f = [I(".457428") * x + I(".237968") * y + z for x, y, z in zip(U, V, W)]
     g, h, k = [dot(f, l) for l in rows]
     gain = 2 * g * h + k * k - c * g * g - dot(f, f)
@@ -491,38 +550,33 @@ def upper(a, t0, rule, nodes, err, positive):
 
 
 def upper_checks():
-    err = errors()
     rule = quad_rule()
-    nodes = angular_rule()
-    upper(Q("1.470656127"), "0.145711152486", rule, nodes, err, True)
-    upper(Q("1.470656126"), "0.145711152874", rule, nodes, err, False)
+    ratio_control(rule)
+    upper(Q("1.470656127"), "0.145711152486", rule, True)
+    upper(Q("1.470656126"), "0.145711152874", rule, False)
 
 
 # Global equality certificate, first the moment norms and then the scalar cover.
 
 
 def norm_cell(a, nr):
-    # a is a closed interval. X,Y are for a sector support point.
+    # X and Z have the same principal polynomial, with independent errors.
     a2 = a * a
-    X = Y = I(0)
+    principal = Y = I(0)
     for j in range(7):
         l = 2 * j + 1
         f = I(coeff(1, j) * 3 / (l + 2)) * a2**j
-        X += f
+        principal += f
         Y += l * f
-    X = X.widen(I("0.00012"))
-    Y = Y.widen(I("0.00012"))
-    R = X / Y
-    sX = 4 * a2 * X**2 / 9
-    u = 1 - 1 / (1 + sX)
-    v = 1 - 1 / (1 + 6 * sX / 7)
-    tau = 1 - u - v
-    t = tau / R
+    X = principal.widen(I(".00012"))
+    Z = principal.widen(I(".00012"))
+    Y = Y.widen(I(".00012"))
+    rf, rt, u, v, tau, t = support_parameters(X, Y, Z, 4 * a2 / 9)
     H = Y + t * X
     assert (
         tau.l > 0
-        and R.l > 0
-        and R.h < 2 * S
+        and min(rf.l, rt.l) > 0
+        and max(rf.h, rt.h) < 2 * S
         and t.h < 2 * S
         and X.l > S // 2
         and Y.l > S // 2
@@ -578,7 +632,9 @@ def norm_cell(a, nr):
                 g.append(xx * n * yi)
             if m == 1:
                 add("delta", [(p - q) / (1 + tau) for p, q in zip(x, y)])
-                add("eps", [v * (n - 1) * R for v, n in zip(x, ns)])
+                # Only r_f gives exact cancellation at n=1. The residual
+                # correction for r_t is added after upward rounding.
+                add("eps_f", [v * (n - 1) * rf for v, n in zip(x, ns)])
             else:
                 add("x" + str(m), x)
                 add("y" + str(m), y)
@@ -590,14 +646,14 @@ def norm_cell(a, nr):
                     add(
                         "A" + str(m) + str(c),
                         [
-                            q + (1 + (1 if m == 0 else -1) * R - 5 * c * u) * p + b
+                            q + (1 + (1 if m == 0 else -1) * rt - 5 * c * u) * p + b
                             for p, q, b in zip(x, y, g)
                         ],
                     )
                     add(
                         "D" + str(m) + str(c),
                         [
-                            q + (1 + (-1 if m == 0 else 1) * R - 2 * c * u) * p - b
+                            q + (1 + (-1 if m == 0 else 1) * rt - 2 * c * u) * p - b
                             for p, q, b in zip(x, y, g)
                         ],
                     )
@@ -606,7 +662,7 @@ def norm_cell(a, nr):
                             add(
                                 "J" + str(sign) + str(c),
                                 [
-                                    q + (1 + sign * R - 2 * c * u) * p + sign * b
+                                    q + (1 + sign * rt - 2 * c * u) * p + sign * b
                                     for p, q, b in zip(x, y, g)
                                 ],
                             )
@@ -618,7 +674,7 @@ def norm_cell(a, nr):
     out["J"] = max(
         (get("J-1" + str(c)) + get("J1" + str(c)) for c in [0, 1]), key=lambda x: x.h
     )
-    out.update(u=u, v=v, R=R)
+    out.update(u=u, v=v, R=rt)
     return out
 
 
@@ -629,6 +685,10 @@ def norm_table(step=10, nr=160, end=1000):
         out = norm_cell(box, nr)
         for k, v in out.items():
             dic[k] = max(dic.get(k, 0), -(-v.h * 10000 // S))
+    # All entries are in 1e-4 units. On each residual charge space,
+    # ||z - sigma*r_t*x|| <= eps_f + GAP*delta by (13).
+    adjusted = dic["eps_f"] + GAP * dic["delta"]
+    dic["eps"] = -(-adjusted // 1)
     return dic
 
 
@@ -641,6 +701,7 @@ def hyp(x, y):
 
 
 def cover(c):
+    assert c["eps"] >= c["eps_f"] + GAP * c["delta"]
     (
         x0,
         y0,
@@ -698,10 +759,10 @@ def cover(c):
     z1 = R * x1 + eps
     F = large(x0 * y0, x2 * y2)
     G = x3 * y3
-    rt = I(2).sqrt()
+    sqrt2 = I(2).sqrt()
     lam = I(".4").sqrt()
-    xe = hyp(x0, rt * x2)
-    xh = hyp(x3, rt * x1)
+    xe = hyp(x0, sqrt2 * x2)
+    xh = hyp(x3, sqrt2 * x1)
     B = xe * large(hyp(y0 + U * x0, z0), hyp(y2 + U * x2, z2))
     H = xh * large(hyp(y1 + U * x1, z1), hyp(y3 + U * x3, z3))
     Z = (
@@ -758,12 +819,12 @@ def cover(c):
             K = D20 + (D21 - D20) * q
             if directional:
                 norm = matrix(
-                    lam * (n * A + w * z0) / rt,
-                    lam * s * P / rt,
+                    lam * (n * A + w * z0) / sqrt2,
+                    lam * s * P / sqrt2,
                     w * L / 2,
                     s * (K + J) / 2,
                 )
-                return (norm + rt * Z * t * h) ** 2 * e2
+                return (norm + sqrt2 * Z * t * h) ** 2 * e2
             norm = matrix(
                 lam * w * A / 2, lam * s * P / 2, w * L / 2, s * hyp(K, J) / 2
             )
@@ -786,7 +847,7 @@ def cover(c):
             if trace.l > 0:
                 return 2
         # (21) divided by b
-        scale = hyp(large((R - 1) * l, C * U * (t * r + l)), rt * (R - 1 + C * U) * l)
+        scale = hyp(large((R - 1) * l, C * U * (t * r + l)), sqrt2 * (R - 1 + C * U) * l)
         direction = (
             (4 * (d - p) - U * C**2) * l
             - 2 * C * r * M
@@ -794,7 +855,7 @@ def cover(c):
             * (
                 r**2 * (1 - V - U * C**2 + d - C * cost)
                 - 2 * U * x1 * s * h * r * (t * r + 2 * l)
-                - ((scale + rt * r * M) ** 2 + r**2 * even(C, True)) / (1 - U)
+                - ((scale + sqrt2 * r * M) ** 2 + r**2 * even(C, True)) / (1 - U)
             )
         )
         if direction.l > 0:
@@ -820,6 +881,7 @@ def cover(c):
             for p in (raw(x.l, mid), raw(mid, x.h)):
                 box[i] = p
                 stack.append((*box, k + 1))
+        assert sum(tally[1:]) == tally[0] + 1
         print(
             "  chart",
             mode,
@@ -995,6 +1057,8 @@ def stability(N=88, NR=100):
         eve = (h + (1 - 2 * u) * g) ** 2 + 2 * g * h
         worst = max(worst, eve.h)
     assert min(mn) > 0 and worst < S
+    assert all(v * 10000 >= m * S for v, m in zip(mn, (826, 1776, 3348, 314, 1424, 3296)))
+    assert worst * 10000 <= 7862 * S
     print(
         "  lower bounds on three numerators and derivative tests (units 1e-4):",
         *[y * 10000 // S for y in mn],
@@ -1037,6 +1101,9 @@ if __name__ == "__main__":
     print("Global comparison on 0 < a <= 1", flush=True)
     bounds = norm_table(10, 160, 1000)
     print("  upper bounds in units of 1e-4:", bounds)
+    adjusted = (bounds["eps_f"] + GAP * bounds["delta"]) / 10000
+    assert adjusted < Q(".002201") and bounds["eps"] == 23
+    print("  corrected residual bound before rounding <=", adjusted, "< 0.002201")
     cover(bounds)
     print("  PASS: no earlier loss through a=1")
     print("Monotonicity and even part on [1,1.471]", flush=True)
