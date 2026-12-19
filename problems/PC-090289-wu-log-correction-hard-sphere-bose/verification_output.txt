@@ -1,0 +1,7 @@
+PASS - kinetic normalization, radial identities, moving shell and jump
+PASS - comparison signs, derivative factors, supersolution and interpolation
+PASS - heat, density, support, barrier and dilation powers, lower gain 1/1615
+PASS - fixed-radius scaling and secants, 1.961 < R_1 < 1.962
+REJECTED as expected - moving surface cancellation
+REJECTED as expected - insufficient heat gain
+PASS - exact scalar checks only. Analytic arguments require review.
