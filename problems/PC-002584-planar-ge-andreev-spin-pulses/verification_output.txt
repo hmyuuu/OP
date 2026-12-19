@@ -1,0 +1,25 @@
+Finite ramps, model only. Units GHz, ns, MHz for readout.
+T  x        b           c           G           p            dwell   P_flip         V_at_sudden separation
+1 0.41120 0.481163806 0.207854557 1.022184059 0.4999939989 1.25346 0.999999999801 0.878439363 10.347932
+2 0.27166 0.346089749 0.104018741 0.869834482 0.4999947027 0.44228 0.999999999878 0.425583262 10.760257
+5 0.15561 0.207841703 0.042342247 0.765113115 0.4999872268 1.12969 0.999999999311 0.011736856 11.287565
+Minimum visits at sudden field for T=1,2,5 ns: 2, 3, 15.
+NEGATIVE control rejected as required. Half-period delay gives P_flip 0.000000000055
+Max accumulated polynomial defect plus initial rounding < 1e-19 per trajectory.
+Uniform vector perturbation up to 30 MHz, either direction
+T 0.5 p 0.606089104 allowed probability error <= 0.085177842
+T 2.0 p 0.260592005 allowed probability error <= 0.226549512
+Independent balanced ramp durations exist between 0.5 and 2 ns.
+Noncoplanar example: p(0.1 ns) > 0.556, K < 17.57 ns, p(18 ns) < 1/2.
+At F=11.5 GHz: one-visit V < 0.014567441 and optimal finite monotone visit count = 13 (unlimited slew).
+At F=11.5 GHz and separation >= 10.2 MHz: V < 0.00355, minimum 27 visits.
+Leading spin separation floor (MHz) 10.205585232
+Conditional models: ground fraction > 0.992 at 10 mK (T=1 ns row);
+500 ns readout false assignment < 0.0022 for static states and N_eff=20.
+Sharp RMS threshold (MHz), rate 0.001/ns
+11 ns: 17.213 < threshold < 17.214
+18 ns: 10.494 < threshold < 10.495
+19 ns: 9.938 < threshold < 9.939
+1/(pi*19.0 MHz) between 16.75 and 16.76 ns
+1/(pi*16.7 MHz) between 19.06 and 19.07 ns
+PASS. All numbers are conditional model checks, no Ge time traces.
