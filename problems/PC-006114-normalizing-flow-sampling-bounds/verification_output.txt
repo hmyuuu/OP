@@ -1,0 +1,15 @@
+KA2D six pairs: 1/10 < a_ij <= 4, range <= 5/2, v >= -5/2
+Marked type 1, T0=0.359, T=0.205: hot < 127/10 < 13 < 16 < 17 < cold
+NEGATIVE CONTROL rejected interchanged temperatures - no strict gap in (6)
+Source arithmetic only: nominal prior MD steps=400000000000, mini-batch updates=264, empirical fraction in (1/2000,1/200)
+Packing inequalities k=2..10000 and central binomial bound m=1..200 passed
+Local map derivative: displacement norm bound 1/8, eigenvalue floor 7/8
+N= 43 types=20/11/12: both collision witnesses passed, shift=9/256, Jacobian=17125/16384
+N=172 types=80/44/48: both collision witnesses passed, shift=9/256, Jacobian=17125/16384
+N=344 types=160/88/96: both collision witnesses passed, shift=9/256, Jacobian=17125/16384
+NEGATIVE CONTROL rejected zero displacement - output still has a collision
+All 729 three-state law pairs passed (9), (11), (13) and balance checks
+Four-state diagnostic only: eta=20/53, acceptance=13/32, tau_mean=32/9, tau_variance=4139/765
+NEGATIVE CONTROL rejected inverted Metropolis ratio - detailed balance
+5460 exact stationary paths of lengths 1..6 passed both risk and lag bounds
+PASS: exact finite checks. No trajectory data, fitted models or timing estimates used.
