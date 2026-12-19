@@ -1,0 +1,17 @@
+PASS W=2 line counts at lengths 2,4,...,12 = [0, 0, 0, 0, 20, 112]
+PASS negative control rejected dropping bond factorials (124 != 112)
+PASS genus 1: 1 rooted cores, C=1/9, H=1/3, u=-1/48
+PASS genus 2: 105 rooted cores, C=448/81, H=49/9, u=-49/4608
+PASS inclusion-exclusion at 2187 lattice displacements
+PASS marked-gap lattice polynomial on 15 held-out grids
+PASS negative control rejected discarding ties (236082 != 565444)
+PASS ordered gaps with ties, loop and parallel edges
+PASS heat Laurent identity through Taylor order 40
+PASS bandwidth interpolation for 12 polynomial degrees
+PASS genus 1: 1 deletable roots, weighted ratio 3/2
+PASS genus 2: 104 deletable roots, weighted ratio 923/448
+PASS two-walk counts for total length 12 = [60296, 56094, 60296]
+PASS negative control rejected ignoring cross currents (53824 != 56094)
+PASS 1239 ballot convolutions including odd perimeters
+PASS two-face coefficient ratios and conditional threshold normalization
+All finite checks passed. The asymptotic estimates require proof review.
