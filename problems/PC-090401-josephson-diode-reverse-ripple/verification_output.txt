@@ -1,0 +1,12 @@
+Scope: exact identities and finite bounds in the cell proof. Continuous estimates and the physical limit are analytic.
+PASS pi, scale overlap, product tail, slopes and endpoint
+PASS paired Hermite identity and both degree-six sign certificates
+PASS all three narrow Gaussian tail budgets
+PASS dual Fourier reindexing on three exact meshes
+PASS third and fourth derivative expansions and six sign bounds
+PASS Fourier positivity budgets on both intervals
+PASS four integral tail estimates and both combined budgets
+PASS physical rounding and forward margin exponents
+PASS negative control rejected -> paired Hermite identity
+PASS negative control rejected -> second integral budget
+All checks passed.
