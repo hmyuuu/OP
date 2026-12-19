@@ -1,0 +1,12 @@
+PC-90207 | exact subsidiary checks | single-threaded
+PASS polynomial checks: radial rate 2, connector times, shifted Gaussian, covariance and slot bounds
+PASS bulk displacement, Green integral substitution and exponential tilt algebra
+PASS cycle normalization and ordered leg counts: 271 cycle types
+PASS marked insertion and conditional avoidance: 32 external ban sets
+PASS first-failure counts: 37976 windows and failure positions
+PASS closure, cross-block counts and endpoint partitions: k=2..128, 9 block caps
+PASS power arithmetic: 7 block errors, per-leg power 3/2, density power 3/4
+PASS negative control: replace rate 2 by 1 -> rejected: radial hit rate
+PASS negative control: omit marked-leg multiplicity -> rejected: marked loop insertion with prefix bans
+PASS negative control: use winding cutoff h^-1 -> rejected: density cutoff exponent
+PASS all subsidiary checks. Continuum estimates require mathematical review.
