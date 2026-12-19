@@ -1,0 +1,9 @@
+PC-90370 | integer polynomial and rational budget checks
+Intervals: 20  degree: 3  Gram factors: 1120
+Half budget = 1465771/1000000
+Initial value = 374999/1000000000000
+Maximum residual coefficient sum = 50566750571124931/250000000000000000000000
+Integrated loss bound = 1915823938725678822443/250000000000000000000000000000
+Certified remaining margin = 91833926061274321177557/250000000000000000000000000000
+Negative control rejected: residual budget exhausted
+PASS | C > 2.931542 > 2.931287735220
