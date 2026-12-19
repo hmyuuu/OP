@@ -1,0 +1,32 @@
+PASS prism, two wells, saddle, -7 < signed splitting derivative < -5
+PASS global separation, 1173 rational boxes outside well neighborhoods
+PASS curvature prefactor, pin coverage, population and energy inequalities
+PASS forced 16 levels and strict square, log odds error > 1.55, entropy error > 0.2 nat
+PASS negative control rejected an additive rectangle as an obstruction
+External observations from Zenodo 7117711. The optional --archive mode checks the raw data.
+Tf x 1000, Ng, raw counts, (pairs,glasses) at 1e-4/1e-3/1e-2, strict
+488 1024 (38027, 38027, 38027, 1, 28800) ((15, 11), (131, 81), (1407, 295)) ((8, 6), (57, 45), (694, 210))
+  lower hit probabilities in 1e-4 units: [41, 584, 2513]
+  observed pairs/volume (exact): 27/1638400, 1179/8192000, 12663/8192000
+  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (1, 1, 0, 0, 4, 1) (55, 50, 4, 1, 16, 158) (114, 98, 11, 0, 14, 316) (68, 62, 7, 0, 14, 149)
+  T=.1 rectangles 515 glasses 177 score 169421439624 peak 54828284140 mean lower bound in 1e-8 nats 16545
+  T=.4 rectangles 749 glasses 218 score 36933457472 peak 11562030827 mean lower bound in 1e-8 nats 3606
+509 512 (41342, 41342, 41342, 3, 29731) ((16, 12), (168, 84), (1398, 246)) ((6, 6), (74, 58), (597, 178))
+  lower hit probabilities in 1e-4 units: [94, 1233, 4216]
+  observed pairs/volume (exact): 9/256000, 189/512000, 6291/2048000
+  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (44, 40, 6, 0, 10, 119) (111, 99, 11, 1, 16, 289) (52, 47, 4, 0, 8, 106)
+  T=.1 rectangles 558 glasses 153 score 150795856103 peak 40649861734 mean lower bound in 1e-8 nats 29452
+  T=.4 rectangles 769 glasses 185 score 29106892593 peak 7758438604 mean lower bound in 1e-8 nats 5684
+558 256 (20692, 20579, 20555, 3, 13297) ((6, 5), (64, 43), (686, 149)) ((2, 2), (14, 12), (154, 74))
+  lower hit probabilities in 1e-4 units: [40, 1113, 4977]
+  observed pairs/volume (exact): 27/1024000, 9/32000, 3087/1024000
+  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (17, 17, 1, 0, 12, 39) (42, 40, 1, 0, 9, 82) (10, 10, 0, 0, 5, 14)
+  T=.1 rectangles 186 glasses 83 score 39448411492 peak 32391393621 mean lower bound in 1e-8 nats 15409
+  T=.4 rectangles 226 glasses 90 score 8138105294 peak 4317530405 mean lower bound in 1e-8 nats 3178
+617 128 (11841, 11841, 11841, 0, 6772) ((4, 4), (39, 21), (378, 95)) ((2, 2), (9, 8), (57, 31))
+  lower hit probabilities in 1e-4 units: [50, 882, 6280]
+  observed pairs/volume (exact): 9/256000, 351/1024000, 1701/512000
+  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (9, 6, 0, 0, 4, 11) (19, 17, 0, 0, 6, 19) (2, 1, 0, 0, 4, 2)
+  T=.1 rectangles 47 glasses 32 score 41380229944 peak 19597839878 mean lower bound in 1e-8 nats 32328
+  T=.4 rectangles 56 glasses 37 score 3713646707 peak 958343178 mean lower bound in 1e-8 nats 2901
+PASS
