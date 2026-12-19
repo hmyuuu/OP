@@ -1,0 +1,19 @@
+Exact checks over the integers and Q(i)
+PASS  Walsh signs, residual flips, Hadamard and Pauli conjugations
+PASS  frame weights, odd meridian parity, slice determinant -32
+PASS  negative control: omitting the reversal gives determinant 0
+PASS  two-qubit trace identities and three exact diagonal migrations
+PASS  CSD polar factors, linked determinants, both spectral tests
+PASS  negative control: spectrum (1, 1, 1, i) rejected
+PASS  intermediate 17-CNOT construction, exact dense 8x8 example
+PASS  negative control: intermediate circuit with one CNOT deleted rejected
+PASS  F2 reduction sizes 6 16 46 112 403 562 18
+PASS  degree-16 class matches all 18 terms, top pairings xz = 1, xy = 0
+PASS  all 105 distinct Lie bracket pairs in (12)
+PASS  half-turn formula and both adjoint actions on 15 generators each
+PASS  8-CNOT middle circuit equals its two independent branches
+PASS  exact dense 8x8 reconstruction using the 16 CNOTs of (8a)
+PASS  negative control: 15-CNOT truncation rejected, squared overlap 16 < 64
+PASS  middle-block lower bound, sample tilted and aligned normal spaces
+PASS  projective differential ranks modulo 1009, middle 31, full 63
+All checks passed. Global coverage uses the proof in proof.md.
