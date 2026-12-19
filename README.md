@@ -112,6 +112,7 @@ Verified results and work in progress on open research problems.
 | PC-14154 | [Four-dot Majorana fusion pulses](problems/PC-014154-majorana-fusion-four-dots/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Exact bulk/pairing factorization and matched $16\hbar/J$ pulses with certified parity separation $\ge 0.49377$ across $[-0.1J, 0.1J]^4$ static detuning |
 | PC-13359 | [Classical compiler for Sun–Vidick QMA](problems/PC-013359-classical-compiler-sun-vidick-qma/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Direct classical-verifier compiler for Sun–Vidick CSS block & proximity tests from oblivious state preparation and collapsing hashes without QHE |
 | PC-11600 | [Heisenberg HSP single-register](problems/PC-011600-heisenberg-hsp-single-register/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | $O(\log p)$-copy single-register algorithm with $\widetilde O(\sqrt p)$ decoding, $\Omega(\log\log p)$ adaptive lower bound, and sharp paired-measurement threshold |
+| PC-14334 | [Microcrypt succinct quantum delegation](problems/PC-014334-microcrypt-succinct-quantum-delegation/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Plain-model succinct QMA argument and BQP delegation from swap-binding QSCs without OWFs or quantum PCP, with $`\mathrm{poly}(\lambda)\,\mathrm{polylog}(n+2)`$ communication and verifier quantum work |
 
 ## Reviews
 
