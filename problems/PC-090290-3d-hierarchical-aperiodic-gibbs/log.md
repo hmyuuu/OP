@@ -1,0 +1,7 @@
+# Work Log — PC-90290
+
+- **2026-12-19 12:10 UTC:** Read Physics Commons issue `#2863` (PC-90290), Miękisz–Taati (`doi:10.1007/s10955-026-03727-7`), van Enter–Miękisz–Zahradník (`doi:10.1023/A:1023299916107`), Durand–Romashchenko–Shen (`arXiv:0910.2415`), and Miękisz (`arXiv:2611.16685`).
+- **2026-12-19 12:15 UTC:** Designed the 3D 7-site-star self-simulating tile table ($K = 2^n \ge 4096$, $M = K/8$) with 16-panel cyclic data loops and paired complementary output tracks so local observables have exact constant sums after bounded substitutions, and proved termination via explicit fixed-point diagonalization.
+- **2026-12-19 12:20 UTC:** Proved local cancellation, hole-repair uniqueness, and multiscale integration of separated defect islands, yielding extreme DLR measures with $`\sup_v \Pr(X_v \ne y_v) \le 2\exp(-\beta/4)`$ for all $y \in \mathrm{supp}(\nu_0)$ and $\beta \ge K^{500}$.
+- **2026-12-19 12:23 UTC:** Built and ran standalone stdlib verifier `verify_all.py` checking the 16-gate panel histogram identities (`240` tests), `3,375` copy holes, incidence distinctness `[12, 3, 1]`, `441` finite mark-gas ratios, integer margins at $K \ge 4096$, and 2 rejected negative controls.
+- **2026-12-19 12:26 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified (`428/428` blocks in `proof.md`, 0 errors), trace exported (`176` sanitized records), checksums sealed.
