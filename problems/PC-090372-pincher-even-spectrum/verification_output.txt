@@ -1,0 +1,16 @@
+PC-90372  dyadic bits 176 step 1/20 time order 24 spectral degree 26
+cube and five differentiated end bounds verified
+rotated energy identity verified by rational interpolation
+negative control - zero tail correction rejected at infinite energy bin 0
+negative controls - b=80i growth test, singular plane and oversized mixed minor rejected
+infinite end - 64 energy bins, 64 growth bins x 4 spectral tests
+profile tubes and transfer steps 400
+at x=20 profile radii < 1e-7, extra transfer errors < 1e-12 per entry
+transfer consistent with translation and dilation at x=20
+energy pieces 3737 by depth [0, 96, 984, 408, 275, 446, 1528, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+floor(10^6 H00(0)) = 9313
+PASS - eigenvalue bound Re b + (11/20)|Im b| < 22/5
+spectral squares 101 by depth [0, 0, 0, 0, 77, 24, 0, 0, 0, 0, 0, 0, 0, 0]
+squares strictly outside triangle by depth [0, 1, 4, 8, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS - forced center plane excluded on the closed triangle
+PASS - only the algebraically simple even dilation for Re b >= 0
