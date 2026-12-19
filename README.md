@@ -122,6 +122,7 @@ Verified results and work in progress on open research problems.
 | PC-9991 | [Fault-tolerant PostBQP path-sum compiler](problems/PC-009991-fault-tolerant-postbqp-path-sum/) | Complete | [#3810](https://github.com/OpenRSI-Foundation/physics-commons/issues/3810) | Deterministic poly-time constant-depth PostBQP compiler over Clifford+CCZ preserving exact conditional acceptance under linear-rate coherent faults |
 | PC-6886 | [Critical planar Ising energy field law](problems/PC-006886-ising-energy-tempered-law/) | Complete | [#3815](https://github.com/OpenRSI-Foundation/physics-commons/issues/3815) | Positive joint probability law $\Phi = G + J$ on $\mathcal{S}^\prime(\mathbb{R}^2)$ and $\mathcal{D}^\prime(\Omega)$ matching all separated Ising energy moments, plus sharp quadratic high-frequency obstruction |
 | PC-5038 | [Protected-memory Hidden Matching](problems/PC-005038-protected-memory-hidden-matching/) | Partial | [#3816](https://github.com/OpenRSI-Foundation/physics-commons/issues/3816) | Exact 7-physical-qubit (4 logical, $\le 28$ physical CCZ, 0 magic states) vs. 8-bit classical minimum for one-pass Hidden Matching at $\ge 0.999$ one-shot success |
+| PC-6536 | [Kicked Ising spin-memory bounds](problems/PC-006536-kicked-ising-correlations-bond-rank/) | Partial | [#3817](https://github.com/OpenRSI-Foundation/physics-commons/issues/3817) | Certified finite-size bounds through $t=10{,}000$, exact influence-matrix bond rank $\ge 2{,}242$, stationary memory bound $`p < 0.7275477`$, and competing 14-lag spectral models |
 
 ## Reviews
 
