@@ -1,0 +1,11 @@
+PASS  orbit equations and polarized first variation including boundary flux
+PASS  negative control rejected: reverse the sign of the mixed term in J
+PASS  Dirichlet and comparison square identities including boundary fluxes
+PASS  fixed constraint, curvature and final square completion
+PASS  exact harmonic-well response for B=r and symbolic positive s
+PASS  Example 1: support radius < 3, Q_0(exp(-r)) > 0.18
+PASS  Example 1: allowed |x cross v| < 0.4 at E=3.2
+PASS  negative control rejected: arXiv Table 1 value at E=3.2
+PASS  Example 2: support radius < 3/8, Q_0(test (16)) > 20
+PASS  negative control rejected: exaggerated lower bound of 21 from the same tail estimate
+All exact checks passed. Analytic arguments are in proof.md.
