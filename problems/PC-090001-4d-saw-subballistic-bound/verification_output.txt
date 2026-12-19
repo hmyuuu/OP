@@ -1,0 +1,11 @@
+Scope: finite map, normalization and arithmetic tests only. No asymptotic certification.
+Height words (lengths 1..11): {'profiles': 113126, 'windows': 102151, 'marked': 77017, 'multi': 5331}
+Strict Z^4 (n, count, squared-distance sum): [(0, 1, 0), (1, 8, 8), (2, 56, 128), (3, 392, 1416), (4, 2696, 13568), (5, 18584, 119960), (6, 127160, 1009440)]
+Bridge tests through n=6: {'bridges': 11754, 'swaps': 42050, 'interior': 2352, 'diagonal': 3760, 'axial': 30, 'multi': 2}
+Constructed staircase: {'axial': 16, 'multi': 18, 'diagonal': 32, 'swaps': 2}
+Interior swaps on a width-one bridge: 535
+Variation identities: 6561 | mark bounds: 750 | 0.730 <= alpha < 0.731
+Scale balance and strict numerical margins: OK
+Negative control rejected (drop the suffix shift): missing label
+Negative control rejected (reverse the swap sign): diagonal changed
+PASS
