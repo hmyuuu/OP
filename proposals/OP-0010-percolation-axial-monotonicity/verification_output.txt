@@ -1,0 +1,22 @@
+PASS  3 x 4 independent flood fill, 131072 configurations, both boundaries
+PASS  7 x 11, 136 bonds, free n=1, total=62130599561104037596836042831375385969727, sha256=c0a4fa22bee4ddae84e72c93dbf613a72c7850eef1cfa07e5b415db5eaa06963
+PASS  7 x 11, 136 bonds, wired n=2, total=63519898457659900335251949149233969364992, sha256=9603e454557e3c128b1c9c5270dbce823d8290a5f41bd60d9b35e2b74cb6f3aa
+PASS  p=9t/(20+20t), positive degrees 1..136, all others zero
+PASS  p=(4+5t)/(5+5t), positive degrees 0..130, all others zero
+PASS  tau_p(1) > tau_p(2) on (0,9/20] and [4/5,1)
+PASS  decrease at n=1, p=9/20, box=7x11, gap >= 26054/1000000
+PASS  decrease at n=1, p=4/5, box=7x11, gap >= 24/1000000
+INFO  p=1/2 lower bound -1389298896555862738415906317858583395265/2^136 is inconclusive
+PASS  rejected interval extended to 1/2 (interval not certified)
+PASS  rejected unsupported decrease (no strict separation)
+PASS  rejected reversed claim (no strict separation)
+PASS  rejected zero endpoint (reduced interior probability)
+PASS  rejected unreduced fraction (reduced interior probability)
+PASS  rejected boolean distance (integer fields)
+PASS  rejected duplicate key (duplicate JSON key)
+PASS  rejected extra field (keys)
+PASS  rejected terminal on boundary (box limits)
+PASS  draft title, 12 ordered headings, target, PDF links, unchecked boxes
+PASS  rejected missing heading (headings)
+PASS  rejected reversed inequality (target direction)
+PASS  baseline and controls only. The universal problem remains unverified.
