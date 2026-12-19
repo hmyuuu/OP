@@ -1,0 +1,14 @@
+Profile: 599 interpolation cells, range (-0.400,0.527), localization and noise subranges PASS
+Stationary point in (1.3584951277,1.3584951278), M in (1.975907979,1.975907982)
+Ideal all phases: M-106/R^2 <= R max(K4-2) <= M+20/R^2 for R >= 1000, constants PASS
+R=8000 ideal optimum: 2.00024698 < K4 < 2.00024700
+Source nominal inputs: 7885 < R < 7887, signs +++-, all means >260 widths in magnitude
+Source timing: |K4-2| < 10^-7000; optimized K4 < 2.000251
+Gaussian jitter 0.19 to 0.20 widths: real covariance construction and 4 exp(-89) < 10^-38 PASS
+Distinct crossings through phase 20, gamma=0.06..0.08, jitter=0..0.20: K4-2 < 10^-38 PASS
+Window R>=7800, steps 5..6, R*r=0..1, V=1..2, gamma=0..0.08: 1.17 < R sqrt(V) (K4-2) < 2.71
+R=8000, L=5.434, R*r=1: 0.0001819 < K4-2 < 0.0001822 (V=1)
+Same point: 0.0001333 < K4-2 < 0.0001336 (V=1.86)
+50000 retained mismatches, >=25650 on edge 14: size < 5e-8, power > 0.992 under stated assumptions
+Negative control: claimed excess near 0.50 at R=7885 REJECTED
+All arithmetic checks passed.
