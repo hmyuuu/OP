@@ -1,0 +1,11 @@
+Denominators cleared, support and Bernstein identities verified
+Probability quadratic discriminant: -9271/80000000
+0 [354, -1166, 269444, 153938, -102438]
+1 [9403, 1839, 1211403, -1119969, 303708]
+2 [366, -2830, 2780102, -2840209, 774162]
+All three quartic certificates passed
+17161 pairs of prefixes matched; shifted Bob labels rejected
+5 paths of 100 refinements each passed
+Increasing the slope to 1.111 fails the density check at x=0.9
+Direct trigonometric interpolation at 80 digits matched all 15 table entries
+12 signed rank-two tensor maps and cancellation checks passed

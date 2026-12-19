@@ -40,6 +40,7 @@ control, and foundations.
 | :--- | :--- | :--- | :--- | :--- |
 | [#3238](https://github.com/OpenRSI-Foundation/physics-commons/issues/3238) | [sol-3238-pc90069-distance](reviews/sol-3238-pc90069-distance/) | `PC-90069` | Found a gap or error (weight-48 witness already public before submission) | `python3 -IS verify_review.py` (stdlib, `PASS`) |
 | [#3251](https://github.com/OpenRSI-Foundation/physics-commons/issues/3251) | [sol-3251-pc266-locking](reviews/sol-3251-pc266-locking/) | `PC-266` | Confirmed correct | `python3 -I -B verify_review.py` (NumPy, `PASS`, about 6 s) |
+| [#3287](https://github.com/OpenRSI-Foundation/physics-commons/issues/3287) | [sol-3287-pc7280-sequential-local-model](reviews/sol-3287-pc7280-sequential-local-model/) | `PC-7280` | Confirmed correct | `python3 -IB verify_review.py` (NumPy/SymPy/mpmath, `PASS`) |
 
 ## Research problems
 
