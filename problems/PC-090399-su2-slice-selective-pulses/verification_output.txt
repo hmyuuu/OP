@@ -1,0 +1,30 @@
+Scope: PC-90399 v1.1, 8 explicit N=512 pulses, 3 closed boxes each. No optimality claim.
+Integer proof: node error < 1e-13, uniform quaternion error < 1e-8.
+Negative control 1 rejected: nonzero end slices.
+Negative control 2 rejected: sign-flipped rx90, same hardware and E, F_gate(0,1) < 0.51.
+rx90_T29.5.json  sha256=61a4753f8b8b62dcdb69755174c3b77e5d5429a1b92c056f12a4ef519018af2d
+  E=2375174594221021949/144115188075855872  E<=16.481084513  peak<=0.999982  slew<=9.999665
+  ref T=30  saved T=0.5  saved E>=0.835697  leaves=[15, 29, 28, 28]  depth=11
+rx90_T30.json  sha256=3c951d9d87287f24074d8f78dada26a296135000f4f932f32c676698de4db798
+  E=538190077219922235/36028797018963968  E<=14.937775384  peak<=0.999981  slew<=9.999659
+  ref T=31  saved T=1  saved E>=0.950084  leaves=[20, 30, 30, 43]  depth=11
+rx90_T37.5.json  sha256=c6a7cc1011180386f416e4a96f35ce9f919af8b66b96d7f3d313dc3c49df3075
+  E=257941028874707775/18014398509481984  E<=14.318603463  peak<=0.999981  slew<=9.999728
+  ref T=38  saved T=0.5  saved E>=0.859907  leaves=[30, 39, 42, 45]  depth=13
+rx90_T43.5.json  sha256=7cc0e12a7c47fed7fde0351dd5c804126e14f70a355eeff112fd7d3feae5d9e8
+  E=1779640767535189809/144115188075855872  E<=12.348738473  peak<=0.971186  slew<=9.774427
+  ref T=44  saved T=0.5  saved E>=0.933939  leaves=[46, 58, 52, 45]  depth=15
+rx180_T33.5.json  sha256=ccdd0c66ccec13d708771b9028f9cf4ef944858f45a97dbe541f67bf3ebdff27
+  E=567201866120191271/36028797018963968  E<=15.743014285  peak<=0.999981  slew<=9.999695
+  ref T=34  saved T=0.5  saved E>=0.392318  leaves=[20, 36, 22, 29]  depth=13
+rx180_T35.5.json  sha256=02942fc526723cf969253add4205230027746320fb61c2d95f529c62fe87a58b
+  E=2088429841725199793/144115188075855872  E<=14.491393098  peak<=0.999981  slew<=9.999712
+  ref T=36  saved T=0.5  saved E>=1.264477  leaves=[29, 34, 36, 35]  depth=11
+rx180_T37.5.json  sha256=b896ea10062f4824e5b3b27242eefe2696d1bbe4d25c3add239fe4feb69eb7c9
+  E=1790066847745375875/144115188075855872  E<=12.421083938  peak<=0.999981  slew<=7.422660
+  ref T=40  saved T=2.5  saved E>=3.217853  leaves=[25, 38, 30, 65]  depth=11
+rx180_T39.5.json  sha256=2c4d092333e655f95d7b0a1e4b77f49537935d785914da439a987851064e85ef
+  E=54405834220154065/4503599627370496  E<=12.080521966  peak<=0.999981  slew<=2.200325
+  ref T=42  saved T=2.5  saved E>=0.539104  leaves=[34, 29, 35, 21]  depth=13
+PASS: F_gate >= 0.997016 and F_z >= 0.995015 everywhere required.
+PASS: all 8 assigned references improved by BOTH duration and energy margins.
