@@ -1,0 +1,12 @@
+# Work Log · PC-90329 Eleven-Qubit Distance-Three Exclusions
+
+- **2026-12-18/19 (23:43–00:10 UTC):** Derivation and exact verification (Codex `gpt-6.3-astra`, `xhigh`).
+  - Proved the impure-code shadow inequality $f \le \lambda_{\max}(G_1) \le 1 + \sqrt{A_1 + 2A_2}$, excluding weight 1–4 Pauli checks ($A_3 + A_4 \le 742/747 < 1$, $A_2 \le 51/19 < 3$) and proving $K_{\mathrm{CWS}} \le 40$ via parity (§1.1), plus recovering $K \le 42$ and $K_{\mathrm{pure}} \le 41$.
+  - Proved at most two independent Pauli checks for $K \ge 33$ without purity (5-error trace argument + exhaustive syndrome classification + 3-qubit parity split), built the exhaustive binary packing search excluding nine Pauli translates of any 4D stabilizer code, and constructed the sharp rank-32 witness (6 checks, 529/529 KL checks, 91 weight-3 logicals).
+- **2026-12-19 (00:11–01:13 UTC):** Independent read-only cross-model audit (Claude Code Opus 5.5, `xhigh`).
+  - Re-derived Parts 1, 2, and 4 by hand and exact rational script (confirming zero hidden purity assumptions and testing 3,224 random graph states against (3)); verified the rank-32 witness independently; verified all 5 syndrome branches (`429 / 3143 / 14616 / 34097 / 7`).
+  - Independently confirmed Part 3 dim-7 clique bounds (`9 / 8 / 8 < 10`), dim-7 weight-5 UNSAT (z3 680 s, CaDiCaL 41 s), dim-8 labels in $W$ UNSAT (z3 108 s, CaDiCaL 23 s), and dim-8 `m = 18` raw enumeration (342,720 leaves mapping to all 5 distinct isometry classes). Note: dim-8 stage-2 completion and `m = 20` stage-1 were interrupted at the audit deadline and reviewed by hand plus positive controls rather than independently recomputed.
+  - Replayed `OMP_NUM_THREADS=1 python3 -IS -W error verify_all.py` byte-identically (18.4 s, ~22 MB peak RSS); confirmed the 6-check failing control rejects. Confirmed `P0 = 0`, `P1 = 0`, 0 prior `PC-90329` solutions; expected **Grade B** `partial result`, plus 3 P2 nits (`-IS -W error` command, §1.1 wording, trivial assert).
+- **2026-12-19 (UTC, packaging for `PC-90329`, Google Gemini assistance):**
+  - Converted `proof.md` from `\(...\)` / `\[...\]` to GitHub-GFM-safe `$...$`, `` $`...`$ ``, and ```` ```math ```` fences; applied the two prose P2 fixes (`-IS -W error` command and streamlined §1.1 CWS statement).
+  - Added `README.md`, `log.md`, `sources.md`, sanitized `trace/trace.jsonl` (441 records), `trace/README.md`, verbatim `verification_output.txt`, and `SHA256SUMS`.
