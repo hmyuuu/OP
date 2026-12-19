@@ -1,0 +1,15 @@
+PASS rank 3: normalization 768, both surjections, signed separator, 9 PSD tests
+EXPECTED REJECTION literal PA appendix weights - honest mass = 23/20
+EXPECTED REJECTION indefinite covariance - negative principal minor
+PASS symmetric degradation at q=16/241: 63 Eve rows, 36 product slices
+PASS q=1/5 alone: affinity (5+2*sqrt(10))/90 > 1/10
+PASS q=1/5 four rounds: 545 likelihood groups, H*>0.30423, h2(error)<0.08029
+PASS rate > 14088111/10000000000 bits per original sample
+PASS 0.0703675169 < q_minus < 0.0703675170
+PASS 0.1345400686 < q_plus < 0.1345400687
+PASS arbitrary zero-key partner matching: both interval bounds and orientation formula
+PASS three-point polynomial on full interpolation grid and 125 spectral checks
+PASS Werner p=23846/41261: 12 rank-one slices, less noisy, no degradation
+PASS 0.5707202981 < p_deg < 0.5707202982
+PASS 0.5803626692 < p_ln < 0.5803626693
+All exact finite checks passed. General closure remains open here.
