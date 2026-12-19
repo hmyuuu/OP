@@ -1,0 +1,9 @@
+PASS  Pauli multiplication through length 5, continuity, chi = 15112481/4000000
+PASS  234 prefix relations and velocity vs direct word evolution at 4 phases
+PASS  63 x 63 speed certificate, v < 1.79265851 and correction norm < 12
+PASS  optimum of the specified relaxation > 1.79265847
+PASS  negative control, speed changed to 1.79 rejected: pivot 42 is not positive
+range 10, squared normalized residual = 5211588990650903451149650119441871/18890601250000000000000000000000000
+range 10, squared normalized trial norm = 6596292418304825623582078239/9445300625000000000000000000
+PASS  ballistic second moment < 69/250
+PASS  finite certificates only, no assertion of Gaussian diffusion
