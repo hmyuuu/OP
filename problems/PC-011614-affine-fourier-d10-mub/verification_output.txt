@@ -1,0 +1,44 @@
+Integer verification for PC-11614. Q=10^40, R=10^14, P=10^22.
+Equality partitions with parts at most 3: 46 orbit sizes [1, 10, 10, 10, 5, 10]
+Overlap sign control -1 signed excess x 10^13 (floor) -333
+Overlap sign control 1 signed excess x 10^13 (floor) 332
+CONTROL 00001 has a balanced dense edge (8 forms, rank 7)
+Family 01234
+minors [100, 1925, 13600, 41800, 60064] min stored L1 x 10^7 (floor) 280313 Euler -42180 balanced dependent flats {(12, 9): 100}
+certified 2109 restricted 70 bound < (ppm) 58
+separation 25434 42180
+physical rays 1200
+CONTROL rejected doubled coordinate by contraction test
+CONTROL rejected false nonorthogonality for a clock translate
+overlap exclusions 41593561 also checking extra orthogonality: True rechecks 4
+Family 00123
+minors [100, 1915, 13600, 41720, 60064] min stored L1 x 10^7 (floor) 253107 Euler -42000 balanced dependent flats {(12, 9): 100}
+certified 2100 restricted 70 bound < (ppm) 70
+separation 280 42000
+physical rays 1800
+overlap exclusions 41227270 also checking extra orthogonality: True rechecks 14
+Family 00012
+minors [100, 1895, 13520, 41480, 59824] min stored L1 x 10^7 (floor) 837934 Euler -41220 balanced dependent flats {(12, 9): 100}
+certified 2061 restricted 70 bound < (ppm) 23
+separation 25571 41220
+physical rays 1480
+overlap exclusions 39658729 also checking extra orthogonality: True rechecks 3
+Family 00112
+minors [100, 1905, 13600, 41640, 60064] min stored L1 x 10^7 (floor) 228225 Euler -41820 balanced dependent flats {(12, 9): 100}
+certified 2091 restricted 70 bound < (ppm) 53
+separation 14346 41820
+physical rays 1560
+overlap exclusions 40862599 also checking extra orthogonality: True rechecks 4
+Family 01221
+minors [100, 1905, 13600, 41560, 60064] min stored L1 x 10^7 (floor) 228225 Euler -41660 balanced dependent flats {(12, 9): 100}
+certified 2083 restricted 70 bound < (ppm) 73
+separation 88520 41660
+physical rays 1320
+overlap exclusions 40539807 also checking extra orthogonality: False rechecks 9
+Family 00011
+minors [100, 1885, 13520, 41320, 59824] min stored L1 x 10^7 (floor) 1410582 Euler -40880 balanced dependent flats {(12, 9): 100}
+certified 2044 restricted 70 bound < (ppm) 48
+separation 11933 40880
+physical rays 1760
+overlap exclusions 38984526 also checking extra orthogonality: False rechecks 4
+PASS: all requested certificates and negative controls verified.
