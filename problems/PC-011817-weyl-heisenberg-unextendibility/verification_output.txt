@@ -1,0 +1,17 @@
+Exact checks for PC-11817 (Python standard library, single thread)
+PASS prime-square identities: p = 2 3 5 7 11 13 17 19 23
+  line incidences, Zak phases, Fourier reduction, degree bounds, twist gap
+EXPECTED FAILURE d=25: untwisted chirps pass 5/5 columns, global twist passes 1/5
+PASS qubit lattice: 9 basis changes, conjugates and output rephasings
+PASS q= 3 d= 6 m= 2 blocks=     1 nullity1=  0 nullity2=0 directions=   0 min_max=- min_third=-
+PASS q= 5 d=10 m= 4 blocks=     2 nullity1=  0 nullity2=0 directions=   0 min_max=- min_third=-
+PASS q= 7 d=14 m= 3 blocks=    12 nullity1=  1 nullity2=0 directions=   1 min_max=4 min_third=6
+PASS q=11 d=22 m=10 blocks=    58 nullity1=  2 nullity2=0 directions=   2 min_max=6 min_third=11
+PASS q=13 d=26 m=12 blocks=   356 nullity1= 12 nullity2=0 directions=  12 min_max=6 min_third=13
+PASS q=17 d=34 m= 8 blocks= 35616 nullity1=860 nullity2=6 directions=2402 min_max=8 min_third=15
+PASS q=19 d=38 m=18 blocks=163006 nullity1=305 nullity2=0 directions= 305 min_max=9 min_third=18
+PASS cross-check: polynomial determinants for every block, binary ranks for all singular blocks
+METHOD LIMIT q=31: weights (12,10) violate the required pair maximum of 15
+Control q=17: A=(0, 1, 2, 3, 5, 6, 12, 14), x=(15, 2, 200, 85, 44, 178, 15, 1), slope=10, weights=(8, 9, 15)
+EXPECTED FAILURE: third support bound failed at q=17 for weights (8,9,15), lower bound 16
+PASS all checks; both negative controls rejected as expected
