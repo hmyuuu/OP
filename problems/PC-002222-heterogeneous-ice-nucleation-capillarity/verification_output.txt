@@ -1,0 +1,32 @@
+Kaolinite geometry (source summaries, no barrier inputs)
+  lambda, alpha, H(A): 200.003370 0.413070 16.415336
+  lambda, alpha, H(A): 224.879512 0.389451 16.709615
+  lambda, alpha, H(A): 249.919113 0.368663 17.095365
+  Non-cap fraction lower bound at alpha >= 0.388: 0.184000
+  Span proxy f, sensitivity endpoints: 0.336955 0.248295 0.451730
+  RGB threshold  5, top ratio, side f: 2.206480 0.308828
+  RGB threshold 20, top ratio, side f: 2.210828 0.307048
+  RGB threshold 40, top ratio, side f: 2.213146 0.304843
+  RGB threshold 60, top ratio, side f: 2.221438 0.305096
+  RGB threshold 80, top ratio, side f: 2.223727 0.301327
+  Bulk v (A^3), span-cap volume (A^3): 32.946119 13930.37
+  Count proxy f, common-angle lower bound: 0.641255 0.560835
+Published FFS inversion under equal prefactors
+  f, box endpoints: 0.422336 0.302350 0.528206
+  Count minimum minus box maximum: 0.032629
+  For compatibility with the box, Hmean must be < 16.252 A.
+  Required log10 prefactor ratios (span, count, count floor): -2.966460 7.606024 1.204493
+  Separate sensitivities (-2, -3.7606 decades in enhancement): 0.479901 0.530575
+Cap moments, cap energy, cubic secant identities passed.
+Dense cells: verified 0.49366 < F < 0.50054
+Localized surface, exact minimax model
+  Neutral background, contrast 4/5: threshold b^2 = 59/75
+  b^2 = 1/4: f(angle) = 1/2 barrier = 7/20
+  Half area active, arbitrary placement in this disk: 17/40
+  Pinned: c* = -3/5 f(angle) = 112/125 barrier = 64/125
+  Direct cap branches vs scalar maximum and threshold: 3420 cases
+Negative controls
+  REJECTED: uncorrected 90-degree prediction
+  REJECTED: arbitrary mixture of filled caps at alpha = 0.388
+  REJECTED: outer formula above threshold
+PASS (arithmetic and model checks only)
