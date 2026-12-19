@@ -1,0 +1,14 @@
+PC-13358 | finite exact checks | integers and rational numbers
+PASS adaptive domination | 16 outcomes, 4 input qubits, 3 touched
+PASS negative control rejected | charging 2 touched qubits in place of 3
+PASS all 1 <= r <= k <= 3 | 377 pairs, 13676 coset pairs, 9479 restrictions
+PASS negative control rejected | off-diagonal cancellation for commuting checks
+PASS smoothing and collision identity | 90 cosets, 704 matrix square-root inequalities
+PASS coordinate bound | 4 noncommuting reflections, orders 2 through 12
+PASS one-bit readout | 24 weighted sign combinations on a split encoding
+PASS no-readout filters | 256 Paulis, rational log intervals, 240 ordered label pairs
+PASS quantum projection | all 2048 quadratic sign functions at n=4, all q
+PASS negative control rejected | fourth moment with only linear phases
+PASS two-reflection search | 187 exact parameter cases, gap >= 1/128
+PASS examples | k=128 r=q=32 rejection < 2^-64; n=128 T=1024 g=1/4 needs q>=102
+PASS all checks | 3 negative controls rejected
