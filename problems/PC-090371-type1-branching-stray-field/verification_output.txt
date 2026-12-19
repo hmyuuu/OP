@@ -1,0 +1,12 @@
+PASS  mass, action, perimeter, field, contact and shape exponents
+PASS  dyadic shell, density regularity and cross-density exponents
+PASS  symbolic harmonicity, Poisson derivatives, W derivative and height 2h
+PASS  cut symmetrization and 54 ordered two-shift comparisons
+PASS  cut tilt, transfer cost and signed first variation
+PASS  similarity normalization and transverse translation checks
+PASS  9 exact two-site field and pair-count profile comparisons
+PASS  negative control rejected (wrong Poisson numerator)
+PASS  negative control rejected (height h instead of 2h)
+PASS  negative control rejected (reversed mixed correction)
+PASS  negative control rejected (reversed transfer drift)
+PASS  all finite checks. The full coefficient question remains open.
