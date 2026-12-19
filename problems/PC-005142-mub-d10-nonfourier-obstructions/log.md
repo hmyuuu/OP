@@ -1,0 +1,13 @@
+# Work Log · PC-5142 Two Incident Butson Transitions in Dimension Ten
+
+- **2026-12-18 (23:22–23:46 UTC):** Derivation and exact verification (Codex `gpt-6.3-astra`, `xhigh`).
+  - Proved odd-order complex Hadamard matrices of order 10 collapse to fifth roots via Lam–Leung Theorem 4.8.
+  - Independently reproduced the $BH(10,4)$ and $BH(10,5)$ catalogues (8,632,479,744,000 and 263,363,788,800 labelled matrices) and swept all **966,483** double-coset alignments (916,451 quaternary, 48,368 mixed, 1,664 fifth-root) over $\mathbb{F}_{101}$, cross-checked with Burnside counts and independent Python elimination on all 36 positive $\dim S_2$ cases.
+  - Proved valuation lifting for $4\cdot 101^e$ (coupled Jacobian `171/171`) and compactness lifting to $4\cdot 101^e m$ for primes above an unspecified $L$, proved strong unextendibility (`1256/1256` quaternary, `535/535` fifth-root) yielding the matching theorem, and proved the sharp four-column (`441/441`, control `729/784`) and $D(u,v)$ obstruction for $H_3$.
+- **2026-12-19 (00:05–00:32 UTC):** Independent read-only cross-model audit (Claude Code Opus 5.5, `xhigh`).
+  - Independently rebuilt the four-column rank test at primes 13 and 1009 and in characteristic 0 via SVD (smallest singular value `0.31`, control `729/784`), the §6 certificate across all 2,161 multipliers at primes 41 and 61 (ranks `1256, 535, 535`, control `824`), and Jacobian rank 171 in characteristic 0; verified $D(u,v)$ is Hadamard on 200 random $(u,v)$ and non-Butson at $u=(3+4i)/5$.
+  - Replayed `OMP_NUM_THREADS=1 python3 -IS -W error verify_all.py` byte-identically (161 s, ~129 MB peak RSS); confirmed all 3 built-in controls and 3 extra mutations (altering one digit of $H_3$, one quaternary phase, or one fifth-root phase) fail as required.
+  - Verified `P0 = 0`; flagged two citation fixes before submission (credit KTZ 2025 Table 4/Appendix B and Best–Kharaghani Theorem 3; remove dead 404 link) plus four minor wording clarifications (`2611.21188` §2.6 label, Aalto matrix numbering/convention, $D_{10}^{(3)}$ remark, Zauner / $G_{10}$ remark). Confirmed 0 prior `PC-5142` issues/contributions; eligible for Grade A after those fixes.
+- **2026-12-19 (UTC, packaging for `PC-5142`, Google Gemini assistance):**
+  - Applied both P1 citation fixes and all four P2 wording clarifications in `proof.md`; converted display math to ```` ```math ```` fences and inline math to GitHub-GFM-safe syntax (replacing `\operatorname` and inline `\{...\}`, using `\ast` and backtick math `` $`...`$ `` where needed).
+  - Added `README.md`, `log.md`, `sources.md`, sanitized `trace/trace.jsonl` (305 records), `trace/README.md`, verbatim `verification_output.txt`, and `SHA256SUMS`.

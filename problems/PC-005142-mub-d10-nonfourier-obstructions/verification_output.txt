@@ -1,0 +1,71 @@
+PC-5142. Exact verification in dimension ten. F_101, zeta_20 -> 32.
+Odd-order lemma checks passed. Partitions 3+7 and 5+5, 4005 ternary row pairs.
+Exact Gram checks passed for 11 catalogue matrices and 3 completions.
+Negative control passed. Changing one row phase by i kept orthogonality and broke MU.
+Both fifth-root representatives identified exactly with product triples.
+Two-parameter Hadamard family through class 3 verified coefficient by coefficient.
+Projective stabilizer orders 16 48 720 8 48 16 5 16 20 20 50
+Catalogue q=4 a=1 second_rows=630 candidates=1728 8-cliques=12672
+Catalogue q=4 a=2 second_rows=5040 candidates=1728 8-cliques=13824
+Catalogue q=4 a=3 second_rows=7560 candidates=1728 8-cliques=13824
+Catalogue q=4 a=4 second_rows=2520 candidates=1728 8-cliques=12672
+Catalogue q=4 a=5 second_rows=126 candidates=0 8-cliques=0
+All dephased labelled matrices accounted for at q=4, total 8632479744000
+Catalogue q=5 a=2 second_rows=22680 candidates=1075 8-cliques=288
+All dephased labelled matrices accounted for at q=5, total 263363788800
+Diagonal obstruction checked in Q[r]/(r^2+8r+1) and on 115975 equality partitions.
+Reduction to F_101 verified for fourth roots and all 1001 fifth-root multisets.
+Diagonal specialization determinant nonzero, 57002 disjoint support patterns.
+Coupled Jacobian Q 171 / 171
+Coupled Jacobian F+ 171 / 171
+Coupled Jacobian F- 171 / 171
+Beginning full alignment sweep (embedded C++17).
+Four columns (0, 1, 2, 3) orbit 15 stabilizer 192 alignments 42
+Four columns (0, 1, 2, 4) orbit 180 stabilizer 4 alignments 1296
+Four columns (0, 1, 5, 6) orbit 15 stabilizer 192 alignments 42
+Four-column exceptions (type, permutation, linear, d2, d3)
+1 0123456789 58 27 20
+1 0123546978 55 1 1
+1 0156723498 58 7 0
+1 0156723948 61 32 0
+2 0123456789 58 20 20
+2 0156794238 61 5 0
+3 0123456789 58 27 20
+3 0124358769 55 1 1
+3 0145623798 58 7 0
+3 0145867329 61 32 0
+Type 1 no fifth orthogonal unbiased ray, complement rank 441/441
+Control keeping only three of the four rays, rank 729/784
+Type 3 no fifth orthogonal unbiased ray, complement rank 441/441
+Control keeping only three of the four rays, rank 729/784
+PASS. Sharp maximum of four rays with the class 3 pattern. Neither frame extends.
+Double cosets, row  1 from diagonal 14414 4862 350 28548 4862 14278 45360 14278 11404 11404 4656
+Double cosets, row  2 from diagonal 1659 130 9564 1659 4786 15120 4786 3820 3820 1584
+Double cosets, row  3 from diagonal 20 660 130 334 1016 334 270 270 128
+Double cosets, row  4 from diagonal 57120 9564 28560 90720 28560 22752 22752 9216
+Double cosets, row  5 from diagonal 1659 4786 15120 4786 3820 3820 1584
+Double cosets, row  6 from diagonal 14288 45360 14288 11384 11384 4608
+Double cosets, row  7 from diagonal 145184 45360 36296 36296 14528
+Double cosets, row  8 from diagonal 14288 11384 11384 4608
+Double cosets, row  9 from diagonal 9138 9122 3728
+Double cosets, row 10 from diagonal 9138 3728
+Double cosets, row 11 from diagonal 1664
+All 66 counts agree with Burnside. Total 966483. Zero quadratic dimension 966447.
+d2=1 d3=0 count=17
+d2=1 d3=1 count=1
+d2=2 d3=0 count=5
+d2=4 d3=0 count=1
+d2=4 d3=2 count=1
+d2=20 d3=20 count=10
+d2=22 d3=20 count=1
+Independent Python elimination agrees on all 36 full-basis residual cases and a full-rank case.
+Independent Python elimination agrees on both genuine four-column alignments.
+Positive cubic dimensions on eleven identity alignments (all 20) and
+classes 3,9 permutation 0125498376 (linear,d2,d3)=(14, 1, 1)
+classes 11,11 permutation 0241358697 (linear,d2,d3)=(34, 4, 2)
+Quaternary group=20 cofactor_orbits=119 rank=1256/1256
+Negative control after dropping the last basis, rank=824/1256
+Fifth roots +i group=50 cofactor_orbits=85 rank=535/535
+Fifth roots -i group=50 cofactor_orbits=85 rank=535/535
+Third-basis counts by fixed ordered pair class 0 0 36 0 0 0 0 0 1 0 2
+PASS. Each triple with two incident transitions of the specified types is strongly unextendible.
