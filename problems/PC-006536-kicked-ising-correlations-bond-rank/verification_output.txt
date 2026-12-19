@@ -1,0 +1,45 @@
+kicks, width, 1000*z, 10^7*lambda, boundary error upper bound
+14 11 4868 25815222 0.000158129
+24 17 3453 19909341 0.000122618
+64 39 2360 15544860 0.000054506
+100 57 2088 14478771 0.000122968
+236 123 1736 13095097 0.000784202
+264 137 1700 12952407 0.000557255
+1000 491 1410 11783926 0.000666541
+1024 503 1405 11763357 0.000465015
+10000 4753 1177 10799937 0.000543795
+Influence length 6 unit pivots by charge [4, 3, 1] rank >= 12
+Influence length 8 unit pivots by charge [10, 9, 5, 1] rank >= 40
+Influence length 10 unit pivots by charge [34, 31, 20, 7, 1] rank >= 152
+Influence length 12 unit pivots by charge [124, 113, 78, 35, 9, 1] rank >= 596
+Influence length 14 unit pivots by charge [416, 386, 304, 157, 54, 11, 1] rank >= 2242
+Direct Gaussian-integer ring trace agrees at t = 0,...,4.
+Negative control rejected: fresh-field substitution at t = 3
+t, C(t) rounded down to 12 places; each error < 1e-12
+0 1.000000000000
+1 0.882352941176
+2 0.778546712802
+3 0.699309712128
+4 0.650115657616
+5 0.630047730341
+6 0.632862812861
+7 0.649744122117
+8 0.671907607818
+9 0.692870637539
+10 0.708827692050
+11 0.718418211670
+12 0.721692516208
+13 0.719248853221
+14 0.712052872916
+Positive deconvolved conditional Toeplitz matrices. Constant tail from t = 236 with mean 0
+Positive deconvolved conditional Toeplitz matrices. Constant tail from t = 236 with mean 0.72739
+N, uniform filter, average-only optimum (both down to 9 places), conditional optimum interval
+4 0.833102958 0.815272329 0.790091030 0.790091231
+8 0.761611414 0.755119928 0.747230722 0.747230923
+12 0.737056876 0.735396359 0.732427988 0.732428189
+14 0.731602216 0.730121398 0.727547449 0.727547650
+Early energy <= 0.7301218553
+Persistent alternative implies late average >= 0.1698781447
+Shots 6625 locations/shot <= 108105 total <= 716195625
+Window 236..264, threshold 0.11, error <= 0.05, confidence >= 0.99
+PASS
