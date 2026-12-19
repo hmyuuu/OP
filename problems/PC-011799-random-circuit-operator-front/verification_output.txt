@@ -1,0 +1,12 @@
+Certified lower bound on 1 - F(1/20) (rounded down to 1e-10): 0.0015785528
+Negative control rejected: overstated qubit integral gain
+F(1/20) < 998426/1000000, speed bound < 19979/20000 = 0.99895
+q=2, depths 1..6: endpoint walk and interior Bernoulli law verified
+q=3, depths 1..6: endpoint walk and interior Bernoulli law verified
+q=5, depths 1..6: endpoint walk and interior Bernoulli law verified
+Local traceless sandwich factor -1/(q^2-1) verified for q=2..7
+Equation (13) verified for all 256 one-qubit label tuples
+Negative control rejected: missing qubit mixing rotation
+Block witness row supports verified for q=2..10
+Exact left and right buffer ranks q^2-1 verified for q=2..6
+All finite checks passed. The general proofs are analytic.
