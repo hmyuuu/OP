@@ -1,0 +1,10 @@
+PASS quartic, endpoint images, elliptic differential, v = 1089/7250
+PASS polynomial identity for Im(Q(z)/z^2)
+PASS annulus phase inequalities on 1/40 <= r <= 6/5
+PASS squared bounds: 112000/1092663 < 1/9 < 5000/43197
+PASS finite-section shift identities
+PASS 4.588190678618689124435278061921 < G < 4.588190678618689124435278061922
+PASS negative control rejected: inner-circle bound
+PASS negative control rejected: outer-circle bound
+PASS negative control rejected: rate enclosure
+All checks passed.
