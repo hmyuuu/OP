@@ -1,0 +1,24 @@
+Negative control: zero matrix witness on the first chart rejected.
+chart 00: 277 certified boxes, minimum side 1/128
+chart 01: 538 certified boxes, minimum side 1/256
+chart 10: 1207 certified boxes, minimum side 1/512
+chart 11: 1171 certified boxes, minimum side 1/512
+3193 boxes, 79825 exact positive definite coefficient checks.
+Exact quantum realizability checks passed for corrected 20m and 80m tables.
+ 20m published p=.96 q=.13 limiting expression -0.000651222972
+ 80m published p=.94 q=.17 limiting expression -0.000833368557
+220m published p=.99 q=.49 limiting expression -0.000125888707
+ 20m limiting RPS 0.000017696841 independent 0.000044987631 gap 0.000027290790
+ 80m limiting RPS 0.000000519154 independent 0.000001061453 gap 0.000000542299
+weak limiting RPS 0.000303158107 independent 0.000711755875 gap 0.000408597768
+ 20m I n=10000000000000000000 ell=20000000000000 mean=0.808947802836 cut=0.808944246667 EC=0.808940068307 exponents>=115,1455
+ 80m I n=1000000000000000000000000 ell=100000000000000000 mean=0.964850883323 cut=0.964850774500 EC=0.964850640829 exponents>=381,6948003
+pair I n=10000000000000 ell=10000000000 mean=0.542282175157 cut=0.541496666673 EC=0.540266633521 exponents>=367,1143
+weak I n=1000000000000000 ell=80000000000 mean=0.514425471870 cut=0.514381250000 EC=0.514283213665 exponents>=288,1983
+ 20m J n=10000000000000000 ell=50000000000 mean=0.808983108065 cut=0.808978900000 EC=0.808972427366 exponents>=354,317
+ 80m J n=10000000000000000000 ell=1000000000000 mean=0.964851884134 cut=0.964851742500 EC=0.964851605680 exponents>=530,944
+pair B n=1440000000 ell=3600000 mean=0.502369666783 cut=0.499213934028 EC=0.491866259429 exponents>=40,92
+pair J n=100000000000 ell=200000000 mean=0.545373770647 cut=0.544400000650 EC=0.541675380494 exponents>=151,355
+weak J n=10000000000000 ell=500000000 mean=0.514562906307 cut=0.514516250007 EC=0.514437405780 exponents>=416,985
+Negative control: excessive 20m output rejected.
+All certificate checks passed.
