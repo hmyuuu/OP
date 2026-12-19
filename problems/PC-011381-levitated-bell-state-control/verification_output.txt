@@ -1,0 +1,34 @@
+ladder columns verified: 529 interior states, 71 exterior rows
+dimensionless individual force magnitude <= 28.796517
+vacuum, no diffusion: F >= 0.977626
+nbar=0.02, rate 0 s^-1: F >= 0.939664
+nbar=0.02, rate 1/10 s^-1: F >= 0.893724
+nbar=0.02, rate 1/5 s^-1: F >= 0.847533
+nbar=0.02, rate 1/2 s^-1: F >= 0.708603
+nbar=0.02, rate 9/10 s^-1: F >= 0.527106
+nbar=0.02, rate 19/20 s^-1: F >= 0.505085
+nbar=0.02, rate 1 s^-1: F >= 0.483269
+25 <= rate/omega <= 65, hot expansion: F <= 0.477461
+ideal corrected splitter: F=1/2 at 0.22808259 < rate*time < 0.22808260
+splitter rate 1 s^-1: F in 0.973762615 to 0.973762616
+splitter rate 30 s^-1: F in 0.503842427 to 0.503842428
+splitter rate 31 s^-1: F in 0.494216340 to 0.494216341
+splitter rate 2100 s^-1: F in 0.004109715 to 0.004109716
+splitter rate 31000 s^-1: F in 0.000024694 to 0.000024695
+post-compression ideal mean >= 0.686051 , pass if sample mean > 0.591
+negative control rejected: score 0
+negative control rejected: score 591/1000
+segments completed: 10
+segments completed: 20
+segments completed: 30
+segments completed: 40
+segments completed: 50
+segments completed: 60
+segments completed: 70
+integrated residual <= 0.092776340
+M norm integral <= 174.646274581
+M mean integral <= 123.112684971
+endpoint norm squared >= 0.999315038
+trial Bell overlap squared >= 0.998054906
+total vector error incl. endpoint and allowances <= 0.148374
+PASS. Conditional mathematical bounds only. No experimental data.
