@@ -1,0 +1,4 @@
+# AI Trajectory — OP-0005-nine-cylinders-unit-ball
+
+- `trace.jsonl`: **150** allowlist-sanitized action records (`11` assistant, `72` tool_call, `67` tool_result) exported from the Codex `gpt-6.3-astra (xhigh)` session covering **`2026-12-19T11:03:16.063Z` – `2026-12-19T11:14:56.549Z`** (monotone UTC).
+- Raw system prompts, orchestration metadata, dot-directory paths, device/process probes, and local workspace paths were dropped.
