@@ -1,0 +1,22 @@
+Coexistence 8 < exp(beta*) < 9. Contour sum = 621/25600 and latent heat > 3.8
+15 reversible kernels checked. Joint-refresh control orders cold below warm.
+Negative control rejected: using 3 neighbors in the 2-neighbor environment
+Tilted initial high-site probability < 7e-9
+Cold limit in (2.27, 2.29): ever upper(a)+eta ~ 0.499927764, endpoint lower(b) ~ 0.500145331, slope > 0.0038
+Warm limit in (44.74, 44.92): ever upper(a)+eta ~ 0.499913506, endpoint lower(b) ~ 0.500067031, slope > 0.0038
+Limiting warm/cold time ratio > 19.53
+Negative control rejected: assigning warm gate occupancy to both preparations
+N >= 1024, failure of cold <= 13 and warm > 34: upper bound ~ 0.000482524
+N >= 1024, simultaneous failure on [0.25, 0.75]: upper bound ~ 0.009571188
+N >= 1024, upper bound on cold mean ~ 4.99408789 and lower bound on warm mean ~ 41.38613659
+m = 20, N >= 10^27: cold <= 20 and warm > 2^39 except with probability < 1e-14
+Proposed lab test only, null tail for >= 40/64: 0.029970595
+All certificate inequalities passed (rational arithmetic).
+Numerical experiment only: L=32, pairs=128, seed=1357.
+Cold: total initial high sites 0, mean initial gate occupancy 0.015434, proposals 128, attempted updates 740161
+  mean 2.825277, nearest-rank p05/p50/p95 1.433413 2.366917 5.886104
+  empirical counts by t=2,5,13,34,45,50: 47 117 128 128 128 128
+Warm: total initial high sites 0, mean initial gate occupancy 0.665619, proposals 2208, attempted updates 11690764
+  mean 44.586269, nearest-rank p05/p50/p95 39.621693 44.551230 49.016208
+  empirical counts by t=2,5,13,34,45,50: 0 0 0 0 70 126
+Cold first: 128 of 128 | cold <= 13 and warm > 34: 128
