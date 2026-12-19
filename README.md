@@ -137,6 +137,7 @@ Verified results and work in progress on open research problems.
 | PC-13749 | [Transparent fermionic lineon obstruction](problems/PC-013749-transparent-fermionic-lineon-obstruction/) | Complete | [#3850](https://github.com/OpenRSI-Foundation/physics-commons/issues/3850) | Local Pauli dephasing of Fibonacci prism model yields transparent fermionic lineon with two-way finite-depth channel obstruction against pure/layer/mobile mixed factors |
 | PC-11381 | [Levitated single-phonon Bell state](problems/PC-011381-levitated-bell-state-control/) | Partial | [#3852](https://github.com/OpenRSI-Foundation/physics-commons/issues/3852) | Certified opposite-charge force pulse ($F_B \ge 97.76\%$ ideal, $\ge 84.75\%$ noisy), swap phase correction, and cutoff-free joint quadrature certification |
 | PC-14190 | [Spin-motion entanglement witness](problems/PC-014190-spin-motion-entanglement-witness/) | Partial | [#3853](https://github.com/OpenRSI-Foundation/physics-commons/issues/3853) | Exact pulse/inversion entanglement thresholds and 3-setting phase-sensitive witness certifying negativity $`> 0.0343`$ where a separable state matches all 1st/2nd moments |
+| PC-13256 | [MPS branch record discovery & sampling](problems/PC-013256-mps-branch-record-discovery/) | Partial | [#3855](https://github.com/OpenRSI-Foundation/physics-commons/issues/3855) | Poly-time MPS record discovery & sampling (36 triples / $2^{36}$ branches on 108 sites), imperfect-record stability, and $\mathrm{NP}\ne\mathrm{RP}$ general tensor-network hardness |
 
 ## Reviews
 
