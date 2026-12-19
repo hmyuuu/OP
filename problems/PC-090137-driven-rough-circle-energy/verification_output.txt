@@ -1,0 +1,11 @@
+PASS regularity through 31 periods; potential drop > 752.948 > 744
+NEGATIVE rejected: claim 32 periods from the same budget - window cost exceeds certified potential drop
+PASS phase independence coefficients, flight moments and accumulation bounds
+PASS terminal energy < 8.81989
+PASS exact collision exchange, weighted fields, alternating remainders and full bracket
+PASS bracket, angular and radial derivatives, phase envelope
+NEGATIVE rejected: reverse the averaging bracket - transported bracket sign/coefficient
+PASS leading weighted spectrum (-3, 1, 0, -1) times a_0
+PASS kappa in (0.020411295022811701, 0.020411295022811702)
+PASS 3*kappa^2/4 in (0.000312465723381193, 0.000312465723381194)
+All exact checks passed. No assertion of entrance or global regularity.
