@@ -1,0 +1,10 @@
+PASS  repair: 273 tails and 768 estimator histories
+PASS  CSS: all 65536 entries of the four logical measurement effects
+EXPECTED FAILURE  reverse the logical X labels  (wrong logical X effect)
+PASS  guarded gate: 1024 exact columns over two worlds and two paths
+EXPECTED FAILURE  allow access on an invalid parent  (path gate mismatch)
+PASS  inequalities for all 0 < h <= 1/128
+      total loss at h=1/128 is 43981002146955/36028797018963968 < 1/4
+EXPECTED FAILURE  weaken the accuracy exponent to 12  (total loss reaches the 1/4 gap)
+PASS  all finite checks and 3 negative controls
+Scope: exact finite identities and bounds. Security requires mathematical review.
