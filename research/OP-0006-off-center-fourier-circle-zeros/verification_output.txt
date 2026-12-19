@@ -1,0 +1,23 @@
+Scope: exact necessary conditions and exclusion certificates only.
+No finite pass certifies vanishing on an entire circle.
+PASS imaginary-frequency geometry: exterior and equality
+PASS real crossings: (0,+/-4), absolute determinant 24
+PASS exact margin factorizations: 880 cases
+PASS excluded axial width=1/2 S=0 P=9/4
+PASS excluded transverse width=1/2 S=3 P=0
+PASS excluded oblique width=4/9 S=227/405 P=-404/2025
+PASS square: two double zeros, nonzero probe (11/5,3/5)
+EXPECTED FAIL claim: double zeros alone imply circle vanishing
+EXPECTED FAIL claim: width 501/1000 still excludes by the axial test
+EXPECTED FAIL wrong radius - probe is off the circle
+EXPECTED FAIL zero shift - require 0 < |center| < radius
+EXPECTED FAIL boundary shift - require 0 < |center| < radius
+EXPECTED FAIL nonunit normal - normal must have length one
+EXPECTED FAIL collinear - degenerate hull
+EXPECTED FAIL bad denominator - expected an integer or a rational string with positive denominator
+EXPECTED FAIL float - expected an integer or a rational string with positive denominator
+EXPECTED FAIL boolean - expected an integer or a rational string with positive denominator
+EXPECTED FAIL oversize integer - integer exceeds 100 digits
+EXPECTED FAIL extra field - unexpected fields
+EXPECTED FAIL duplicate key - duplicate key
+PASS all baseline and negative controls
