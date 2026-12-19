@@ -1,0 +1,19 @@
+CSS Z length 9 kernel size 8 logical distance 3 row weight 2 rho 3/2
+CSS X length 9 kernel size 128 logical distance 3 row weight 6 rho 9/2
+PASS (3) Z both effects, 524288 matrix entries
+PASS (3) X both effects, 524288 matrix entries
+PASS (4)-(5) and single checkpoint Z m 1 pairs 262144 nonvacuous 94208 min rejection 1/6
+PASS (4)-(5) and single checkpoint Z m 2 pairs 262144 nonvacuous 94208 min rejection 1/6
+NEGATIVE CONTROL rejected: Z endpoints alone - logical change went undetected
+NEGATIVE CONTROL rejected: Z a block contains a logical support - no parity detects the single-block change
+PASS (4)-(5) and single checkpoint X m 1 pairs 262144 nonvacuous 229376 min rejection 1/2
+PASS (4)-(5) and single checkpoint X m 2 pairs 262144 nonvacuous 229376 min rejection 1/2
+NEGATIVE CONTROL rejected: X endpoints alone - logical change went undetected
+NEGATIVE CONTROL rejected: X a block contains a logical support - no parity detects the single-block change
+PASS (7)-(10) grid 120 odd pairs, 136 even pairs, six substitutions, gap 1/43280
+NEGATIVE CONTROL rejected: wrong last cell - line sign
+PASS operator Parseval identities, ideal error Gram trace 0
+PASS operator Parseval identities, identical bases error Gram trace 6
+PASS operator Parseval identities, rational reflection error Gram trace 69106/16875
+PASS correction rule for 16 two-qubit Paulis in both bases
+PASS all finite checks (no computational security claim)
