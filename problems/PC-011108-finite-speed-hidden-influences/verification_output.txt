@@ -1,0 +1,34 @@
+Identities 7-S = 8I and 9-S = 2 sum mP verified. All 16 CH vertices passed.
+NS extremizer after local setting maps (00,01,10,11): [5, 7, 7, 9]
+Expected rejection: signaling marginal
+256 Born probabilities and all NS completions passed.
+Exact S = 21484287869825834621898538111764142721662000037811927444043465252075942491/2923769432031651967491799874541438402537828694227647616552649746524513665
+Truncated S, Vcrit, Vgrid: 7.3481470988965628219890 0.952621103767935938 0.954889249253097691
+Every fixed loss assignment dominated at both visibility endpoints.
+Pure quadratic and cubic coefficients: -114687026918030113449276347754468589598558807412584/8846943198755040170246161655088061378172611621865 7784016142704533910412866594620041509208382872389879227804472491867763660/584753886406330393498359974908287680507565738845529523310529949304902733
+Truncated pure efficiency threshold: 0.973846358308023657
+Pure grid efficiency threshold in (0.9751629882, 0.9751629883)
+Truncated S at visibility = efficiency = 0.99: 7.139547305550835059
+Expected rejection: 97% efficiency fails
+Four independent 16 by 16 determinant evaluations agree.
+Positive Bernstein covers (leaf count, maximum depth)
+q at upper endpoint: (134, 66)
+radial 2 1 (6, 3)
+radial 2 2 (1, 0)
+radial 3 1 (6, 3)
+radial 3 2 (1, 0)
+exterior (-100, 71, -100, 100) (318, 20)
+exterior (72, 100, -100, 100) (1010, 23)
+exterior (71, 72, -100, 51) (2, 1)
+exterior (71, 72, 52, 100) (1, 0)
+interior derivative/minor (1, 0)
+interior derivative/minor (1, 0)
+interior derivative/minor (1, 0)
+Optimum in (7.34814709889656282198, 7.34814709889656282200).
+Two NS triples agreeing on AD: sharp cap 37/3.
+Finite duration cover: boost <= 0.9, epsilon <= 0.1, kappa*epsilon <= 7.5.
+ADBC collector margins: 40 23 3/4 8
+Two-axis cover, 709 shifts per axis. Uniform grid threshold: 421/60
+Score variance bound 14994. 1280 coarse NS contrasts per layout.
+Upper bounds rounded up to millionths (null, ideal miss, NS audit): 3678/1000000 2547/1000000 884/1000000
+PASS. Theoretical certificates only. No experimental observations.
