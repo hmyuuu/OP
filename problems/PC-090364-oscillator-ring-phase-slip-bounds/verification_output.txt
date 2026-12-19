@@ -1,0 +1,13 @@
+PASS rational enclosures - 3 < pi < 22/7, exp(2) < 15/2
+PASS crossing tests - centered differences, force, endpoint excursion
+PASS polynomial identities - Fourier square, deficit, adjoint stencil
+PASS growth bounds - neighbor weight >= 83099/1474560, gamma = 4 - c^2/4608
+PASS endpoint growth example - sum-zero eigenmode with eigenvalue 2
+PASS uniform positivity check - p B_* ||DG||^2 <= 1/2
+PASS signed volume identity - dimension 2, 8 exact cases
+PASS signed volume identity - dimension 4, 64 exact cases
+PASS signed volume identity - dimension 6, 512 exact cases
+REJECTED negative control - excessive local gain
+REJECTED negative control - lost strict positivity bound
+REJECTED negative control - degree changed by replacing slope 4 with 6
+PASS all auxiliary checks. Compactness and the all-size argument are analytic.
