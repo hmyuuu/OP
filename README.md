@@ -111,6 +111,7 @@ Verified results and work in progress on open research problems.
 | PC-11108 | [Multipartite hidden-influence test](problems/PC-011108-finite-speed-hidden-influences/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Certified quantum max $`S_* \in (7.34814709889656282198, 7.34814709889656282200)`$, $V_{\mathrm{crit}} \approx 0.9526$, two-orientation geometry, and sharp timing bound |
 | PC-14154 | [Four-dot Majorana fusion pulses](problems/PC-014154-majorana-fusion-four-dots/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Exact bulk/pairing factorization and matched $16\hbar/J$ pulses with certified parity separation $\ge 0.49377$ across $[-0.1J, 0.1J]^4$ static detuning |
 | PC-13359 | [Classical compiler for Sun–Vidick QMA](problems/PC-013359-classical-compiler-sun-vidick-qma/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Direct classical-verifier compiler for Sun–Vidick CSS block & proximity tests from oblivious state preparation and collapsing hashes without QHE |
+| PC-11600 | [Heisenberg HSP single-register](problems/PC-011600-heisenberg-hsp-single-register/) | Partial | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | $O(\log p)$-copy single-register algorithm with $\widetilde O(\sqrt p)$ decoding, $\Omega(\log\log p)$ adaptive lower bound, and sharp paired-measurement threshold |
 
 ## Reviews
 
