@@ -1,0 +1,54 @@
+Rational bases | exact unitarity, distinct rays, first moment, strict operator bounds
+d=4 m=3 rays=12 eps=707/1000 positive minors=10+10 | rank
+d=5 m=3 rays=15 eps=823/1000 positive minors=15+15 | rank
+d=6 m=4 rays=24 eps=713/1000 positive minors=21+21 | rank
+d=6 m=5 rays=30 eps=67/125 positive minors=21+21 | previous error^2 >= 21/64
+d=6 m=6 rays=36 eps=99/250 positive minors=21+21 | previous error^2 >= 7/40
+d=6 m=7 rays=42 eps=219/1000 positive minors=21+21 | previous error^2 >= 7/96
+CONTROL same 7 bases at eps=109/500: FAIL as expected | negative minors [('lower', 13), ('upper', 12)]
+Prime-power examples | direct cyclotomic Gram checks
+d=3 slopes=[0, 1] | (Gram-I)^2=1/3 I, optimal
+d=7 slopes=[0, 1, 2, 4] | (Gram-I)^2=3/7 I, optimal
+CONTROL d=7 slopes=[0, 1, 2, 3]: FAIL as expected | squared deviation is not scalar
+d=5 deleted pair | (Gram-I)^2=1/5 I, four-base error=(1+3/sqrt(5))/4
+d=4 exclusion levels | m=3: eps^2>=1/4, m=4: eps^2>=3/32
+d=5 exclusion levels | m=3: eps^2>=3/7, m=4: eps^2>=3/14, m=5: eps^2>=3/35
+d=6 exclusion levels | m=4: eps^2>=21/64, m=5: eps^2>=7/40, m=6: eps^2>=7/96
+d=7 exclusion levels | m=4: eps^2>=3/7, m=5: eps^2>=9/35, m=6: eps^2>=1/7, m=7: eps^2>=3/49
+d=2 | all 3 bases MUB, all 16 tensor entries OK before/after deletion
+d=3 | all 4 bases MUB, all 81 tensor entries OK before/after deletion
+d=4 | all 5 bases MUB, all 256 tensor entries OK before/after deletion
+d=5 | all 6 bases MUB, all 625 tensor entries OK before/after deletion
+d=7 | all 8 bases MUB, all 2401 tensor entries OK before/after deletion
+d=8 | all 9 bases MUB, all 4096 tensor entries OK before/after deletion
+d=9 | all 10 bases MUB, all 6561 tensor entries OK before/after deletion
+d=4 MUB triples | Laurent determinant and balanced rim factorization OK
+d=5 MUB triples | both triangle spectra give error^2=4/5
+Odd prime powers | exact projection-minor calculations
+q=3 | selected half=(0, 1), trace((I-C_S^2)^-1)=3 <= 4
+q=3 h=2 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 3/3
+q=5 | selected half=(0, 1, 2), trace((I-C_S^2)^-1)=15/2 <= 9
+q=5 h=3 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 10/10
+q=7 | selected half=(0, 1, 2, 3), trace((I-C_S^2)^-1)=14 <= 16
+q=7 h=4 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 35/35
+q=9 | selected half=(0, 1, 2, 3, 7), trace((I-C_S^2)^-1)=10 <= 25
+q=9 h=5 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 36/126
+q=11 | selected half=(0, 1, 2, 3, 4, 6), trace((I-C_S^2)^-1)=121/6 <= 36
+q=11 h=6 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 297/462
+q=13 | selected half=(0, 1, 2, 3, 4, 5, 7), trace((I-C_S^2)^-1)=247/6 <= 49
+q=13 h=7 | Z>0, 2B<=Z, cofactor sum OK, good unordered partitions = 806/1716
+Twice odd prime powers | Fourier restrictions and perturbed blocks
+d=6 | slopes=(2,) Fourier restrictions and all labels OK, gap=1/3788161155072
+d=6 doubled construction | exact full moment positive minors=21+21
+d=10 | slopes=(3, 4) Fourier restrictions and all labels OK, gap=1/131546795212800
+d=14 | slopes=(4, 5, 6) Fourier restrictions and all labels OK, gap=1/1515264462028800
+d=18 | slopes=(4, 5, 6, 8) Fourier restrictions and all labels OK, gap=1/9811651461120000
+d=22 | slopes=(5, 7, 8, 9, 10) Fourier restrictions and all labels OK, gap=1/44536482987245568
+d=26 | slopes=(6, 8, 9, 10, 11, 12) Fourier restrictions and all labels OK, gap=1/158809422783578112
+Powers of two | exact character and perturbation checks
+d=4 | 2 unitary blocks, 1 paired blocks, separated labels, gap=1/2123366400
+d=4 perturbed powers | exact full moment positive minors=10+10
+d=8 | 4 unitary blocks, 3 paired blocks, separated labels, gap=1/247669456896
+d=16 | 8 unitary blocks, 7 paired blocks, separated labels, gap=1/31811765796864
+d=32 | 16 unitary blocks, 15 paired blocks, separated labels, gap=1/4315392616955904
+PASS | all checks passed, both negative controls rejected

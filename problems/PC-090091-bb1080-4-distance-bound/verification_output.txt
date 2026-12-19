@@ -1,0 +1,21 @@
+Frozen Hx SHA256 07a8c382a2274214d734458812d4820aaa989eee43479bca47d9b22b493e21b2
+Frozen Hz SHA256 d71244b60ae08179b5dfe6ad05baec8bf64aa232aaa87212abee8b3fdc62f88e
+CSS, degree 3, pair uniqueness, translation and dual map verified
+ranks Hx Hz 538 538 k 4
+X and Z witnesses, weights 48 48, zero syndromes, extended ranks 539 539
+Negative logical control rejected, nonzero syndrome
+Negative logical control rejected, stabilizer
+Grid 18 x 30 second-half blocks (nullity, minimum) [(12, 66), (12, 66), (12, 66)]
+Grid 9 x 15 second-half blocks (nullity, minimum) [(6, 22), (6, 22), (6, 22)]
+Pure Python control 14 nodes 5985 zero syndromes 0 logicals 0
+Control cap 14
+checked 5985 splits 1743 symmetry 121 empty 29 packing 4092 zero_syndrome 0 logicals 0
+Pure Python control 16 nodes 33399 zero syndromes 4 logicals 1
+Control cap 16
+LOGICAL 0 137 257 8 107 128 214 215 259 130 122 171 158 29 21 6
+checked 33399 splits 9508 symmetry 802 empty 182 packing 22903 zero_syndrome 4 logicals 1
+False exclusion at 16 rejected, support independently validated
+Mutation early cut INVALID at node 4 (leaf lacks a proof)
+Mutation truncated INVALID at node 33392 (unexpected end of tree)
+Mutation trailing byte INVALID at node 33399 (padding or trailing data)
+checked 4907573465 splits 1307215502 symmetry 96816253 empty 19325625 packing 3484215316 zero_syndrome 769 logicals 0
