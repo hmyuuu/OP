@@ -1,0 +1,13 @@
+PASS | code dimensions 55, 56, 968 | weight 0-2 X-readout syndromes 523777 | logical Z weight 7
+PASS | H dimension 9 | square and mixed certificate: 466 generators, 217156 ordered pairs | 1023 erasures
+EXPECTED FAIL | dimension 8 | cross product modulo 8
+PASS | explicit 8-variable quadratic witness weight 120
+PASS | full-size angle sampler | conditional phase examples 1600
+EXPECTED FAIL | constant transversal setting | one exposed coordinate reveals the angle
+PASS | exact cyclotomic padded H/I, teleportation and CZ bridge branches
+PASS | all connected subcubic labeled graphs of orders 2-5: 515 | explicit labels checked after decoration: 35252
+PASS | five-round report patterns up to relabeling: 135 | cat verification X-fault paths: 528
+PASS | mean-effect upper coefficients 32889/32896 65663/65792 | N/lambda = 8192
+PASS | T = 1070599167000 | A = 109522294784100000 | c*p_* = 1/11995133054775297956090515215900000
+PASS | sufficient p_* for the two-tick convention (c=3): 1/35985399164325893868271545647700000
+All finite checks passed. General proofs are in the accompanying text.
