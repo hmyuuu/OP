@@ -120,6 +120,7 @@ Verified results and work in progress on open research problems.
 | PC-14960 | [Finite-key DI-QKD with outcome-dependent sifting](problems/PC-014960-finite-key-diqkd-outcome-sifting/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Finite-key composable DI-QKD ($\le 2^{-64}$ errors) with both outcome-dependent discard lists, certified 87.5%-loss regions, and exact sifting-gap comparison |
 | PC-4566 | [Monitored dual-unitary transition](problems/PC-004566-monitored-dual-unitary-transition/) | Complete | [#{ISSUE}](https://github.com/OpenRSI-Foundation/physics-commons/issues/{ISSUE}) | Exact $q=4$ monitored dual-unitary circuit with spreading projectors, critical rate $p_c = 2c$, exact $\sqrt{\ell}$ critical scaling, and exponent $\nu = 2$ |
 | PC-9991 | [Fault-tolerant PostBQP path-sum compiler](problems/PC-009991-fault-tolerant-postbqp-path-sum/) | Complete | [#3810](https://github.com/OpenRSI-Foundation/physics-commons/issues/3810) | Deterministic poly-time constant-depth PostBQP compiler over Clifford+CCZ preserving exact conditional acceptance under linear-rate coherent faults |
+| PC-6886 | [Critical planar Ising energy field law](problems/PC-006886-ising-energy-tempered-law/) | Complete | [#3815](https://github.com/OpenRSI-Foundation/physics-commons/issues/3815) | Positive joint probability law $\Phi = G + J$ on $\mathcal{S}^\prime(\mathbb{R}^2)$ and $\mathcal{D}^\prime(\Omega)$ matching all separated Ising energy moments, plus sharp quadratic high-frequency obstruction |
 
 ## Reviews
 
