@@ -1,0 +1,10 @@
+PASS polynomial identities by rational interpolation, including both 2D roots
+PASS d=2 j=0 lower -1/3, upper 0.3923747814... (truncated)
+PASS d=2 j=1 lower -1/6, upper 0.3333333333... (truncated)
+PASS 536 strict rational induction certificates for all six terms of (21)
+PASS negative control — induction certificate targeting 0.39 under D in 2D rejected (middle scales)
+PASS 3978 exact filter decompositions including shell boundaries
+PASS heat kernel tilt and 5000 signed one-sided difference estimates
+PASS 729 step responses and sharp projection factors 1/4 and 1/16
+PASS negative control — late-only response of the same integral rejected (averaged projection)
+All exact checks passed. Analytic KPZ estimates require expert review.
