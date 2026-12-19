@@ -1,0 +1,16 @@
+QWZ exclusion - M=4, p=7/2, C_NL=-1, Bloch half-gap=1/2, strip radius=3/8
+Negative control rejected (false extension of strict gap) - power must be strictly below the compact-mode threshold
+Negative control rejected (ungapped Bloch claim) - gap closes at a sine zero
+Strip bridge - u=1/2, P=5/4, C_NL=1, slope=-1, energy endpoints +/-3/10
+Strip bridge - u=5/4, P=1, C_NL=0, slope=-1, energy endpoints +/-3/10
+Simple root - 1/5 < t < 6/25, sign(N')=+1
+Simple root - 4/5 < t < 41/50, sign(N')=-1
+Simple root - 26/25 < t < 27/25, sign(N')=+1
+Complete [0,6/5] partition - 18 certified boxes, 180 steps plus geometric tails
+Strict margins - |N-p| > 1/200 on excluded boxes, |N'| > 3/2 on root boxes
+Ordinary signed flow=-3, oriented degree=-1
+Negative control rejected (mutated root bracket) - wrong power residual sign at t=1/5
+Kerr coexistence - P=171/50, bulk tail sum=18/25 by bracketing, C_NL=1, C_vac=-1, left slope=+1
+Hamiltonian pair - isolation and Schur margins pass, C_NL=-1, C_vac=0
+Dimer bridges - window=[-1/100,1/100], slopes in theta=2,1, flow=2n vs 0
+PASS - all finite certificates verified using integer/rational arithmetic
