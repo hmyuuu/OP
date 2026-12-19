@@ -1,0 +1,83 @@
+Lu and Derlet-Maass plot checks. e in 1/s, axial S in MPa, eta0 in Pa s
+623 1  3.2136e-05  69.89  r=0.9929  7.302e+11
+623 2  0.00010046  159.51  r=0.7279  7.271e+11
+623 3  0.00031842  389.28  r=0.5570  7.316e+11
+623 4  0.0010093  661.95  r=0.3010  7.264e+11
+623 5  0.0031987  803.27  r=0.1140  7.342e+11
+  central q=0.5 shear bracket (224.753, 382.177) MPa
+  central q=0.4 shear bracket (224.753, 382.177) MPa
+643 1  0.00010046  10.97  r=0.8547  4.259e+10
+643 2  0.00020182  25.89  r=1.0018  4.269e+10
+643 3  0.0009954  116.96  r=0.9082  4.313e+10
+643 4  0.0050121  351.99  r=0.5452  4.294e+10
+643 5  0.010001  531.72  r=0.4112  4.309e+10
+643 6  0.040367  702.29  r=0.1358  4.27e+10
+  central q=0.5 shear bracket (203.221, 306.990) MPa
+  central q=0.4 shear bracket (306.990, 405.468) MPa
+663 1  0.0010093  9.92  r=0.9049  3.62e+09
+663 2  0.0050121  49.96  r=0.8985  3.698e+09
+663 3  0.031912  200.49  r=0.5650  3.707e+09
+663 4  0.099078  299.97  r=0.2709  3.726e+09
+  central q=0.5 shear bracket (115.752, 173.189) MPa
+  central q=0.4 shear bracket (115.752, 173.189) MPa
+683 1  0.010001  13.90  unpaired
+683 2  0.099078  119.80  r=1.0054  4.009e+08
+683 3  0.32063  251.59  r=0.6540  3.999e+08
+  central q=0.5 shear bracket (145.255, inf) MPa
+  central q=0.4 shear bracket (145.255, inf) MPa
+
+Interval results (MPa)
+q=0.40, plateau +/-10%
+  623  levels (0.387056, 0.428208)  shear (196.2991, 427.2392)
+  643  levels (0.175373, 0.424201)  shear (178.9786, 456.1067)
+  663  levels (0.371506, 0.620214)  shear (22.5167, 207.8461)
+  683  levels (0.000000, 0.471186)  shear (118.3568, infinity)
+  623/663  R>17/18  V>=161.42506  g_needed>4.103153  delta_max(g<=1.2)=1.048856
+  643/663  R>31/36  V>=9.50860  g_needed>1.710313  delta_max(g<=1.2)=1.160325
+q=0.50, plateau +/-10%
+  623  levels (0.387056, 0.544076)  shear (77.9423, 427.2392)
+  643  levels (0.175373, 0.649986)  shear (54.8483, 456.1067)
+  663  levels (0.371506, 0.620214)  shear (22.5167, 207.8461)
+  623/663  R>3/8  V>=161.42506  g_needed>2.121219  delta_max(g<=1.2)=1.237294
+q=0.45, plateau +/-20%
+  623  levels (0.435438, 0.498737)  shear (77.9423, 427.2392)
+  643  levels (0.197295, 0.595820)  shear (54.8483, 456.1067)
+  663  levels (0.417944, 0.568530)  shear (22.5167, 207.8461)
+  623/663  R>3/8  V>=131.53153  g_needed>2.000662  delta_max(g<=1.2)=1.247641
+Both signs at q=0.40 and 0.50 and limiting ratio constructions pass.
+Negative control rejected: non-increasing stress
+Half level without absolute plateau anchors
+  f=0.76  R>0.375000  V>=91.99127  g_needed>1.806372
+  f=0.76  R>0.171775  V>=155.84403  g_needed>1.202334
+  f=0.8  R>0.375000  V>=96.83292  g_needed>1.833039
+  f=0.8  R>0.180816  V>=164.04635  g_needed>1.265615
+
+Post-crossover tests
+623 K  R_min=1.311111  W_max=2.530906  H_min=1.9094e+11 Pa s  p<0.130 if eta_m<=1 Pa s, eta_m>300000000 Pa s if p>=1/2
+643 K  R_min=1.562500  W_max=5.436701  H_min=5.0566e+09 Pa s  p<0.164 if eta_m<=1 Pa s, eta_m>5700000 Pa s if p>=1/2
+623 K  eta_2 <= 6.52921e+11 Pa s, convexity cap 557.7653 MPa < 590 MPa
+Negative control rejected: post-branch convexity fails
+
+Vitreloy 1  T  S_ex  v  T*S_ex/v  scale(G=34 GPa)  scale(AG+VFT,G=34 GPa)  eta_VFT
+  623  2.9940  9.82982  190.136  2542.56  5319.22  1.861e+11
+  643  3.7097  9.84047  241.767  2867.07  5537.03  1.111e+10
+  663  4.3851  9.85113  296.129  3173.07  5746.14  9.979e+08
+  683  4.9294  9.86178  339.361  3396.80  5947.48  1.241e+08
+  g_needed for direct q tracking: excess nominal 1.38922, with entropy boxes 1.24319, AG+VFT 1.04090
+  smooth example, g_needed: excess boxes 1.43915, AG+VFT 1.20498
+Vitreloy 4  T  G(GPa)  S_AG+VFT  scale(MPa)  relative to 633 K
+  633  33.3271  10.8800  4790.89  1.00000
+  643  33.00926  11.1276  4859.86  1.01440
+  653  32.2301  11.3676  4891.27  1.02095
+  663  31.72159  11.6003  4939.34  1.03099
+  673  31.44534  11.8261  5002.73  1.04422
+  682  31.37942  12.0237  5072.64  1.05881
+  690  30.9452  12.1950  5102.84  1.06511
+  Vit-4 calorimetric scenario: S_597=9.87875, heat capacity gap=18.19504
+  S690/S633 in [1.068119, 1.143346] (rounded)
+  B690/B633 in [1.039754, 1.075745] (rounded)
+  monotone entropy alone: B690/B633 >= 1.006052 (rounded)
+  log viscosity ratio at 1198 K: AG=11.29262 vs 1 Pa s reference=10.12663
+Lu pooled fit, q=0.5: 229.257 MPa
+
+PASS: conditional numerical checks, including negative controls.
