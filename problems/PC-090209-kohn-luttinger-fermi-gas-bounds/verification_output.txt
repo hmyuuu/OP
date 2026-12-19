@@ -1,0 +1,12 @@
+Scope: exact finite CAR tests, trial identities, power counting and pair normalization.
+The analytic estimates and limiting arguments require the written proof.
+PASS triple contractions
+PASS high commutator
+PASS quartic exponential and dressed shell
+PASS exponent closure
+PASS pair density
+REJECTED mutation: triple contraction signs
+REJECTED mutation: high commutator sign
+REJECTED mutation: trial first derivative
+REJECTED mutation: error power below eight
+PASS all checks
