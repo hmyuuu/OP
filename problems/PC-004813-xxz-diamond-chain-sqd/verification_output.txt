@@ -1,0 +1,36 @@
+HCI   A -> ABCD -> ABCD, E = -1/2, max external score = 0
+ABCD -> ABCDE   crossing at coupling squared = 17/70
+Strict Ritz energy enclosures
+  ACDE   (-0.55135, -0.55134)
+  ABCDE   (-0.57394, -0.57393)
+  ABCDEF   (-0.63896, -0.63895)
+Negative control passed. E replaced by B was rejected (no negative determinant witness).
+Core matrix inequalities, all magnetizations
+  K + 0.7261 I                    1024 positive pivots
+  K + 0.5 I off A,B               1022 positive pivots
+  K - 0.1 Q2 + 0.791 I            1024 positive pivots
+  K - 0.2 Q4 + 0.744 I            1024 positive pivots
+  K - 0.3 Q6 + 0.73401 I          1024 positive pivots
+  K + 2|X><X| + 0.721 I           1024 positive pivots
+  H10 + 0.725022 I                1024 positive pivots
+  H10 trial quotient in (-0.725022, -0.725021)
+All lengths   -0.7261 < E0 < -0.725021, E1 = -0.5
+All lengths   weights on AB > 0.33, ABCD > 0.90, ABCDEF > 0.97
+Ten spins, M=0. Modular ranks (cyclic, distance >=6, u flip): (252, 248, 251)
+251 configuration colors. Sole nonsingleton = {A,B}.
+Negative control passed. Local swap symmetry only in undistorted control.
+Added exchange up to 1/10000. X weight > 0.0019 and six-state mass > 0.969.
+Time 237/10. Certified polynomial propagation.
+  k=1  dim=196  boundary=20  error < 623/10^6
+    floor(10000 |amplitude|)   A B C D E F other-max    8424 1706 2771 2490 2776 1272 644
+  k=2  dim=628  boundary=244  error < 6667/10^6
+    floor(10000 |amplitude|)   A B C D E F other-max    8316 1796 2569 2327 3029 1251 837
+  k=3+  dim=756  boundary=412  error < 7524/10^6
+    floor(10000 |amplitude|)   A B C D E F other-max    8316 1796 2569 2327 3029 1252 837
+Each required amplitude-magnitude gap exceeds 1/50.
+40000 independent shots. Joint failure probability < 1/1000.
+Illustration only. Ten spins, seed 4813, 40000 draws, lambda = 0
+  counts A B C D E F and largest other: 28314 1149 3086 2479 3142 653 195
+Illustration only. Ten spins, seed 4813, 40000 draws, lambda = 1/10000
+  counts A B C D E F and largest other: 28311 1150 3087 2480 3142 653 195
+PASS
