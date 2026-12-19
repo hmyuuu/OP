@@ -1,0 +1,18 @@
+PC-90310 | exact polynomial identities and rational bounds
+PASS  mass derivative, radial powers, Green jump, ground state square
+PASS  gauge symbol, cotangent lift, particle energy Hessian
+PASS  lapse potential, slicing drift and momentum inverse
+PASS  conformal curvature in normal coordinates
+PASS  general symmetric metric jets, curvature Hessian (75 terms),
+      Einstein divergence, flat energy (27 terms), TT and trace split
+PASS  background and gauge bounds for 0 < kappa <= 1/10000
+PASS  all degrees >= 2, angular coefficient <= 50050012500/83250027497 <= (39/50)^2
+PASS  constraint absorption and metric error coefficient 165112/625 <= 270
+PASS  matter coefficient >= 1483/10000 >= 1/8
+PASS  tensor coefficient >= 7667/10000 >= 3/4
+EXPECTED FAIL  reversed jump (Green kernel jump)
+EXPECTED FAIL  reversed scalar sign (conformal energy sign)
+EXPECTED FAIL  include degree one (angular gap insufficient)
+EXPECTED FAIL  double the endpoint in (23) (claimed lower bounds fail)
+PASS  all algebra checks, including rejection of four negative controls
+Scope limited to algebra and bounds. Analytic arguments require review.
