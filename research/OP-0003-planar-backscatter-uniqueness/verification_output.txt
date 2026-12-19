@@ -1,0 +1,16 @@
+Scope: exact disk averages, moment screening and a radial coefficient.
+The analytic derivations require review. Global injectivity stays open.
+PASS affine Gram diag(1, 1/4, 1/4), determinant 1/16
+PASS 275 Cartesian checks of signed complex moments
+PASS (x^2-y^2)/2 has zero affine moments and M(+2)=M(-2)=1/12
+PASS |z|^2-1/2 has all harmonic moments zero, mean square 1/12
+PASS radial k^2 coefficient divided by pi: -1/12 + 1/192 = -5/64
+REJECT boundary in place of disk (wrong affine moments)
+REJECT missing y constraint (wrong affine moments)
+REJECT false equal-data candidate (nonzero harmonic moment)
+REJECT omit interaction (wrong second-order coefficient)
+REJECT claim invisible radial contrast (wrong second-order coefficient)
+REJECT zero denominator (invalid exponent or denominator)
+REJECT boolean exponent (expected five integers)
+REJECT duplicate monomial (repeated or zero term)
+PASS all checks, 8 negative controls rejected
