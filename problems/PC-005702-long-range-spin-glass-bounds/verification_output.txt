@@ -1,0 +1,17 @@
+PASS z=6, h=13/2, grid=1/200, integer Gaussian upper sum
+  b_6(13/2)^2 <= 38589264525/1000000000000
+  25 times the upper sum <= 964731614/1000000000 < 1
+PASS negative control (rejected): same upper sum would certify a factor of 26
+PASS reflection, N=5 z=2: 153 degree/split cases, 12 regular graphs
+PASS reflection, N=6 z=2: 344 degree/split cases, 70 regular graphs
+PASS reflection, N=6 z=3: 1652 degree/split cases, 70 regular graphs
+PASS negative control (rejected): non-reflection-positive crossing weights
+PASS collective criterion, root gaps and strict ties: 6561 energy tables
+PASS positive-gap classes: 6561 three-spin landscapes including ties
+PASS isolated component, z=2: 8 spins, 256 states, gaps 0 and 2
+PASS isolated component, z=3: 10 spins, 1024 states, gaps 0 and 2
+PASS isolated component, z=4: 12 spins, 4096 states, gaps 0 and 2
+PASS isolated component, z=5: 14 spins, 16384 states, gaps 0 and 2
+PASS isolated component, z=6: 16 spins, 65536 states, gaps 0 and 2
+PASS negative control (rejected): missing bridge in degree-six witness
+All finite checks passed. The general graph and gap bounds use the written proof.
