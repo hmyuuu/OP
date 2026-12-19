@@ -1,0 +1,37 @@
+Exact Laurent-polynomial checks over Q, with C^2 + S^2 = 1
+PASS profile constraint under (4)
+PASS multiplier on M vanishes
+PASS (11) multiplier density
+PASS (11) boundary expression
+REJECTED negative control | (11) reversed z_t boundary sign
+PASS coefficient coth(z) after clearing 1-l
+PASS convexity determinant
+PASS supporting slope j_q
+PASS supporting equation h_t = j_z
+REJECTED negative control | missing derivative of coth(z)
+PASS reference cylinder identity pointwise
+PASS origin remainder is a difference of equal means
+PASS (12)-(13) full quadratic form
+REJECTED negative control | halved angular coupling
+PASS radial positive supersolution
+PASS rotation zero mode
+PASS translation mode U
+PASS translation mode V
+PASS coupled ground state square
+PASS higher Fourier frequencies
+PASS Laplacian of log chord off the pole
+PASS antipodal sum in north polar coordinates
+PASS (18) exterior pointwise expansion
+PASS (19) metric and connection correction along angular direction
+PASS (19) flat tail equation, sign -1
+PASS (15)+(19) boundary cancellation, sign -1
+REJECTED negative control | outward normal reversed, sign -1
+PASS (19) flat tail equation, sign 1
+PASS (15)+(19) boundary cancellation, sign 1
+REJECTED negative control | outward normal reversed, sign 1
+PASS renormalized tail
+PASS (20)-(21) finite part including both centers
+REJECTED negative control | omitted position cost
+PASS (23) opposite core signs, north -1, units pi*I
+PASS (23) opposite core signs, north 1, units pi*I
+All algebraic checks passed. Analytic estimates require the proof.
