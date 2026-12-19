@@ -1,0 +1,15 @@
+PASS polynomial determinant and 1200 rational split cases
+PASS closure support, A cases = 42672 B cases = 11924
+EXPECTED FAIL (negative control) ordinary energy budget
+PASS angular beta moments and 72 transfer products
+PASS smooth profile, m0 = 24968213/62078016
+  GMCT kernel(0)/mu = 58595/58786
+  DMFE kernel(0)/mu = 125/77
+  difference        = 405205/646646
+EXPECTED FAIL (negative control) equal smooth variances
+PASS hard-sphere friction at z=3/2, GMCT 1/4 versus DMFE 1/3
+PASS 48 exact transport coefficients and reciprocal series
+EXPECTED FAIL (negative control) transport coefficient
+PASS quench tangent telescoping and 182 two-time coefficient checks
+EXPECTED FAIL (negative control) quench response with transverse trace
+PASS all finite checks, 4 negative controls rejected
