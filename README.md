@@ -131,6 +131,7 @@ Verified results and work in progress on open research problems.
 | PC-3916 | [GMCT vs. infinite-d DMFE obstruction](problems/PC-003916-gmct-dmfe-arrest-obstruction/) | Partial | [#3828](https://github.com/OpenRSI-Foundation/physics-commons/issues/3828) | Finite GMCT closures recover arrest scaling from level 3, infinite-order diagonal resummation obstructs exact DMFE, off-diagonal pair dynamics recovers 1st nonequilibrium coefficient |
 | PC-5589 | [Two-electron Lieb–Oxford constant C(2)](problems/PC-005589-lieb-oxford-two-particle-bound/) | Partial | [#3830](https://github.com/OpenRSI-Foundation/physics-commons/issues/3830) | Certified lower bound $`C(2) > 1.256557188`$, radial enclosure $`1.256557188 < C_{\mathrm{rad}} \le 1.256557197`$, and finite-amplitude nonradial stability |
 | PC-10692 | [Inflationary collapse operator bounds](problems/PC-010692-inflation-collapse-tensor-obstruction/) | Partial | [#3831](https://github.com/OpenRSI-Foundation/physics-commons/issues/3831) | Sharp localization inequality ($`c^* \approx 1.43922884`$), smeared comoving-energy spectrum, conditional graviton-heating obstruction, and non-uniqueness examples |
+| PC-4466 | [DMFT jamming relaxation rate](problems/PC-004466-dmft-jamming-relaxation-rate/) | Partial | [#3832](https://github.com/OpenRSI-Foundation/physics-commons/issues/3832) | Unconditional terminal energy decay rate $`r_*`$, finite relaxation for $`0 < \widehat{\varphi} < 4`$, divergence at continuous jamming, and slow-mode characterization |
 
 ## Reviews
 
