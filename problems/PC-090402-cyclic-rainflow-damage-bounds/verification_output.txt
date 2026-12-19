@@ -1,0 +1,14 @@
+PC-90402 | outward intervals, integer and rational arithmetic
+Geometric upper certificate (b = 1240) [11.467293348, 11.467293349]
+Projection and phase normalization checks passed.
+Universal mesh bins per factor 4, high bands, hull segments 2048 28 48833
+Integrated even minorant [7.594532156, 7.594532157]
+Support radius in natural logarithms [52.679185722, 52.679185723]
+Universal lower certificate [2.282096193, 2.282096194]
+Power law integration cells in each band 8192
+A, B, C [0.733344645, 0.734610845] [0.855172677, 0.857396434] [0.146385914, 0.146448038]
+Sign change probability, mean high peak [0.362751630, 0.363634430] [2.439432764, 2.439950336]
+Power law conservative constant [12.884044238, 12.884044239]
+Negative control rejected a kernel dipping below zero.
+Negative control rejected a claim of 3 from this certificate.
+All checks passed.
