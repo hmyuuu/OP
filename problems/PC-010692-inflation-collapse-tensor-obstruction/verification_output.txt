@@ -1,0 +1,22 @@
+PASS rational c* bracket (1.43922883989064, 1.43922883989065)
+PASS degree-54 trial quotient exceeds 1.43922883
+PASS fixed A=1 coefficient in (1.37435069, 1.37435070)
+PASS fixed A=9 coefficient in (1.43866569, 1.43866570)
+PASS fixed A=99 coefficient in (1.43922827, 1.43922828)
+PASS negative control, rejected c* < 1.43 (wrong side of root)
+PASS polynomial BD, Wronskian, tensor matrix and derivative identities
+PASS negative control, rejected reversed BD conjugate sign (BD derivative)
+PASS tensor efficiency and positive semidefinite majorants
+PASS 625 exact four-pulse covariance and localization tests
+PASS Newtonian kernel, TT strength, Gaussian moments and heating
+PASS negative control, rejected traceless weight 5 f (Newtonian mass norm)
+PASS all three finite-window rows and instantaneous scalar bound
+PASS conditional heating budget, inflation and continued radiation bounds
+PASS disjoint tensor predictions and localization in both models
+PASS RK4 density   b= 0.8 g= 0.3  S=0.89059812  R=0.37207575
+PASS RK4 density   b=   2 g=   3  S=0.42930799  R=0.86474106
+PASS RK4 density   b=  10 g= 100  S=0.07852877  R=1.00965228
+PASS RK4 intrinsic b= 0.8 g= 0.3  S=0.58254595  R=0.60642489
+PASS RK4 intrinsic b=   2 g=   3  S=0.25240394  R=0.75487271
+PASS RK4 intrinsic b=  10 g= 100  S=0.05315445  R=0.94684922
+ALL CHECKS PASSED
