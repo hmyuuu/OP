@@ -1,0 +1,13 @@
+PASS continuous pointers  squared norms before scaling = 256/315, 3/8*sqrt(pi), variances = 3, 7/6
+PASS 10 diagonal and 90 ordered blocks, continuous d=2 order gap in entry (0,1) >= 3969/268435456
+PASS tensor rank 10, rational boost on 10 basis tensors, 45 positive limits, minimum = 1/4
+PASS flat epsilon/r^2 = 1/134217728, all 45 finite-width bracket quotients >= 643171/4194304
+PASS circle model  exact completeness, both marginal series, mixed (-5,5) block
+REJECTED as required  reversed ordered block
+REJECTED as required  overlapping pointer bands
+PASS 15 pairs of diamonds, minimum radius = 1/8000
+REJECTED as required  fixed radius across nearly null centres
+PASS all 10 linear extensions, identical products, posteriors and joint density 303085504/4271484375
+REJECTED as required  reversing timelike events gives equal density
+REJECTED as required  reversing timelike events gives equal posterior
+ALL CHECKS PASSED (exact identities and finite witnesses, analytic arguments in proof.md)
