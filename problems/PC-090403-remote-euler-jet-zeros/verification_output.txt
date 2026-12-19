@@ -1,0 +1,14 @@
+PC-90403 | exact finite checks
+PASS radial extrapolation at degrees 2,3,5,8,13,21,32,48
+PASS reciprocal, determinant, bandwidth and mixed projection
+     3 formal frames, orders 2..14, 3 real control vectors per order
+PASS direct minus image at 3/4 and 17/20
+PASS direct and image moment expansions through degree 12
+PASS triangular inverse exponents 18214 and 147664669425/8388608 < 18500
+PASS probability exponents -16 -8 -6
+PASS isolation, sublevel disks, perturbation, rotation gap and degree estimates
+REJECTED wrong wall power
+REJECTED wrong image sign
+REJECTED sign-flipped radial weight
+REJECTED weak upper-right estimate
+PASS finite checks only. Eventual absence of zeros remains open.
