@@ -1,0 +1,16 @@
+PC-846 exact algebra checks (Python standard library)
+PASS negative control rejected - drop the flow acceleration
+PASS material expansion, weighted divergence and planar trace identity
+PASS aligned field test and improved growth exponent
+PASS beta=9/2, k=1/4, normalized twice-trace upper bound -841/640
+PASS beta=6, k=1/4, normalized twice-trace upper bound -721/640
+PASS negative control rejected - reverse the Hardy potential
+PASS surface powers, log cutoff tail bounds and Hardy threshold
+PASS negative control rejected - flip the sign of the current term
+PASS polynomial null identities for all traceless 3x3 matrices
+PASS negative control rejected - replace the lift by a three-dimensional Laplacian
+PASS negative control rejected - omit the angular sector width
+PASS GS force, lifted flux, harmonic and sector trials, continuation symbol
+PASS radial flux derivative, slope equation, Wronskian and scaling
+PASS all finite checks, including five rejected corruptions
+Scope: algebra and compact profile bounds. Analytic steps are in the proof.
