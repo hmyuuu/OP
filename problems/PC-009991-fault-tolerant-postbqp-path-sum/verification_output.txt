@@ -1,0 +1,12 @@
+PASS  odd cyclic norm graph, all 32 inputs
+PASS  multiplier and kernel restriction, 6 zero-divisor pairs
+PASS  F4 tensor cube, all 65536 products and 256 character sums
+PASS  cubic contraction, non-pure tensor entries, amplitudes [4, 2]
+PASS  vector-position filling, 16384 words, 64 syndromes
+PASS  nested output masks, all 65536 depth-two sets, depth-three boundary 8
+PASS  15-bit CSS example, 32768 CCZ triples, 64 doubled-history pairs
+PASS  coherent Gaussian-integer superpositions, conditional acceptance 1/5
+EXPECTED REJECTION  weight-three logical Z on a summed word  (conditional acceptance 1 != 1/5)
+PASS  rare branch p=5/2^203, original 1/5, compiled 1/17, gap bound 38809/49418
+PASS  rational reflection and coherent majority bound < 1/1000
+All finite checks passed, including the required negative control.
