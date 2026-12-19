@@ -1,0 +1,40 @@
+kremer842.txt SHA256 19492d1fe46c62f694ed719ed386d05e47c1623138aae0d659ab04ecd7e89ccf
+  rows 842, dimension 12, unordered pairs 354061
+  maximizing rows (1-based) (249, 570), c^2 = 4181679654480526078891769933036024181467713533221938500677692868454/16666666666666667685535249395585241137022774855783018079240152241731
+  0.500899969324047323 < c < 0.500899969324047324
+  pairs above 1/2 = 10920, above 0.500899960640624000 = 8096
+candidate842.txt SHA256 01e23a666796f78e19d08acac1f718c2bcabd712947c54f45dcf00a90218ddf9
+  rows 842, dimension 12, unordered pairs 354061
+  maximizing rows (1-based) (213, 485), c^2 = 1568129816061116046559985739574876268632337641120203828001798545601/6250000000000002236874665753050261576438906591208237622851598647910
+  0.500899960640623805 < c < 0.500899960640623806
+  pairs above 1/2 = 10736, above 0.500899960640624000 = 0
+PASS  strict decrease > 0.000000008683423517
+  fewer violations of 1/2 184
+EXPECTED FAIL  source at the new target (8096 violations)
+EXPECTED FAIL  new code at the kissing threshold 1/2
+PASS  affine_source.txt, 90 terms, 13 positive pivots, affine c > 0.500899969324000000
+PASS  affine_candidate.txt, 90 terms, 13 positive pivots, affine c > 0.500899960640623000
+PASS  possible gain from a common affine map on candidate < 10^(-15)
+stress.txt  edges 8834, total weight 1000000000000000123
+  rows outside the support 33
+  842 positive integer pivots, minimum 1000000
+  quadratic coefficient <= 1.013740828293262281
+  source  weighted cosine >= 0.500899932596254605, linear coefficient <= 0.000205730894858709
+PASS  maximum row displacement <= 0.029690000000000000 implies c >= 0.500000215859434970 > 1/2
+PASS  unrestricted rows <= 1, radius 0.0168, excess >= 0.000004203377921206
+PASS  unrestricted rows <= 2, radius 0.0109, excess >= 0.000007137660451322
+PASS  unrestricted rows <= 10, radius 0.00246, excess >= 0.000001251303180133
+  candidate  weighted cosine >= 0.500899960640623501, linear coefficient <= 0.000000001281620192
+PASS  maximum row displacement <= 0.029795000000000000 implies c >= 0.500000020266703389 > 1/2
+PASS  unrestricted rows <= 1, radius 0.0168, excess >= 0.000007687679792508
+PASS  unrestricted rows <= 2, radius 0.0109, excess >= 0.000009408157604517
+PASS  unrestricted rows <= 10, radius 0.00246, excess >= 0.000001785442397595
+rms.txt  edges 9170, total weight 1000000000000000003
+  842 positive integer pivots, minimum 3234788087
+  quadratic coefficient <= 0.004542941853952989
+  source  weighted cosine >= 0.500474371230880764, linear coefficient <= 0.000019562012240468
+PASS  Frobenius displacement <= 0.320000000000000000 implies c >= 0.500002914141119028 > 1/2
+  candidate  weighted cosine >= 0.500474490768102541, linear coefficient <= 0.000014648590646649
+PASS  Frobenius displacement <= 0.320000000000000000 implies c >= 0.500004605973250827 > 1/2
+PASS  0.32 / sqrt(842) > 0.011
+EXPECTED FAIL  indefinite test matrix rejected

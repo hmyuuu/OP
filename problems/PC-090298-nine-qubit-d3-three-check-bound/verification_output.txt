@@ -1,0 +1,26 @@
+Slack       13/4, Gram bound 16/85, proposal LP witness passes
+Rounding    odd minimum 1, eight-cell minimum 23, excess 15
+Positive    Yu et al. K=12 passes all 352 Paulis, 3 checks cover 9 sites (row 2)
+Negative    added same-sector word 1, K=13 fails on 13 errors
+            Pauli label 512 (weight 1) connects 1 and 0
+Syndromes   36 deficit multisets, 168 basis changes, 13 patterns
+Scalar     h=3 row  1    4096 labels   max coefficient -2197
+Scalar     h=3 row  2    4096 labels   max coefficient -4394
+Scalar     h=3 row  4    4096 labels   max coefficient -2197
+Scalar     h=3 row  5    4096 labels   max coefficient -2197
+Scalar     h=3 row  6    4096 labels   max coefficient -10985
+Scalar     h=3 row  7    4096 labels   max coefficient -151593
+Scalar     h=3 row  8    4096 labels   max coefficient -37349
+Scalar     h=3 row  9    4096 labels   max coefficient -10985
+Scalar     h=3 row 10    4096 labels   max coefficient -37349
+Scalar     h=3 row 11    4096 labels   max coefficient -243867
+Scalar     h=3 row 12    4096 labels   max coefficient -54925
+Scalar     h=2 row  5   16384 labels   max coefficient -10985
+Scalar     h=2 row  6   16384 labels   max coefficient -54925
+Matrix     h=3 row  3    4095 PSD tests   lower bound 68337037/400000000
+Cross-check row 3 Walsh transform agrees on all 12288 coefficients
+Row 0       6 commuting quadruples, 36 zero compressions, 3 matchings
+Row 0       dimension bound 8, defect certificate max 0 on 1752 labels
+Barrier     row 0 scalar witness, 4096 classes, defect 13/16, rounding sum 61/4
+PASS        12 of 13 three-check patterns excluded, plus two two-check cases.
+            Row 0 and unrestricted existence remain open.
