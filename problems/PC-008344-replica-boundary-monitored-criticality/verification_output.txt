@@ -1,0 +1,31 @@
+Exact Born simulation  circuits=1088 positive_records=97145 contrasts=5184
+REJECTED (expected)  one extra record bit per tap
+Sequential ZZ/X simulation  schedules=256 positive_records=3628
+Hidden phase flips  exact record probability histograms=360
+Extremal crossing exploration  paths=454 schedules=512 free_site_flips=926
+Q  GHZ-diagonal  GHZ-independent  stabilizer  stabilizer-diagonal  permutation
+1  1  1  1  1  1
+2  6  2  2  2  2
+3  3  2  6  1  6
+4  12  2  30  2  24
+Q=4 ordered stabilizer pairs  1 -> 30 1/2 -> 210 1/4 -> 420 1/8 -> 240
+5  10  4  270  1  120
+Signed GHZ contractions=516  middle-layer overlap=5/8  complement overlap=0
+REJECTED (expected)  5/8 is a permutation overlap
+Star  neighbors=7 rank=3 dependent_triples=7 graphical_capacity=6
+REJECTED (expected)  seven distinct rank-three transpositions
+Mixed differences  all 247 subsets of size at least two passed
+Triangular rhombus 2x3  counts=[(0, 21), (1, 42), (2, 1)] pathwise_mismatches=2
+Triangular rhombus 3x4  counts=[(0, 1509), (1, 2521), (2, 66)] pathwise_mismatches=128
+Triangular rhombus 4x4  counts=[(0, 32768), (1, 32547), (2, 221)] pathwise_mismatches=438
+REJECTED (expected)  the distributional color switch is pathwise
+Arm filters  orders 1..8 at crossing counts 0..19 passed (exact)
+Continuum formula sanity checks only (floating point)
+w=1  X=0.0000000000
+w=5/8  X=0.0596972002
+w=1/2  X=0.0846707240
+w=1/4  X=0.1499896455
+w=1/8  X=0.1994710528
+w=0  X=0.3333333333
+Typical coefficient for d=1  0.0955380174
+PASS  all finite checks and negative controls behaved as required
