@@ -1,0 +1,32 @@
+Four distinct terminals | exact unrooted spanning-forest sums
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+C4 opposite vertex pairs | Z,U,V,W=15,6,6,4 | Gamma=24 | cov=8/75
+C4 two opposite sides as connections | Z,U,V,W=15,8,8,5 | Gamma=11 | cov=11/225
+C4 edge occupancy only | numerator=-4 | distinct observable
+P4 disjoint end edges | Z,U,V,W=8,4,4,2 | Gamma=0 | cov=0
+PASS | Example 6.4 multivariate identity, 81/81 grid nodes, two enumerators
+PASS | Corollary 3.3 and Example 6.4 edge/path distinction, 81/81 nodes
+PASS | K4 common weight, 7/7 nodes, Gamma=8t^3+30t^4+32t^5
+PASS | n=4 unit labelled graphs, fixed pairs, positive=26 zero=38 negative=0
+PASS | n=5 unit labelled graphs, fixed pairs, positive=590 zero=434 negative=0
+11 vertices, 15 rational weights, two enumerators | Z,U,V,W=18543605453603513/2324754432000,2018604071083/1297296000,7743083942437/4470681600,11261106895091/24908083200 | Gamma=685316871121003953189082247/752015283270451200000 | cov=14775431741368845230756613245320/1031595909656741847374631017823507
+Negative controls
+REJECT (expected) | altered C4 joint sum
+REJECT (expected) | edge occupation substituted for paths
+REJECT (expected) | positive instance claimed negative
+REJECT (expected) | equality claimed negative
+REJECT (expected) | coincident terminals
+REJECT (expected) | terminal out of range
+REJECT (expected) | false submitted Gamma
+REJECT (expected) | loop
+REJECT (expected) | duplicate edge
+REJECT (expected) | boolean label
+REJECT (expected) | floating numerator
+REJECT (expected) | zero weight
+REJECT (expected) | negative weight
+REJECT (expected) | zero denominator
+REJECT (expected) | unreduced fraction
+REJECT (expected) | incorrect arity
+REJECT (expected) | duplicate JSON key
+PASS | all finite checks and 17 negative controls
+Scope: finite examples only. The universal inequality is not verified by this run.
