@@ -1,0 +1,10 @@
+PC-4466 | exact finite consistency checks | Python standard library
+PASS Gaussian tilt | 52 centered moments through degree 12
+PASS switching response, sign, restart, row identities | 10752 propagator entries
+PASS negative control | replace B by M | rejected: free response derivative
+PASS dissipation and normalized rate | 72 rational tests
+PASS response convolution | 5 contact indices, degrees 0 through 80
+PASS slow contribution and edge identities | 420 rational tests
+PASS density comparison and terminal gap expansion | 125 tests
+PASS negative control | reverse log-density shift | rejected: density comparison identity
+All finite checks passed. Continuum estimates and limits require the proof.
