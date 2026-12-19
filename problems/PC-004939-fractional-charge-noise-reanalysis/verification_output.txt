@@ -1,0 +1,58 @@
+Fig. 3b member SHA-256 ab6bf3d8d4c64e6ed5c906d7a158a5b86ecaea07441653912d2cf91249e2440f
+Counts [47, 142, 190, 122]
+Even means 3.7356470421 2.0458619714 0.3453744883 -0.0298019044
+Signed means 0.0486141839 0.0368052162 0.0290051195 -0.0069845653
+n = 1 derivative lower bounds (T,A,U) 0.08176410 0.08707200 0.07166613
+n = 2 derivative lower bounds (T,A,U) 0.03050142 0.01250394 0.01928705
+T,A,U = 183 143 29
+  band vector 97.092701358 44.070696371 7.213168680 0.695214282
+  band vector 74.370098631 22.678876243 1.000592782 0.007448664
+  ratios, endpoint errors 0.4499648632 0.3048765420 0.1906720778 0.4638334109
+  budget .18 infeasible
+  budget .20 w_max 0.043823209  current share 0.022402479  mu(delta=1) 0.005696329
+  budget .22 w_max 0.134887451  current share 0.072321347  mu(delta=1) 0.019117277
+  budget .25 w_max 0.264523039  current share 0.152420945  mu(delta=1) 0.043023498
+  budget .30 w_max 0.463820352  current share 0.301931062  mu(delta=1) 0.097579470
+  budget .40 w_max 0.809559680  current share 0.680050621  mu(delta=1) 0.346991488
+  budget needed for w = 1/20 0.201329952
+  budget needed for w = 8/27 0.257643898
+T,A,U = 192 146 61/2
+  band vector 101.522297331 47.543902177 8.312825478 0.886312284
+  band vector 76.997552941 24.350644450 1.190462581 0.010666264
+  ratios, endpoint errors 0.4636272986 0.3161574553 0.1649494763 0.4425945593
+  budget .18 w_max 0.069698907  current share 0.036107790  mu(delta=1) 0.009278209
+  budget .20 w_max 0.158861147  current share 0.086284175  mu(delta=1) 0.023063559
+Expected rejection: w=0.16 at budget 0.20
+  budget .22 w_max 0.244304000  current share 0.139149374  mu(delta=1) 0.038840854
+  budget .25 w_max 0.365988082  current share 0.223981281  mu(delta=1) 0.067300932
+  budget .30 w_max 0.553177721  current share 0.382339787  mu(delta=1) 0.134014154
+  budget .40 w_max 0.878248633  current share 0.782926288  mu(delta=1) 0.474149871
+  budget needed for w = 1/20 0.175695717
+  budget needed for w = 8/27 0.232592545
+Weak-drive necessary bound at r=.1: 0.0018489364
+Drive a0 = 1/3
+  Response matrix (each entry encloses the entire box)
+  [-0.000156130513711,-4.03111560107e-05] [0.105049219438,0.118097909531]
+  [0.023459924466,0.0271431872925] [-0.000187094566006,-5.84067388953e-05]
+  r 0.05  mu 0.002494  sufficient sigma/B1 = 0.0002737
+  r 0.10  mu 0.009901  sufficient sigma/B1 = 0.0012366
+  r 0.15  mu 0.022005  sufficient sigma/B1 = 0.0028405
+  r 0.20  mu 0.038462  sufficient sigma/B1 = 0.0035260
+  r 0.25  mu 0.058824  sufficient sigma/B1 = 0.0035235
+  mu=5 percent, sufficient sigma/B1 = 0.0035246
+Drive a0 = 9/10
+  Response matrix (each entry encloses the entire box)
+  [-0.000176158511351,-8.86952525684e-07] [0.374210738156,0.377443071593]
+  [0.222860773002,0.228051443832] [-0.000721579300373,-7.3961954343e-05]
+  Synthetic mean, 4r^2 = 0 mu interval 0.000000000 .. 0.006302172
+  Synthetic mean, 4r^2 = 1/25 mu interval 0.003739475 .. 0.016650475
+  r 0.05  mu 0.002494  sufficient sigma/B1 = 0.0010897
+  r 0.10  mu 0.009901  sufficient sigma/B1 = 0.0045179
+Simple-pair separation 0.0149972323. Necessary sigma/B1 <= 0.0045588450
+  r 0.15  mu 0.022005  sufficient sigma/B1 = 0.0102076
+  r 0.20  mu 0.038462  sufficient sigma/B1 = 0.0181723
+  r 0.25  mu 0.058824  sufficient sigma/B1 = 0.0284127
+  mu=5 percent, sufficient sigma/B1 = 0.0239213
+Expected rejection: one corrupted weight
+Lattice drive and nonzero multipliers [1.28941460571,1.28941515047] [0.151064016334,0.151065973755] [-0.36845653766,-0.368429630457]
+All checks passed.
