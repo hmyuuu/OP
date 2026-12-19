@@ -1,0 +1,18 @@
+Scope: exact finite packings, witness format and scalar area margin only.
+No global exclusion and no replay of external geometric certificates.
+Target: squared separation 2-sqrt(2), 0.619914 < radius < 0.619915
+Ring: 8 axes, 28 parallel pairs, 8 contacts, 20 strict gaps
+Nine-axis example: all 36 skew distances agree by two exact formulas
+r=0.611963: 36 strict gaps. r=0.611964: 21 violations.
+Table 2, N=9: 0.001769334517 < area margin < 0.001769334518
+Degeneracies: antiparallel distance 2, nearly parallel intersection 0
+Rejected nine-axis example at target: 21 of 36 pairs too close, first pair (1, 2)
+Rejected eight rows: expected exactly 9 rows
+Rejected coincident line: 1 of 36 pairs too close, first pair (1, 9)
+Rejected tilted line through ring: 6 of 36 pairs too close, first pair (1, 9)
+Rejected zero quaternion: zero quaternion
+Rejected missing component: each row must be [w,x,y,z]
+Rejected boolean: expected integer or [integer, integer]
+Rejected decimal: only JSON integers allowed
+Rejected malformed surd: expected integer or [integer, integer]
+PASS: baseline and controls only. The ninth-cylinder question remains undecided.
