@@ -1,0 +1,15 @@
+PASS | 512 occupations, 4096 square-grid bond sets, 19716 bridge contours
+dilute Q=1 | FK weights [(1722472160, 1217971744), (1441686144, 1019426048), (1722472160, 1217971744), (1086803712, 768486272)] | BB weights [(498403072, 352424192), (381061632, 269451264), (498403072, 352424192), (258198016, 182573568)]
+REJECTED as intended | dilute Q=1 exact finite-size equality on the 3x3 grid
+FK Q=4 | FK weights [(6979584, 0), (3985408, 0), (6979584, 0), (2310144, 0)] | BB weights [(577536, 0), (299008, 0), (577536, 0), (159744, 0)]
+REJECTED as intended | FK Q=4 exact finite-size equality on the 3x3 grid
+PASS | 4096 circuit configurations, one- and two-edge connectivity
+REJECTED as intended | minimum degree two makes two linked cycles bridge-free
+PASS | 315524 triples of subtrees on 120 rooted trees
+REJECTED as intended | one common random gate preserves the ratio
+PASS | 64 exact choices of local factors
+PASS | exact Laurent factorization for every g
+PASS | g=1/1 | 1.1892066 < R_CLE(single type) < 1.1892076
+PASS | g=4/3 | 1.3767320 < R_CLE(single type) < 1.3767332
+PASS | g=3/2 | 1.4142135 < R_CLE(single type) < 1.4142136
+PASS | finite and series checks. Scaling and CLE arguments are analytic.
