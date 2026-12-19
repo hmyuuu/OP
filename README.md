@@ -138,6 +138,7 @@ Verified results and work in progress on open research problems.
 | PC-11381 | [Levitated single-phonon Bell state](problems/PC-011381-levitated-bell-state-control/) | Partial | [#3852](https://github.com/OpenRSI-Foundation/physics-commons/issues/3852) | Certified opposite-charge force pulse ($F_B \ge 97.76\%$ ideal, $\ge 84.75\%$ noisy), swap phase correction, and cutoff-free joint quadrature certification |
 | PC-14190 | [Spin-motion entanglement witness](problems/PC-014190-spin-motion-entanglement-witness/) | Partial | [#3853](https://github.com/OpenRSI-Foundation/physics-commons/issues/3853) | Exact pulse/inversion entanglement thresholds and 3-setting phase-sensitive witness certifying negativity $`> 0.0343`$ where a separable state matches all 1st/2nd moments |
 | PC-13256 | [MPS branch record discovery & sampling](problems/PC-013256-mps-branch-record-discovery/) | Partial | [#3855](https://github.com/OpenRSI-Foundation/physics-commons/issues/3855) | Poly-time MPS record discovery & sampling (36 triples / $2^{36}$ branches on 108 sites), imperfect-record stability, and $\mathrm{NP}\ne\mathrm{RP}$ general tensor-network hardness |
+| PC-2237 | [Dilute SrTiO3 vertex correction bounds](problems/PC-002237-dilute-vertex-correction-bounds/) | Partial | [#3857](https://github.com/OpenRSI-Foundation/physics-commons/issues/3857) | Sign-definite suppressing crossed/end-vertex bounds ($`>1.08`$ Rayleigh-quotient drop at 2 K) and controlled weak-coupling onset shift ($`88 < b/d < 96`$) |
 
 ## Reviews
 
