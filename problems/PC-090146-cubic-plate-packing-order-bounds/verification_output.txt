@@ -1,0 +1,12 @@
+Certificate: Q+R >= 702887321/11186515214 in the limit, h = 1742297822/16779772821
+Exact comparisons: h^6 < 1254/10^9 and h^6 / (25/186)^6 < 2126/10000
+Lower checks: triple moment = 8/81 one-partition coefficient = 1/15925248 absolute determinant = 16
+Negative control rejected: only one parity for all increments - rank loss
+Overlap table (diagonal, maximum, count): [(864, 2432, 6), (1512, 1992, 9), (1944, 2424, 1)]
+All-partitions liminf coefficient = 1/87552
+Periodic geometry: 4752 ordered cut/axis/head cases
+Open strip: 11 fillings, 9 independent pairs, rotation factors 2 and 4
+Transfer: exact weighted trace inequalities for 8 even periodic lengths
+Negative control rejected: reversed sign of reflected product - weighted trace exceeds unweighted trace
+Torus 4^3: Z = 23441184 E[M] = 9711925/16386575302656 specified normal double probability = 8957/300528
+All finite checks passed.
