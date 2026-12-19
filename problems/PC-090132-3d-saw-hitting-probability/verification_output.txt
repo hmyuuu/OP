@@ -1,0 +1,12 @@
+L=1 (2, 0, 0) length -> (hit origin, all) {4: (1, 2), 6: (6, 8), 8: (21, 26), 10: (48, 58), 12: (50, 58)}
+L=1 (0, 0, -2) length -> (hit origin, all) {4: (1, 1), 6: (8, 12), 8: (28, 36), 10: (48, 56), 12: (48, 56)}
+L=1 singleton ratio is increasing on (0,1/3]; critical enclosure 1128901875/1856259124 to 3520309/4680732
+Largest-drop profiles checked 11168 with same-height child 4111
+Height and release inequalities verified for n >= 10^12
+Ordered corner pairs checked 9689
+Slide offset 1 interior maxima checked 3064 of 4096 ordered chain pairs
+Slide offset 2 interior maxima checked 649 of 729 ordered chain pairs
+Interior routes checked 4 and pole schedules 2986
+Negative control rejected: route passes through forbidden probe - probe clearance
+Negative control rejected: bridge recrosses start plane - not a weak bridge
+PASS. Finite checks only. Neither limiting assertion is certified.
