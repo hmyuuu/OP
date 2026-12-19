@@ -1,0 +1,31 @@
+Exact ladder checks (path counts versus periodic projector expansion)
+   N    states    edges    complete legal flip sequences
+   2         3        2    1
+   4         7        8    4
+   6        18       30    48
+   8        47      104    1088
+  10       123      340    39680
+  12       322     1068    2122752
+  14       843     3262    156577792
+  16      2207     9760    15230058496
+  18      5778    28746    1888788086784
+  20     15127    83620    290888851128320
+  22     39603   240812    54466478584365056
+  24    103682   687768    12185086638082228224
+First corrected residual times 2000 (order 00,01,02,11 where applicable)
+  N= 2  required=[-1000]  other nonzero=[]
+  N= 4  required=[-1344, 464]  other nonzero=[]
+  N= 6  required=[-1296, 130, 196, 196]  other nonzero=[-552]
+  N= 8  required=[-1296, 185, 116, -18]  other nonzero=[-276, -116, -12, 12]
+  N=10  required=[-1296, 185, 113, -18]  other nonzero=[-276, -58, -6, 3, 12]
+Nonvanishing and separation witnesses for later residuals
+  k=2  required masks over N=2,4,...,18: 64
+  k=3  required masks over N=2,4,...,18: 85
+  k=4  required masks over N=2,4,...,18: 104
+  k=5  required masks over N=2,4,...,18: 119
+  k=6  required masks over N=2,4,...,18: 128
+  47 exact cubic coefficients from sparse matrix products
+  Local formula (9) agrees with every tested residual entry for N >= 4
+Negative control: cyclic squared weight 2 -> 1 rejected at upward matrix element
+Negative control: omitting order one fails to generate order two
+PASS: all finite exact checks and both negative controls
