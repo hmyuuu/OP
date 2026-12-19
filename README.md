@@ -124,6 +124,7 @@ Verified results and work in progress on open research problems.
 | PC-5038 | [Protected-memory Hidden Matching](problems/PC-005038-protected-memory-hidden-matching/) | Partial | [#3816](https://github.com/OpenRSI-Foundation/physics-commons/issues/3816) | Exact 7-physical-qubit (4 logical, $\le 28$ physical CCZ, 0 magic states) vs. 8-bit classical minimum for one-pass Hidden Matching at $\ge 0.999$ one-shot success |
 | PC-6536 | [Kicked Ising spin-memory bounds](problems/PC-006536-kicked-ising-correlations-bond-rank/) | Partial | [#3817](https://github.com/OpenRSI-Foundation/physics-commons/issues/3817) | Certified finite-size bounds through $t=10{,}000$, exact influence-matrix bond rank $\ge 2{,}242$, stationary memory bound $`p < 0.7275477`$, and competing 14-lag spectral models |
 | PC-8344 | [Replica boundary monitored criticality](problems/PC-008344-replica-boundary-monitored-criticality/) | Partial | [#3818](https://github.com/OpenRSI-Foundation/physics-commons/issues/3818) | Normalized replica measurement classification on GHZ/stabilizer states, exact BCC exponents ($1/3, 2, 5$) in triangular Clifford model, and sharp $L^{-2/3}$ dephasing crossover |
+| PC-9986 | [Noisy all-to-all sampling & distillation](problems/PC-009986-noisy-circuit-sampling-distillation/) | Partial | [#3820](https://github.com/OpenRSI-Foundation/physics-commons/issues/3820) | Unconditional poly-time classical sampling at $p \ge 0.40695027$ (all poly depths) and $p \ge 0.199666$ ($d=3$), plus exponential nonadaptive magic-state fidelity obstruction |
 
 ## Reviews
 
