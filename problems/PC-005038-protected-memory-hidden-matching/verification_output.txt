@@ -1,0 +1,20 @@
+Input dimension 14, distinct pair characters 120; G/H ranks 4/3; 8 syndromes
+Compiler 16384 inputs; physical Z/CZ/CCZ maxima [7, 21, 28] in 26 ticks; CCZ histogram [(0, 1024), (16, 7168), (20, 7168), (28, 1024)]
+Matching descriptions 24696 edge multiplicities [(1512, 56), (1764, 64)]
+Half partitions 3795 minima by largest class [42, 23, 14, 9]
+Minimum usable first cuts for k=5..8 [13, 12, 8, 4]
+Rank cases 46 alpha 9/686 limiting shape (7, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+At most 6 protected carriers: dimension <= 9; ideal success < 9/10
+All family cases q=0..6: squared positive bias <= 56/65
+X decoder cases including single faults 1560 ; Z vote checked
+Ticks 49 locations 382 one-shot error <= 0.0007477340716 < 3/4000
+Observable decision error <= 0.000000007208
+classical check shots 4096 logical/physical CCZ <= 16384 114688 deadline(s) 5
+  honest rejection <= 0.0000881147 classical acceptance <= 0.0004473882
+independent reproduction shots 1052672 logical/physical CCZ <= 4210688 29474816 deadline(s) 1080
+  honest rejection <= 0.0000881234 classical acceptance <= 0.0004473973
+reciprocal reproduction shots 5140000 logical/physical CCZ <= 20560000 143920000 deadline(s) 5400
+  honest rejection <= 0.0008525462 classical acceptance <= 0.0007195367
+Negative control rejected: one X round - a single fault defeats round decoding
+Negative control rejected: colliding CCZ pair - overlapping gates in one tick
+All finite checks passed.
