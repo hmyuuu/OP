@@ -1,0 +1,18 @@
+L=4  qubits=128  rank(H)=60  rank(K0)=60  log2(GSD)=8
+  signed relations=4  log2(output rank)=68  exchange=-I
+NEGATIVE CONTROL rejected zero dressing - exchange is not -I
+NEGATIVE CONTROL rejected same framing for noise - some transport anticommutes with noise
+L=8  qubits=1024  rank(H)=504  rank(K0)=504  log2(GSD)=16
+  signed relations=8  log2(output rank)=520  exchange=-I
+  doubled stabilizer dimensions on box, far, union = 1 323 324
+  tube: allowed dimension=23  endpoint class rank=5  neutral dimension=18
+Box width=3  all locally closed patterns cleanable  dimension=50
+Box width=5  all locally closed patterns cleanable  dimension=202
+Box width=8  all locally closed patterns cleanable  dimension=730
+Transverse constraint: 16/65536 solutions, all diagonal
+Transverse translations: 31 nonzero patterns x 441 distinct offsets
+Fractal scale=4  support=12  final boundary=4
+Fractal scale=16  support=128  final boundary=4
+Fractal scale=64  support=1344  final boundary=4
+Exchange backgrounds: +I=128  -I=128
+PASS: finite algebra checks and two expected rejections.
