@@ -1,0 +1,10 @@
+Thermal: 486 normalized residuals through 2^-48, min 0.053433. Signed quadrature (2), wrong shift and beta=0 controls passed.
+Game: 64 initial stars, 1 winning. Without extra queries the zero trial passes, full two-site residual 0.929873.
+Recursion: q=2, b=1, four sites, mandatory old slot. Only the true root star wins. Removing challenges admits omission.
+Incidence: 64009 graph pairs, 49876 trial-only and 25344 separate-ball misses. Zero slots, completion and threshold ties passed.
+Locality: 6 signed two-shell integrals, zero-slot derivative, disconnected link and 960 envelope checks passed.
+Catalog: 381 path-walk projections at m=1,2,3, shared instructions independent of distant labels.
+Schedules: 1024 conflict graphs, 12625 independent sets, 3975 failures of marginal multiplication (exact rationals).
+Controls: 8 complex GHZ moments including ignored outcomes, product-of-means error 0.142413.
+Resources: 52 stage sums and 279 binomial Bayes errors passed.
+PASS: all checks completed

@@ -1,0 +1,47 @@
+Python 3.14.7
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+
+Negative control
+$ python3 -B -IS -W error verify_all.py --fail-control
+Candidate order 2: 192 identities verified
+Candidate order 3: 768 identities verified
+REJECT: order 4 failed at settings (0, 1, 2, 3), outcomes (0, 0, 0, 0), anchor 0
+exit 1
+
+$ python3 -B -IS -W error verify_all.py --example > example.json
+File input control
+$ python3 -B -IS -W error verify_all.py --candidate example.json
+Candidate order 2: 192 identities verified
+Candidate order 3: 768 identities verified
+REJECT: order 4 failed at settings (0, 1, 2, 3), outcomes (0, 0, 0, 0), anchor 0
+exit 1
+
+Input check (boolean) -> exit 1, REJECT: positive integer denominator required
+Input check (shape) -> exit 1, REJECT: bad matrix width
+Input check (duplicate) -> exit 1, REJECT: duplicate JSON key
+Input check (binary) -> exit 1, REJECT: need n >= 3
+Input check (float) -> exit 1, REJECT: entry must be an integer pair
+Input check (projector) -> exit 1, REJECT: setting 0 is incomplete
+Input check (count) -> exit 1, REJECT: inconsistent outcome counts
+Input check (repeat) -> exit 1, REJECT: order 2 failed at settings (0, 1), outcomes (0, 0), anchor 0
+Optimization guard -> exit 1, RuntimeError: Run without -O
+
+Default verification, exit 0
+$ python3 -B -IS -W error verify_all.py
+Eq. (C3): 4 PVMs, n=4, d=8, r=2; 192 pair and 768 triple identities verified
+Eq. (C3) fourth moments: 64 x 192, 65 x 64; required 257/4
+Expected rejection: order 4 failed at settings (0, 1, 2, 3), outcomes (0, 0, 0, 0), anchor 0
+Binary positive control only: all 64 fourth-order identities verified
+Pilot signs (+1,+1): rank 64/64, det(M* M) = 2^384 * 3^47 * 11^18 * 19^15
+Pilot signs (+1,-1): rank 64/64, det(M* M) = 2^452 * 3^28 * 5^12 * 61^12
+Pilot signs (-1,+1): rank 64/64, det(M* M) = 2^452 * 3^28 * 5^12 * 61^12
+Pilot signs (-1,-1): rank 64/64, det(M* M) = 2^384 * 3^47 * 11^18 * 19^15
+PASS
+
+Optional cross-check, exit 0
+$ python3 -B -IS -W error crosscheck.py
+Signs (+1,+1), ranks modulo 101 for 1 to 4 outcomes: [46, 58, 63, 64]
+Signs (+1,-1), ranks modulo 101 for 1 to 4 outcomes: [56, 64, 64, 64]
+Signs (-1,+1), ranks modulo 101 for 1 to 4 outcomes: [56, 64, 64, 64]
+Signs (-1,-1), ranks modulo 101 for 1 to 4 outcomes: [46, 58, 63, 64]
+PASS

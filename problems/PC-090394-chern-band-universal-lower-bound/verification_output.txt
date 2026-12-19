@@ -1,0 +1,12 @@
+PASS: nine basis functions, mixed signs, interpolation and sign average.
+PASS: benchmark squared norm, unique positive south preimage, 0.005102 < e_* < 0.005103.
+PASS: proved threshold exceeds 270 times the quoted area-bound floor.
+Assumed E <= 7/2000   delta = 7/1000   tau <= 34749063/200000000
+Global checks passed. z <= 153455517/500000000  t <= 155828563/500000000
+Domain: 0 <= R <= 1/2, 0 <= D <= 1/2
+Area covered: 1/4
+Exact cover passed: 1077 energy boxes, 19 angular boxes.
+Maximum quadtree depth: 7
+Minimum certified energy slack >= 7601/500000000
+EXPECTED FAIL: E <= 37/10000, R = 3/25, D = 2/25, computed slack < -9/1000 after 50 passes.
+PASS: E > 7/2000 for odd Chern number. Strict improvement over e_* remains undecided.

@@ -1,0 +1,9 @@
+Gaussian KMS identity and reversed-shift negative control passed
+Commuting tangent identity, stationarity blind direction and noncommuting direction passed
+27 nontrivial-shell coefficient comparisons passed, including the zero orders
+Duhamel quadrature for three signed times and three shells passed
+Negative control against arbitrary-state invariance passed
+20172 union-ball checks passed, 7392 misses without discretionary queries
+Alternating neighbors across 12 rounds passed
+Bell-state complex moments and overlapping exclusions passed. Joint probability 343/32768
+A new edge outside both baseline components passed at four scales

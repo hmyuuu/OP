@@ -1,0 +1,19 @@
+PASS Machin bounds   3.141592653589793 < pi < 3.141592653589794
+PASS slopes 0, 1, infinity, pi   all required arc margins > 53/1000000 turns
+PASS envelope integrals I0, I2, ID   313/315 89/693 103/42
+PASS polynomial packet   55.927 < E(f) = E(g) < 55.928 < 56
+CONTROL rejected widened packet w=121/1000 - modular support collision
+PASS 2 states, 3 translates   Gram, reflection, weights, all Laurent coefficients
+PASS 4 states, 9 translates   Gram, reflection, weights, all Laurent coefficients
+PASS 8 states, 27 translates   Gram, reflection, weights, all Laurent coefficients
+CONTROL rejected wrong sign on one translate - unequal Laurent intensities
+PASS 6 integer lines plus slope pi   27 translates separated on each integer line
+PASS quadruple bound   bad fraction <= 44/45, energy factor 375, 140 marked frames
+PASS p=2, m=2, L=2   return bound, commutator, scalar phases, budget
+PASS p=7, m=6, L=3   return bound, commutator, scalar phases, budget
+PASS p=7   explicit eigenbasis, Gram and zero sums by root multiplicities
+CONTROL rejected missing line replaced by (1,2) - chosen line is measured
+PASS 0, 1, infinity, pi, pi^2   5 nonconstant cross-ratio functions
+PASS chirp reindexing and 243 exact Weyl conjugation phase checks
+PASS 3 by 3 supports   7165 ordered pairs satisfy row, column and leading tests
+All exact finite checks passed. Infinite-dimensional steps are proved in proof.md.
