@@ -1,0 +1,13 @@
+PC-90392 | exact finite checks using integers and rational numbers
+PASS  even-to-odd map, density, transport and diffusion on indices 0..64
+PASS  both walls of the commutator on 5 chain lengths
+PASS  Gaussian bridge on 128 meshes and 48 polynomial moment tests
+PASS  local flux energy and quotient dissipation on 15 rational jets
+PASS  angular arc gain 1/12, spatial tail 13/6, radius exponent 1/6
+REJECTED  wrong projection strength
+REJECTED  missing diffusion shift
+REJECTED  missing far boundary
+REJECTED  wrong Gaussian phase coefficient
+REJECTED  wrong density sign in energy
+REJECTED  radius nu^(1/7) in this bootstrap
+All finite checks passed. Analytic estimates require mathematical review.
