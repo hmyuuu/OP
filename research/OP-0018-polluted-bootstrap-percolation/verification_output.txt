@@ -1,0 +1,22 @@
+Offline exact checks | p=1/4, q=1/8 for lattice examples
+PASS directional rule: 16 neighbor patterns
+PASS 3x3: 19683 configurations, two update algorithms, two exteriors
+PASS persistence, boundary order, and all single open-to-closed changes with closed exterior
+Center counts (closed, occupied exterior): 8586 11458
+Center probabilities (closed, occupied exterior): 757/2048 114430227/134217728
+PASS infinite lattice: time 1 = 757/2048 and time 2 = 928291307/2147483648
+PASS eventual probability in [928291307/2147483648, 114430227/134217728] at these fixed parameters
+PASS G4 at p=2^-128: n=4, allowed count=1, baseline mean < 1/4
+PASS q=p^2/L: 63 < mean <= 64, strip pass probability < 63/3844
+REJECT ordinary two-neighbor rule - collinear pair admitted
+REJECT occupied and closed at once - invalid site assignment
+REJECT one extra success - incorrect closure counts
+REJECT swapped exteriors - incorrect boundary probabilities
+PASS issue title, 12 form sections, endpoint, bounds, sources, pending consent
+REJECT missing section - wrong form headings
+REJECT weaker target - wrong endpoint
+REJECT power 3 - incorrect published bounds
+REJECT reversed inequality - incorrect published bounds
+REJECT wrong arXiv ID - source mismatch
+REJECT premature consent - consent must be pending
+PASS all requested checks. No asymptotic claim certified.
