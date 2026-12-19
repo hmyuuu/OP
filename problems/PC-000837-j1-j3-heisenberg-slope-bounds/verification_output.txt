@@ -1,0 +1,25 @@
+PC-837 | exact rational and Gaussian-integer checks
+Lower certificates | offset and residual l1 rounded UP
+g=0  offset=0.691664069  residual=0.000002592  e > -691667/10^6
+g=8/25  offset=0.593224702  residual=0.000000295  e > -593226/10^6
+g=41/100  offset=0.583287223  residual=0.000005238  e > -583293/10^6
+negative control rejected (strengthen last lower claim by 0.001) -- lower certificate too weak
+Upper certificates | 10^6 times affine intercept and slope
+circuit 1  -360738  -284790
+circuit 2  -294815  -383141
+circuit 3  -257804  -434311
+circuit 4  -230068  -470160
+circuit 5  -211992  -492223
+circuit 6  -189666  -517928
+negative control rejected (zero out a phase) -- phase defect
+Consequences | strict upper bounds in millionths
+g=0.65  left slope < 143560  remaining variation < 835227
+g=0.70  left slope < 69930  remaining variation < 761597
+g=0.74945  left slope < -15  remaining variation < 691652
+g=0.75  left slope < -718  remaining variation < 690949
+g=0.757  left slope < -9465  remaining variation < 682202
+g=0.80  left slope < -58725  remaining variation < 632942
+g=0.84  left slope < -98061  remaining variation < 593606
+g=0.90  left slope < -147975  remaining variation < 543692
+nearest-neighbor sum per site < -0.0333 on [0.65,0.90]
+PASS | no determination of a positive jump
