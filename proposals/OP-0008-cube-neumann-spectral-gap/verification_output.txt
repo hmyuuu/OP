@@ -1,0 +1,36 @@
+Neumann cube | exact baseline and certificate tests
+PASS box d=3 multiplicity=3 ratio_power=1 equality
+PASS box d=4 multiplicity=4 ratio_power=1 equality
+PASS box d=3 multiplicity=1 ratio_power=1/16 strict
+PASS box d=3 multiplicity=2 ratio_power=1/4 strict
+PASS box d=3 multiplicity=1 ratio_power=1/16 strict
+PASS hexahedron V=7 upper_cubed=2951578112000/17964142659 < 729 strict
+PASS hexahedron V=56 upper_cubed=2951578112000/17964142659 < 729 strict
+PASS independent mode enumeration on 108 boxes
+EXPECTED REJECT false cube value | wrong normalized power
+EXPECTED REJECT false equality | wrong normalized power
+EXPECTED REJECT lost degeneracy | wrong multiplicity
+EXPECTED REJECT wrong dimension | expected 3 to 32 sides
+EXPECTED REJECT flat box | nonpositive length
+EXPECTED REJECT boolean count | wrong multiplicity
+EXPECTED REJECT noncanonical value | use a reduced rational
+EXPECTED REJECT invalid denominator | expected a rational string
+EXPECTED REJECT float | floating-point or nonfinite number
+EXPECTED REJECT extra field | wrong box fields
+EXPECTED REJECT duplicate key | duplicate key
+EXPECTED REJECT malformed JSON | invalid JSON
+EXPECTED REJECT missing corner | expected eight vertices
+EXPECTED REJECT repeated point | repeated vertex
+EXPECTED REJECT warped top | wrong cube incidences
+EXPECTED REJECT wrong labeling | wrong cube incidences
+EXPECTED REJECT constant test | zero direction
+EXPECTED REJECT forged volume | wrong volume
+EXPECTED REJECT forged quotient | wrong upper bound
+EXPECTED REJECT upper bound used backwards | inconclusive trial bound
+PASS 7 fixtures, 108 enumerated boxes, 20 negative controls
+PASS local draft | title, 12 headings, pinned PDFs, normalized inequality
+EXPECTED REJECT mutated draft | wrong heading sequence
+EXPECTED REJECT mutated draft | missing pinned PDF
+EXPECTED REJECT mutated draft | missing normalized inequality
+PASS 3 draft negative controls
+Scope: exact examples and format checks only. No global proof or disproof.
