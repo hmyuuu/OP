@@ -1,0 +1,11 @@
+PASS | parameter region and example | a = 1/268435456 | nu/a = 1/268435456
+PASS | static, bridge, entropy and contour constants | minimum net exponent = 2048
+PASS | exact squared margin for E|M| > 1/3 | field slope >= 2/3
+EXPECTED REJECTION | enlarge a cutoff to 2^-24 | nonpositive net defect cost
+EXPECTED REJECTION | enlarge frequency ratio to 2^-20 | insufficient net exponent
+PASS | L=8 occupation basis | directed hops = 4096 | reflected transitions = 2560
+EXPECTED REJECTION | omit the fermionic seam sign | fermion seam mismatch
+PASS | nonuniform five-time Gaussian mesh | moments through degree 8 = 1286
+EXPECTED REJECTION | reverse the cut mean | negative mixed cut moment
+PASS | chessboard reflection identities | cyclic words = 7380
+PASS | all exact checks and expected rejections completed
