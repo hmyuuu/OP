@@ -1,0 +1,7 @@
+# Work Log — PC-90405
+
+- **2026-12-19 12:13 UTC:** Read Physics Commons issue `#3515` (PC-90405), Krol–Al-Ars (`doi:10.1103/PhysRevApplied.22.034019`), Shende–Bullock–Markov (`doi:10.1109/TCAD.2005.855930`, `doi:10.1103/PhysRevA.69.062321`), Kang–Oh (`arXiv:2611.37362v2`), and Pawlowski (`arXiv:2512.18049v2`).
+- **2026-12-19 12:18 UTC:** Proved the intermediate 17-CNOT exact synthesis via joint pivot-frame choice and a determinant winding-number argument (extended to singular targets by compactness).
+- **2026-12-19 12:25 UTC:** Reduced the $4+4$ block-diagonal middle block to $\mathrm{SO}(6)$ rotations and proved via an explicit mod-2 projective-bundle calculation (`18` terms, top pairings $xz=1, xy=0$) that **8 CNOTs** suffice for every $4+4$ block-diagonal unitary, yielding a single fixed **16-CNOT** template for all $U \in U(8)$.
+- **2026-12-19 12:30 UTC:** Proved that 8 CNOTs is sharp for $4+4$ block-diagonal targets even with intermediate branch-mixing gates; built and ran standalone stdlib verifier `verify_all.py` over $\mathbb{Z}$ and $\mathbb{Q}(i)$ (dense $8\times 8$ exact 16- and 17-CNOT reconstructions, `105` Lie brackets, `31`/`63` projective ranks mod `1009`, 4 negative controls rejected).
+- **2026-12-19 12:34 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified, trace exported (`287` sanitized records), checksums sealed.
