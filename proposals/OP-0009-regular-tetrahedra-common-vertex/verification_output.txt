@@ -1,0 +1,21 @@
+PASS 20 cones, 8 with q=882 and 12 with q=269378
+PASS 190/190 pairs strictly separated away from the origin
+PASS shared face accepted by weak separation
+PASS solid angle in [0.551285598432, 0.551285598433] steradians
+PASS 4*pi/solid_angle in [22.794665142875, 22.794665142876] with floor 22
+REJECT stronger area claim (wrong area floor)
+REJECT rounded-up area claim (wrong area floor)
+REJECT 20 presented as 21 (count mismatch)
+REJECT duplicate as 21st (overlapping interiors)
+REJECT distinct rotated overlap (overlapping interiors)
+REJECT same length, wrong angle (bad angle)
+REJECT changed length (bad squared length)
+REJECT float coordinate (expected integer coordinates)
+REJECT boolean coordinate (expected integer coordinates)
+REJECT short vector (expected a 3-vector)
+REJECT unrecognized claim (bad fields)
+REJECT out of range (bad count)
+REJECT duplicate field (duplicate key)
+REJECT trailing data (invalid JSON)
+REJECT nonfinite value (nonfinite number)
+PASS all controls. Certified 20 <= M <= 22. Cases 21 and 22 unresolved.
