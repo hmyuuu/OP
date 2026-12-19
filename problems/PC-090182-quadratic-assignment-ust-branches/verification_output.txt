@@ -1,0 +1,8 @@
+irregular: free 972 trees (mass 45854340), wired 288 trees (mass 230150)
+  D0=545885/547757, configurations=20, inclusion ratios=21
+  negative control rejected (omitted capacity ratio) on edges (0,): 4579179475/4962422181 != 183167179/182871475
+square grid: free 192 trees (mass 192), wired 95 trees (mass 95)
+  D0=416/475, configurations=11, inclusion ratios=12
+  negative control rejected (omitted capacity ratio) on edges (0,): 8075/11232 != 1615/1584
+grid geometry: 192 dual trees, 768 cycle/cut checks, 62208 projection times
+PASS: exact finite identities only. No asymptotic claim tested.
