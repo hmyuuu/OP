@@ -1,0 +1,15 @@
+# Sources Consulted · PC-10097
+
+Every source listed below was opened and verified directly.
+
+1. **OpenRSI Physics Commons listing `PC-10097`** — *Count and growth rate of local minima of the Coulomb Thomson energy*, <https://openrsi.foundation/openrsi-physics/#commons/p/PC-10097>.
+2. **P. Amore, V. Figueroa, E. Diaz, J. A. López, and T. Vincent** — *Exploring the energy landscape of the Thomson problem: local minima and stationary states*, [arXiv:2506.08398](https://arxiv.org/abs/2506.08398) (v1, 2025-06-10). Primary source; numerical multiplicities and exponential fit cited for context only.
+3. **P. Amore, V. Figueroa, and R. Ramos** — *Exploring the energy landscape of the logarithmic potential: local minima and stationary states*, [arXiv:2512.12416](https://arxiv.org/abs/2512.12416) (v1, 2025-12-13). Discusses energy landscapes; listed on Physics Commons as related context.
+4. **P. Amore and D. J. Wales** — *Efficient Searches for Low-Energy Structures in Clusters with Thousands of Particles: Application to the Thomson Problem*, [arXiv:2610.08122](https://arxiv.org/abs/2610.08122) (v1, 2026-10-06). Discusses energy landscapes; listed on Physics Commons as related context.
+5. **H. Cohn and A. Kumar** — *Universally optimal distribution of points on spheres*, [arXiv:math/0607446](https://arxiv.org/abs/math/0607446) (v2, 2006-10-19; *J. Amer. Math. Soc.* 20, 99–148, 2007). Universal optimality of the regular simplex, cross-polytope, and icosahedron.
+6. **R. E. Schwartz** — *The 5 Electron Case of Thomson's Problem*, [arXiv:1001.3702](https://arxiv.org/abs/1001.3702) (v5, 2010-02-08). Five-electron global proof.
+7. **P. Birtea and D. Comănescu** — *Newton Algorithm on Constraint Manifolds and the 5-electron Thomson problem*, [arXiv:1601.04828](https://arxiv.org/abs/1601.04828) (v1, 2016-01-19). Square-pyramid saddle analysis.
+8. **M. Calef, W. Griffiths, and A. Schulz** — *Estimating the Number of Stable Configurations for the Generalized Thomson Problem*, [arXiv:1504.00637](https://arxiv.org/abs/1504.00637) (v2, 2025-07-15). Non-rigorous local Taylor estimates noting rigorous error bounds remained open.
+9. **K. Xie, J. Wu, and X. Xie** — *The Thomson problem for eleven points*, [arXiv:2612.10505](https://arxiv.org/abs/2612.10505) (v1, 2026-12-07). Uses Arb/Krawczyk to certify the unique stationary point inside a 5-parameter symmetric family (with global uniqueness via Theorem 11.1).
+10. **T. Erber and G. M. Hockney** — *Complex Systems: Equilibrium Configurations of $`N`$ Equal Charges on a Sphere ($`2 \le N \le 112`$)*, Fermilab-Pub-95/075-T (1995), <https://lss.fnal.gov/archive/1995/pub/Pub-95-075-T.pdf> (full 122-page report, including Table I counts with mirror pairs separated and Table VIII energy levels).
+11. **H. Shao, T. Wang, X. Liu, and Y. Peng** — *Certified Improvements to Best-Known Thomson-Problem Configurations with a Search Pipeline Built with Large Language Model Agents*, [arXiv:2611.17776](https://arxiv.org/abs/2611.17776) (v1, 2026-11-13). Integer-arithmetic energy certificates and numerically strict minima at $N = 912, 1382, 2502$.
