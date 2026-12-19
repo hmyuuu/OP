@@ -1,0 +1,30 @@
+Finite-band inverse scattering | exact rational controls
+PASS  shell bounds L = 100000 M = 10000
+PASS  transfer radius = 2 < 3, first Born term zero
+PASS  normalized forward quadratic coefficient in [1/24, 1/3]
+PASS  normalized higher-order error <= 1000000000/999999999999
+PASS  4*pi*Re(A_tq(k,d,d))/t^2 >= 325333333333/7999999999992 >= 1/48 > 0
+PASS  second band [1/4, 1/2], negative t
+REJECT  single-frequency | invalid band
+REJECT  zero-frequency | invalid band
+REJECT  zero-scale | zero perturbation
+REJECT  radius-K | wrong transfer radius
+REJECT  shell-overlap | no strict shell gap
+REJECT  gap-endpoint | no strict shell gap
+REJECT  wrong-lower | wrong quadratic lower bound
+REJECT  wrong-upper | wrong quadratic upper bound
+REJECT  large-scale | no contraction
+REJECT  loose-tail | remainder too large
+REJECT  no-tail | unsupported forward bound
+REJECT  false-counterexample | wrong claim
+REJECT  wrong-model | wrong model
+REJECT  extra-key | wrong schema
+REJECT  missing-key | wrong schema
+REJECT  duplicate-key | duplicate key
+REJECT  floating | bad rational
+REJECT  boolean | bad rational
+REJECT  zero-denominator | bad rational
+REJECT  unreduced | noncanonical rational
+REJECT  malformed | invalid JSON
+PASS  2 positive cases and 21 expected rejections
+Scope: arithmetic for the shell control only. General injectivity remains open.
