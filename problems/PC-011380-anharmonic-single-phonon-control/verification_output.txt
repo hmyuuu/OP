@@ -1,0 +1,30 @@
+T = 48 max |q|, |f|, |df/ds| <= 3.8500 67.3885 229.0408
+  terminal orthogonal norm <= 0.007141876 integrated defect <= 0.012314776
+  centered second moment integral <= 84.72128 fourth moment cost <= 129.69999
+  centering shift <= 0.71086 terminal jump <= 0.007141942
+  E, A, B, C caps = 0.01946 84.73 129.71 0.047
+  ideal p1 >= 0.999621308
+  cold p1 >= 0.815182646 with full calibration allowance
+  thermal p1 >= 0.610697670 with full calibration allowance
+  diffusion p1 >= 0.495746563 with full calibration allowance
+T = 42 max |q|, |f|, |df/ds| <= 6.9004 130.6840 485.9848
+  terminal orthogonal norm <= 0.018943621 integrated defect <= 0.028928411
+  centered second moment integral <= 75.46427 fourth moment cost <= 117.48396
+  centering shift <= 1.28564 terminal jump <= 0.018944800
+  E, A, B, C caps = 0.04788 75.47 117.49 0.056
+  ideal p1 >= 0.997707505
+  cold p1 >= 0.815189823 with full calibration allowance
+  thermal p1 >= 0.608503412 with full calibration allowance
+  diffusion p1 >= 0.502024037 with full calibration allowance
+p1 >= 4/5 vs p1 <= 1/2
+  nuisance in [0.492056675, 0.519281123], target in [0.571182525, 0.571182526]
+  null mean <= 0.5452325 alternative mean >= 0.5553568
+  threshold 0.5502900 sufficient shots 92000
+  1-affinity <= 0.000068745859 insufficient shots 23000
+p1 >= 3/5 vs p1 <= 1/2
+  nuisance in [0.525311878, 0.527066933], target in [0.548606578, 0.548606579]
+  null mean <= 0.5378370 alternative mean >= 0.5392880
+  threshold 0.5385625 sufficient shots 4450000
+  1-affinity <= 0.000001757607 insufficient shots 900000
+NEGATIVE CONTROL: constant score rejected at witness spectrum test
+PASS. Mathematical bounds only. No experimental observations supplied.
