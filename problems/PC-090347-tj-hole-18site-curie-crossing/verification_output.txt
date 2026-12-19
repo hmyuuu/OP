@@ -1,0 +1,44 @@
+Scope: physical N=18, beta=5. Grid, bracket and uniqueness.
+Default replay checks archived sector sums conditionally. Use --recompute for spectral checks.
+Dimensions and binary64 error budgets passed.
+Independent Taylor checks passed for N=8,10 and N=18 at zero or one down spin.
+Baselines     Delta(.4)      Delta(.5)      reversed(.4)   reversed(.5)
+8            0.807511398077 0.483612119706 0.183375122958 0.192419468604
+10           0.477149917287 0.320409330481 0.185621331868 0.187478080597
+16           0.289184269543 0.224746805752 0.210660272786 0.207089030157
+All 12 baselines passed at 1e-9. Both doubled-sector controls rejected.
+J      Delta_18       absolute error <= 3e-07
+0.30   0.2326996975
+0.35   0.2178006694
+0.40   0.2048790757
+0.45   0.1929854108
+0.50   0.1830757869
+0.55   0.1756187126
+0.60   0.1705590611
+0.65   0.1676023417
+0.70   0.1663967831
+0.75   0.1666122485
+0.80   0.1679636016
+0.85   0.1702106130
+0.90   0.1731506722
+0.95   0.1766112145
+1.00   0.1804440545
+Requested grid sign changes: 0. No bracket in [0.3, 1.0].
+Continuum range on [0.3, 1.0]: 0.1663 < Delta_18 < 0.232701
+Lower and upper bound interval counts: 51 30
+Supplemental J < 0.30, absolute error <= 1.3e-06
+0.00   2.0303611431
+0.05   1.3866968543
+0.10   0.8739960412
+0.15   0.5283995004
+0.20   0.3407285321
+0.25   0.2615011001
+J                  Delta_18-1/4    absolute error <= 4e-07
+0.264680           0.0000115307
+0.264714           -0.0000112147
+Interpolated J     Delta_18-1/4    absolute error <= 8.1e-07
+0.2646960          0.0000008298
+0.2646985          -0.0000008427
+Refined bracket width: 0.0000025
+Certified intervals (positive, negative, decreasing log ratio): 24 31 1
+Unique crossing on [0, 1] under the stated trace intervals.
