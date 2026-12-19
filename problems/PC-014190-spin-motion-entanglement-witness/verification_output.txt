@@ -1,0 +1,26 @@
+PC-14190 | theoretical checks only | outward rational enclosures
+PASS  Exact ramp, derivative, overlap and Gaussian-mixture checks
+A=1/2  decreasing on w>0, limiting supremum 1
+A=201/2  w*=[0.014921588, 0.014921589]  Lambda=[0.0001484689, 0.0001484690]
+A=3/2  w*=[0.552073055, 0.552073056]  Lambda=[0.3354737360, 0.3354737361]
+Source single-spin ceiling at 100 T/m (1/s) [0.001073766, 0.001073767]   omega/Q [2.01061929, 2.01061930]
+Design mass (1e-18 kg) [1.83259571, 1.83259572]  x_zpf (pm) [6.76705669, 6.76705670]
+g (1/s) [59526.1396, 59526.1397]   g_eff (1/s) [37895.5175, 37895.5176]
+Cross-platform stress test (no joint measurement)
+  H (1/s) [129433.617, 129433.618]   Gamma (1/s) [303030.303, 303030.304]   Gamma H/(2g^2) [5.53461880, 5.53461881]
+  L=1..6, unique best L=1, K=[0.0876539366, 0.0876539367]
+  G_ideal (T/m) [406176.314, 406176.315]   G_square (T/m) [794617.535, 794617.536]
+PASS  Negative control excluded for every speed-limited path
+Conditional targets (no joint measurement)
+  H (1/s) [5000.000, 5000.000]   Gamma (1/s) [10000.000, 10000.000]   Gamma H/(2g^2) [0.00705544, 0.00705545]
+  L=1..159, unique best L=22, K=[0.1358912524, 0.1358912525]
+  G_ideal (T/m) [14502.171, 14502.172]   G_square (T/m) [22785.918, 22785.919]
+Six half periods: d [1.60777064, 1.60777065]  v [1.65000000, 1.65000000]   peak fringe diffusion (1/s) [25849.2644, 25849.2645]
+Critical local blur variance [0.406948129, 0.406948130]   rms [0.637924862, 0.637924863]
+Blurred fringe [0.463533353, 0.463533354]   Mills upper estimate [0.007569301, 0.007569302]
+Sign cost <= [0.1846082, 0.1846083]   gap >= [0.2789251, 0.2789252]   negativity >= [0.0343292, 0.0343293]
+One-sided total radius 19/160   error bound [0.00067092, 0.00067093]
+Four-state mimic: Bloch length squared upper estimate [0.69210165, 0.69210166]
+PASS  Negative control rejected: completely dephased spin
+PASS  Negative control rejected: separable mimic, fringe <= [0.00244479, 0.00244480]
+PASS  All analytic examples checked. No experimental claim.
