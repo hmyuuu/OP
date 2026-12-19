@@ -1,0 +1,11 @@
+Signed cut tests passed for 4 through 12 cells
+Negative control rejected as expected - nonzero primal boundary
+Negative control rejected as expected - even field trace or coefficients
+Single turn D(P) in 0.0907386945 to 0.0908830781
+All histories
+Reference upper 0.1209842271 cut discount lower 0.0272795105
+Half-grid 384 split 331 guard 0 D upper 0.0937047165
+Histories with |p(2)| <= 17/24
+Reference upper 0.1174622418 cut discount lower 0.0268433112
+Half-grid 240 split 205 guard 35 D upper 0.0906189305
+PASS - global ratio below 1.033 and strict comparison for |p(2)| <= 17/24
