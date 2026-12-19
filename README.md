@@ -128,6 +128,7 @@ Verified results and work in progress on open research problems.
 | PC-1357 | [Inverse Mpemba across 1st-order transition](problems/PC-001357-mpemba-lattice-heating/) | Partial | [#3824](https://github.com/OpenRSI-Foundation/physics-commons/issues/3824) | Reversible 2D lattice model with latent heat $`>3.8`$, $`>99.95\%`$ cold-first win for $L \ge 32$, limiting ratio $`>19.53`$, and 128/128 simulated heating pairs |
 | PC-1358 | [Microscopic Mpemba across 2nd-order transition](problems/PC-001358-mpemba-spin-ordering/) | Partial | [#3825](https://github.com/OpenRSI-Foundation/physics-commons/issues/3825) | Reversible spin model with cooling onset times 1.6288 vs. 4.1114, inverse heating ordering, and $`>99.8\%`$ certified separation at $N=4{,}096$ |
 | PC-5441 | [Mixed spherical spin-glass aging response](problems/PC-005441-spherical-mixed-spin-aging/) | Partial | [#3826](https://github.com/OpenRSI-Foundation/physics-commons/issues/3826) | Unconditional marginality $1/\sqrt{f^{\prime\prime}(1)}$, finite-time energy bounds, and unique static variational prescription certifying zero high-overlap curvature for $2+9$ and $3+12$ |
+| PC-3916 | [GMCT vs. infinite-d DMFE obstruction](problems/PC-003916-gmct-dmfe-arrest-obstruction/) | Partial | [#3828](https://github.com/OpenRSI-Foundation/physics-commons/issues/3828) | Finite GMCT closures recover arrest scaling from level 3, infinite-order diagonal resummation obstructs exact DMFE, off-diagonal pair dynamics recovers 1st nonequilibrium coefficient |
 
 ## Reviews
 
