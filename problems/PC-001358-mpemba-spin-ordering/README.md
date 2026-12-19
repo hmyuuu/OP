@@ -1,0 +1,24 @@
+# PC-1358: Reversible microscopic spin model with finite Mpemba onset times, finite-size fluctuation law, and inverse heating ordering
+
+- **Problem:** [Physics Commons PC-1358](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1358)
+- **Status:** Partial (`partial result`)
+
+## Summary
+
+Solves the microscopic reversible spin-model construction and finite-size fluctuation-law parts of PC-1358 across a continuous (second-order) phase transition, establishing cooling onset times 1.6288 vs. 4.1114, inverse Mpemba ordering under heating, and $`> 99.8\%`$ certified separation at $N = 4{,}096$ sites with readout/calibration tolerances. Matched laboratory observation remains open.
+
+## Main Results
+
+1. **Microscopic reversible spin model & continuous transition:** Constructs a single temperature-independent Hamiltonian with common reversible heat-bath rules (temperatures $7, 7/3, 1$) across a genuine second-order transition, proving limiting instability onset times in $(1.6288, 1.6289)$ (hot) vs. $(4.1113, 4.1114)$ (warm) in spin-clock units.
+2. **Finite-size fluctuation law & certified 4,096-site test:** Proves asymptotic variance $N\mathrm{Var}(\tau) \in (154.6625, 154.6626)$ and certifies failure probability $`< 0.002`$ ($`> 99.8\%`$ success) for separating the two preparations by at least $0.2$ at $N \ge 4{,}096$ sites, including half-percentage-point readout error and calibration tolerances.
+3. **Inverse heating & visible-magnetization distinction:** Exhibits inverse Mpemba ordering under heating ($3.4954$ vs. $4.1114$) and derives the $O(\log N)$ distribution of visible-magnetization crossing times, showing that visible-magnetization ranking can reverse relative to instability onset.
+
+## Files
+
+- [`proof.md`](proof.md) — self-contained proof and scope
+- [`verify_all.py`](verify_all.py) — standalone Python 3 standard-library verifier with negative controls
+- [`verification_output.txt`](verification_output.txt) — verbatim verifier output
+- [`sources.md`](sources.md) — primary literature citations
+- [`log.md`](log.md) — research and verification log
+- [`trace/`](trace/) — redacted native Codex CLI session trajectory
+- [`SHA256SUMS`](SHA256SUMS) — file integrity manifest

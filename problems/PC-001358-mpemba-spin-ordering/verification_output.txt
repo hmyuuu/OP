@@ -1,0 +1,30 @@
+Equilibrium, common bath and both transverse crossings: PASS
+Detailed balance ratios on 15600 projected edges and secant margin: PASS
+Instability times in spin-clock units
+  hot H in (1.6288, 1.6289)
+  warm W and inverse near in (4.1113, 4.1114)
+  alternative warm C in (1.8592, 1.8593)
+  inverse far in (3.4954, 3.4955)
+  limit N Var(tau) in (154.6625, 154.6626)
+Spin-only limiting gains over [1.8, 3.8]: H > 1.07, W < 0.90
+N >= 4096 failure probability upper bounds
+  left censor H < 0.00000002
+  late H < 0.00064
+  early W proxy < 0.000017
+  W spin excursion < 0.00095
+  total < 0.002. Null sign-test tail = 6196/1048576
+  perturbed pair at N = 4096: total < 0.01 under stated tolerances
+N >= 16384 actual-state curvature test: failure < 0.007
+Variances of the Gaussian amplitudes
+  H in (3.5376, 3.5377)
+  W in (2.0820, 2.0821)
+  C in (3.6703, 3.6704)
+  inverse far in (4.9210, 4.9211)
+  inverse near in (2.3718, 2.3719)
+  W minus H in (1.903, 1.904)
+  H minus C in (0.132, 0.133)
+  inverse near minus far in (2.61, 2.64)
+Rejected negative control (swapped starts): farther preparation is not first
+Rejected negative control (tie): farther preparation is not first
+Rejected negative control (already unstable): no strictly positive transverse onset
+PASS: all numerical certificates. No experimental data used.
