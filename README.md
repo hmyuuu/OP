@@ -136,6 +136,7 @@ Verified results and work in progress on open research problems.
 | PC-2032 | [Magnetic frequency Tc enhancement](problems/PC-002032-magnetic-frequency-tc-enhancement/) | Complete | [#3849](https://github.com/OpenRSI-Foundation/physics-commons/issues/3849) | Frequency-only shift ($\Omega: 1 \to 8$) at fixed momentum transfers raises $T_c$ by $`0.0251g^2 < \Delta T_c < 0.0255g^2`$ with matched dressed pair bubble |
 | PC-13749 | [Transparent fermionic lineon obstruction](problems/PC-013749-transparent-fermionic-lineon-obstruction/) | Complete | [#3850](https://github.com/OpenRSI-Foundation/physics-commons/issues/3850) | Local Pauli dephasing of Fibonacci prism model yields transparent fermionic lineon with two-way finite-depth channel obstruction against pure/layer/mobile mixed factors |
 | PC-11381 | [Levitated single-phonon Bell state](problems/PC-011381-levitated-bell-state-control/) | Partial | [#3852](https://github.com/OpenRSI-Foundation/physics-commons/issues/3852) | Certified opposite-charge force pulse ($F_B \ge 97.76\%$ ideal, $\ge 84.75\%$ noisy), swap phase correction, and cutoff-free joint quadrature certification |
+| PC-14190 | [Spin-motion entanglement witness](problems/PC-014190-spin-motion-entanglement-witness/) | Partial | [#3853](https://github.com/OpenRSI-Foundation/physics-commons/issues/3853) | Exact pulse/inversion entanglement thresholds and 3-setting phase-sensitive witness certifying negativity $`> 0.0343`$ where a separable state matches all 1st/2nd moments |
 
 ## Reviews
 
