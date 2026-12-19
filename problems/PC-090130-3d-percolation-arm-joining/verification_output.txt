@@ -1,0 +1,15 @@
+PC-90130 | exact finite checks | single process, single thread
+Parity sampling, local choices and tilt agree in all 318 successful states
+Path comparison: 2048 states, 8 routes, 8192 route/target inequalities
+Negative control rejected: exponent 1 in (4) on C4 (5/12 > 3/8)
+Three-dimensional shell subgraph: 4096 states, 3360 two-arm successes, 2768 joined
+Negative control rejected: requiring common first-hit and last-departure vertices
+Disjoint-witness extraction: 1016 ladder path pairs
+Translation geometry: 625 projected walks, 132756 nonparallel pairs checked modulo their lattice
+Negative control rejected: dropping the unit-step hypothesis from (9)
+Shift box and transverse determinant: extremal inequalities passed
+Negative control rejected: using K=64 with unchanged lambda
+Truncation recurrence: exact infinite-tail inequality and 128 steps passed
+Truncation sums: 807730 step-function checks
+Exponent identity: beta(0)=9/7, beta(1/2)=1; 16383 monotone envelope checks
+PASS. These checks neither certify the infinite-lattice proof nor settle the uniform conjecture.
