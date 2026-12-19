@@ -1,0 +1,7 @@
+# Work Log — PC-90182
+
+- **2026-12-19 12:05 UTC:** Read Physics Commons issue `#1945` (PC-90182), pinned proposal notes (`1eeee16`), Caracciolo–Sicuro–Sportiello (`arXiv:2608.22308v1`), Kitagawa–Mérigot–Thibert (`arXiv:1603.05579v2`), Goldman–Huesmann–Otto (`arXiv:1905.09678`), and Basok–Chelkak–Laslier–Russkikh (`arXiv:2511.06587v3`).
+- **2026-12-19 12:12 UTC:** Proved uniform bulk transport displacement bound $`O(N^{-1/2}(\log N)^{5/2})`$ on fixed interior subdisks via local Goldman–Huesmann–Otto iteration, yielding Brownian walk limits on primal and dual networks down to any scale $N^{-1/2+\delta}$.
+- **2026-12-19 12:18 UTC:** Established the normalized determinant free/wired comparison identity (transferring the free UST curve law and boundary avoidance) and matching upper/lower bounds for the discrete step-count exponent $`L_{ij} = n^{5/8 + o_{\mathbb{P}}(1)}`$.
+- **2026-12-19 12:22 UTC:** Proved the duration-array reduction showing that convergence of joint duration arrays across all finite lists of interior marks implies full timed convergence; built and verified `verify_all.py` on an irregular graph and the $3\times 3$ grid (`192` spanning trees, `768` dual-cycle checks, `62,208` projection-time checks, 2 negative controls rejected).
+- **2026-12-19 12:26 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified (`638/638` blocks in `proof.md`, 0 errors), trace exported (`203` sanitized records), checksums sealed.
