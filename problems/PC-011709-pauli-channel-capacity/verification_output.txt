@@ -1,0 +1,43 @@
+== Part 1: Exact Weyl action & off-diagonal identity ==
+  d=3 over Q(w_3): I fixed, 8/8 nonidentity Weyl operators, 6/6 off-diagonal units PASS
+  d=5 over Q(w_5): I fixed, 24/24 nonidentity Weyl operators, 20/20 off-diagonal units PASS
+PASS  Part 1 exact Weyl and off-diagonal identities
+== Part 2: Exact algebraic Theorems 1 & 2 and Commons benchmarks ==
+  d=3 generic CP: Theorem 1 matrix & Theorem 2 (M-CI)^2=RI exact over Q[kappa, nu]; S_3 invariant
+  d=3 lambda_Z=0 CP tuple (0, 3/10, 0, -3/10): kappa(0)=3, nu=3 exact eigenvalues -27/100, -9/100
+  Commons d=3 benchmark: unique best axis 9/25, sigma_3 = [-0.01464924257892, -0.01464924257891]
+  Commons d=5 benchmark: unique best axis 9/25, Q(|1>+|4>)/2 = [-0.04544016296071, -0.04544016296070]
+PASS  Part 2 algebraic Theorems 1 & 2 and benchmarks
+== Part 3: Counterexample 1 (sigma_3 < 0) and explicit open ball ==
+  Counterexample 1: Weyl weights = ['37/225', '19/90', '181/900', '1/225', '1/900']
+    charpoly = ('1', '-1', '304363376450873/1058325703260000', '-5638524438816100779/234262158292773100000')
+    S (nats) = [0.9629173655095987730652, 0.9629173655095987730653]
+    H_min (nats) = [0.9645496517485141712726, 0.9645496517485141712727]
+    gap (bits) = [0.00235489126219, 0.00235489126220]
+    sigma_3 = [-0.04752114184502, -0.04752114184501]
+  Open ball ||dlam||_inf < 1e-7: CP slack=1/100 > 7e-7, min eig across witness & all 4 axes > 3/20 (axes min 1/6), |1+ln x| < 1, min gap > 0.00235335 bits
+PASS  Part 3 Counterexample 1 and open ball
+== Part 4: Counterexample 2 (sigma_3 > 0, beaten by finite superposition) ==
+  Counterexample 2: Weyl weights = ['149/750', '133/750', '263/1500', '11/250', '1/250']
+    charpoly = ('1', '-1', '1778545199/5940750000', '-31882477480699/1189635187500000')
+    S (nats) = [0.9965609906431551286544, 0.9965609906431551286545]
+    H_min (nats) = [0.9970531951042822972446, 0.9970531951042822972447]
+    gap (bits) = [0.00071010093517, 0.00071010093518]
+    sigma_3 = [0.00130827589454, 0.00130827589455]
+PASS  Part 4 Counterexample 2 (positive curvature does NOT imply global optimality)
+== Part 5: Exact 2-copy (n=2, d=3) Lemma 3 block-diagonality ==
+  16x16 tangent space split 4 + 4 + 8: ALL cross-support Y & X entries exactly 0
+  Both singleton blocks S={0}, S={1} equal single-copy (M_kappa, M_nu) identically
+PASS  Part 5 exact 2-copy Lemma 3 block-diagonality
+== Part 6: Admissible CP & rejection controls ==
+  CONTROL  depolarizing CP (1/5, 1/5, 1/5, 1/5): M_kappa = M_nu = 0 identically
+  Siudzinska control: Weyl weights = ['74/225', '29/225', '31/450', '31/450', '31/450']
+    charpoly = ('1', '-1', '749362889/2626562500', '-11115477707/443232421875')
+    S (nats) = [0.9648289964100191422231, 0.9648289964100191422232]
+    H_min (nats) = [0.9645496517485141712726, 0.9645496517485141712727]
+    gap (bits) = [-0.00040300915786, -0.00040300915785]
+    sigma_3 = [0.28664657706125, 0.28664657706126]
+  CONTROL  missing-T on Commons d=3: full [-0.01464925, -0.01464924] vs no-T [-0.04580181, -0.04580180] (error > 0.0311)
+  CONTROL  non-CP tuple (3/10, 1/5, -3/10, -9/20) rejected by require_cp
+PASS  Part 6 controls
+SUMMARY: ALL PASS
