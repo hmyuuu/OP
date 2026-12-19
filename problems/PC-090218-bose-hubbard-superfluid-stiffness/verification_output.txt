@@ -1,0 +1,8 @@
+PASS  projected energy <= 3/2, 49 strict coefficient checks
+PASS  negative control rejected 7/5 for the same trial certificate
+PASS  30779 star orbits, basis counts and hop balance for m=1..33
+PASS  369 main and 25 secondary star witnesses, 80884 strict rows
+PASS  unbounded tails from m=34 and m=26, respectively
+PASS  M=9 moments, shift errors, path counts and exponential constants
+PASS  coefficient 1/10000 with base 39/10, upper factor 6991/7000
+All finite checks passed. The analytic bounds and scope are in proof.md.
