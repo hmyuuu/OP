@@ -1,11 +1,6 @@
 # OP
 
-Verified results and work in progress on open research problems. Most entries target
-[OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/). The [research/](research/) folder also keeps
-general open problems in my areas: quantum estimation and metrology, tomography and measurement design, quantum
-control, and foundations.
-
-- **Author**: Huai-Ming Yu, Independent researcher ([hmyuuu](https://github.com/hmyuuu))
+Verified results and work in progress on open research problems. 
 - **Verification standard**: each entry in [problems/](problems/) has a proof, a check that uses only the Python
   standard library, the verbatim output of that check, a work log, selected redacted AI activity and SHA256SUMS.
   Run `python3 -IS verify_all.py` from the entry folder.
