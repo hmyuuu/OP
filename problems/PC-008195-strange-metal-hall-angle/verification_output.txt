@@ -1,0 +1,20 @@
+PC-8195 | exact rational inequalities for the weak-coupling limit
+PASS geometry and positive Hall area > 49795415839/217600000000000000
+PASS fixed-density |d mu/d log(T)| / T <= 0.000093895
+PASS positive-frequency kernel, max nu/T = 1/100
+Uniform upper bounds, rounded up
+|s-Q| <= 0.005522405   |ds/d log(T)| <= 0.005959174
+relative errors for rho, |B cot| <= 0.012151105 0.017559878
+T interval          |alpha_rho-1|   |d log H/d log T|   |alpha_cot-2|
+[1/500,1/125]       0.013112140     0.011128877         0.024241017
+[3/1000,1/125]      0.008458387     0.004948168         0.013406554
+[1/250,1/125]       0.006247147     0.002784475         0.009031622
+[3/500,1/125]       0.004107476     0.001238551         0.005346027
+PASS strict margins for the analytic C^1 continuation
+PASS negative control rejected (no certified positive Hall pulse)
+PASS negative control rejected (nonzero unrotated Hall weight)
+PASS negative control rejected (thermal width condition)
+Floating-point diagnostic only, direct angular and radial integration
+n=128  C=0.3198800856  integral Y=1.6082360246e-06
+n=512  C=0.3198800856  integral Y=1.6082360246e-06
+PASS. No finite-coupling threshold is computed by this program.
