@@ -1,0 +1,17 @@
+PASS honest magic square, 9 intersections and 8 Bell basis cases
+PASS 36 relabellings, word=-I, 10 positive rational pivots, gap>=1/37
+REJECT (expected) wrong third-party index: uncancelled letters for B
+REJECT (expected) stronger path certificate 1/36: nonpositive shifted path pivot at index 8
+PASS record inequality on 3888 exact product mixtures/ideal laws
+PASS toy tree: 6 leaves, 128 affine seed pairs, TV=33/64
+PASS orthogonality, (8), (9) 5/6 <= 2, (10) 6 = L
+PASS (11) qubit handover: matching certificates 1/2, coarse distance 0
+PASS 510 field divisions, full orbit, recovery at sizes 0,1,1,5,32
+PASS Toeplitz 3x5: every nonzero input, every seed
+PASS exact volume 2^394<V<=2^395 and collision cost <=2^-2189
+REJECT (expected) extra entropy bit: collision cost exceeds 2^-2190
+PASS N=16 B=128 syndrome=475 reserve=272 keys=27152 distance<2^-68
+PASS N=1 B=1024 syndrome=475 reserve=1154 keys=560 distance<2^-65
+PASS N=16 B=128 syndrome=593 reserve=272 keys=25264 distance<2^-68
+REJECT (expected) overspent access budget: total error
+All finite checks passed. Universal statements require the proof.
