@@ -1,0 +1,9 @@
+PASS 16 Boolean gates, four successor inputs
+PASS 240 domain/port histogram tests
+PASS negative control rejected: unpaired data output
+PASS 3375 copy holes, at least 56 common positions per face
+PASS incidence test, distinct rows after each substitution: [12, 3, 1]
+PASS finite mark gas: 441 exact ordered probability ratios
+PASS negative control rejected: missing partition correction
+PASS integer margins at K >= 4096, weighted cover bound: 9928
+All finite checks passed. Full type-map search and infinite-volume proof are outside this run.
