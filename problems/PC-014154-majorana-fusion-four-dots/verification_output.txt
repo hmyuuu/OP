@@ -1,0 +1,45 @@
+Scalar checks passed. State roundoff and control approximation allowance 1e-12.
+All 64 Fock-space column checks passed, including the normal-only link signs.
+Negative control rejected (link absent), failed crossed probability.
+Negative control rejected (dephased mixture), failed target state.
+
+normal / F
+state error at 12 (box, rms) <= 0.000000411 0.000000608
+state error at 16 (box, rms) <= 0.000003782 0.000005049
+pair error  Gaussian [0.001195299, 0.001195384]  box [0.000000000, 0.003393139]
+P(oo)       Gaussian [0.499377153, 0.499387252]  box [0.493825775, 0.503752427]
+leakage     Gaussian [0.000201081, 0.000201369]  box [0.000187656, 0.000223885]
+infidelity  Gaussian [0.000211306, 0.000211601]  box [0.000188639, 0.000289515]
+P(oo) at (1, 0, -1, 0) <= 0.493833344  and at (0, 1, 0, -1) >= 0.503744858
+
+normal / R
+state error at 12 (box, rms) <= 0.000000233 0.000000557
+state error at 16 (box, rms) <= 0.000001221 0.000004894
+pair error  Gaussian [0.000895161, 0.000895229]  box [0.000000000, 0.003176188]
+P(oo)       Gaussian [0.000008046, 0.000008103]  box [0.000000057, 0.000046193]
+leakage     Gaussian [0.000010059, 0.000010122]  box [0.000000632, 0.000046187]
+infidelity  Gaussian [0.000010196, 0.000010260]  box [0.000000639, 0.000046194]
+P(oo) at (0, 0, 0, 0) <= 0.000001049  and at (0, 1, 0, 1) >= 0.000046159
+
+balanced / F
+state error at 12 (box, rms) <= 0.000000203 0.000000386
+state error at 16 (box, rms) <= 0.000001421 0.000002610
+pair error  Gaussian [0.001033186, 0.001033236]  box [0.000000000, 0.002042687]
+P(oo)       Gaussian [0.499419183, 0.499424404]  box [0.494759024, 0.503371359]
+leakage     Gaussian [0.000006547, 0.000006575]  box [0.000000000, 0.000013897]
+infidelity  Gaussian [0.000015628, 0.000015670]  box [0.000000000, 0.000082242]
+P(oo) at (1, 0, 1, 0) <= 0.494761868  and at (0, 1, 0, 1) >= 0.503368514
+
+balanced / R
+state error at 12 (box, rms) <= 0.000000143 0.000000425
+state error at 16 (box, rms) <= 0.000000765 0.000003939
+pair error  Gaussian [0.000929154, 0.000929207]  box [0.000000000, 0.003295526]
+P(oo)       Gaussian [0.000000643, 0.000000656]  box [0.000000000, 0.000001311]
+leakage     Gaussian [0.000004668, 0.000004704]  box [0.000000000, 0.000009677]
+infidelity  Gaussian [0.000004746, 0.000004781]  box [0.000000000, 0.000010119]
+P(oo) at (0, 0, 0, 0) <= 0.000000001  and at (1, 0, 1, 0) >= 0.000001306
+
+Ideal readout, box separation >= 0.493779582
+Readout example passed for 20000 shots per arm and failure probability < 0.0005.
+Additional intrachain noise, ideal readout separation >= 0.481235582
+PASS
