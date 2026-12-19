@@ -1,0 +1,18 @@
+PASS Fourier sign, unitarity, reversal, symbolic circulant commutation
+PASS five masks | g(D)=0, g(diag(q)P)=q3*conj(q4), squared chordal gap >= 1/128
+PASS six masks | note [74] realizes P=(3 4) exactly, including global phase
+PASS six masks | quadratic identities, disjoint orbits 4+4+16, 24 permutations (48 products)
+PASS seven masks | symbolic pair identities and one exact reversal test
+REJECT (expected) one phase changed | exact swap mismatch
+REJECT (expected) global phase changed | exact swap mismatch
+REJECT (expected) wrong depth | expected six masks
+REJECT (expected) ragged mask | expected four entries per mask
+REJECT (expected) boolean phase | expected integer exponents
+REJECT (expected) flat masks | exact swap mismatch
+PASS issue title, 12 ordered headings, depth, PDF links and pending consent
+REJECT (expected) altered draft ### Sources | wrong issue headings
+REJECT (expected) altered draft D_6 F D_5 | wrong six-mask product
+REJECT (expected) altered draft 6\le M_ | missing depth bracket
+REJECT (expected) altered draft pdf/2510.19397v3 | missing versioned PDF
+REJECT (expected) altered draft - [ ] | consent must be left to the contributor
+PASS baseline and controls only | six-mask universality remains undecided here
