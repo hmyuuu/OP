@@ -1,0 +1,15 @@
+Scope: exact 4321-point near miss and finite checks for the fixed-shell proofs.
+Integer vectors: 4321 in dimension 16
+Unordered pairs: 9333360
+Pairs above 1/2: 267600
+Pairs at 1/2: 140280
+Pairs attaining maximum: 240
+First maximizing pair (1-based): (481, 4321)
+c^2 = 332808514811763493601249082409/1303707874186124460052667298224
+0.5052508702590439 < c < 0.5052508702590440
+Reduction of the proposal's quoted excess over 1/2: > 56.5%
+Negative control: near-duplicate direction rejected by cosine bound.
+Barnes-Wall: Walsh symmetry checked, witness c^2 = 1/3 at 135 pairs.
+Odd shell: witness c^2 = 9/32 at 240 pairs, 2048 compatible sign vectors.
+Latin example: 3 cubes checked, 2 level tuples, 2048 optimal insertions.
+PASS. This does not determine the kissing number.
