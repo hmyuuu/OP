@@ -1,0 +1,41 @@
+d= 2 n= 3 | E=   6 fourth=      36 variance sum=4
+d= 4 n= 5 | E=  28 fourth=     560 variance sum=48
+d= 6 n= 7 | E=  66 fourth=    2772 variance sum=180
+d=10 n=11 | E= 190 fourth=   20900 variance sum=900
+d=12 n=13 | E= 276 fourth=   43056 variance sum=1584
+d=16 n=17 | E= 496 fourth=  134912 variance sum=3840
+d=18 n=19 | E= 630 fourth=  215460 variance sum=5508
+d= 3 n= 3 | E=  15 fourth=     135 variance sum=0
+d= 9 n= 9 | E= 153 fourth=   12393 variance sum=0
+d=14 n=20 | E= 378 fourth=  105840 variance sum=15288
+d=20 n=31 | E= 780 fourth=  483600 variance sum=83600
+d=21 n=31 | E= 861 fourth=  560511 variance sum=88200
+d=33 n=61 | E=2145 fourth= 4317885 variance sum=975744
+REJECT constant | shift (1,), inputs (0,) and (1,) give (0,)
+REJECT local | shift (4,), inputs (0,) and (4,) give (15,)
+REJECT range | invalid target coordinate(s) at f[2]
+REJECT boolean | invalid target coordinate(s) at f[1]
+REJECT shape | require |A| >= 2 and exactly |A| values
+REJECT torsion | shift (1,), inputs (0,) and (1,) give (1,)
+exclude 20->21 | quotient C7, 3066 zero-sum sphere points, 0 survivors
+exclude 21->21 | quotient C7, 3066 zero-sum sphere points, 0 survivors
+exclude 33->33 | quotient C3, 0 zero-sum sphere points, 0 survivors
+exclude 20->22 | required square 20
+exclude 21->22 | required square 41
+exclude 33->34 | required square 65
+exclude 14->(14,) | 12 allowed involution-shift values
+exclude 14->C15 | thresholds and prefixes of length 2..6 (76, 76, 2564, 43609, 41309, 21)
+exclude 14->C16 | thresholds and prefixes of length 2..6 (80, 80, 3043, 61974, 83806, 110)
+exclude 14->(2, 8) | 12 allowed involution-shift values
+exclude 14->(4, 4) | 12 allowed involution-shift values
+exclude 14->(2, 2, 4) | 8 allowed involution-shift values
+exclude 14->(2, 2, 2, 2) | 0 allowed involution-shift values
+exclude 14->C17 | thresholds and prefixes of length 2..6 (63, 63, 2688, 77314, 218343, 1415)
+exclude 14->C18 | thresholds and prefixes of length 2..6 (112, 112, 6818, 249667, 969117, 16121)
+exclude 14->C2 x C3 x C3 | thresholds and prefixes of length 2..6 (25, 25, 1816, 73737, 309642, 6494)
+exclude 14->C19 | thresholds and prefixes of length 2..6 (80, 80, 4695, 210668, 1354670, 66241)
+exclude 21->C23 | {'anchored': 1057, 'parity': 5, 'profiles before dedup': 1721, 'profiles': 230, 'totals': 3684, 'distinct': 173, 'dfs': 1203670}
+exclude 21->C3 times (C8 and C4 x C2) | 41 binary classes, 19 order-four lifts, 0 order-eight lifts
+exclude 21->C3 times (C2 x C2 x C2) | 41 binary classes, 40 order-four lifts, 0 order-eight lifts
+N(14)=20 | 23<=N(20)<=31 | 25<=N(21)<=31 | 35<=N(33)<=61
+PASS

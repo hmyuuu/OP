@@ -1,0 +1,19 @@
+PASS | (2)-(5), derivative formula, (12) | 15 tuple/pressure comparisons, 100 gap derivatives, 3 signed integrals
+PASS | negative small-scale contribution in the last fixture = -232416113/3542400000
+CONTROL REJECTED | omit the square correction in (3)
+CONTROL REJECTED | replace arc half weights by full endpoints in (12)
+PASS | (6)-(14) | rational slack checks for the barrier at L >= 10^6
+CONTROL REJECTED | reduce barrier B to 20000 in the last strict comparison
+PASS | circular arc Pfaffian | N = 3 | 6 nonzero coefficients, all positive
+PASS | circular arc Pfaffian | N = 5 | 180 nonzero coefficients, all positive
+PASS | circular arc Pfaffian | N = 7 | 10885 nonzero coefficients, all positive
+PASS | (15)-(16) | 1024 odd subsets of an exact 11-site circle, two Newtonian nullity-one tests, one synthetic nullity-three test
+CONTROL REJECTED | drop the k-moment condition in (15)
+CONTROL REJECTED | perturb scalar condition in (15) by 1/1000
+PASS | near proposal N=9 seed | contraction on radius 1e-13, unique gap, R < 10 D > .12 s = 2
+CONTROL REJECTED | near proposal N=9 seed shifted first parameter (+1e-4) fails center tolerance
+PASS | new N=9 witness | contraction on radius 1e-13, unique gap, R < 1.951 D > .10009 s = 2
+CONTROL REJECTED | new N=9 witness shifted first parameter (+1e-4) fails center tolerance
+PASS | (18)-(22) | 692 gap expansions, Fourier pairing and truncated symbols at N = 9, 11, 17, 31
+CONTROL REJECTED | assert a nonzero alternating symbol at even N=10
+PASS | all finite checks completed using exact arithmetic
