@@ -1,0 +1,12 @@
+PASS wave barrier: 14 positive coefficients, minimum = 285803721/400000000000000
+PASS excursion separation: tangent intercept = 14927463772/73440624245 < 21/100 < lower bound at w=3/4
+PASS negative control (weakened curvature barrier): rejected: comparison has a nonpositive coefficient
+PASS limiting forms: left minimum 7/32, right constant >= 92/16875, quadratic coefficient 16/25
+PASS translation factor, conjugated symbol and small-frequency power
+PASS negative control (wrong right weight): rejected: right coercivity
+PASS unstable-band multiplier = -8 sigma^4 - sigma
+PASS next quadratic coefficient: all-order jet scaling identities
+PASS scalar square and order-four Euler test: -2*(2+9) = -22
+PASS negative control (incorrect Euler value): rejected: order-four Euler value mismatch
+PASS exponent cap: n_15 = 87/38, n_16 = 279/122
+All finite checks passed. Analytic arguments are in the proof.
