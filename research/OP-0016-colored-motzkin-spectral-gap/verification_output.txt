@@ -1,0 +1,26 @@
+Periodic colored Motzkin chain | arXiv:2612.18751v1 | A=2H
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+Local projector action: all 125 + 343 three-site columns agree
+Full-period cycles: s=2,3,5 and N=3..12 checked, M=N(N-1)
+s=2 N=4 dimension=625 components=165 kernel=51
+s=2 N=5 dimension=3125 components=532 kernel=95
+s=3 N=5 dimension=16807 components=5120 kernel=575
+s=2 N=6 dimension=15625 components=1748 kernel=175
+s=2 N=6: 12 cycles of length 30, 1573 penalized and 163 other free blocks
+s=2 N=6: all positive energies outside these cycles > 219/10000 > g_6
+s=2 N=6: global gap = g_6 = 1 - cos(2*pi/30)
+s=2 N=5: 39577/10^6 <= trial energy < 39578/10^6 < 1/25 < g_5
+REJECTED as expected: extra key (invalid cycle fields)
+REJECTED as expected: float N (invalid integer parameters)
+REJECTED as expected: Boolean color (invalid colors)
+REJECTED as expected: absent color (invalid colors)
+REJECTED as expected: short necklace (not full period)
+REJECTED as expected: single-lap formula (wrong gap denominator)
+REJECTED as expected: omit mismatch penalties (projector mismatch)
+REJECTED as expected: strict competitor bound on a 30-cycle (failed six-site spectral certificate)
+Proposal: 12 headings, quantifiers, target, PDF and unchecked consent verified
+REJECTED as expected: missing field (wrong headings)
+REJECTED as expected: replace N(N-1) by N squared (incorrect target)
+REJECTED as expected: drop threshold (missing eventual quantifiers)
+REJECTED as expected: reverse pair orientation (wrong local terms)
+PASS: finite checks only. Eventual equality remains an open question.
