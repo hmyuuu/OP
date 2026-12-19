@@ -1,0 +1,40 @@
+Offline aggregate check for PC-90407 v1.1
+Submission zip SHA-256 4463fbccb80c7c917836ae7549a0759394bd5a922169f49f42165c32e3661bd8
+NEGATIVE planted leak rejected: test run in manifest
+Manifest OK: 35 train / 11 validation / 13 test
+Main corrections SHA-256 1f46ca8b2edfa2a666e7f71af840c6cc37bc2f53b70e63d005667552f239a25b
+Final stage R 0.991291163 .. 1.019170889, log slope 0.884757002 .. 1.049972695, maximum R jump 8.3e-13
+All three tables OK, 11024 bins each. Checker verdicts agree at level 0.
+NEGATIVE event feature rejected: forbidden/duplicate axis
+validation pilot  S 1.201344104 GeV
+validation geo    S 1.199951367 GeV
+validation raw    S 1.277182554 GeV
+validation roch   S 1.284751119 GeV
+validation final  S 1.175590628 GeV
+validation gain0  S 1.199110435 GeV
+validation gain1  S 1.186089366 GeV
+test       pilot  S 1.211515619 GeV
+test       geo    S 1.213655810 GeV
+test       raw    S 1.280839687 GeV
+test       roch   S 1.288222270 GeV
+test       final  S 1.181736496 GeV
+test       gain0  S 1.203693428 GeV
+test       gain1  S 1.192470918 GeV
+Independent model and Poisson deviance checks: 126 fits, all within 1e-5
+Fixed Z categories [57529, 109141, 129864] onia [13644, 6844]
+Main window 286534 Rochester 286308
+Main size quantiles 0.0392661 0.7805547 1.8893803
+Main fitted onia masses 3.09730907 9.45931827
+M 91.0875773 sigma 0.7393007 deviance 101.05204/116
+M 91.0660817 sigma 1.0822329 deviance 115.40023/116
+M 91.0525462 sigma 1.4613584 deviance 131.72956/116
+Z charge-bin shifts -0.078863 -0.030163 0.033083 0.03511 -0.032405 -0.087875 -0.059759 -0.022096 0.00421 0.02031 -0.007013 -0.057248
+NEGATIVE retention violation rejected: lost pairs
+NEGATIVE exact three-sigma tie rejected: does not exceed three paired errors
+Bootstrap fit failure flags, first 100 {'final': 0, 'gain0': 0, 'gain1': 0, 'pilot': 0} next 400 {'final': 0, 'gain0': 0, 'pilot': 0}
+100 final SE 0.00975409 gain 0.02977912 (2.4580%) paired SE 0.00313044 ratio 9.5128
+100 gain0 SE 0.00988126 gain 0.00782219 (0.6457%) paired SE 0.00234529 ratio 3.3353
+100 gain1 SE 0.00979629 gain 0.01904470 (1.5720%) paired SE 0.00245378 ratio 7.7614
+500 final SE 0.00983452 gain 0.02977912 (2.4580%) paired SE 0.00303457 ratio 9.8133
+500 gain0 SE 0.00978730 gain 0.00782219 (0.6457%) paired SE 0.00217078 ratio 3.6034
+PASS. Conditional on saved aggregates. No event replay, minimization or level-2 audit in this check.
