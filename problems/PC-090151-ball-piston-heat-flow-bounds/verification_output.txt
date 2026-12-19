@@ -1,0 +1,16 @@
+PC-90151 | finite checks with exact rationals and a series enclosure for ln(2)
+PASS cutoff inequality with explicit crossing errors - 6300 pairs
+REJECTED negative control - drop both cutoff crossing errors
+PASS optimized reversed-edge identity - 343 pairs
+REJECTED negative control - reverse the inverse-temperature difference
+PASS simultaneous defects and storage - 140 feasible cases
+REJECTED negative control - add the lost left moment to the current
+PASS sweep Jacobians for even n=4..18, 128 boxes, 88 columns
+REJECTED negative control - one reverse sweep drains every column
+REJECTED negative control - duplicate a sweep coordinate
+PASS gamma recurrence and tilted flux - 6 coefficient sets, 36 ceiling inversions
+REJECTED negative control - omit the cubic entropy correction
+PASS bulk detailed-balance identity - 2600 triangle points
+PASS quadratic storage optimum - 2100 rational points
+PASS centered one-bath Poisson equation - 729 instances
+PASS all finite checks. The mechanical limit interchange remains open.
