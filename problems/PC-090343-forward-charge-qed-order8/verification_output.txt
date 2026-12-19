@@ -1,0 +1,13 @@
+Exact Clifford algebra +--- verified (realified trace divided by 2).
+Recoil x=3/8, y=3/4, t0=9/50, hard energies 3/10 3/8 9/20
+Projected jet trace / ((P.T)^2 P.L) = 85/4 at seven rational tilts
+Hard spin averages in six permutations: 80/9 208/9 80/9 208/9 208/9 208/9
+Both Ward tests passed for all permutations. Sum = 992/9
+Negative control (drop antifermion emission) rejected by the real-photon Ward test.
+729 variance checks, including single-occupancy zeros, passed.
+Surviving (hard, soft) charge exponents (b,c): [((2, 4), (2, 0)), ((3, 3), (1, 1)), ((4, 2), (0, 2))]
+Radiative jet: exact scaled double-pole interference / Born = -8
+Radiative jet: finite t=1/8, scaled interference / Born = -91040806000472529944064/12268570767100060597439
+Radiative jet: finite t=1/32, scaled interference / Born = -5523759987250442313189665488330752/693711734520431188137144147437651
+Transposed one-sided subtraction fails the normalized residue check (-64/85).
+Finite checks passed. Limits, tree estimates and cut completeness are analytic claims.
