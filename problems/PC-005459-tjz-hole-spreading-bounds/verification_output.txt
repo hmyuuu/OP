@@ -1,0 +1,11 @@
+PASS local signs: 32768 updates, max absolute hop energy 3/2
+PASS spin sums: 256 sector and intertwining checks
+PASS clean walks: 5460 prefixes, translating counts [0, 0, 0, 0, 0, 8]
+PASS sixth-order cos(k1) cos(k2) coefficient: -128/675
+PASS mean square of the limiting velocity: 8192/455625
+PASS negative control: one missing translating path rejected (wrong dispersion coefficient)
+PASS repair: labeled 240-hop word, inverse, 256 colorings, <=41 diagonal steps
+PASS negative control: deleted last circuit rejected (repair permutation)
+PASS translated-row identity: 12 exact rational model checks
+PASS two-time separation: rational orthogonal matrices, alternating phase
+PASS all finite checks. Infinite-volume and asymptotic claims require the proof.
