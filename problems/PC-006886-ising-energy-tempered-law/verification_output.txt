@@ -1,0 +1,13 @@
+PASS four-point witness: Ising 13/20, Gaussian 17/20, residual -1/5
+PASS plane - 256 subsets, 3 cutoffs, 1568 signed configurations
+PASS half-plane - 64 subsets, 3 cutoffs, 364 signed configurations
+PASS boundary auxiliary slots - 64 subsets, 3 cutoffs, 364 signed configurations
+PASS spherical weight identity on 64 subsets
+PASS matching counts and cutoff exponents on 20335 triples
+PASS continuum Gaussian-test covariance - 8 positive pivots after rational error margin
+REJECTED omitted derivative contact - nonpositive pivot 0
+PASS overlap model - 21 positive exact moment-matrix pivots
+REJECTED Gaussian alone - four-point mismatch
+REJECTED reversed parity - sampled residual differs from target
+REJECTED retained near doubles - double pole counted twice
+All exact finite checks passed. Continuum estimates require the proof.
