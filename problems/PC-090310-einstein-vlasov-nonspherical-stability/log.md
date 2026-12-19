@@ -1,0 +1,7 @@
+# Work Log — PC-90310
+
+- **2026-12-19 12:38 UTC:** Read Physics Commons issue `#2871` (PC-90310), Kandrup–O'Neill (`doi:10.1103/PhysRevD.49.5115`), and Andersson–Korzyński (`arXiv:1910.12152`).
+- **2026-12-19 12:43 UTC:** Derived uniform isotropic-coordinate background bounds for $`0 < \kappa \le 10^{-4}`$ and the canonical quadratic Hamiltonian with linearized constraints on all square-integrable variations supported on the occupied set $`\{E < E_0\}`$.
+- **2026-12-19 12:47 UTC:** Proved that $m(a)/a^2$ is a positive supersolution for the $\ell = 1$ scalar radial operator with relativistic density derivative $V(a)$, yielding the $3/(2\ell+1)$ radial Green-kernel gain for all $\ell \ge 2$ and strict coercivity of the constrained quadratic Hamiltonian modulo gauge (ruling out all physical growing modes $`\mathrm{Re} s > 0`$, both parities, including asymptotically flat outgoing modes).
+- **2026-12-19 12:50 UTC:** Built and ran standalone stdlib verifier `verify_all.py` checking exact polynomial identities (75-term curvature Hessian, 27-term flat energy, TT/trace split), rational bounds for $`0 < \kappa \le 10^{-4}`$, and 4 rejected negative controls.
+- **2026-12-19 12:52 UTC:** Isolated `/tmp` replay passed byte-identical (`python3 -B -IS -W error verify_all.py`), GFM math rendering verified (`422/422` blocks in `proof.md`, 0 errors), trace exported (`107` sanitized records), checksums sealed.
