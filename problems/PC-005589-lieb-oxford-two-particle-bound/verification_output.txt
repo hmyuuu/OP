@@ -1,0 +1,15 @@
+pi enclosure checked by Machin's identity
+angular cap 5/4 mass 1 checked with power coefficient 211/1000
+angular cap 11/4 mass 2 checked with power coefficient 106/625
+angular cap 8 mass 2/5 checked with power coefficient 23/200
+earlier 1.701052 in exchange units converts to less than 1.256327
+grid intervals 27026 enclosure passes 11
+upper endpoint 1256557197/1000000000
+  reference gap lower bound in units of 10^-48 7288094925056877369080607854639009367026
+  loss upper bound in units of 10^-48 5984412307506720452919951038027848763025
+  certified positive margin in units of 10^-48 1303682617550156916160656816611160604001
+lower endpoint 314139297/250000000
+  trial gap upper bound in units of 10^-48 -1276273078699117343239690060972006149228
+negative control rejected as expected, trial does not certify strict lower bound
+PASS  1.256557188 < C_rad <= 1.256557197
+PASS  C(2) > 1.256557188. No unrestricted upper bound is certified.
