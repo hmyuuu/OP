@@ -1,0 +1,52 @@
+Positive control, six-site wheel product: 20/20 good; accepted as AME
+Negative control, delete binary wheel edge (0,1): 12/20 good; rejected as AME
+Binary error pairing and spin flip: PASS
+Required/available dimensions at n=6,8,10: 32/32, 76/64, 176/128
+d = 2 shadow lower bound (constant,A1,A2,A3): (26, 44, 16, 4)
+d = 3 shadow lower bound (constant,A1,A2,A3): (32, 54, 18, 6)
+Fourth-largest defect guarantees: qutrit 4/17 additive six-level 1/1343 flat nonlinear six-level 1/1088
+Qutrit seed: 66/70 good; four defects of 8; total 32
+Uncoupled total defects: 58 after ternary swap (0,5); 122 before swap
+Coupled witness: 56/70 good; total 41; all 56 five-sets and 56 triples checked
+Nonzero defects, one per complementary pair:
+  0127 3456 1
+  0136 2457 7/2
+  0145 2367 3
+  0235 1467 1
+  0246 1357 8
+  0347 1256 3
+  0567 1234 1
+Independent Z[omega] column sums: PASS on 8 representative cuts
+Negative control, move control target 4 to 5: 50/70 good, total 127/2; rejected
+Ten-site core intersection 0: forced=10, demand=32, capacity=2, pairs>=26
+Ten-site core intersection 1: forced=12, demand=54, capacity=4, pairs>=26
+Ten-site core intersection 2: forced=12, demand=56, capacity=4, pairs>=26
+Ten-site core intersection 3: forced=11, demand=30, capacity=2, pairs>=26
+Ten-site witness: 200/252 good; 50 defects of 3 and 2 defects of 15
+d=6 two-copy baseline: no negative weights or shadows at even 6..70 or odd 7..83
+First excluded per-set weights: n=72 -> -35, n=85 -> -5
+Additive controls: parity orthogonality for odd complement sizes 1..41; size 2 cancels at bias 1/3 (control)
+n=27 qutrit (12)-uniformity impossible: t >= 1050/7429, t <= 25214/185725
+n=31 qutrit (14)-uniformity impossible: t >= 5232/37145, t <= 144656/1077205
+n=35 qutrit (16)-uniformity impossible: t >= 273466/1964315, t <= 261646/1964315
+n=39 qutrit (18)-uniformity impossible: t >= 105124/723695, t <= 2/17
+n=43 qutrit (20)-uniformity impossible: t >= 529958/3618475, t <= 2/19
+n=47 qutrit (22)-uniformity impossible: t >= 844168/5821025, t <= 2/21
+Qutrit scaled shadow (n=13, j=12): -24
+Qutrit scaled shadow (n=17, j=16): -380
+Qutrit scaled shadow (n=19, j=16): -120
+Qutrit scaled shadow (n=21, j=20): -4616
+Qutrit scaled shadow (n=23, j=20): -2224
+Odd qutrit per-set weights negative at n=25,27,...,83
+n=11 stabilizer exclusion uses Danielsen, Sec. VI (external classification).
+Signed configurations covered by six GL(3,3) orbits: 13442
+Reversed site ordering: counts and maxima agree in all six orbits
+15-qutrit template 1: lifts=17406, max deep points=39, deep lines=0, max bracket candidates=0, direct Python first-case points=16
+15-qutrit template 2: lifts=10224, max deep points=32, deep lines=0, max bracket candidates=6, direct Python first-case points=24
+15-qutrit template 3: lifts=15147, max deep points=39, deep lines=0, max bracket candidates=6, direct Python first-case points=26
+15-qutrit template 4: lifts=15558, max deep points=48, deep lines=0, max bracket candidates=6, direct Python first-case points=23
+15-qutrit template 5: lifts=17634, max deep points=39, deep lines=0, max bracket candidates=6, direct Python first-case points=31
+15-qutrit template 6: lifts=14370, max deep points=48, deep lines=0, max bracket candidates=4, direct Python first-case points=19
+Relaxed minimum weight 6: a line exists in the first quotient (control)
+Minimum weight 7: no deep line across 90339 normalized lifts
+All exact checks passed.

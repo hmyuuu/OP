@@ -1,0 +1,12 @@
+# Work Log · PC-11814 Sharp Coupled Binary–Ternary Obstructions
+
+- **2026-12-18/19 (23:46–00:20 UTC):** Derivation and exact verification (Codex `gpt-6.3-astra`, `xhigh`).
+  - Proved the characteristic-3 group-algebra descent from good balanced cuts to binary identities, exact coupled-family maxima (`56/70` at $n = 8$ with $\Delta_6 = 41 < 58$, `200/252` at $n = 10$), and even $n \ge 8$ exclusions allowing arbitrary branch interference.
+  - Proved quantitative defect bounds (`1/1343` additive arbitrary coefficients, `1/1088` flat nonlinear), odd-length additive-control exclusions ($13, 17, 21, \ge 25$), the unrestricted eight-qutrit maximum `66/70` (closing Gupta et al. Eq. (41)), and nonexistence of stabilizer $\mathrm{AME}(15, 3)$ (90,339 normalized lifts in six $\mathrm{GL}(3,3)$ orbits) plus the five-stabilizer Lie-algebra extension (§7.4).
+- **2026-12-19 (00:21–01:13 UTC):** Independent read-only cross-model audit (Claude Code Opus 5.5, `xhigh`).
+  - Re-derived §§2–3 and §7.4 line by line; built the full $6^8$ state verifying `56/70` good sets and $\Delta_6 = 41$ vs. product bound `58`; independently confirmed `200/252` at $n = 10$ via block method and random stress-tested bound (5) (`1/1343`).
+  - Ran an independent C++ census with different representatives, gauges, and deep test over 542,034 codes (confirming exact `432×` and `6×` gauge factors, 13,442 zero-sum signed 9-sets in six $\mathrm{GL}(3,3)$ orbits, zero deep lines, matching max deep counts `39/32/39/48/39/48` and bracket maxima `0/6/6/6/6/4`); verified Danielsen (`arXiv:1106.2428`, §VI) verbatim.
+  - Replayed `OMP_NUM_THREADS=1 python3 -IS -W error verify_all.py` byte-identically (31 s, ~52–62 MB Python RSS); confirmed all built-in controls and 8 extra mutations fail. Confirmed `P0 = 0`, `P1 = 0`, 0 prior `PC-11814` solutions; expected **strong Grade B** `partial result`, with 4 non-blocking P2 notes (Dahbi Prop. 3, Pandya §III.A, `-IS -W error` + ~6 h `--pure-python` note, `"Dahbi's"` in §6).
+- **2026-12-19 (UTC, packaging for `PC-11814`, Google Gemini assistance):**
+  - Converted `proof.md` from `\(...\)` / `\[...\]` to GitHub-GFM-safe `$...$`, `` $`...`$ ``, and ```` ```math ```` fences; applied all 4 P2 attribution/command notes.
+  - Added `README.md`, `log.md`, `sources.md`, sanitized `trace/trace.jsonl` (597 records), `trace/README.md`, verbatim `verification_output.txt`, and `SHA256SUMS`.
