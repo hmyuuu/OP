@@ -1,0 +1,88 @@
+Independent 42 x 48 derivative check passed for d=+1
+Control: displaced coordinate rejected by residual check
+Seed  1  determinant +1  new separated images  10
+Seed  2  determinant +1  new separated images  20
+Seed  3  determinant +1  new separated images  40
+Seed  4  determinant +1  new separated images  40
+Seed  5  determinant +1  new separated images  40
+Seed  6  determinant +1  new separated images   2
+Seed  7  determinant +1  new separated images  20
+Seed  8  determinant +1  new separated images  20
+Seed  9  determinant +1  new separated images  20
+Seed 10  determinant +1  new separated images   2
+Seed 11  determinant +1  new separated images  20
+Seed 12  determinant +1  new separated images  10
+Seed 13  determinant +1  new separated images   2
+Seed 14  determinant +1  new separated images  20
+Seed 15  determinant +1  new separated images  40
+Seed 16  determinant +1  new separated images  20
+Seed 17  determinant +1  new separated images  20
+Seed 18  determinant +1  new separated images  20
+Seed 19  determinant +1  new separated images   4
+Seed 20  determinant +1  new separated images   2
+Seed 21  determinant +1  new separated images  20
+Seed 22  determinant +1  new separated images  20
+Seed 23  determinant +1  new separated images  20
+Seed 24  determinant +1  new separated images  40
+Seed 25  determinant +1  new separated images  20
+Seed 26  determinant +1  new separated images  40
+Seed 27  determinant +1  new separated images  20
+Seed 28  determinant +1  new separated images  20
+Seed 29  determinant +1  new separated images  20
+Independent 42 x 48 derivative check passed for d=-1
+Seed 30  determinant -1  new separated images  40
+Seed 31  determinant -1  new separated images  10
+Seed 32  determinant -1  new separated images  20
+Seed 33  determinant -1  new separated images  20
+Seed 34  determinant -1  new separated images  40
+Seed 35  determinant -1  new separated images  20
+Seed 36  determinant -1  new separated images  10
+Seed 37  determinant -1  new separated images  20
+Seed 38  determinant -1  new separated images  20
+Seed 39  determinant -1  new separated images  20
+Seed 40  determinant -1  new separated images  10
+Seed 41  determinant -1  new separated images  40
+Seed 42  determinant -1  new separated images  40
+Seed 43  determinant -1  new separated images  10
+Seed 44  determinant -1  new separated images  10
+Seed 45  determinant -1  new separated images  20
+Seed 46  determinant -1  new separated images  10
+Seed 47  determinant -1  new separated images  20
+Seed 48  determinant -1  new separated images  20
+Seed 49  determinant -1  new separated images  20
+Seed 50  determinant -1  new separated images  40
+Seed 51  determinant -1  new separated images  20
+Seed 52  determinant -1  new separated images  10
+Seed 53  determinant -1  new separated images  10
+Seed 54  determinant -1  new separated images  20
+Seed 55  determinant -1  new separated images  40
+Seed 56  determinant -1  new separated images  40
+Seed 57  determinant -1  new separated images  10
+Seed 58  determinant -1  new separated images  20
+Seed 59  determinant -1  new separated images  10
+Seed 60  determinant -1  new separated images  20
+Seed 61  determinant -1  new separated images  40
+Seed 62  determinant -1  new separated images  20
+Seed 63  determinant -1  new separated images  20
+Seed 64  determinant -1  new separated images  40
+Seed 65  determinant -1  new separated images  20
+Seed 66  determinant -1  new separated images  40
+Seed 67  determinant -1  new separated images  20
+Seed 68  determinant -1  new separated images  10
+Seed 69  determinant -1  new separated images  20
+Seed 70  determinant -1  new separated images   2
+Seed 71  determinant -1  new separated images  20
+Control: duplicate signature rejected
+Ordered matrix trace checks: 8520
+Complex signature entries checked by polarization: 14910
+Certified seeds: 71   max inverse norm below 1616993
+Classes by determinant: 592 912
+Persistent lower bound: 1504
+Balanced assignments: 56
+Row coefficients (2, 2, 2) multiplicity 4
+Row coefficients (2, 2, 3) multiplicity 36
+Row coefficients (2, 3, 3) multiplicity 12
+Row coefficients (3, 3, 3) multiplicity 4
+Coefficient sum: 788
+Persistent upper bound: 403456
+PASS: 1504 <= M_5 <= 403456 verified
