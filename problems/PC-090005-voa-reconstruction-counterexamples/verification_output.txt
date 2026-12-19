@@ -1,0 +1,13 @@
+PASS reverse Yang-Lee | pentagon entries = 50 hexagon entries = 30
+PASS duality, balancing, dimensions and Hopf-link data over Z[zeta_5]
+NEGATIVE CONTROL rejected wrong sign on R^X_XX (hexagon)
+PASS b=-4/5 a=-4/5 | W orders >= (7/5, 7/5, -9/5), excess over -2 = 3
+PASS b=-1/5 a=-1/5 | W orders >= (-2/5, -2/5, -6/5), excess over -2 = 0
+PASS b=-1/20 a=1/5 | W orders >= (-3/5, -3/5, -4/5), excess over -2 = 0
+NEGATIVE CONTROL rejected ordinary Yang-Lee claimed excluded (allowed lift -1/5)
+PASS all-p affine interval and all 8 parity/sign residues
+PASS mixed Yang-Lee orders and general bound for evaluated ranks 1..64
+PASS minimal series, ranks 2..64 | 125 pairs, 95 excluded and 30 realizable without extra factor
+PASS pointed quotient tests on (Z/2)^r, 0 <= r <= 3 | 1861 cases, counts by twist 1,i,-1,-i = [591, 461, 348, 461]
+NEGATIVE CONTROL rejected shift k twist by i (extension has nontrivial twist)
+PASS all exact checks. The VOA arguments are in the accompanying proof.
