@@ -1,0 +1,18 @@
+Padded bars imply A_low/A_high <= 3/2, B_low/B_high >= 131/125.
+Both early-time inequalities verified on [0,infinity).
+Kernel bounds and SI units verified. For q padding 0.02/A:
+Required hbar*D > 28.43 AND < 28.41 meV A^2 (incompatible).
+Positive control: detailed-balance Gaussian examples satisfy the four unpadded bars.
+A eps 1/100 abs 0 cap 66 a 19/1250 b 9/5 mono False margin >= 0.0001509 worst cell starts 78/25
+A eps 1/125 abs 1/2000 cap 66 a 19/1250 b 9/5 mono False margin >= 0.0001435 worst cell starts 78/25
+A eps 1/200 abs 1/1000 cap 40 a 19/1250 b 9/5 mono False margin >= 0.0004124 worst cell starts 78/25
+A eps 0 abs 3/2000 cap 40 a 19/1250 b 9/5 mono False margin >= 0.0012339 worst cell starts 78/25
+A eps 1/200 abs 0 cap 66 a 19/625 b 9/5 mono True margin >= 0.0002840 worst cell starts 78/25
+B eps 1/100 abs 0 cap 66 a 19/1250 b 9/5 mono False margin >= 0.0004946 worst cell starts 187/20
+B eps 1/125 abs 1/2000 cap 66 a 19/1250 b 9/5 mono False margin >= 0.0002278 worst cell starts 187/20
+B eps 1/200 abs 1/1000 cap 40 a 19/1250 b 9/5 mono False margin >= 0.0001137 worst cell starts 187/20
+B eps 0 abs 3/2000 cap 40 a 19/1250 b 9/5 mono False margin >= 0.0003050 worst cell starts 187/20
+B eps 1/200 abs 0 cap 66 a 19/625 b 9/5 mono True margin >= 0.0016239 worst cell starts 187/20
+Synthetic test: first passing delay 30 fs, last safe delay 80 fs, q_max 0.02/A, length 50 A.
+NEGATIVE CONTROL rejected as expected: no pre-cooling window
+All conditional certificates passed.
