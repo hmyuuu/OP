@@ -1,0 +1,24 @@
+Independent Bernoulli: n Q_N = S(0) = 1/2, Q_open = 0 (six sizes).
+Repulsive Markov chain: S(0) = 1/6; decimal displays only
+  n       n Q_N        n P        n residual       n Q_open
+  3   0.348086124  0.000000000  3.4808612e-01  1.7647059e-01
+  7   0.183919920  0.078651685  1.0526823e-01  2.7237354e-02
+ 15   0.158018696  0.148315060  9.7036359e-03  2.2887834e-04
+ 31   0.163151362  0.159774309  3.3770532e-03  7.2177500e-09
+ 63   0.164921851  0.163212435  1.7094161e-03  3.4152368e-18
+127   0.165796392  0.164935065  8.6132732e-04  3.7321946e-37
+255   0.166232079  0.165799740  4.3233901e-04  2.2022230e-75
+Negative control rejected: assign count bound to open cavity
+Negative control rejected: erase all finite-size residuals
+Hard-sphere shell checks. Volumes are divided by omega_d.
+d=1  H' leading / omega_d (-,+) = (3/4, 1/4);  |Q'| leading / (rho omega_d) >= 1/65536
+d=2  H' leading / omega_d (-,+) = (171/16, 37/16);  |Q'| leading / (rho omega_d) >= 37/4294967296
+d=3  H' leading / omega_d (-,+) = (7101/64, 1027/64);  |Q'| leading / (rho omega_d) >= 1027/281474976710656
+d=4  H' leading / omega_d (-,+) = (257535/256, 25345/256);  |Q'| leading / (rho omega_d) >= 25345/18446744073709551616
+Negative control rejected: oversized cap ball
+Separated-product identity: 3 laws, 6 x 6 response determinant = -644405/509607936
+Negative control rejected: single selector cancels every response
+Pair grid: 1D, two radii, three temperatures, 9 x 9 limit full rank.
+  det G = 1/18311040 and det(boltzmann powers) = -1/4500
+Negative control rejected: duplicate temperature retains full rank
+PASS: exact auxiliary checks and all negative controls.
