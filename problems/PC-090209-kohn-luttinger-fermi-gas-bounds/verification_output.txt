@@ -1,11 +1,18 @@
-Scope: exact finite CAR tests, trial identities, power counting and pair normalization.
+Scope: exact finite CAR and matrix inequalities, trial identities and scaling.
 The analytic estimates and limiting arguments require the written proof.
 PASS triple contractions
+PASS free-leg bounds and cubic adjoints on a 64-dimensional Fock space
+PASS lattice damping and both time integrals
 PASS high commutator
 PASS quartic exponential and dressed shell
 PASS exponent closure
 PASS pair density
 REJECTED mutation: triple contraction signs
+REJECTED mutation: free-leg bound for 1 free mode
+REJECTED mutation: free-leg bound for 3 free modes
+REJECTED mutation: lattice remainder exceeds k epsilon
+REJECTED mutation: nonintegrable long-time norm
+REJECTED mutation: logarithmic loss in far and high errors
 REJECTED mutation: high commutator sign
 REJECTED mutation: trial first derivative
 REJECTED mutation: error power below eight

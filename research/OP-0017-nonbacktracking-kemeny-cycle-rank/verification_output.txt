@@ -1,25 +1,62 @@
 Exact directed-edge census, spectral score checked by first hitting times
 n=4 r=2 labeled=6 classes=1 max=301/30 winning_classes=1
 n=4 r=3 labeled=1 classes=1 max=133/12 winning_classes=1
-  witness {"n":4,"r":3,"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"K":[133,12]}
 n=5 r=2 labeled=85 classes=3 max=49/4 winning_classes=1
 n=5 r=3 labeled=100 classes=3 max=2741/210 winning_classes=1
-  witness {"n":5,"r":3,"edges":[[0,2],[0,4],[1,3],[1,4],[2,3],[2,4],[3,4]],"K":[2741,210]}
 n=5 r=4 labeled=45 classes=2 max=14089/960 winning_classes=1
+  witness {"n":5,"r":4,"edges":[[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],"K":[14089,960]}
 n=5 r=5 labeled=10 classes=1 max=247/15 winning_classes=1
+  witness {"n":5,"r":5,"edges":[[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],"K":[247,15]}
 n=5 r=6 labeled=1 classes=1 max=367/20 winning_classes=1
+  witness {"n":5,"r":6,"edges":[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],"K":[367,20]}
 n=6 r=2 labeled=990 classes=5 max=241/14 winning_classes=1
 n=6 r=3 labeled=2805 classes=11 max=769/48 winning_classes=1
-  witness {"n":6,"r":3,"edges":[[0,1],[0,5],[1,5],[2,3],[2,4],[3,4],[3,5],[4,5]],"K":[769,48]}
 n=6 r=4 labeled=3595 classes=15 max=1337/78 winning_classes=1
+  witness {"n":6,"r":4,"edges":[[0,1],[0,5],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[1337,78]}
 n=6 r=5 labeled=2697 classes=12 max=741/40 winning_classes=1
+  witness {"n":6,"r":5,"edges":[[0,2],[0,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[741,40]}
 n=6 r=6 labeled=1335 classes=8 max=31343/1540 winning_classes=1
+  witness {"n":6,"r":6,"edges":[[0,1],[0,4],[0,5],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[31343,1540]}
 n=6 r=7 labeled=455 classes=5 max=207167/9328 winning_classes=1
+  witness {"n":6,"r":7,"edges":[[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[207167,9328]}
 n=6 r=8 labeled=105 classes=2 max=8590493/356070 winning_classes=1
+  witness {"n":6,"r":8,"edges":[[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[8590493,356070]}
 n=6 r=9 labeled=15 classes=1 max=682541/26180 winning_classes=1
+  witness {"n":6,"r":9,"edges":[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[682541,26180]}
 n=6 r=10 labeled=1 classes=1 max=841/30 winning_classes=1
+  witness {"n":6,"r":10,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"K":[841,30]}
 n=7 r=3 labeled=59955 classes=31 max=302/15 winning_classes=1
-  witness {"n":7,"r":3,"edges":[[0,1],[0,4],[1,4],[2,5],[2,6],[3,5],[3,6],[4,6],[5,6]],"K":[302,15]}
+n=7 r=4 labeled=147441 classes=63 max=835/38 winning_classes=1
+  witness {"n":7,"r":4,"edges":[[0,1],[0,2],[1,2],[2,6],[3,4],[3,5],[3,6],[4,5],[4,6],[5,6]],"K":[835,38]}
+Rank-three subdivision census, cores=15
+PASS n=4 r=3 classes=1 max=133/12 winning_classes=1
+  witness {"n":4,"r":3,"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"K":[133,12]}
+PASS n=5 r=3 classes=3 max=2741/210 winning_classes=1
+  witness {"n":5,"r":3,"edges":[[0,1],[1,2],[2,0],[2,3],[3,4],[4,2],[0,3]],"K":[2741,210]}
+PASS n=6 r=3 classes=11 max=769/48 winning_classes=1
+  witness {"n":6,"r":3,"edges":[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[0,4]],"K":[769,48]}
+PASS n=7 r=3 classes=31 max=302/15 winning_classes=1
+  witness {"n":7,"r":3,"edges":[[0,1],[1,2],[2,0],[3,4],[3,5],[3,6],[4,5],[4,6],[0,3]],"K":[302,15]}
+PASS n=8 r=3 classes=71 max=1151/50 winning_classes=1
+  witness {"n":8,"r":3,"edges":[[0,1],[1,2],[2,3],[3,0],[4,5],[4,6],[4,7],[5,6],[5,7],[0,4]],"K":[1151,50]}
+PASS n=9 r=3 classes=144 max=611/22 winning_classes=1
+  witness {"n":9,"r":3,"edges":[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8],[8,6],[0,3],[0,6]],"K":[611,22]}
+PASS n=10 r=3 classes=274 max=745/24 winning_classes=1
+  witness {"n":10,"r":3,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,4],[0,4],[7,8],[8,9],[9,7],[0,7]],"K":[745,24]}
+PASS n=11 r=3 classes=474 max=2657/78 winning_classes=1
+  witness {"n":11,"r":3,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,4],[0,4],[7,8],[8,9],[9,10],[10,7],[0,7]],"K":[2657,78]}
+PASS n=12 r=3 classes=787 max=3119/84 winning_classes=1
+  witness {"n":12,"r":3,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,7],[7,4],[0,4],[8,9],[9,10],[10,11],[11,8],[0,8]],"K":[3119,84]}
+PASS n=13 r=3 hub K=1207/30 (attainment only)
+PASS n=14 r=3 hub K=4153/96 (attainment only)
+PASS n=15 r=3 hub K=1575/34 (attainment only)
+PASS n=19 r=3 hub K=2461/42 (attainment only)
+PASS n=13 r=4 hub K=355/8 (lower bound only)
+  witness {"n":13,"r":4,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,4],[0,4],[7,8],[8,9],[9,7],[0,7],[10,11],[11,12],[12,10],[0,10]],"K":[355,8]}
+PASS n=14 r=4 hub K=809/17 (lower bound only)
+  witness {"n":14,"r":4,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,4],[0,4],[7,8],[8,9],[9,7],[0,7],[10,11],[11,12],[12,13],[13,10],[0,10]],"K":[809,17]}
+PASS n=16 r=5 hub K=2319/40 (lower bound only)
+  witness {"n":16,"r":5,"edges":[[1,2],[2,3],[3,1],[0,1],[4,5],[5,6],[6,4],[0,4],[7,8],[8,9],[9,7],[0,7],[10,11],[11,12],[12,10],[0,10],[13,14],[14,15],[15,13],[0,13]],"K":[2319,40]}
 PASS r=2 barbell n=7 K=319/16
 PASS r=2 barbell n=8 K=409/18
 PASS r=2 barbell n=9 K=509/20
@@ -28,6 +65,12 @@ PASS r=2 barbell n=15 K=1343/32
 PASS r=2 barbell n=16 K=1521/34
 REJECT shifted baseline (incorrect K)
 REJECT vertex score on K4 (incorrect K)
+REJECT bridge at degree two (incorrect K)
+REJECT separate bridge endpoints (incorrect K)
+REJECT missing residue correction (incorrect K)
+REJECT unbalanced cycles (incorrect K)
+REJECT other rank-four class (incorrect K)
+REJECT shifted rank-four hub (incorrect K)
 REJECT unreduced (rational format)
 REJECT zero denominator (rational format)
 REJECT decimal (rational format)
@@ -42,5 +85,5 @@ REJECT malformed pair (edge format)
 REJECT leaf (small degree)
 REJECT two components (disconnected)
 REJECT duplicate key (duplicate key)
-PASS valid baseline and 16 negative controls
+PASS valid baseline and 22 negative controls
 PASS finite checks only. No general extremum certified.

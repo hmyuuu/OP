@@ -6,7 +6,7 @@ from stdin. A valid finite score says nothing about optimality in general.
 """
 from collections import Counter
 from fractions import Fraction as F
-from itertools import combinations, permutations, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import factorial, gcd
 import json
 import sys
@@ -185,6 +185,154 @@ def bicyclic(n):
             cycle(0, a) + cycle(a, n-a) + [(0, a)])
 
 
+def hub(lengths):
+    """Join one new vertex (0) by a single edge to each disjoint cycle."""
+    edges = []
+    start = 1
+    for length in lengths:
+        require(length >= 3, "cycle too short")
+        edges.extend(cycle(start, length))
+        edges.append((0, start))
+        start += length
+    return edges
+
+
+def hub_mean(lengths):
+    """First-step calculation in sources.md, for at least three arms."""
+    r = len(lengths)
+    require(r >= 3 and min(lengths) >= 3, "invalid hub")
+    durations = [2 * (a + 1) for a in lengths]
+    q = sum(durations)
+    squares = sum(d*d for d in durations)
+    return ((2 - F(1, r))*q*q + (F(1, 2) - 2*r)*q - r
+            - (F(3, 4) - F(1, r))*squares) / q
+
+
+def tricyclic(n):
+    """The Omega Institute, trureturing, 'Evidence' (snapshot bdb9e9b)."""
+    require(n >= 4, "rank three requires at least four vertices")
+    if n == 4:
+        return F(133, 12), list(combinations(range(4), 2))
+    if n == 5:
+        return F(2741, 210), cycle(0, 3) + cycle(2, 3) + [(0, 3)]
+    if n == 6:
+        return F(769, 48), cycle(0, 3) + cycle(3, 3) + [(0, 3), (0, 4)]
+    if n in (7, 8):
+        a = n - 4
+        diamond = list(combinations(range(a, n), 2))[:-1]  # omit (a+2,a+3)
+        return (F(302, 15) if n == 7 else F(1151, 50),
+                cycle(0, a) + diamond + [(0, a)])  # a has degree 3 before joining
+    if n == 9:
+        return (F(611, 22), cycle(0, 3) + cycle(3, 3) + cycle(6, 3)
+                + [(0, 3), (0, 6)])
+    m = n + 2
+    a, rem = divmod(n - 1, 3)
+    epsilon = int(rem != 0)
+    value = F(55*m*m - 99*m - 27 - 10*epsilon, 18*m)
+    lengths = [a] * (3-rem) + [a+1] * rem
+    require(hub_mean(lengths) == value, "rank-three residue formula")
+    return value, hub(lengths)
+
+
+def rank_four_small(n):
+    """Reference graphs for three finite censuses, no all-order claim."""
+    if n == 5:
+        return F(14089, 960), [e for e in combinations(range(5), 2)
+                               if e not in ((0, 1), (0, 2))]
+    require(n in (6, 7), "unlisted rank-four census")
+    edges = cycle(0, 3) + list(combinations(range(n-4, n), 2))
+    if n == 6:
+        return F(1337, 78), edges
+    return F(835, 38), edges + [(2, 3)]
+
+
+def strand_key(size, strands):
+    """Canonical multiset of (unordered endpoints, length) on branch vertices."""
+    return min(tuple(sorted((min(p[u], p[v]), max(p[u], p[v]), length)
+                            for u, v, length in strands))
+               for p in permutations(range(size)))
+
+
+def cores():
+    """All rank-three cores, including loops and repeated edge occurrences."""
+    result = set()
+    for size in range(1, 5):
+        pairs = combinations_with_replacement(range(size), 2)
+        for edges in combinations_with_replacement(pairs, size + 2):
+            degree = Counter(v for e in edges for v in e)
+            if any(degree[i] < 3 for i in range(size)):
+                continue
+            reached = {0}
+            for _ in range(size - 1):
+                for u, v in edges:
+                    if u in reached or v in reached:
+                        reached.update((u, v))
+            if len(reached) == size:
+                key = strand_key(size, [(u, v, 1) for u, v in edges])
+                result.add(tuple((u, v) for u, v, _ in key))
+    require(len(result) == 15, "rank-three core count")
+    return sorted(result)
+
+
+def subdivisions(n, core_list):
+    """Positive length compositions of m, modulo core and strand permutations."""
+    m = n + 2
+    keys = set()
+    for core in core_list:
+        size = len(core) - 2
+        for cuts in combinations(range(1, m), len(core)-1):
+            lengths = [b-a for a, b in zip((0,) + cuts, cuts + (m,))]
+            # Occurrences of an endpoint pair are consecutive. Sort their
+            # lengths and forbid a second length-one edge in the same bundle.
+            if any((u == v and lengths[i] < 3) or
+                   (i and core[i-1] == (u, v) and lengths[i] < max(2, lengths[i-1]))
+                   for i, (u, v) in enumerate(core)):
+                continue
+            keys.add(strand_key(size, [(u, v, length)
+                                      for (u, v), length in zip(core, lengths)]))
+    return sorted(keys)
+
+
+def expand(key):
+    fresh = len(key) - 2  # rank-three core has two more edges than vertices
+    edges = []
+    for u, v, length in key:
+        path = [u] + list(range(fresh, fresh+length-1)) + [v]
+        edges.extend(zip(path, path[1:]))
+        fresh += length - 1
+    return edges
+
+
+def suppress(adj):
+    """Recover the weighted core independently by following degree-two paths."""
+    branch = [v for v, row in enumerate(adj) if len(row) != 2]
+    label = {v: i for i, v in enumerate(branch)}
+    used = set()
+    strands = []
+    for start in branch:
+        for first in sorted(adj[start]):
+            if (start, first) in used:
+                continue
+            u, v, length = start, first, 0
+            while True:
+                require((u, v) not in used, "overlapping strands")
+                used.update(((u, v), (v, u)))
+                length += 1
+                if v in label:
+                    break
+                u, v = v, next(iter(adj[v] - {u}))
+            strands.append((label[start], label[v], length))
+    require(len(used) == sum(map(len, adj)), "unvisited strand")
+    return strand_key(len(branch), strands)
+
+
+def witness(n, r, edges, k):
+    raw = json.dumps(dict(n=n, r=r, edges=edges, K=[k.numerator, k.denominator]),
+                     separators=(",", ":"))
+    require(check(raw) == k, "witness round trip")
+    print("  witness", raw)
+
+
 def census(n, r):
     classes = Counter()
     for edges in combinations(combinations(range(n), 2), n + r - 1):
@@ -197,11 +345,11 @@ def census(n, r):
         require(orbit_size(n, rep) == count, "class size disagrees with orbit")
     scores = {e: score(n, r, e, cross=True) for e in classes}
     best = max(scores.values())
-    winners = [e for e in scores if scores[e] == best]
-    if r == 2:
-        expected, graph = bicyclic(n)
-        require(best == expected and winners == [canonical(validate(n, r, graph))],
-                "bicyclic baseline or equality graph")
+    winners = {e for e in scores if scores[e] == best}
+    if r in (2, 3, 4):
+        expected, graph = {2: bicyclic, 3: tricyclic, 4: rank_four_small}[r](n)
+        require(best == expected and winners == {canonical(validate(n, r, graph))},
+                f"census value or equality class at n={n} r={r}")
     print(f"n={n} r={r} labeled={sum(classes.values())} classes={len(classes)} "
           f"max={best} winning_classes={len(winners)}")
     if r == 3:
@@ -209,11 +357,51 @@ def census(n, r):
                  6: (2805, 11, F(769, 48)), 7: (59955, 31, F(302, 15))}
         require((sum(classes.values()), len(classes), best) == prior[n]
                 and len(winners) == 1, "rank-three regression")
+    if r >= 4:
         for e in sorted(winners):
-            raw = json.dumps(dict(n=n, r=r, edges=e, K=[best.numerator, best.denominator]),
-                             separators=(",", ":"))
-            require(check(raw) == best, "witness round trip")
-            print("  witness", raw)
+            witness(n, r, e, best)
+    return scores
+
+
+def rank_three_suite(labeled):
+    core_list = cores()
+    print(f"Rank-three subdivision census, cores={len(core_list)}")
+    for n in range(4, 13):
+        expected, graph = tricyclic(n)
+        target = suppress(validate(n, 3, graph))
+        scores = {}
+        for key in subdivisions(n, core_list):
+            edges = expand(key)
+            adj = validate(n, 3, edges)
+            require(suppress(adj) == key, "subdivision round trip")
+            scores[key] = score(n, 3, edges)
+        if n in labeled:
+            independent = {suppress(validate(n, 3, e)): k for e, k in labeled[n].items()}
+            require(len(independent) == len(labeled[n]) and independent == scores,
+                    "labeled and subdivision censuses disagree")
+        best = max(scores.values())
+        winners = {key for key, k in scores.items() if k == best}
+        require(best == expected and winners == {target},
+                f"rank-three maximum or equality classification at n={n}")
+        require(score(n, 3, graph, cross=True) == best, "rank-three attainment")
+        print(f"PASS n={n} r=3 classes={len(scores)} max={best} winning_classes=1")
+        witness(n, 3, graph, best)
+    for n in (13, 14, 15, 19):
+        expected, graph = tricyclic(n)
+        require(score(n, 3, graph, cross=True) == expected, "rank-three hub score")
+        print(f"PASS n={n} r=3 hub K={expected} (attainment only)")
+
+
+def higher_rank_witnesses():
+    for lengths, expected in [((3, 3, 3, 3), F(355, 8)),
+                              ((3, 3, 3, 4), F(809, 17)),
+                              ((3, 3, 3, 3, 3), F(2319, 40))]:
+        n, r = 1 + sum(lengths), len(lengths)
+        graph = hub(lengths)
+        require(hub_mean(lengths) == expected, "higher-rank hub formula")
+        require(score(n, r, graph, cross=True) == expected, "higher-rank hub score")
+        print(f"PASS n={n} r={r} hub K={expected} (lower bound only)")
+        witness(n, r, graph, expected)
 
 
 def unique_keys(pairs):
@@ -244,10 +432,23 @@ def check(raw):
 def controls():
     base = dict(n=4, r=2, edges=bicyclic(4)[1], K=[301, 30])
     require(check(json.dumps(base)) == F(301, 30), "valid example rejected")
+    other_five = [e for e in combinations(range(5), 2) if e not in ((0, 1), (2, 3))]
     bad = [
         ("shifted baseline", dict(K=[331, 30]), "incorrect K"),
         ("vertex score on K4", dict(r=3, edges=list(combinations(range(4), 2)),
                                     K=[7, 4]), "incorrect K"),
+        ("bridge at degree two", dict(n=7, r=3, edges=tricyclic(7)[1][:-1]+[(0, 5)],
+                                      K=[302, 15]), "incorrect K"),
+        ("separate bridge endpoints", dict(n=9, r=3, edges=tricyclic(9)[1][:-1]+[(1, 6)],
+                                           K=[611, 22]), "incorrect K"),
+        ("missing residue correction", dict(n=11, r=3, edges=tricyclic(11)[1],
+                                            K=[7981, 234]), "incorrect K"),
+        ("unbalanced cycles", dict(n=12, r=3, edges=hub([3, 3, 5]),
+                                    K=[3119, 84]), "incorrect K"),
+        ("other rank-four class", dict(n=5, r=4, edges=other_five,
+                                        K=[14089, 960]), "incorrect K"),
+        ("shifted rank-four hub", dict(n=13, r=4, edges=hub([3]*4),
+                                       K=[363, 8]), "incorrect K"),
         ("unreduced", dict(K=[602, 60]), "rational format"),
         ("zero denominator", dict(K=[301, 0]), "rational format"),
         ("decimal", dict(K=10.033), "rational format"),
@@ -276,6 +477,9 @@ def controls():
 
 
 def main():
+    if sys.flags.optimize:
+        print("REJECT optimized Python (-O or -OO)", file=sys.stderr)
+        return 2
     if sys.argv[1:] == ["--check"]:
         try:
             value = check(sys.stdin.read())
@@ -288,10 +492,16 @@ def main():
         print("usage: python3 verify_all.py [--check]")
         return 2
     print("Exact directed-edge census, spectral score checked by first hitting times")
+    labeled = {}
     for n in range(4, 7):
         for r in range(2, (n-1)*(n-2)//2 + 1):
-            census(n, r)
-    census(7, 3)
+            scores = census(n, r)
+            if r == 3:
+                labeled[n] = scores
+    labeled[7] = census(7, 3)
+    census(7, 4)
+    rank_three_suite(labeled)
+    higher_rank_witnesses()
     for n in (7, 8, 9, 10, 15, 16):
         k, graph = bicyclic(n)
         require(score(n, 2, graph, cross=True) == k, "balanced barbell")

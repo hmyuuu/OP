@@ -1,9 +1,15 @@
 PASS  stress divergence, interface traction, radial and strip identities
+PASS  outer gradient k/2 + current k/2 = k, (2) I <= 2k, I/4 <= k/2
 PASS  five-dimensional barriers, commutator and gradient constants
 PASS  polar cap angular component and leading flux coefficient
 PASS  cubic field, dipole sign, all matrix entries and cone certificates
 PASS  cutoff derivatives, Hardy absorption, wall and projection constants
-PASS  cylinder trace square, magnetic dominance and luminosity budgets
+PASS  (13), (17), (21) wall k/2, two caps and (1) geometric constant
+PASS  (20) trace, (21) lower bound, P^3/(32c), 8+1/32 <= 9, 576 and 1024
+PASS  negative control rejected (outer flux k/2)
+PASS  negative control rejected (I <= k from this balance)
+PASS  negative control rejected (wall budget k/4)
+PASS  negative control rejected (old P^3/(64c) conversion)
 PASS  negative control rejected (uncorrected matrix on the full quadrant)
 PASS  negative control rejected (reversed quadratic jump)
 All finite checks passed. The PDE and limiting arguments are analytic.
