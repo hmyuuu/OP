@@ -49,6 +49,80 @@ def obstruction(m, p):
     return (m - 1) * (1 - F(p, m))
 
 
+def interior_and_exterior_masses(u):
+    check(-2 < u < 2 and u != 0, "bare mass is not in the noncritical interior regime")
+    sigma = sign(u)
+    return u - sigma, u + sigma
+
+
+def check_theorem_2b_signs():
+    """Check the sign condition that excludes exterior roots in the c>0 case."""
+    safe = 0
+    opposite = 0
+    for u in (F(-3, 2), F(-1, 2), F(1, 2), F(3, 2)):
+        m_in, m_ext = interior_and_exterior_masses(u)
+        for kappa in (F(-3, 2), F(3, 2)):
+            c = sign(kappa) * m_in
+            matches_kappa = sign(m_ext) == sign(kappa)
+            check(matches_kappa == (kappa * u > 0),
+                  "exterior sign relation failed for a u/kappa case")
+            check(abs(m_ext) > 1, "exterior mass is not outside the unit channel")
+            if c > 0:
+                if kappa * u > 0:
+                    safe += 1
+                    check(sign(m_ext) == sign(kappa),
+                          "exterior mass sign does not match kappa")
+                    check(sign(kappa) * m_ext > 1,
+                          "exterior mass is not beyond the unit decay threshold")
+                    # The displayed inequality is exact for every rho >= 0:
+                    # sgn(kappa)*(m_ext+kappa*rho) > 1.
+                else:
+                    opposite += 1
+                    check(sign(m_ext) == -sign(kappa),
+                          "opposite-sign exterior case was not detected")
+    check((safe, opposite) == (2, 2), "incomplete c>0 sign audit")
+    print("Theorem 2B sign audit - safe c>0 cases=2, opposite-sign cases=2, kappa*u condition verified")
+
+    def false_c_only_rule():
+        u, kappa = -F(1, 2), F(3, 2)
+        m_in, m_ext = interior_and_exterior_masses(u)
+        check(sign(kappa) * m_in > 0, "counterexample does not have c>0")
+        check(kappa * u > 0, "c>0 alone was incorrectly used to exclude exterior roots")
+        check(sign(m_ext) == sign(kappa), "counterexample exterior signs unexpectedly agree")
+
+    negative_control("c>0 without kappa*u>0", false_c_only_rule)
+
+
+def check_accidental_exterior_zero():
+    """Verify the exact one-row exterior zero requested by the reviewer."""
+    u, kappa, power, w = -F(1, 2), F(3, 2), F(1), F(1)
+    sine, cosine, energy = F(0), F(-1), F(0)  # k=pi, E=0
+    m = u + cosine
+    a = [F(1), F(0), F(0)]
+    b = [F(0), F(0), F(0)]
+    rho = [x*x + y*y for x, y in zip(a, b)]
+    d = [m + kappa*x for x in rho]
+    check(sine == 0 and cosine == -1 and energy == 0, "wrong reviewer momentum or energy")
+    check(sum(rho) == power == w == 1, "reviewer profile has the wrong power")
+    check(m == -F(3, 2) and d[0] == 0 and d[1] == m and d[2] == m,
+          "reviewer diagonal cancellation failed")
+
+    da = []
+    dstarb = []
+    for j in range(len(a)):
+        a_next = a[j+1] if j+1 < len(a) else F(0)
+        b_prev = b[j-1] if j > 0 else F(0)
+        da.append(d[j]*a[j] + a_next)
+        dstarb.append(d[j]*b[j] + b_prev)
+    check(all(x == 0 for x in da), "reviewer profile does not satisfy Da=0")
+    check(all(x == 0 for x in dstarb), "reviewer profile does not satisfy D*b=0")
+    check(all((energy-sine)*x == y for x, y in zip(a, dstarb)),
+          "reviewer profile fails the first equation")
+    check(all((energy+sine)*x == y for x, y in zip(b, da)),
+          "reviewer profile fails the second equation")
+    print("Accidental exterior zero - u=-1/2, kappa=3/2, P=w=1, k=pi, E=0, a1=1")
+
+
 def check_qwz():
     for u, c in [(-3, 0), (-1, -1), (1, 1), (3, 0)]:
         check(chern_and_gap(u) == (c, 1), "calibration")
@@ -272,6 +346,8 @@ def hamiltonian_pair():
 
 def main():
     check_qwz()
+    check_theorem_2b_signs()
+    check_accidental_exterior_zero()
     triple()
     kerr_coexistence()
     hamiltonian_pair()

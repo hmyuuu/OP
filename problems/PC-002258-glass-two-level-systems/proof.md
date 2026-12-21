@@ -4,10 +4,16 @@
 
 I get two partial results. Energies are classical, $k_B=1$, and entropy is in nats.
 
-* **An unpinned three-dimensional metallic glass, at one size.** In the published double-well catalog for $N=1200$, even the coldest preparation has 131 screened pairs in the $10^{-3}$ window, spread over 81 of 1,024 glass samples. I give counts per volume, tighter screens, and an obstruction to fitting the observed transitions by independent few-state variables. One set of ten loops requires at least **16 states of one variable** at a specified tolerance, even allowing different level energies in every glass. A separate four-state example gives a conditional entropy penalty above 0.2 nat for the best product fit in relative entropy. I also bound the loss after weighting disjoint loops over the recorded endpoint catalog. These are tests of an explicit model of the weights. The numerical energy and path records are simulation inputs to the tests.
+* **An unpinned three-dimensional metallic glass, at one size.** In the published $N=1200$ double-well catalog the coldest preparation has 131 screened pairs in the $10^{-3}$ window across 81 of 1,024 glasses. After the all-ID exclusion in Section 2, loops force at least **16 states in one coordinate** at $W=T=0.1$, $\delta=0.02$, and in a different glass at $W=T=0.4$, $\delta=0.05$. A separate square gives a conditional forward relative-entropy lower bound above 0.2 nat for binary product fits. Section 3 weights disjoint squares by their mass in the recorded catalog.
 * **A randomly pinned, core-regularized version of a polydisperse glass former, in growing volume.** I prove the presence of an absolutely continuous component extending to zero. With probability tending to one, at least $cVx$ distinct elementary neighbors have $`0<\Delta E\le x`$ whenever $`0<x\le4\,10^{-5}`$ and $Vx\to\infty$. Their barriers exceed 0.325 and exactly one mobile particle moves in each. For this subpopulation I obtain matching order, the scale of the smallest splitting, and the leading low-temperature Shannon entropy of the quenched basin labels under thermal resampling in the prepared sectors. A binary approximation using the actual splittings gets this leading term right even with unequal vibrational prefactors. A fixed positive gap misses it.
 
 The second result is a rare-event bound. Its positive constant can be extraordinarily small. It provides no useful numerical estimate of the bulk entropy bend. Neither result settles the thermodynamic splitting law of the unpinned liquid.
+
+### Assumptions for the unpinned catalog
+
+* **Physical interpretation.** The physical splitting counts and loop bounds assume correct identification of distinct minima and their connecting saddles, and absolute error at most $\eta=10^{-5}$ in each **signed total energy difference**. The CSV replay checks reported values and path labels. It cannot certify these assumptions.
+* **Probability model.** The numerical odds and relative-entropy bounds test energy-only target probabilities $`P_i\propto e^{-U_i/T}`$ on recorded minima against independent-coordinate fits in which each tested transition changes exactly one coordinate. The square bound conditions on four IDs. The catalog-wide calculation normalizes within each glass over all recorded IDs and assumes $10^{-5}$ error **per vertex relative to a common additive shift** in that glass.
+* **Scope.** The catalog supplies no independent bound on minimization or saddle error and no control of basin free energies. Part I makes no unconditional physical splitting claim and gives no numerical bound for actual basin probabilities, missing minima or the bulk entropy. Part II derives its own basin estimates for a different, pinned ensemble.
 
 ### Relation to the question and its sources
 
@@ -33,7 +39,7 @@ Use the intersection of the two effective-mass files at each temperature keyed b
 
 Here $F$ is the observed transition count. For the strict screen require PR at most 10 and both counts at least 3. These operational cuts suppress barely separated endpoints and large participating groups. A finite PR at one size cannot prove localization as size grows. In the 05250 files respectively 1, 3, 3, 0 rows have $`|A-y|>10^{-4}`$. The forward-minus-reverse identity alone would miss these discrepancies. At 0.558 the two files have 20,692 and 20,579 rows with only 20,555 matched keys. No unmatched entry was used as a second observation.
 
-Allow an **assumed** absolute error $\eta=10^{-5}$ on each signed total difference. The internal consistency checks do not prove this accuracy. For a window $x$ retain $`\eta<y\le x-\eta`$, so even the full error interval is inside $(0,x]$. The resulting cumulative histogram is deliberately conservative at both ends. A cell gives distinct pairs / distinct glass IDs. Parentheses give the strict result.
+Write $U_i$ for the true energy of minimum $i$. To interpret the screened counts physically, assume that the recorded IDs distinguish the correct minima, the recorded saddles connect those minima as indicated, and $`|(U_j-U_i)-y|\le\eta=10^{-5}`$ for each retained ordered pair. The internal consistency checks do not prove this accuracy or certify the paths. For a window $x$ retain $`\eta<y\le x-\eta`$, so the full error interval is inside $(0,x]$ under these assumptions. The resulting cumulative histogram is deliberately conservative at both ends. A cell gives distinct pairs / distinct glass IDs. Parentheses give the strict result.
 
 | $T_f$ | glasses | screened before window | $10^{-4}$ | $10^{-3}$ | $10^{-2}$ |
 |---|---:|---:|---:|---:|---:|
@@ -57,7 +63,7 @@ For $k$ hits invert $`\Pr_p[\mathrm{Bin}(n,p)\ge k]\le1/240`$ down to a grid of 
 
 ### 2. What an independent-level description must obey
 
-Fix a probe $T$. Give the recorded minima distinct tuples of discrete states. Allow arbitrarily many coordinates, arbitrary positive weights per state and per glass, and arbitrary missing vertices and edges. Require that each tested edge changes one coordinate and that the log weight is a sum of single-coordinate terms up to normalization. The target ratios are those of $`P_i\propto\exp(-U_i/T)`$, with no assumption about which vertices were visited more often. Require error at most $\delta$ in log odds on every tested edge. Thus the fitted signed differences in energy units must agree with the observed ones to within
+Fix a probe $T$ and assume the same correct minimum and saddle identifications and signed edge-error bound as in Section 1. Give the recorded minima distinct tuples of discrete states. Allow arbitrarily many coordinates, arbitrary positive weights per state and per glass, and arbitrary missing vertices and edges. Require that each tested edge changes exactly one coordinate and that the log weight is a sum of single-coordinate terms up to normalization. The target ratios are those of the energy-only law $`P_i\propto\exp(-U_i/T)`$, with no assumption about which vertices were visited more often. Require error at most $\delta$ in log odds on every tested edge. Thus the fitted signed differences in energy units must agree with the observed ones to within
 
 ```math
 b=T\delta+\eta.
@@ -75,7 +81,7 @@ with cyclic indices. Indeed every changed coordinate must occur at least twice t
 
 Each forced cycle lies on a single coordinate line with all other states fixed. Two such lines sharing two distinct vertices coincide. Repeatedly union any two sets sharing at least two vertices. A resulting set of size $q$ requires at least $q$ states in one coordinate. Sharing one vertex would not suffice. The proof uses only observed edges, so filling in missing edges cannot cure a violation.
 
-For extra protection against duplicate minimum labels, discard **both** endpoints of every within-glass pair of distinct recorded IDs whose energies differ by less than $10^{-4}$, using the union of IDs in the two files, whether or not adjacent. This exclusion applies only to the graph tests. Take all remaining screened edges with $y+\eta\le W$. Enumerate all simple cycles of lengths 3 through 5 and apply the lemma. Each entry below gives the number of glass samples forcing at least four states / maximum line size found. The last column gives the corresponding strict screen.
+For extra protection against duplicate minimum labels, discard **both** endpoints of every within-glass pair of distinct recorded IDs whose energies differ by less than $10^{-4}$, using the union of IDs in the two files, whether or not adjacent. This exclusion affects graph edges, including those used to select squares in Section 3. All reported IDs remain in the catalog normalization, and the low-window counts use the original screens. Take all remaining screened edges with $y+\eta\le W$. Enumerate all simple cycles of lengths 3 through 5 and apply the lemma. Each entry below gives the number of glass samples forcing at least four states / maximum line size found. The last column gives the corresponding strict screen.
 
 | $T_f$ | $W=T=.01,\ \delta=.05$ | $W=T=.1,\ \delta=.02$ | $W=T=.4,\ \delta=.05$ | strict at .4 |
 |---|---:|---:|---:|---:|
@@ -84,7 +90,19 @@ For extra protection against duplicate minimum labels, discard **both** endpoint
 | .558 | 0 / 0 | 17 / 12 | 40 / 9 | 10 / 5 |
 | .617 | 0 / 0 | 6 / 4 | 17 / 6 | 1 / 4 |
 
-Zero means the test found no forced line. At .4 the verifier also greedily packs 316, 289, 82 and 19 edge-disjoint forced cycles in the four rows. Each requires a distinct exception to the edge conditions in any binary fit. A simple witness at $T_f=.509$, glass 477, uses the ten cycles below. The verifier supplies the 16 relative energies as integers in units $10^{-8}$ and checks each inequality and merger.
+Zero means the test found no forced line. At .4 the verifier also greedily packs 316, 289, 82 and 19 edge-disjoint forced cycles in the four rows. Each requires a distinct exception to the edge conditions in any binary fit.
+
+**Witness at $W=T=.1$, $\delta=.02$.** At $T_f=.488$ the union of both files gives 36,837 distinct (glass, ID) keys. Removing 10,350 close IDs leaves 18,710 primary edges before applying $W$. The single 16-state line occurs in glass 1005. Among its 16 IDs the smallest distance from a witness energy to **any other recorded ID in that glass** is $0.00037464$, above the exclusion threshold. The raw search yields the following sufficient cycles.
+
+~~~text
+8 11 13         8 12 13
+17 19 22        17 20 22        19 22 24        19 23 24
+8 10 15 12      10 14 16 15     10 15 23 18     14 16 24 21
+~~~
+
+The largest absolute edge difference is $0.09584256$, so adding $\eta$ still leaves it below 0.1. The smallest opposite-edge residual on the four quadrilaterals is $`0.00966804>2(.1\cdot.02+\eta)=0.00402`$. Merge the first two triangles and then the four quadrilaterals in order. The four triangles in the middle row merge into a second set. The sets share IDs 23 and 24, forcing their union onto one line. The verifier prints the relative energies, checks each cycle against the CSVs and repeats these mergers.
+
+**Witness at $W=T=.4$, $\delta=.05$.** At $T_f=.509$, glass 477, the following ten cycles suffice. The verifier supplies the 16 relative energies as integers in units $10^{-8}$ and checks each inequality and merger.
 
 ~~~text
 23 35 44 42     23 36 45 40     23 40 83 42     35 43 69 48     35 44 85 48
@@ -101,9 +119,16 @@ There is also an entropy discrepancy independent of the fitting algorithm. Write
 
 ### 3. How much probability do the loops carry?
 
-**Two temperatures can remove unknown constant prefactors.** Suppose the target unnormalized basin weights at probes $`T_1,T_2`$ are $`a_i\exp(-U_i/T_j)`$ with arbitrary positive $a_i$ fixed between probes. If both fits use the same assignment of tuples, the difference of their additive log weights divided by $`|1/T_1-1/T_2|`$, with sign chosen consistently, is another additive energy fit. All $a_i$ cancel. Replace $T\delta$ in the loop lemma by $`(\delta_1+\delta_2)/|1/T_1-1/T_2|`$. In particular the 16-state bound at $W=.4$ still holds for errors .075 at both .1 and .4 since $.15/7.5=.02$. The strict square forces at least one error above .58 for binary fits, since $`(.31201068-2\eta)7.5/4>.58`$. This extends the necessary test to arbitrary fixed harmonic prefactors. It does not control anharmonic variation.
+**Conditional extension for fixed prefactors.** Suppose the target unnormalized basin weights at probes $`T_1,T_2`$ are $`a_i\exp(-U_i/T_j)`$ with arbitrary positive $a_i$ fixed between probes. If both fits use the same assignment of tuples, the difference of their additive log weights divided by $`|1/T_1-1/T_2|`$, with sign chosen consistently, is another additive energy fit. All $a_i$ cancel. Replace $T\delta$ in the loop lemma by $`(\delta_1+\delta_2)/|1/T_1-1/T_2|`$. In particular the 16-state bound at $W=.4$ still holds for errors .075 at both .1 and .4 since $.15/7.5=.02$. The strict square forces at least one error above .58 for binary fits, since $`(.31201068-2\eta)7.5/4>.58`$. This algebraic extension requires temperature-independent prefactors and a common tuple assignment. It supplies no control of anharmonic variation in the recorded glasses. The numerical relative-entropy bounds below use only energies.
 
-**A catalog-wide lower bound.** Normalize the energy-only law separately over the union of all endpoint IDs recorded for each glass in either mass file, including vertices excluded from the graph tests. This is a precisely specified finite support, with no assumption of uniform coverage. In this paragraph allow an error of $\eta$ per vertex relative to a common additive shift. Use the primary isolated graph with $W=.4$ for both probes. Select vertex-disjoint squares. Even if one allows an arbitrary probability law $Q$ subject only to conditional independence of the two axes on each selected square, the forward divergence obeys
+**A catalog-wide lower bound.** Normalize the energy-only law separately over the union of all endpoint IDs recorded for each glass in either mass file, including vertices excluded from the graph tests. This is a precisely specified finite support, with no assumption of uniform coverage. Write $`\widehat U_i=1200e_i`$. For the weights assume a single constant $c_g$ for each glass such that
+
+```math
+  |U_i-(\widehat U_i+c_g)|\le 10^{-5}=\eta
+  \quad\text{for every recorded vertex in glass }g.
+```
+
+This assumption also covers isolated and unmatched vertices. The signed edge bound alone cannot align disconnected components. Conversely, vertex errors alone allow $2\eta$ error on a difference. We retain the separate signed edge assumption for physical window membership. Use the primary graph after all-ID exclusions with $W=.4$ for both probes. Select vertex-disjoint squares. Even if one allows an arbitrary probability law $Q$ subject only to conditional independence of the two axes on each selected square, the forward divergence obeys
 
 ```math
  D_{\rm KL}(P\|Q)\ \ge
@@ -112,7 +137,7 @@ There is also an entropy discrepancy independent of the fitting algorithm. Write
 
 Here $w_i$ are true unnormalized weights, $Z$ their sum over the catalog for that glass and the four indices are cyclic within $R$. Partition into the squares and remaining singleton states. Expanding the log ratio gives the divergence of the partition masses plus the mass-weighted conditional divergences. The former is nonnegative, and the latter on each square is bounded as in Section 2. This proves the formula. The actual minimum in this relaxed fit class is the sum of mass-weighted mutual informations, attained by matching partition masses and fitting products of conditional marginals. It equals the increase in Shannon entropy for that optimum. This class is nonempty and requires less than a single globally consistent embedding. If each coordinate has at most three states then every simple four-cycle of one-coordinate moves has to be a rectangle, so any such independent fit must obey the bound.
 
-For certified numerical lower bounds, subtract the catalog's smallest reported energy minus $\eta$ as reference. If $y$ is the reported energy above the reported minimum, enclose each weight between $\exp(-(y+2\eta)/T)$ and $\exp(-y/T)$. For exponent magnitude $x\ge0$, use
+To compute bounds under the vertex assumption, first remove $c_g$, which cancels in normalized probabilities. Subtract the smallest reported energy in that glass minus $\eta$ as reference. If $y$ is the reported energy above the reported minimum, enclose each weight between $\exp(-(y+2\eta)/T)$ and $\exp(-y/T)$. For exponent magnitude $x\ge0$, use
 
 ```math
  (1-x/n)_+^n\le e^{-x}\le (1+x/n)^{-n},\qquad n=2^{48},
@@ -299,13 +324,19 @@ Thus the selected part has positive linear thermal weight in the entropy even th
 
 ## Reproduction and limitations
 
-The standalone verifier uses standard-library Python, exact integer and rational inequalities and outward rounding. The decimal operations on archive fields trap inexact arithmetic. Its embedded observations permit offline verification of the two graph witnesses, binomial bounds and geometry. The external counts and catalog divergence totals are inputs in that mode. The catalog scores and peaks are integer lower bounds in units of $10^{-12}$ nat summed over glasses and maximized over glasses respectively. To repeat the full measurement use the unchanged [second Zenodo archive](https://zenodo.org/records/7117711/files/dataset2.zip) with SHA-256 `6ffe2b2c8086cbe83daac4d40316976f4e1115eccff0366a55427bfeb284c18d`. No extraction is needed. The supplied output was captured with
+Download [dataset2.zip](https://zenodo.org/records/7117711/files/dataset2.zip) from [F. C. Mocanu, Zenodo 7117711](https://zenodo.org/records/7117711). The original archive is 29,656,635 bytes. Its SHA-256 is `6ffe2b2c8086cbe83daac4d40316976f4e1115eccff0366a55427bfeb284c18d`. The eight original members have names `nebdf_0.{488,509,558,617}_{01200,05250}.csv`, one per combination. No extraction or conversion is needed.
 
 ~~~sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 python3 -I -B -S verify_all.py --archive dataset2.zip
+mkdir -p raw
+curl --fail --location --continue-at - --output raw/dataset2.zip https://zenodo.org/records/7117711/files/dataset2.zip
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 python3 -B -IS -W error verify_all.py > verification_output.txt
 ~~~
 
-Omit the last two arguments for the offline calculation. The graph tuples are counts of glasses forcing at least 3, 4, 8 and 16 levels, the maximum line size and the edge-disjoint cycle count, in the four column orders of the graph table. Raw counts are the two mass-file lengths, intersection size, gross disagreement count in the second file and primary screened count. A known additive rectangle must fail the obstruction test. The program refuses optimized execution.
+The no-argument run reads `dataset2.zip` beside the script or in `raw/`. Supply `--raw-zip PATH` to select another location. The verifier requires the exact archive, checks its SHA-256 and eight CSV names, and rejects optimized execution. It uses standard-library Python, exact integer and rational inequalities, outward rounding and decimal parsing with inexact arithmetic trapped. The expected tables are regression checks. The verifier derives the printed observations and scores from the rows on every run.
+
+* The replay prints both file lengths, matched keys, gross disagreements in the second file and primary screened count for each preparation temperature. It calculates both low-window histograms before excluding IDs. Counts of prepared glasses, including those with no surviving rows, are external denominators from Table I of Mocanu et al.
+* Graph tuples give the numbers of glasses forcing at least 3, 4, 8 and 16 states in one coordinate, the maximum line size and a greedy edge-disjoint cycle count. The search excludes both endpoints of each close pair by comparing neighbors in energy order within each glass. For each displayed witness a separate check compares every witness ID with every other recorded ID in the same glass and rechecks the edges, window, loop inequalities and mergers. An additive rectangle must fail the obstruction test.
+* For both probes the replay recomputes the catalog bound from the primary $W=.4$ graph and the full union of IDs. Scores and peaks are the sum and maximum of the per-glass bounds in units of $10^{-12}$ nat. The final means are rounded down to $10^{-8}$ nat per prepared glass.
 
 The verifier checks finite certificates and the reported measurements. The limiting and probability arguments are analytic. In particular the unpinned catalog has unknown search completeness, numerical accuracy and basin free energies. In the pinned proof the two sheets exploit both the core and quenched positions. They would not persist by this argument in a freely relaxing soft liquid. Establishing typical rather than rare spectral weight in an unpinned size sequence, together with an entropy budget at the observed bend, remains open.
 

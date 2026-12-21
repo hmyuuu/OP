@@ -1,32 +1,82 @@
+PASS Zenodo 7117711 dataset2.zip 29656635 bytes SHA-256 6ffe2b2c8086cbe83daac4d40316976f4e1115eccff0366a55427bfeb284c18d
+Raw replay. Graph tuple: glasses forcing >=3, >=4, >=8, >=16, max states, edge-disjoint cycles.
+Assume correct minima and saddles, signed energy error <=1e-5. Energy-only, one-coordinate tests.
+Catalog KL: product fits on selected squares, normalized over all recorded IDs per glass.
+Assume error <=1e-5 per vertex up to a common shift. Score and peak in 1e-12 nats.
+Tf=0.488, prepared glasses 1024
+  CSV nebdf_0.488_01200.csv rows 38027
+  CSV nebdf_0.488_05250.csv rows 38027
+  matched, gross discrepancies (05250), primary screened: (38027, 1, 28800)
+  windows 1e-4/1e-3/1e-2 (pairs, glasses): ((15, 11), (131, 81), (1407, 295)) strict ((8, 6), (57, 45), (694, 210))
+  lower hit probabilities in 1e-4 units: [41, 584, 2513]
+  observed pairs/volume (exact): 27/1638400, 1179/8192000, 12663/8192000
+  all endpoint IDs 36837 excluded at distance <1e-4 10350 remaining primary edges before W cut 18710
+  graph W=T=0.01 delta=0.05 (1, 1, 0, 0, 4, 1)
+  graph W=T=0.1 delta=0.02 (55, 50, 4, 1, 16, 158)
+    glass 1005 min separation from any other ID (1e-8 units) 37464
+    max edge 9584256 min residual (cycles longer than triangles) 966804 threshold 402000 (1e-8 units)
+    relative energies (ID: 1e-8 units) {8: 0, 10: 3231816, 11: 3370980, 12: 3408444, 13: 5810076, 14: 6354036, 15: 10085532, 16: 12240948, 17: 12582396, 18: 12816072, 19: 14621676, 20: 15274392, 21: 15389880, 22: 16317936, 23: 18136980, 24: 19722168}
+    cycles [[8, 11, 13], [8, 12, 13], [17, 19, 22], [17, 20, 22], [19, 22, 24], [19, 23, 24], [8, 10, 15, 12], [10, 14, 16, 15], [10, 15, 23, 18], [14, 16, 24, 21]]
+  PASS W=T=0.1 delta=0.02: 16 states after all-ID exclusions
+  graph W=T=0.4 delta=0.05 (114, 98, 11, 0, 14, 316)
+  graph W=T=0.4 delta=0.05 strict (68, 62, 7, 0, 14, 149)
+    glass 119 min separation from any other ID (1e-8 units) 108744
+    max edge 17562492 min residual (cycles longer than triangles) 31201068 threshold 4002000 (1e-8 units)
+    relative energies (ID: 1e-8 units) {11: 0, 13: 3815172, 16: 17453748, 19: 17562492}
+    cycles [[11, 16, 13, 19]]
+PASS strict square, energy-only binary fit at T=0.1: log odds error > 1.55, conditional KL > 0.2 nat
+PASS negative control rejected an additive rectangle as an obstruction
+  W=0.4 T=0.1 rectangles 515 glasses 177 score 169421439624 peak 54828284140 mean KL lower bound in 1e-8 nats 16545
+  W=0.4 T=0.4 rectangles 749 glasses 218 score 36933457472 peak 11562030827 mean KL lower bound in 1e-8 nats 3606
+Tf=0.509, prepared glasses 512
+  CSV nebdf_0.509_01200.csv rows 41342
+  CSV nebdf_0.509_05250.csv rows 41342
+  matched, gross discrepancies (05250), primary screened: (41342, 3, 29731)
+  windows 1e-4/1e-3/1e-2 (pairs, glasses): ((16, 12), (168, 84), (1398, 246)) strict ((6, 6), (74, 58), (597, 178))
+  lower hit probabilities in 1e-4 units: [94, 1233, 4216]
+  observed pairs/volume (exact): 9/256000, 189/512000, 6291/2048000
+  all endpoint IDs 39654 excluded at distance <1e-4 11264 remaining primary edges before W cut 18790
+  graph W=T=0.01 delta=0.05 (0, 0, 0, 0, 0, 0)
+  graph W=T=0.1 delta=0.02 (44, 40, 6, 0, 10, 119)
+  graph W=T=0.4 delta=0.05 (111, 99, 11, 1, 16, 289)
+    glass 477 min separation from any other ID (1e-8 units) 18600
+    max edge 36744660 min residual (cycles longer than triangles) 4158156 threshold 4002000 (1e-8 units)
+    relative energies (ID: 1e-8 units) {23: 0, 35: 17446332, 36: 20997024, 40: 28435728, 42: 30712200, 43: 37872552, 44: 38062716, 45: 41431932, 46: 41893692, 48: 42076380, 63: 50262588, 69: 54538980, 83: 65180388, 85: 68715672, 86: 69223656, 93: 73434396}
+    cycles [[23, 35, 44, 42], [23, 36, 45, 40], [23, 40, 83, 42], [35, 43, 69, 48], [35, 44, 85, 48], [40, 48, 85, 83], [42, 46, 86, 83], [44, 63, 93, 85], [46, 63, 93, 86], [48, 69, 93, 85]]
+  PASS W=T=0.4 delta=0.05: 16 states after all-ID exclusions
+  graph W=T=0.4 delta=0.05 strict (52, 47, 4, 0, 8, 106)
+  W=0.4 T=0.1 rectangles 558 glasses 153 score 150795856103 peak 40649861734 mean KL lower bound in 1e-8 nats 29452
+  W=0.4 T=0.4 rectangles 769 glasses 185 score 29106892593 peak 7758438604 mean KL lower bound in 1e-8 nats 5684
+Tf=0.558, prepared glasses 256
+  CSV nebdf_0.558_01200.csv rows 20692
+  CSV nebdf_0.558_05250.csv rows 20579
+  matched, gross discrepancies (05250), primary screened: (20555, 3, 13297)
+  windows 1e-4/1e-3/1e-2 (pairs, glasses): ((6, 5), (64, 43), (686, 149)) strict ((2, 2), (14, 12), (154, 74))
+  lower hit probabilities in 1e-4 units: [40, 1113, 4977]
+  observed pairs/volume (exact): 27/1024000, 9/32000, 3087/1024000
+  all endpoint IDs 22625 excluded at distance <1e-4 6761 remaining primary edges before W cut 8304
+  graph W=T=0.01 delta=0.05 (0, 0, 0, 0, 0, 0)
+  graph W=T=0.1 delta=0.02 (17, 17, 1, 0, 12, 39)
+  graph W=T=0.4 delta=0.05 (42, 40, 1, 0, 9, 82)
+  graph W=T=0.4 delta=0.05 strict (10, 10, 0, 0, 5, 14)
+  W=0.4 T=0.1 rectangles 186 glasses 83 score 39448411492 peak 32391393621 mean KL lower bound in 1e-8 nats 15409
+  W=0.4 T=0.4 rectangles 226 glasses 90 score 8138105294 peak 4317530405 mean KL lower bound in 1e-8 nats 3178
+Tf=0.617, prepared glasses 128
+  CSV nebdf_0.617_01200.csv rows 11841
+  CSV nebdf_0.617_05250.csv rows 11841
+  matched, gross discrepancies (05250), primary screened: (11841, 0, 6772)
+  windows 1e-4/1e-3/1e-2 (pairs, glasses): ((4, 4), (39, 21), (378, 95)) strict ((2, 2), (9, 8), (57, 31))
+  lower hit probabilities in 1e-4 units: [50, 882, 6280]
+  observed pairs/volume (exact): 9/256000, 351/1024000, 1701/512000
+  all endpoint IDs 15103 excluded at distance <1e-4 3734 remaining primary edges before W cut 4650
+  graph W=T=0.01 delta=0.05 (0, 0, 0, 0, 0, 0)
+  graph W=T=0.1 delta=0.02 (9, 6, 0, 0, 4, 11)
+  graph W=T=0.4 delta=0.05 (19, 17, 0, 0, 6, 19)
+  graph W=T=0.4 delta=0.05 strict (2, 1, 0, 0, 4, 2)
+  W=0.4 T=0.1 rectangles 47 glasses 32 score 41380229944 peak 19597839878 mean KL lower bound in 1e-8 nats 32328
+  W=0.4 T=0.4 rectangles 56 glasses 37 score 3713646707 peak 958343178 mean KL lower bound in 1e-8 nats 2901
+PASS eight CSVs, low windows, graph tests and catalog KL bounds at both probes
 PASS prism, two wells, saddle, -7 < signed splitting derivative < -5
 PASS global separation, 1173 rational boxes outside well neighborhoods
 PASS curvature prefactor, pin coverage, population and energy inequalities
-PASS forced 16 levels and strict square, log odds error > 1.55, entropy error > 0.2 nat
-PASS negative control rejected an additive rectangle as an obstruction
-External observations from Zenodo 7117711. The optional --archive mode checks the raw data.
-Tf x 1000, Ng, raw counts, (pairs,glasses) at 1e-4/1e-3/1e-2, strict
-488 1024 (38027, 38027, 38027, 1, 28800) ((15, 11), (131, 81), (1407, 295)) ((8, 6), (57, 45), (694, 210))
-  lower hit probabilities in 1e-4 units: [41, 584, 2513]
-  observed pairs/volume (exact): 27/1638400, 1179/8192000, 12663/8192000
-  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (1, 1, 0, 0, 4, 1) (55, 50, 4, 1, 16, 158) (114, 98, 11, 0, 14, 316) (68, 62, 7, 0, 14, 149)
-  T=.1 rectangles 515 glasses 177 score 169421439624 peak 54828284140 mean lower bound in 1e-8 nats 16545
-  T=.4 rectangles 749 glasses 218 score 36933457472 peak 11562030827 mean lower bound in 1e-8 nats 3606
-509 512 (41342, 41342, 41342, 3, 29731) ((16, 12), (168, 84), (1398, 246)) ((6, 6), (74, 58), (597, 178))
-  lower hit probabilities in 1e-4 units: [94, 1233, 4216]
-  observed pairs/volume (exact): 9/256000, 189/512000, 6291/2048000
-  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (44, 40, 6, 0, 10, 119) (111, 99, 11, 1, 16, 289) (52, 47, 4, 0, 8, 106)
-  T=.1 rectangles 558 glasses 153 score 150795856103 peak 40649861734 mean lower bound in 1e-8 nats 29452
-  T=.4 rectangles 769 glasses 185 score 29106892593 peak 7758438604 mean lower bound in 1e-8 nats 5684
-558 256 (20692, 20579, 20555, 3, 13297) ((6, 5), (64, 43), (686, 149)) ((2, 2), (14, 12), (154, 74))
-  lower hit probabilities in 1e-4 units: [40, 1113, 4977]
-  observed pairs/volume (exact): 27/1024000, 9/32000, 3087/1024000
-  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (17, 17, 1, 0, 12, 39) (42, 40, 1, 0, 9, 82) (10, 10, 0, 0, 5, 14)
-  T=.1 rectangles 186 glasses 83 score 39448411492 peak 32391393621 mean lower bound in 1e-8 nats 15409
-  T=.4 rectangles 226 glasses 90 score 8138105294 peak 4317530405 mean lower bound in 1e-8 nats 3178
-617 128 (11841, 11841, 11841, 0, 6772) ((4, 4), (39, 21), (378, 95)) ((2, 2), (9, 8), (57, 31))
-  lower hit probabilities in 1e-4 units: [50, 882, 6280]
-  observed pairs/volume (exact): 9/256000, 351/1024000, 1701/512000
-  loops (>=3,>=4,>=8,>=16,max,edge-disjoint): (0, 0, 0, 0, 0, 0) (9, 6, 0, 0, 4, 11) (19, 17, 0, 0, 6, 19) (2, 1, 0, 0, 4, 2)
-  T=.1 rectangles 47 glasses 32 score 41380229944 peak 19597839878 mean lower bound in 1e-8 nats 32328
-  T=.4 rectangles 56 glasses 37 score 3713646707 peak 958343178 mean lower bound in 1e-8 nats 2901
 PASS
