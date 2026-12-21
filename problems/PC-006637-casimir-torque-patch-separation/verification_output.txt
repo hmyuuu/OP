@@ -1,0 +1,43 @@
+Static b_L, b_T, D: [0.440300548981, 0.440300548982] [0.374017909453, 0.374017909454] [0.066282639528, 0.066282639529]
+Quadrature + tail bound (dimensionless): [0.0000000000002060, 0.0000000000002061]
+d/nm    C/(1e-26 N m)             bead dipoles only
+320 [45.372765196, 45.372765198] [43.047079150, 43.047079152]
+400 [20.370761499, 20.370761501] [19.321223888, 19.321223890]
+480 [10.388008892, 10.388008894] [9.850208060, 9.850208062]
+560 [5.799195500, 5.799195502] [5.497571189, 5.497571191]
+640 [3.464840063, 3.464840065] [3.283824854, 3.283824856]
+400 nm zero mode (same units): [0.0730798556, 0.0730798557]
+C / bead-dipole result at 400 nm: [1.05432045, 1.05432046]
+B in torque units per mV^2 [10.752659975, 10.752659976]
+400 nm only, image removed, exact data: RMS mV [9.35362956, 9.35362957]
+Five heights, image removed error 0
+  variances (mV^2) [14.4683, 14.4684] [38.1717, 38.1823] [37.7580, 37.7686] [104.9396, 105.0029] [105.8489, 105.9122]
+  dual norm <= 1.000004, subintervals tested 5711
+  minimum RMS mV [17.3568201, 17.3568551]
+Five heights, image free error 0
+  variances (mV^2) [20.0556, 20.0699] [20.2311, 20.2454] [14.2649, 14.2917] [14.3224, 14.3492]
+  image at 400 nm [32.594446, 32.594449]
+  dual norm <= 1.000004, subintervals tested 2839
+  minimum RMS mV [8.3014943, 8.3015115]
+Five heights, image removed error 0.2
+  variances (mV^2) [13.4838, 13.4861] [13.6107, 13.6130] [84.0392, 84.0445] [82.9364, 82.9418]
+  nonsaturated errors [0.044386, 0.044387]
+  dual norm <= 1.000004, subintervals tested 689
+  minimum RMS mV [13.9311504, 13.9311785]
+Five heights, image free error 0.2
+  variances (mV^2) [38.1425, 38.1426]
+  image at 400 nm [28.522508, 28.522509]
+  nonsaturated errors [-0.116296, -0.116295] [-0.065316, -0.065315] [-0.079542, -0.079541]
+  dual norm <= 1.000004, subintervals tested 153
+  minimum RMS mV [6.1759507, 6.1759632]
+All heights, limiting image at 400 nm [16.6022573, 16.6376838]
+  residual L1 in y [0.4894227, 0.5182293] error ceiling [0.0036621, 0.0144033]
+  minimum RMS mV [30.084229, 30.956923]
+  axial dipole for this image in 1e-25 C m [0.719747, 0.720515]
+Max alpha, G upper estimate, beta upper estimate [142.854965, 142.854966] [0.0000087769, 0.0000087770] [0.00125382, 0.00125383]
+Inverse norm ceilings for M and L [0.09323360, 0.09323361] [1.00251079, 1.00251080]
+Conditional recovery error ceiling [0.17121704, 0.17121705] in 1e-26 N m
+Exact synthetic recovery (20 readings): -17/5
+Negative control rejected: omit permanent image -- wrong torque after subtraction
+Negative control rejected: claim 9 mV sufficient at 400 nm -- RMS outside target
+PASS: model enclosures and algebra only. No measurement supplied.

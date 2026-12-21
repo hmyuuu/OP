@@ -1,0 +1,29 @@
+Exact integer checks | single process | no network
+PASS 13 reference graphs x 6 activities (subset enumeration, branching, closed form)
+PASS H(3,2) coefficients [1, 6, 15, 16, 5, 0, 0], Z(1)=43
+PASS two copies at 2/3, W_G=12681^2, W_H=12681, exact equality
+PASS all 75 labelled (n,r,d)=(6,3,2) systems, 45 ties and 30 strict for all positive fugacities by coefficients
+PASS complete triples on 4 sites at 2/3, W_G=513, W_H=1329453, W_G^9-W_H^4=-663176318378392421921808
+PASS matching deleted at 1, occupancy 71730229/184957599 > 12006334/30960471, pressure ordered since 61652533^27 < 10320157^30
+CONTROL wrong unit count -> rejected (baseline mismatch)
+CONTROL missing denominator factor -> rejected (baseline mismatch)
+CONTROL equality as violation -> rejected (no strict pressure violation)
+CONTROL wrong inequality direction -> rejected (no strict pressure violation)
+CONTROL occupancy as pressure -> rejected (no strict pressure violation)
+CONTROL format 1 -> rejected (expected integers)
+CONTROL format 2 -> rejected (fugacity must be positive)
+CONTROL format 3 -> rejected (fugacity must be positive)
+CONTROL format 4 -> rejected (edge count)
+CONTROL format 5 -> rejected (edge size)
+CONTROL format 6 -> rejected (bad vertex)
+CONTROL format 7 -> rejected (bad vertex)
+CONTROL format 8 -> rejected (repeated vertex)
+CONTROL format 9 -> rejected (duplicate edge)
+CONTROL format 10 -> rejected (degree mismatch)
+CONTROL format 11 -> rejected (wrong fields)
+CONTROL repeated JSON key -> rejected (duplicate key)
+CONTROL truncated JSON -> rejected (bad JSON)
+PASS issue headings, unchecked consent, PDF links and baseline text
+CONTROL missing section -> rejected (issue headings)
+CONTROL non-strict witness -> rejected (strict witness text)
+PASS all checks. These finite checks do not settle the conjecture.

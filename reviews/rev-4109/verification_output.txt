@@ -1,0 +1,171 @@
+Python 3.14.7
+Pinned verify.py SHA256 c2e502bc5ae250d25e97511b6dfd5e0fba8ddf88f66142cb4fc24c8e796a8801
+Pinned solution.md SHA256 3f9467233978921b296347c97ae48774927a58cf2a881d5bf4b8084a21dcc040
+$ python3 -B -I -W error verify.py
+=== Verification Suite: PC-90437 (Hirche-Reeb Conjecture VII.2) ===
+[PASS] 1. Theorem 1 (Resolvent moments, double-IBP, monotonicity, power LB & Holevo-BKM sandwich):
+          series_err=3.943e-05, double_IBP_err=1.585e-08, mono_viol=-2.608e-04, pow_viol=-9.716e-04
+          sandwich_lo_viol=-3.660e-04, sandwich_hi_viol=-6.488e-04, BSC_sat=1.11e-16, BEC_sat=0.00e+00
+[PASS] 2. Theorem 2 (Universal M_2 supermultiplicativity via Weierstrass product):
+          min_Weierstrass_gap=+0.000e+00, max_M2_rel_viol=-1.092e-05, comm_eq_err=2.274e-13
+[PASS] 3. Theorem 3 (Unconditional all-dimensions upper bound beating trivial SSA):
+          s1=s2=0.5 bound=0.8112781245 bits (closes 75.49% of 0.25-bit gap), max_viol=-8.527e-04
+[PASS] 4. Theorems 4 & 5 (Unconditional Conjecture VII.2 in contractivity & mixed direct-sum regimes):
+          kappa_*=0.844272825133 (ratio=11.842974), contractive_max_margin(50 pairs)=-1.121e-07
+          mixed_direct_sum x arb_qudit max_margin=-1.079e-03
+[PASS] 5. Theorem 6 (Exact order-3 sandwiched & order-1/3 Petz Renyi combining identities):
+          alpha=3 check residual=5.662e-15, alpha=1/3 var residual=6.661e-16
+[PASS] 6. Theorem 7 (Exact rational qutrit Dirichlet obstruction, BEC O(eta^4) stability & Level-3):
+          exact rational Phi4_sym(u_maj)=-0.861155 < 0 < Phi4_sym(u_min)=0.288090 (certified PD via Sylvester)
+          BEC O(eta^2) slope err=6.050e-07, O(eta^4) margin coeff=+0.196898
+          Level-3 op identity err=2.250e-07, p=inf min gap=+4.080e-05
+
+ALL 6 VERIFICATION MODULES PASSED in 0.532 s.
+{"valid": true, "problem": "PC-90437", "claim": "partial result / improvement of the published record", "symmetric_half_bound_bits": 0.8112781245, "gap_closed_percent": 75.4888, "kappa_star": 0.844272825133, "alpha3_residual": 5.662137425588298e-15, "alpha_third_residual": 6.661338147750939e-16, "rational_qutrit_Phi4_obstruction": [-0.861155, 0.28809], "elapsed_sec": 0.532}
+exit 0
+$ python3 -B -I -W error bad_cube.py
+=== Verification Suite: PC-90437 (Hirche-Reeb Conjecture VII.2) ===
+[PASS] 1. Theorem 1 (Resolvent moments, double-IBP, monotonicity, power LB & Holevo-BKM sandwich):
+          series_err=3.943e-05, double_IBP_err=1.585e-08, mono_viol=-2.608e-04, pow_viol=-9.716e-04
+          sandwich_lo_viol=-3.660e-04, sandwich_hi_viol=-6.488e-04, BSC_sat=1.11e-16, BEC_sat=0.00e+00
+[PASS] 2. Theorem 2 (Universal M_2 supermultiplicativity via Weierstrass product):
+          min_Weierstrass_gap=+0.000e+00, max_M2_rel_viol=-1.092e-05, comm_eq_err=2.274e-13
+[PASS] 3. Theorem 3 (Unconditional all-dimensions upper bound beating trivial SSA):
+          s1=s2=0.5 bound=0.8112781245 bits (closes 75.49% of 0.25-bit gap), max_viol=-8.527e-04
+[PASS] 4. Theorems 4 & 5 (Unconditional Conjecture VII.2 in contractivity & mixed direct-sum regimes):
+          kappa_*=0.844272825133 (ratio=11.842974), contractive_max_margin(50 pairs)=-1.121e-07
+          mixed_direct_sum x arb_qudit max_margin=-1.079e-03
+Traceback (most recent call last):
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_cube.py", line 877, in <module>
+    main()
+    ~~~~^^
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_cube.py", line 845, in main
+    r6 = check_6_exact_renyi_3_and_third(rng)
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_cube.py", line 676, in check_6_exact_renyi_3_and_third
+    assert max_err_3 < 1e-12
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+$ python3 -B -I -W error bad_signal.py
+=== Verification Suite: PC-90437 (Hirche-Reeb Conjecture VII.2) ===
+[PASS] 1. Theorem 1 (Resolvent moments, double-IBP, monotonicity, power LB & Holevo-BKM sandwich):
+          series_err=3.943e-05, double_IBP_err=1.585e-08, mono_viol=-2.608e-04, pow_viol=-9.716e-04
+          sandwich_lo_viol=-3.660e-04, sandwich_hi_viol=-6.488e-04, BSC_sat=1.11e-16, BEC_sat=0.00e+00
+[PASS] 2. Theorem 2 (Universal M_2 supermultiplicativity via Weierstrass product):
+          min_Weierstrass_gap=+0.000e+00, max_M2_rel_viol=-1.092e-05, comm_eq_err=2.274e-13
+[PASS] 3. Theorem 3 (Unconditional all-dimensions upper bound beating trivial SSA):
+          s1=s2=0.5 bound=0.8112781245 bits (closes 75.49% of 0.25-bit gap), max_viol=-8.527e-04
+[PASS] 4. Theorems 4 & 5 (Unconditional Conjecture VII.2 in contractivity & mixed direct-sum regimes):
+          kappa_*=0.844272825133 (ratio=11.842974), contractive_max_margin(50 pairs)=-1.121e-07
+          mixed_direct_sum x arb_qudit max_margin=-1.079e-03
+[PASS] 5. Theorem 6 (Exact order-3 sandwiched & order-1/3 Petz Renyi combining identities):
+          alpha=3 check residual=5.662e-15, alpha=1/3 var residual=6.661e-16
+Traceback (most recent call last):
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_signal.py", line 877, in <module>
+    main()
+    ~~~~^^
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_signal.py", line 850, in main
+    r7 = check_7_obstruction_bec_and_level3(rng)
+  File "<tmp>/pc4109-check-gf5eu4h3/bad_signal.py", line 740, in check_7_obstruction_bec_and_level3
+    assert phi_maj < 0 < phi_min
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+Disposable replay and mutants removed.
+Independent checks, Decimal precision 75
+T3 h2(1/4)=0.8112781244591328639097 remaining=0.061278124459132864 closed=75.48875021634685%
+T4 c(0)=0.7213475204444817 sqrt(c(0))=0.8493218002880190 k*=0.84427282513318729354 ratio=11.842973628144997163
+  rational brackets verified: h in (0.81127812445913286390,0.81127812445913286392)
+  k* in (0.84427282513318729,0.84427282513318730)
+  ratio=11.84297 criterion residual=-3.657402128697E-8
+  ratio=11.843 criterion residual=+2.658447983014E-7
+T1 dense IBP orders 2,4,6,8 residual <1e-54. M = 0.203852709910 0.043692129630 0.009681278719 0.002206009976
+  partial=0.152823918288 exact I=0.152833785868 upper=0.153010493008
+T2-T5 five parity tests, commuting moments and mixed blocks. Gaps 0.007832218338 0.011108330765
+  k=(.8,.99) conditions fail: 0.808095163545 > 0.739640407811 > c(0)
+T6 noncommuting exact traces including singular inputs. Q 1/2 661/2016 1669/6048 R 52/25 84/25 1156/625
+7.1 sign 1 minors 1/500 49/250000 27893/250000000 lambda_min in (0.00116115368412739905,0.00116115368412739910] (rounded endpoints)
+7.1 sign -1 minors 3/500 237/50000 18931/50000000 lambda_min in (0.00245762322183592634,0.00245762322183592640] (rounded endpoints)
+  majorization prefixes ('11/20', '499/500', '999/1000', '1') ('56/125', '1447/2000', '999/1000', '1')
+  Phi4 major=-0.861154577126402091 minor=0.288089558742315490 (exact rational comparisons)
+  qubit Psi4 symmetric difference=-1.14431731350635E-12
+  qutrit alignment covariance=-9.17770368698918E-13
+7.3(1,3) dilation and scalar minima pass. 7.3(2) scalar p=2 alpha=1
+  printed weight gives >= ln(2)*(R-1)/36 on s in [1,R], divergent. Corrected integral = 1.
+  rational quartic enclosure (0.19719682778238489230,0.19719682778238489231)
+7.3 slopes=0.83205683997664055509 0.88539008177792681472 quartic=0.1971968277823848923003092
+  b=(2, 2) c=(1, 1) quartic=0.788787311129539569
+  b=(1, 2) c=(3, 1) quartic=2.464960347279811154
+  b=(0, 0) c=(1, 1) quartic=0.000000000000000000
+  b=(1, 0) c=(1, 0) quartic=0.049299206945596223
+  direct entropy quotient eta=1e-2 gives 0.1971756250986947946335
+  direct entropy quotient eta=1e-3 gives 0.1971966158022227260764
+  direct entropy quotient eta=1e-5 gives 0.1971968277611869232121
+  direct entropy quotient eta=1e-8 gives 0.1971968277823848711023
+EXPECTED FAIL benchmark - h2(0.24) substituted for h2(0.25)
+EXPECTED FAIL ratio - 11.843 used as a sufficient ratio
+EXPECTED FAIL renyi3 - 1/11 substituted for 1/12
+EXPECTED FAIL petz - 1/4 substituted for 1/3
+EXPECTED FAIL witness - deleted the 0,2 coherence
+EXPECTED FAIL majorization - reversed majorization
+EXPECTED FAIL mellin - printed Mellin weight leaves s^p
+EXPECTED FAIL quartic - submitted six-place quartic
+EXPECTED FAIL rank - rank three claimed for equal coherence magnitudes
+EXPECTED FAIL tail - finite tail on BEC(1/2) short by 0.0004516889
+All independent checks completed. All 10 false controls rejected.
+Completion means the review findings reproduced, including errors in the submission.
+Proposer calibration, Git blob 8a8cd888c8688e8c1cb8385faf2872c8a73e3c43
+$ python3 -B -I -W error calibrate.py
+=== Calibration: Quantum Erasure-Channel Upper Bound for Information Combining ===
+Problem: Hirche & Reeb (IEEE TIT 2018, Conjecture VII.2; QIQCOP op_d2e499b973f792e7)
+Conjecture: H(X_1 xor X_2 | B_1 B_2) <= s_1 + s_2 - s_1 s_2  (base-2 bits)
+
+[PASS] 1. Exact BEC(e1) x BEC(e2) saturation across 49 pairs:
+          max |H(Z|B1B2) - (s1+s2-s1*s2)| = 5.551e-16
+          max |H(X2|Z,B1B2) - s1*s2|      = 9.437e-16
+          max |H_check + H_var - (s1+s2)| = 6.661e-16
+
+[PASS] 2. Symmetric benchmark at s1 = s2 = 0.500000 bits:
+          Trivial bound min(1, s1+s2)  = 1.000000 bits (gap to BEC: 0.250000)
+          Conjectured BEC upper bound  = 0.750000 bits (Holevo I = 0.250000 = I1*I2)
+          BSC(p=0.110028) value    = 0.713537 bits (margin below BEC: 0.036463)
+          Pure-state (c=0.779944)   = 0.713537 bits (matches BSC at s1+s2=1 seam)
+
+[PASS] 3. Channel-duality self-duality verification (BSC <-> Pure-State duals):
+          max |H(W1[*]W2) + H(W1^perp(o)W2^perp) - 1| & gap invariance = 2.776e-16
+          Pure-state interior strictly below BEC bound (worst gap = 0.003849 bits)
+
+[PASS] 4. Order-2 sandwiched Renyi identity (arXiv:2305.02589, Proposition V.3):
+          max |H~_2^downarrow(Z|B1B2) - RHS_PropV3| across 5 noncommuting pairs = 1.998e-15
+
+[PASS] 5. Noncommuting stress suite (160 seeded full-rank/low-rank/near-BEC pairs):
+          0 violations; smallest observed margin = 4.508692e-04 bits (d=(2,2), rk=(1,2), s=(0.0427,0.8600), H=0.8655)
+
+[PASS] 6. Candidate validator controls:
+          BEC(0.4) x BEC(0.3) -> SATISFIES_BOUND (margin = 6.661e-16)
+          Non-PSD control     -> INVALID (rho0_1: not positive semidefinite (min eig = -2.000e-01))
+          Non-Hermitian ctrl  -> INVALID (rho0_1: not Hermitian (max |A - A^dag| = 4.000e-01 > 1e-09))
+
+ALL CHECKS PASSED in 0.1287 s.
+exit 0
+Individual independent controls, final diagnostic and exit code for each run
+--mutate benchmark exit 1
+FAIL h2(0.24) substituted for h2(0.25)
+--mutate ratio exit 1
+FAIL 11.843 used as a sufficient ratio
+--mutate renyi3 exit 1
+FAIL 1/11 substituted for 1/12
+--mutate petz exit 1
+FAIL 1/4 substituted for 1/3
+--mutate witness exit 1
+FAIL deleted the 0,2 coherence
+--mutate majorization exit 1
+FAIL reversed majorization
+--mutate mellin exit 1
+FAIL printed Mellin weight leaves s^p
+--mutate quartic exit 1
+FAIL submitted six-place quartic
+--mutate rank exit 1
+FAIL rank three claimed for equal coherence magnitudes
+--mutate tail exit 1
+FAIL finite tail on BEC(1/2) short by 0.0004516889
