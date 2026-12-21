@@ -1,0 +1,18 @@
+PASS | cube states, bond sets, source masks | 256 4096 256
+PASS | two-current union support and parity patterns | 531441
+PASS | profile 11111111 | exact meeting probability 20357955095/21190042624
+PASS | unit-circle zeros via rational Sturm chain | 8
+PASS | profile 01211210 | exact meeting probability 13730373101/14316762624
+PASS | unit-circle zeros via rational Sturm chain | 8
+EXPECTED REJECTION | erase a connected configuration | connected-current identity
+EXPECTED REJECTION | wrong factor in the switching formula | connected-current identity
+EXPECTED REJECTION | antiferromagnetic test polynomial | circle root count
+PASS | rational linear-spectrum remainder checks | 42
+EXPECTED REJECTION | double the predicted linear tail | linear spectral tail normalization
+PASS | cross-pair derivatives and weighted increment monomials | 169
+PASS | cutoff specializations | 96
+EXPECTED REJECTION | endpoint outside integrable cusp regime | invalid cutoff input
+PASS | scalar descendant polynomial identities | 15 grid points and 7 specializations
+EXPECTED REJECTION | discard level four when level two vanishes | nonzero level-four term
+PASS | all exact finite checks and six expected rejections
+Scope: no test of the continuum construction or estimate of critical data.
