@@ -1,0 +1,85 @@
+Direct replay in disposable copy
+$ python3 -B --version
+Python 3.14.7
+$ python3 -B check.py
+through height 2 probability at least 0.0008098902
+through height 3 probability at least 0.0030376598
+through height 4 probability at least 0.0036456422
+through height 5 probability at least 0.0036762886
+nu at least 0.0112126150
+verified nu > 11/1000
+exit 0, cmp with checks.txt returned 0
+
+$ python3 -IBSu verify_review.py --pinned-dir /tmp/pc4450.52XkuvVf --replay
+commit 7e5015b01b909ce5537fa80f7b6c2948a5163033
+SHA256SUMS 403c18ee2b92ba3352681e445c72517dab14485ffac12f821f5a160e9349bbdf
+OK README.md 8affb8fac12b286dfa1c38de7a64c38396aa1e651cd596b8cb132c82e2b0c24a
+OK check.py fd7673a986f29ded6f3bc13b831c1e491f8a80756a7de91a01b686dd6163a710
+OK checks.txt 4d62c6f4379081734e6eea664ff370cbff8b12b4df2a64c4a03047f4ac59d2df
+OK log.md 42c04346689e7ef2f7f12221c7258c53783b8b7d4ce60e3bacc9c4781fb91d95
+OK proof.md e1adb3c3777cf147f4bcf26a842e6af39bd51d8ae677c23842614b1a0ab2f155
+OK review.md 94690fc7a07d74efbf18088ddbb324854fd01f402c004ef64faf7b7039f378ea
+OK trace.jsonl 94a1f7fc15669eab776130ccdb541bd9de49b26beb64f8d58a6f5f192e57d0d5
+trace records 18 snapshots 7 reproductions 2
+Observed replay stdout (unchanged pgf results)
+through height 2 probability at least 0.0008098902
+through height 3 probability at least 0.0030376598
+through height 4 probability at least 0.0036456422
+through height 5 probability at least 0.0036762886
+nu at least 0.0112126150
+verified nu > 11/1000
+Pinned in-memory K=0 control stdout
+through height 2 probability at least 0.0000000549
+through height 3 probability at least 0.0000000637
+through height 4 probability at least 0.0000000643
+through height 5 probability at least 0.0000000643
+nu at least 0.0000001962
+REJECTED pinned K=0, exit 1 at final threshold assertion
+Independent calculation, dyadic bits 1536
+Ingremeau-Rivera unrounded expression r=3.8, T=3.35 [0.0001433909876540, 0.0001433909876541]
+J0(jlow) [0.0000132682843010, 0.0000132682843011] J0(r) [-0.3864723512824524, -0.3864723512824523]
+V(0) [0.0236363574244429, 0.0236363574244430] W(0) [0.2280905053816179, 0.2280905053816180]
+sum T[0:257] [0.6639383344577255, 0.6639383344577256]
+REJECTED quarter-count in place of half - inconsistent Gaussian crossing moment at k=0
+sum (5) through 2 [0.0008098902469641, 0.0008098902469642]
+sum (5) through 3 [0.0030376598354271, 0.0030376598354272]
+sum (5) through 4 [0.0036456422953680, 0.0036456422953681]
+sum (5) through 5 [0.0036762886186979, 0.0036762886186980]
+F coefficients 98688 max width < 2^-374
+certified expression 4*(5)/(r-2.4048)^2 [0.0112126150520343, 0.0112126150520344]
+PASS lower bound including strict > 0.01121 and > 79 times baseline
+REJECTED jlow=2.405 - first-zero lower test failed
+REJECTED use (n+1)^2 for changed modes - wrong untilted variance at z=1
+REJECTED replace half-count by full count - [0.004776447637, 0.004776447638] does not certify > 11/1000
+REJECTED retain only k=0 - [0.000000196219, 0.000000196220] does not certify > 11/1000
+REJECTED drop one folded-normal sign - [0.005606307526, 0.005606307527] does not certify > 11/1000
+REJECTED raise target to 0.01122 - [0.011212615052, 0.011212615053] does not certify > 561/50000
+PASS all 98945 independent intervals inside submitted intervals
+exit count 4, outside matchings 10, signed changes [-1, 0, 1]
+exit count 2, outside matchings 2, signed changes [-1, 0]
+PASS eta, covariance, moment, event and window constants
+R=1, m=5, inputs=11, radius using 22/7 [13.9856421338, 13.9856421339]
+R=2, m=9, inputs=19, radius using 22/7 [2.6227530396, 2.6227530397]
+R=5, m=21, inputs=43, radius using 22/7 [0.2946696238, 0.2946696239]
+R=10, m=41, inputs=83, radius using 22/7 [0.1414250541, 0.1414250542]
+R=100, m=401, inputs=803, radius using 22/7 [0.0141421356, 0.0141421357]
+REJECTED delete boundary term - missing boundary charge at R=1
+REJECTED use 95 with unchanged 16+8 budget - window scaling of claimed bound
+REJECTED remove midpoint correction - interval misses a window-bias endpoint
+PASS numerical checks and negative controls. See review.md for the analytic arguments.
+exit 0
+
+Supplementary trace spot checks (floating point, in-memory common J, no certification)
+scan 3.3 0.0024016013696640344
+scan 3.45 0.0031258087346890985
+scan 3.5 0.0032391149561707007
+scan 3.55 0.0032531431815609525
+scan 3.6 0.003181265485680013
+scan 3.65 0.003035288451592029
+scan 3.7 0.002830539242519143
+equal rates 0.00866278175809348
+unequal rates, K=160 0.01090211440045374
+unequal rates, K=232 0.1 0.011502732159827658
+unequal rates, K=232 0.075 0.011502831599408802
+unequal rates, K=232 0.05 0.01150263119503127
+unequal rates, K=232 0.025 0.011502764865955348
