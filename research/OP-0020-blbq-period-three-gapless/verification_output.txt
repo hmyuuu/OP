@@ -1,0 +1,13 @@
+PASS baseline format, interval widths and gap arithmetic
+PASS M=0 dim=7, paired q dim=4 | 3 | 2 | 3 | 6 | 3 |
+PASS M=0 dim=141, paired q dim=48 | 6 | 2 | (7.536787, 7.536788) | (8.914761, 8.914762) | (1.377973, 1.377975) |
+PASS M=0 dim=141, paired q dim=48 | 6 | 4 | (19.592856, 19.592857) | (20.983047, 20.983048) | (1.390190, 1.390192) |
+Negative controls (each must be rejected)
+REJECT open chain - periodic translation
+REJECT wrong three-site ground - wrong exact minimum
+REJECT global minimum used in q sector - invalid upper endpoint
+REJECT shifted sector interval - invalid lower endpoint
+REJECT wrong gap - gap subtraction
+REJECT NaN - interval syntax
+REJECT duplicate case - case list
+PASS finite benchmarks and controls only. Infinite-length conjecture requires proof.

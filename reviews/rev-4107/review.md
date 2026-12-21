@@ -2,7 +2,7 @@
 
 **Recommendation — accept as a partial result with minor edits.** The claimed unconditional lower bound and both finite examples check out. I found no mathematical gap affecting either theorem. I independently verified the submitted certificate and generated a second set of rational witnesses from scratch. The main corrections concern attribution, an incorrect exponent in a summary and a short implicit case of the proof.
 
-[Issue #4107](https://github.com/OpenRSI-Foundation/physics-commons/issues/4107) · [pinned materials](https://github.com/xiaohuang-6/pc-10058-kg4-cubic-kernel-lower-bound/tree/4f6743d5f451fc03701b88293f6e1cf0bd96f4b2) · [problem statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-010058/) · audit through 21 December 2026, Asia/Taipei. All review outputs are local.
+[Issue #4107](https://github.com/OpenRSI-Foundation/physics-commons/issues/4107) · [pinned materials](https://github.com/xiaohuang-6/pc-10058-kg4-cubic-kernel-lower-bound/tree/4f6743d5f451fc03701b88293f6e1cf0bd96f4b2) · [problem statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-010058/) · audit through 21 December 2026 (UTC). All review outputs are local.
 
 The verified result is
 

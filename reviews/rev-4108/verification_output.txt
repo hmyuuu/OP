@@ -1,0 +1,163 @@
+Pinned commit a500c6b7c560e10b7f0cc365d4148dfabc57ff02
+Versions (Python, python-flint, NumPy)
+3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)] 0.9.0 2.5.5
+$ sh verify.sh
+{"C_star_upper": "277.3435738414", "candidate_json_checked": true, "fuzz_passed": true, "model1_bh05_cor1_upper": "0.012893860688", "model1_bh05_direct_h_tK_upper": "0.211386611952", "model1_univ_h_ts_upper": "0.110583286572", "model2_b05_cor1_upper": "0.0085968071", "model2_b05_direct_tK_upper": "0.1147500408", "model3_NS58_J_ts_upper": "1.3598824510", "model4_ads5_over_beta_upper": "0.009929512162", "model4_jt_S0_zero_over_beta_upper": "0.022931226079", "model4_tfim_crit_alpha1_upper": "0.064586314371", "model5_gauss_sandwich": ["0.039795486135", "0.049928713839"], "prefactor_upper": "0.049928713839", "problem": "PC-11317", "status": "ok"}
+exit 0
+$ cmp check_output.txt ../out
+exit 0
+$ diff -u ../original.json certificates.json
+--- ../original.json	2026-12-21 15:48:41
++++ certificates.json	2026-12-21 15:49:20
+@@ -150,7 +150,7 @@
+       "delta_0": "0.4",
+       "dm_left_per_site_lower": "0.030860173244",
+       "dm_right_per_site_lower": "0.013333569529",
+-      "jw_vs_ed_max_rel_err": 5.586e-15,
++      "jw_vs_ed_max_rel_err": 8.809e-15,
+       "large_w_thresh_alpha1_upper": "0.002008395715",
+       "v_min_per_site_lower": "0.207116748076"
+     }
+exit 1
+
+Negative control in a separate copy, candidate.json C_star_upper changed to 277.3435738413
+$ sh verify.sh
+Traceback (most recent call last):
+  File "<tmp>/rev4108.broqnLa0/mutant/verify.py", line 1020, in <module>
+    main()
+    ~~~~^^
+  File "<tmp>/rev4108.broqnLa0/mutant/verify.py", line 982, in main
+    assert cb["C_star_upper"] == u["cert"]["C_star_upper"], "C_star_upper mismatch"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: C_star_upper mismatch
+exit 1 (expected)
+
+$ python3 -IB verify_review.py
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+M1 uniform=0.11058328657148 test=0.01289386068707 symmetric=0.007504672839 crossing=0.21138661195167
+M2 f^2=0.7682809646483 variance=6.276678002050 m4=95.772366761535 Vbound=2.798771662715
+M2 t0=0.4195384721288 window drop=0.1626000247716 first=0.1147500407250 ceiling=0.0085968070456
+M3 N=232 per-site log ratio=-0.01704807570532 error < 1.81E-37
+M3 N=512 per-site log ratio=-0.01717619420038 error < 1.00E-60
+M3 uniform=1.3598824509812 N232=0.9602674340658 limit=0.0778600320057 exponent=-0.0165035748217
+M4 p=1 right/threshold=11.504160190 ceiling=0.02293122607842
+M4 p=2 right/threshold=37.835904624 ceiling=0.01404245076714
+M4 p=3 right/threshold=93.976206350 ceiling=0.00992951216192
+M4 p=4 right/threshold=208.914185590 ceiling=0.00744713412144
+M4 JT S0=0 bound=0.02293122607842, S0/Sth=100 trial lower=0.1332854543
+M4 TFIM bound=0.06458631437013, 9 integer trace/JW comparisons max rel diff 1.500E-71
+M5 Gaussian=0.039795486135482 ratio=1.254632589956
+Gaussian scan M slope multiplier 4: 0.039794915489
+Gaussian scan M slope multiplier 2: 0.039794915489
+M5 gamma=0.0 N=100 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=10000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=1000000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=100000000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.25 N=100 fixed trial=0.0332068049 optimized ceiling=0.1049496292
+M5 gamma=0.25 N=10000 fixed trial=0.2202021924 optimized ceiling=0.3334779670
+M5 gamma=0.25 N=1000000 fixed trial=0.4038043599 optimized ceiling=1.0507333918
+M5 gamma=0.25 N=100000000 fixed trial=0.5870750101 optimized ceiling=3.3172516946
+M5 gamma=0.5 N=100 fixed trial=0.2202021924 optimized ceiling=0.3334779670
+M5 gamma=0.5 N=10000 fixed trial=0.5870750101 optimized ceiling=3.3172516946
+M5 gamma=0.5 N=1000000 fixed trial=0.9535468513 optimized ceiling=33.1474938565
+M5 gamma=0.5 N=100000000 fixed trial=1.3200146911 optimized ceiling=331.4491739404
+PASS independent quantitative checks and counterexample tests
+exit 0
+
+$ python3 -IB verify_review.py --pinned-dir /tmp/rev4108.broqnLa0/original
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+M1 uniform=0.11058328657148 test=0.01289386068707 symmetric=0.007504672839 crossing=0.21138661195167
+M2 f^2=0.7682809646483 variance=6.276678002050 m4=95.772366761535 Vbound=2.798771662715
+M2 t0=0.4195384721288 window drop=0.1626000247716 first=0.1147500407250 ceiling=0.0085968070456
+M3 N=232 per-site log ratio=-0.01704807570532 error < 1.81E-37
+M3 N=512 per-site log ratio=-0.01717619420038 error < 1.00E-60
+M3 uniform=1.3598824509812 N232=0.9602674340658 limit=0.0778600320057 exponent=-0.0165035748217
+M4 p=1 right/threshold=11.504160190 ceiling=0.02293122607842
+M4 p=2 right/threshold=37.835904624 ceiling=0.01404245076714
+M4 p=3 right/threshold=93.976206350 ceiling=0.00992951216192
+M4 p=4 right/threshold=208.914185590 ceiling=0.00744713412144
+M4 JT S0=0 bound=0.02293122607842, S0/Sth=100 trial lower=0.1332854543
+M4 TFIM bound=0.06458631437013, 9 integer trace/JW comparisons max rel diff 1.500E-71
+M5 Gaussian=0.039795486135482 ratio=1.254632589956
+Gaussian scan M slope multiplier 4: 0.039794915489
+Gaussian scan M slope multiplier 2: 0.039794915489
+M5 gamma=0.0 N=100 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=10000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=1000000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.0 N=100000000 fixed trial=-0.1994928680 optimized ceiling=0.0257877214
+M5 gamma=0.25 N=100 fixed trial=0.0332068049 optimized ceiling=0.1049496292
+M5 gamma=0.25 N=10000 fixed trial=0.2202021924 optimized ceiling=0.3334779670
+M5 gamma=0.25 N=1000000 fixed trial=0.4038043599 optimized ceiling=1.0507333918
+M5 gamma=0.25 N=100000000 fixed trial=0.5870750101 optimized ceiling=3.3172516946
+M5 gamma=0.5 N=100 fixed trial=0.2202021924 optimized ceiling=0.3334779670
+M5 gamma=0.5 N=10000 fixed trial=0.5870750101 optimized ceiling=3.3172516946
+M5 gamma=0.5 N=1000000 fixed trial=0.9535468513 optimized ceiling=33.1474938565
+M5 gamma=0.5 N=100000000 fixed trial=1.3200146911 optimized ceiling=331.4491739404
+pin comparisons: 119 directed endpoints and 14 candidate fields
+PASS independent quantitative checks and counterexample tests
+exit 0
+
+$ python3 -IB -u verify_review.py --mutate constant
+FAIL 0.C_star above 277.3435738413, computed 277.3435738413241
+exit 1 (expected)
+
+$ python3 -IB -u verify_review.py --mutate variance
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+FAIL unconditional optimized ceiling using variance at zero
+exit 1 (expected)
+
+$ python3 -IB -u verify_review.py --mutate revival
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+FAIL first crossing does not imply sustained suppression
+exit 1 (expected)
+
+$ python3 -IB -u verify_review.py --mutate block
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+M1 uniform=0.11058328657148 test=0.01289386068707 symmetric=0.007504672839 crossing=0.21138661195167
+FAIL crossing .1147500407 to .1147500408
+exit 1 (expected)
+
+$ python3 -IB -u verify_review.py --mutate ising
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+M1 uniform=0.11058328657148 test=0.01289386068707 symmetric=0.007504672839 crossing=0.21138661195167
+M2 f^2=0.7682809646483 variance=6.276678002050 m4=95.772366761535 Vbound=2.798771662715
+M2 t0=0.4195384721288 window drop=0.1626000247716 first=0.1147500407250 ceiling=0.0085968070456
+FAIL ring direct exponent at N=232: -0.017048075705 exceeds -0.059943650905
+exit 1 (expected)
+
+$ python3 -IB -u verify_review.py --mutate gaussian
+constants C=277.343573841324082 a=0.022654879722486 cut=0.005795005073554 u=0.369586618375092 k=0.736892901972864 P=0.049928713838703
+pointwise chord and sign checks 1008
+variance counterexample: Delta/m <= 0.693147181 < required 2.056597211, t24/W >= 0.195145461637
+revival per block: log K(0.2581988897)=-0.2038269518 < -0.1 < log K(5pi)=-0.0502674812
+M1 uniform=0.11058328657148 test=0.01289386068707 symmetric=0.007504672839 crossing=0.21138661195167
+M2 f^2=0.7682809646483 variance=6.276678002050 m4=95.772366761535 Vbound=2.798771662715
+M2 t0=0.4195384721288 window drop=0.1626000247716 first=0.1147500407250 ceiling=0.0085968070456
+M3 N=232 per-site log ratio=-0.01704807570532 error < 1.81E-37
+M3 N=512 per-site log ratio=-0.01717619420038 error < 1.00E-60
+M3 uniform=1.3598824509812 N232=0.9602674340658 limit=0.0778600320057 exponent=-0.0165035748217
+M4 p=1 right/threshold=11.504160190 ceiling=0.02293122607842
+M4 p=2 right/threshold=37.835904624 ceiling=0.01404245076714
+M4 p=3 right/threshold=93.976206350 ceiling=0.00992951216192
+M4 p=4 right/threshold=208.914185590 ceiling=0.00744713412144
+M4 JT S0=0 bound=0.02293122607842, S0/Sth=100 trial lower=0.1332854543
+M4 TFIM bound=0.06458631437013, 9 integer trace/JW comparisons max rel diff 1.500E-71
+FAIL Gaussian shape
+exit 1 (expected)
