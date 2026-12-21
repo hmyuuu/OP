@@ -1,0 +1,20 @@
+PASS issue title, 12 ordered fields, source anchors and statement fragments
+PASS exact radial stretches, shell volumes and both simple poles
+2D smoke test: epsilon=1/2, k_epsilon=2, pole=1.9364916731-0.5000000000i
+PASS n= 1  k=1.836252382951-0.484006247954i  gap=0.101507218  Taylor<1e-10  RK4<1e-8
+PASS n= 7  k=1.917127109153-0.488174289071i  gap=0.022689949  Taylor<1e-10  RK4<1e-8
+PASS n=12  k=1.927908006030-0.495004253968i  gap=0.009931607  Taylor<1e-10  RK4<1e-8
+REJECT renamed source field - headings
+REJECT altered DOI - source mismatch
+REJECT altered arXiv ID - source mismatch
+REJECT reversed damping - damping sign
+REJECT closed center - punctured disk
+REJECT wrong derivative - outer traces
+REJECT reciprocal Jacobian - radial stretches
+REJECT upper half-plane pole - pole equation
+REJECT pole as test point - singular material response
+REJECT shifted n=1 - boundary mismatch
+REJECT shifted n=7 - boundary mismatch
+REJECT shifted n=12 - boundary mismatch
+PASS all baseline checks and 12 negative controls
+Scope: finite consistency checks only. No certified roots or proof of accumulation.
