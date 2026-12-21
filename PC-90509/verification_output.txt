@@ -1,0 +1,10 @@
+PASS | cap resolvent identity, 40 cap geometries, contraction 7/9
+PASS | ordered integrals through degree 16, even circle moments through 48
+PASS | 9 affine support margins for all permitted odd orders
+PASS | exact sign counts and phase selection for 50 odd orders 3..101
+PASS | radial barriers, product inverse, simple projection and forward residue
+EXPECTED FAILURE caught | incorrect cap resolvent sign
+EXPECTED FAILURE caught | unbalanced lower order reaches band
+EXPECTED FAILURE caught | noncommuting modulation and potential
+PASS | all finite checks completed, including three negative controls
+Scope | finite identities only. Analytic arguments require the written proof.

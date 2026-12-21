@@ -1,0 +1,25 @@
+PASS  B11-00119: rank 11, ord(T)=35, S^2=D^2 I, (ST)^3=D^2 tau I
+PASS  fusion generator: det(K)=-38269, all 11 multiplication matrices recovered
+PASS  1331 nonnegative integral fusion coefficients, maximum 4, all 10 nonunits generate
+PASS  V1 squared (1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0)
+PASS  V1 cubed   (1, 7, 3, 1, 5, 5, 6, 3, 5, 7, 6)
+PASS  F matrix shapes: 10886 nonempty blocks, 3855922 entries
+PASS  only twist-one labels 0,5; S[4,5]=-(d4+d1), excluding 1 + m V5 for m>=1
+PASS  (D.4) t=0 factor ranks (7, 2, 69, 10744, 52451256) product 544376060452224
+PASS  Atlas export: 121 S entries, 11 twists, all 1331 multiplicities, F/R metadata, R digest
+PASS  R data: 917 blocks, all double exchanges and 11 twist traces
+PASS  draft title, 12 headings, fusion data, twists, pins, URLs and four unsigned boxes
+REJECT (expected)  changed draft [issue heading sequence]
+REJECT (expected)  changed draft [draft fusion data]
+REJECT (expected)  changed draft [proposal twists]
+REJECT (expected)  changed draft [F archive URL]
+REJECT (expected)  changed draft [unsigned consent]
+REJECT (expected)  flipped symmetric S pair [S square]
+REJECT (expected)  changed V1 spin [projective modular relation]
+REJECT (expected)  missing twist [twist format]
+REJECT (expected)  boolean twist [twist format]
+REJECT (expected)  dropped issue section [issue heading sequence]
+REJECT (expected)  replaced F data [F symbol pin]
+REJECT (expected)  wrong root field [wrong conductor]
+REJECT (expected)  removed vacuum channel [generator powers]
+PASS  baseline and controls only. The unrestricted Witt question remains for proof review.
