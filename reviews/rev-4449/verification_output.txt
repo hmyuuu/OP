@@ -1,0 +1,192 @@
+=== First replay attempt, missing dependency (verbatim, zsh command trace included) ===
++zsh:2> python3 -B --version
+Python 3.14.7
++zsh:3> shasum -a 256 -c SHA256SUMS.txt
+REVIEW.md: OK
+output/pdf/PC5543.pdf: OK
+check_critical.py: OK
+paper/collision.tex: OK
+paper/critical.tex: OK
+paper/fluctuations.tex: OK
+paper/samples.tex: OK
+paper/strips.tex: OK
++zsh:4> OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B check_critical.py
+Traceback (most recent call last):
+  File "<tmp>/rev4449.OL3iR2Qq/pinned/check_critical.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+=== Full replay at f8ac9cb4cac6b4d1305fc49159c22ea3633cce3b (verbatim, including zsh command trace) ===
+Working directory was /tmp/rev4449.OL3iR2Qq/pinned, with PYTHONPATH=/tmp/rev4449.OL3iR2Qq/deps
++zsh:3> python3 -B -c 'import sys,numpy; print("Python",sys.version.split()[0],"NumPy",numpy.__version__)'
+Python 3.14.7 NumPy 2.5.5
++zsh:4> shasum -a 256 -c SHA256SUMS.txt
+REVIEW.md: OK
+output/pdf/PC5543.pdf: OK
+check_critical.py: OK
+paper/collision.tex: OK
+paper/critical.tex: OK
+paper/fluctuations.tex: OK
+paper/samples.tex: OK
+paper/strips.tex: OK
++zsh:5> OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B check_critical.py
+cone 1 1/5 2/5
+cone 2 13/125 4/25
+cone 3 181/3125 46/625
+cone 4 521/15625 568/15625
+cone 5 7649/390625 1466/78125
+cone 6 569053/48828125 97516/9765625
+cone 7 8549269/1220703125 1326742/244140625
+cone 8 129386893/30517578125 18365728/6103515625
+cone 9 393899969/152587890625 257762314/152587890625
+Green function sums 4/9 32/45 critical exponents 11/6 8/15
+cross matrix and per-cut idle amplitude identities 30
+low-output polynomial margin 12
+positive periodic transfer vs exact full support 64
+alpha 0.1 c 5 predicted limit log(m/w) 0.21000000000000002
+n= 6 log(m/w)=0.163930257 gap=-0.046069743
+n= 8 log(m/w)=0.210259160 gap=+0.000259160
+n=10 log(m/w)=0.221856586 gap=+0.011856586
+n=12 log(m/w)=0.223519771 gap=+0.013519771
+n=14 log(m/w)=0.222611963 gap=+0.012611963
+n=16 log(m/w)=0.221252277 gap=+0.011252277
+n=18 log(m/w)=0.219991992 gap=+0.009991992
+n=20 log(m/w)=0.218932428 gap=+0.008932428
+alpha 0.25 c 5 predicted limit log(m/w) 0.625
+n= 6 log(m/w)=0.657604612 gap=+0.032604612
+n= 8 log(m/w)=0.763228361 gap=+0.138228361
+n=10 log(m/w)=0.779946970 gap=+0.154946970
+n=12 log(m/w)=0.767815845 gap=+0.142815845
+n=14 log(m/w)=0.749132628 gap=+0.124132628
+n=16 log(m/w)=0.731447747 gap=+0.106447747
+n=18 log(m/w)=0.716716080 gap=+0.091716080
+n=20 log(m/w)=0.704948970 gap=+0.079948970
++zsh:6> python3 -B independent/check_excursions.py
+4 sites, 22269 twirl comparisons, 63719 terminal comparisons
++zsh:7> python3 -B independent/check_splits.py
+blocks 12285 terms 30180 nested splits with survivors 5193 zero terminal lengths 15
+
+=== Submitted-script negative controls in separate files (verbatim) ===
++zsh:6> sed 's/v=\[30,-12,1\]/v=[30,-11,1]/' pinned/check_critical.py
++zsh:7> sed 's/result\[universe\] -= out\[0\]/result[universe] += out[0]/' pinned/independent/check_excursions.py
++zsh:8> sed 's/duration(block)+int(boundary)/duration(block)+0/' pinned/independent/check_splits.py
++zsh:9> f=controls/score.py
++zsh:10> python3 -B controls/score.py
+cone 1 1/5 2/5
+cone 2 13/125 4/25
+cone 3 181/3125 46/625
+cone 4 521/15625 568/15625
+cone 5 7649/390625 1466/78125
+cone 6 569053/48828125 97516/9765625
+cone 7 8549269/1220703125 1326742/244140625
+cone 8 129386893/30517578125 18365728/6103515625
+cone 9 393899969/152587890625 257762314/152587890625
+Green function sums 4/9 32/45 critical exponents 11/6 8/15
+cross matrix and per-cut idle amplitude identities 30
+Traceback (most recent call last):
+  File "<tmp>/rev4449.OL3iR2Qq/controls/score.py", line 186, in <module>
+    check_idle()
+    ~~~~~~~~~~^^
+  File "<tmp>/rev4449.OL3iR2Qq/controls/score.py", line 181, in check_idle
+    assert margin==12
+           ^^^^^^^^^^
+AssertionError
++zsh:11> code=1 
++zsh:12> print 'exit 1'
+exit 1
++zsh:13> test 1 '=' 1
++zsh:9> f=controls/return.py
++zsh:10> python3 -B controls/return.py
+Traceback (most recent call last):
+  File "<tmp>/rev4449.OL3iR2Qq/controls/return.py", line 123, in <module>
+    check()
+    ~~~~~^^
+  File "<tmp>/rev4449.OL3iR2Qq/controls/return.py", line 114, in check
+    paulis, words, reached = advance(paulis, words, label, parity, reached)
+                             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/rev4449.OL3iR2Qq/controls/return.py", line 75, in advance
+    assert all(decoded[support[p]] == d*v for p, v in enumerate(out))
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
++zsh:11> code=1 
++zsh:12> print 'exit 1'
+exit 1
++zsh:13> test 1 '=' 1
++zsh:9> f=controls/marker.py
++zsh:10> python3 -B controls/marker.py
+Traceback (most recent call last):
+  File "<tmp>/rev4449.OL3iR2Qq/controls/marker.py", line 156, in <module>
+    run()
+    ~~~^^
+  File "<tmp>/rev4449.OL3iR2Qq/controls/marker.py", line 140, in run
+    assert active(block) == 1 << depth
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
++zsh:11> code=1 
++zsh:12> print 'exit 1'
+exit 1
++zsh:13> test 1 '=' 1
+
+=== Independent verification ===
+$ python3 -B verify_review.py --pinned-dir /tmp/rev4449.OL3iR2Qq/pinned --controls
+pin f8ac9cb4cac6b4d1305fc49159c22ea3633cce3b   16 Git blobs, 8 SHA-256 entries, 23 pages, 81 events in 4 sessions
+64 twisted swap traces, relative-label probabilities and equal-site tilt OK, score margin 12
+Haar Gram solves at orders 2 and 4, 12 collision variances, simplex moments OK
+R mean 3/5, variance 12/175, distinct-column covariance 2/175, output variance 9/350
+time-one bound 8/525 projection h 7/9 bounds 56/675 7/225 77/675
+line t=1  a=1/5  b=2/5
+line t=2  a=13/125  b=4/25
+line t=3  a=181/3125  b=46/625
+line t=4  a=521/15625  b=568/15625
+line t=5  a=7649/390625  b=1466/78125
+line t=6  a=569053/48828125  b=97516/9765625
+line t=7  a=8549269/1220703125  b=1326742/244140625
+line t=8  a=129386893/30517578125  b=18365728/6103515625
+line t=9  a=393899969/152587890625  b=257762314/152587890625
+Green sums 4/9 32/45 exponents 11/6 8/15 log corrections -3/8 19/120
+64 exact periodic mean comparisons including gamma=1 as a channel check
+reversed log(m/w) alpha 0.1 n=6:2:20 0.163930257 0.210259160 0.221856586 0.223519771 0.222611963 0.221252277 0.219991992 0.218932428
+reversed log(m/w) alpha 0.25 n=6:2:20 0.657604612 0.763228361 0.779946970 0.767815845 0.749132628 0.731447747 0.716716080 0.704948970
+Two-layer density evolution, 256 histories per rate, residual and both score laws OK
+30 exact rational per-cut identities, reconstruction and empty-strip orthogonality OK
+4096 labelled quartets regrouped over 255 nonempty replacement sets OK
+PASS independent finite checks
+EXPECTED FAIL twist-sign   local swap coefficients got [Fraction(8, 15), Fraction(-2, 15)], expected [Fraction(8, 15), Fraction(2, 15)]
+EXPECTED FAIL score   exponential score margin got -6, expected 12
+EXPECTED FAIL independent-columns   output radius variance got 3/175, expected 9/350
+EXPECTED FAIL no-killing   cone depth 3 got (Fraction(197, 3125), Fraction(262, 3125)), expected (Fraction(181, 3125), Fraction(46, 625))
+EXPECTED FAIL no-time-zero   boundary coefficient got 4/3, expected 11/6
+EXPECTED FAIL no-final-noise   periodic n=2 L=1 gamma=1/4 got 3/5, expected 369/1280
+EXPECTED FAIL uniform-shots   self-score mean got 0, expected 1243217/1366875
+EXPECTED FAIL drop-empty-cut   idle strip k=1 j=1 empty=True got 0, expected -16/45
+EXPECTED FAIL restrict-unselected   clean-strip regrouping got 21143266346926080000, expected 22776705640751908255774596
+PASS rejected 9/9 mutations
+
+=== Individual mutation process exit checks ===
+$ python3 -B verify_review.py --mutate twist-sign
+FAIL local swap coefficients got [Fraction(8, 15), Fraction(-2, 15)], expected [Fraction(8, 15), Fraction(2, 15)]
+exit 1
+$ python3 -B verify_review.py --mutate score
+FAIL exponential score margin got -6, expected 12
+exit 1
+$ python3 -B verify_review.py --mutate independent-columns
+FAIL output radius variance got 3/175, expected 9/350
+exit 1
+$ python3 -B verify_review.py --mutate no-killing
+FAIL cone depth 3 got (Fraction(197, 3125), Fraction(262, 3125)), expected (Fraction(181, 3125), Fraction(46, 625))
+exit 1
+$ python3 -B verify_review.py --mutate no-time-zero
+FAIL boundary coefficient got 4/3, expected 11/6
+exit 1
+$ python3 -B verify_review.py --mutate no-final-noise
+FAIL periodic n=2 L=1 gamma=1/4 got 3/5, expected 369/1280
+exit 1
+$ python3 -B verify_review.py --mutate uniform-shots
+FAIL self-score mean got 0, expected 1243217/1366875
+exit 1
+$ python3 -B verify_review.py --mutate drop-empty-cut
+FAIL idle strip k=1 j=1 empty=True got 0, expected -16/45
+exit 1
+$ python3 -B verify_review.py --mutate restrict-unselected
+FAIL clean-strip regrouping got 21143266346926080000, expected 22776705640751908255774596
+exit 1
