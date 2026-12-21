@@ -1,0 +1,38 @@
+Spin moments, phase accuracy and propagation error OK
+Classical bounds for all 900 <= u <= 1050 (rounded upward)
+  ray      <= 0.00426803
+  arcs     <= 0.00071258
+  tails    <= 0.00201229
+  waveform <= 0.00705245
+  tilt     <= 0.00318472
+  sum      <= 0.01723005
+  absolute mean < 0.0173, also for Gaussian transverse momenta
+Classical counterexample with matched pose law and moments: all signs > 0.72
+Negative control rejected as required: mode residual exceeds 1e-10
+j=99072  weight=1/4096  modes and initial state OK
+j=99201  weight=12/4096  modes and initial state OK
+j=99330  weight=66/4096  modes and initial state OK
+j=99459  weight=220/4096  modes and initial state OK
+j=99588  weight=495/4096  modes and initial state OK
+j=99717  weight=792/4096  modes and initial state OK
+j=99846  weight=924/4096  modes and initial state OK
+j=99975  weight=792/4096  modes and initial state OK
+j=100104  weight=495/4096  modes and initial state OK
+j=100233  weight=220/4096  modes and initial state OK
+j=100362  weight=66/4096  modes and initial state OK
+j=100491  weight=12/4096  modes and initial state OK
+j=100620  weight=1/4096  modes and initial state OK
+Signed orientation, rigorous intervals
+  u= 905  [-0.47548, -0.46728]
+  u= 920  [+0.52713, +0.53533]
+  u= 935  [-0.56823, -0.56003]
+  u= 951  [+0.58817, +0.59637]
+  u= 966  [-0.63106, -0.62286]
+  u= 981  [+0.62346, +0.63166]
+  u= 996  [-0.60611, -0.59791]
+  u=1012  [+0.56273, +0.57093]
+  u=1028  [-0.53552, -0.52732]
+  u=1043  [+0.47149, +0.47969]
+All 10 signed contrasts exceed 0.467
+10 x 512 independent releases: each familywise error < 0.0062
+PASS: conditional model certificate only, no experimental data

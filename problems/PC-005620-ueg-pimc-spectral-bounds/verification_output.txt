@@ -1,0 +1,57 @@
+PC-5620 | embedded SHA-256 dc19f957e541108ef1ae1e0dd2ac080c07bcea706d93355ea95971866c210c1e
+PASS negative control rejected a shifted resonance: data or inverse sum mismatch
+Continuous dual: 16 inequalities, 1641 polynomial leaves, tails checked
+Witness worst discrepancies in dF units: 0.9999011, 0.9999000
+V  outer [1.258336479, 2.945941965]   inner [1.258517673, 2.945770925]
+Im G(4+2i) outer [-0.350754478, 1.175485615]   inner [-0.350590606, 1.175330926] (rounded)
+rs  theta  max |delta F|/dF  inverse   sensitivity-box max   max |delta G| at 4+2i
+ 2      1      0.432715    0.003918       0.434741              0.502151
+ 5      1      0.508382    0.007539       0.696320              1.258481
+10      1      0.705361    0.007274       0.808129              1.151186
+20      1      0.792798    0.007752       0.953111              1.188459
+20   0.75      0.754048    0.015015       0.944550              1.367393
+20      2      0.060815    0.000430       0.128382              0.622815
+20      4      0.031097    0.000141       0.039094              0.678017
+20      8      0.012596    0.000072       0.015904              0.413922
+4580 held-out curves within 1/2/3 dF, max: 11 19 22 of 22, 2.32801
+1698 static chi within 1/2/3 plotted half-widths: 14 19 21 of 22, max 3.67011, max relative 0.02742
+Fig 9 Matsubara l=0 mean,max |delta G| 0.0008657 0.0037752
+Fig 9 Matsubara l=1 mean,max |delta G| 0.0019001 0.0050978
+Fig 9 Matsubara l=2 mean,max |delta G| 0.0038287 0.0081410
+Fig 9 Matsubara l=3 mean,max |delta G| 0.0136407 0.0269548
+Shell 9 at beta z=4+2i. Final columns compare archived spectra with the model.
+data  method     f/target     Re G(ref)    Im G(ref)   |delta G|   negative bins
+   a2 MEM        1.006350     1.030693    -0.183613    2.364840      0
+   a5 MEM        1.000247     0.700910     0.182611    0.608393      0
+  a10 MEM        0.997866     0.893159     0.202345    0.110480      0
+  a20 MEM        0.999391     0.974008     0.206599    0.161795      0
+t0.75 Bryan      0.998122     1.053735     0.206059    0.078974     26
+t0.75 pylit      0.932760     0.978917     0.098256    0.194289      0
+   t1 Bryan      0.999485     0.983167     0.206086    0.152636     29
+   t1 pylit      0.943008     0.992423     0.104488    0.175903      0
+   t2 Bryan      0.999185     0.770392     0.241875    0.050572     57
+   t2 pylit      0.987266     0.974303     0.056559    0.225581      0
+   t4 Bryan      0.996453     0.628610     0.028328    0.348383    111
+   t4 pylit      0.999757     0.859231     0.007649    0.386160      0
+   t8 Bryan      1.000983     1.084388    -0.704976    1.082499    159
+   t8 pylit      0.999973     0.707337     0.001534    0.287511      0
+Real boundary at rs=20 Theta=1 q/kF=1.8807647827
+beta omega        Re G       Im G       S/beta
+         0    1.017207   0.000000    0.0996092
+         1    0.818403  -0.147407    0.0253068
+         2    0.999715  -0.221162    0.0858029
+         4    1.420322  -0.158772    0.1652015
+         6    2.730844   0.807553    0.0296268
+         8   -0.621829   1.923779    0.0416134
+        12    0.180696   0.135558    0.0024813
+        20    0.235785   0.187729    0.0000619
+beta z=(4+2j)   G = 1.1358030 +0.2063902i
+beta z=6.283185307179586j   G = 0.7608023 +0.0000000i
+Scenario 0: U=49.68585346  G(4)=1.420322-0.158772i   G(4+2i)=1.135803+0.206390i  max dF ratio 0.237554
+Scenario 1: U=48.59226861  G(4)=2.127327+0.033414i   G(4+2i)=1.145203+0.536037i  max dF ratio 0.535710
+Scenario 2: U=51.09547704  G(4)=1.065168+0.177736i   G(4+2i)=0.967842+0.210681i  max dF ratio 0.037632
+Real-spectrum integral to x=100 vs Matsubara F(0), abs diff 3.58e-07
+Omit interior rs knots, fits inside box 2/44, worst 59.301 dF
+Omit interior theta knots, fits inside box 1/66, worst 119.878 dF
+PASS | 176 nodes x 201 times, two additional moment scenarios per node
+Scope: numerical fits, conditional bounds; no validation of a full phase diagram.
