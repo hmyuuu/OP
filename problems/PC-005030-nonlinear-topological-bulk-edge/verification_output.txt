@@ -3,6 +3,9 @@ Negative control rejected (false extension of strict gap) - power must be strict
 Negative control rejected (ungapped Bloch claim) - gap closes at a sine zero
 Strip bridge - u=1/2, P=5/4, C_NL=1, slope=-1, energy endpoints +/-3/10
 Strip bridge - u=5/4, P=1, C_NL=0, slope=-1, energy endpoints +/-3/10
+Theorem 2B sign audit - safe c>0 cases=2, opposite-sign cases=2, kappa*u condition verified
+Negative control rejected (c>0 without kappa*u>0) - c>0 alone was incorrectly used to exclude exterior roots
+Accidental exterior zero - u=-1/2, kappa=3/2, P=w=1, k=pi, E=0, a1=1
 Simple root - 1/5 < t < 6/25, sign(N')=+1
 Simple root - 4/5 < t < 41/50, sign(N')=-1
 Simple root - 26/25 < t < 27/25, sign(N')=+1

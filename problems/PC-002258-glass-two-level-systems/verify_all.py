@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""PC-2258. Python 3.9+. Standard library only."""
+"""PC-2258. Python 3.9+. Run with the unchanged Zenodo 7117711 dataset2.zip."""
 from fractions import Fraction as Q
 from itertools import combinations
 from collections import defaultdict
+from pathlib import Path
 from decimal import Decimal as D, getcontext, Inexact
 getcontext().prec = 80
 getcontext().traps[Inexact] = True
@@ -217,10 +218,15 @@ SHA = '6ffe2b2c8086cbe83daac4d40316976f4e1115eccff0366a55427bfeb284c18d'
 CUTS = (10000,100000,1000000)
 # edge window and maximum energy error in fitting one signed log odds times T
 TESTS = ((1000000,50000),(10000000,200000),(40000000,2000000))
+MASSES = (1200,5250)
+SEPARATION = 10000  # 10^-4, strict exclusion below this distance
+
+def member(t,mass):
+    return 'nebdf_0.%d_%05d.csv' % (t,mass)
 
 def rows(z,t,mass):
-    with z.open('nebdf_0.%d_%05d.csv'%(t,mass)) as fp:
-        for r in csv.DictReader(io.TextIOWrapper(fp,encoding='ascii')):
+    with z.open(member(t,mass)) as fp, io.TextIOWrapper(fp, encoding='ascii', newline='') as src:
+        for r in csv.DictReader(src):
             g,i,j = (int(r[k]) for k in ('glass','Index 1','Index 2'))
             check(1<=g<=TEMPS[t] and i<j and D(r['Tprep'])*1000==t, 'key')
             def energy(k):
@@ -238,13 +244,18 @@ def rows(z,t,mass):
             yield (g,i,j),(u,v,d,ok,pr<=10 and freq>=3)
 
 def read_data(z,t):
-    a,b = (dict(rows(z,t,m)) for m in [1200,5250])
-    for m,table in [(1200,a),(5250,b)]:
-        with z.open('nebdf_0.%d_%05d.csv'%(t,m)) as fp:
-            check(len(table)==sum(1 for _ in fp)-1,'duplicate key')
+    def read_table(m):
+        table = {}
+        for key,row in rows(z,t,m):
+            check(key not in table,'duplicate key')
+            table[key] = row
+        print('  CSV',member(t,m),'rows',len(table))
+        return table
+    a,b = map(read_table,MASSES)
     gross = sum(abs(d*DEN-(v-u))>10000 for u,v,d,_,_ in b.values())
     keys = sorted(a.keys() & b.keys())
     energies,edges = {},[]
+    # Include unmatched and unscreened rows for BOTH exclusion and normalization.
     for table in (a,b):
         for (g,i,j),(u,v,*_) in table.items():
             for k,e in ((i,u),(j,v)):
@@ -263,7 +274,7 @@ def low(edges):
 
 def forced(e,tol):
     n = len(e)
-    if len(set(e)) != n or min(abs(a-b) for a,b in combinations(e,2))<10000:
+    if min(abs(a-b) for a,b in combinations(e,2))<SEPARATION:
         return False
     y = [a-b for a,b in zip(e,e[1:]+e[:1])]
     if n==3:
@@ -290,15 +301,17 @@ def graph_test(edges,E,window,tol):
             graphs[g][i].add(j)
             graphs[g][j].add(i)
     sizes = []
+    witnesses = []
     packing = 0
     for g,A in sorted(graphs.items()):
-        lines,used = [],set()
+        lines,used,cycles = [],set(),[]
         def visit(p):
             nonlocal packing
             if len(p)>=3 and p[1]<p[-1] and p[0] in A[p[-1]]:
                 en = [E[g,v] for v in p]
                 if forced(en,tol):
                     merge(lines,p)
+                    cycles.append(p)
                     pairs = {tuple(sorted((i,j))) for i,j in zip(p,p[1:]+p[:1])}
                     if not pairs & used:
                         packing += 1
@@ -311,15 +324,19 @@ def graph_test(edges,E,window,tol):
             visit([v])
         line = max(lines,key=len,default=set())
         sizes.append((len(line),g))
-    return tuple(sum(n>=k for n,g in sizes) for k in (3,4,8,16))+(max(sizes,default=(0,))[0],packing)
+        if len(line)>=16:
+            witnesses.append((g,line,[p for p in cycles if line.issuperset(p)]))
+    stats = tuple(sum(n>=k for n,g in sizes) for k in (3,4,8,16))+(max(sizes,default=(0,))[0],packing)
+    return stats,witnesses
 
-def isolated(edges,E):
+def excluded_ids(E):
+    # In energy order the nearest other ID in the same glass must be adjacent.
     nodes = sorted(E,key=lambda k:(k[0],E[k]))
     bad = set()
     for a,b in zip(nodes,nodes[1:]):
-        if a[0]==b[0] and abs(E[b]-E[a])<10000:
+        if a[0]==b[0] and abs(E[b]-E[a])<SEPARATION:
             bad.update([a,b])
-    return [r for r in edges if (r[0],r[1]) not in bad and (r[0],r[2]) not in bad]
+    return bad
 
 W = 10**36
 def decay(y,temp):
@@ -384,22 +401,7 @@ SCORES = {
   617: ((47,32,41380229944,19597839878),(56,37,3713646707,958343178))
 }
 
-def summarize(z,t):
-    head,edges,E = read_data(z,t)
-    strict = [r for r in edges if r[-1]]
-    clean = isolated(edges,E)
-    check(tuple(catalog(clean,E,T) for T in (10**7,4*10**7))==SCORES[t],'catalog divergence')
-    if t in (488,509):
-        nodes,cycles,g = (SQ,[SQ_PATH],119) if t==488 else (ENERGY,LOOPS,477)
-        ref = E[g,min(nodes)]
-        check(all(E[g,k]-ref==v for k,v in nodes.items()), 'witness energies')
-        seen = {(i,j) for a,i,j,d,s in clean if a==g and (s or t==509)}
-        check(all(tuple(sorted((i,j))) in seen for p in cycles
-                  for i,j in zip(p,p[1:]+p[:1])), 'witness edges')
-    return (head,low(edges),low(strict),*(graph_test(clean,E,w,tol)
-             for w,tol in TESTS),graph_test(isolated(strict,E),E,*TESTS[-1]))
-
-# External observations. Optional archive mode reconstructs all these inputs.
+# Regression targets only. All reported values come from the CSVs.
 OBS = {
 488: ((38027,38027,38027,1,28800), ((15,11),(131,81),(1407,295)),
       ((8,6),(57,45),(694,210)), (1,1,0,0,4,1), (55,50,4,1,16,158),
@@ -415,23 +417,56 @@ OBS = {
       (19,17,0,0,6,19), (2,1,0,0,4,2))
 }
 
-ENERGY = {23:0,35:17446332,36:20997024,40:28435728,42:30712200,
-          43:37872552,44:38062716,45:41431932,46:41893692,48:42076380,
-          63:50262588,69:54538980,83:65180388,85:68715672,86:69223656,93:73434396}
 LOOPS = [[23,35,44,42],[23,36,45,40],[23,40,83,42],[35,43,69,48],
          [35,44,85,48],[40,48,85,83],[42,46,86,83],[44,63,93,85],
          [46,63,93,86],[48,69,93,85]]
-SQ = {11:0,16:17453748,13:3815172,19:17562492}
 SQ_PATH = [11,16,13,19]
 
-def certificate(data,cycles,k):
-    lines = []
+def certificate(data,cycles,k,window,tol):
+    lines,edge_sizes,residuals = [],[],[]
     for p in cycles:
+        check(3<=len(p)<=5 and len(p)==len(set(p)), 'simple cycle')
         y = [data[i] for i in p]
-        check(max(abs(a-b) for a,b in zip(y,y[1:]+y[:1])) + ERR <= 40000000, 'window')
-        check(forced(y,2000000),'rectangle allowed')
+        increments = [b-a for a,b in zip(y,y[1:]+y[:1])]
+        edge_sizes.extend(map(abs,increments))
+        check(max(edge_sizes) + ERR <= window, 'window')
+        if len(p)>3:
+            residuals.extend(abs(d+increments[(j+2)%len(p)]) for j,d in enumerate(increments))
+        check(forced(y,tol),'rectangle allowed')
         merge(lines,p)
     check(max(map(len,lines))>=k, 'line too small')
+    return max(edge_sizes),min(residuals,default=None)
+
+def compact_cycles(line,cycles):
+    # The search may find redundant loops. Keep a reproducible certificate.
+    paths = sorted(cycles,key=lambda p:(len(p),p))
+    for k in reversed(range(len(paths))):
+        others = paths[:k]+paths[k+1:]
+        lines = []
+        for p in others:
+            merge(lines,p)
+        if line in lines:
+            paths = others
+    return paths
+
+def replay_line(g,cycles,k,edges,E,window,tol):
+    # Check the certificate directly against ALL recorded IDs and the screened
+    # edges, independently of the adjacent-pair exclusion used for the search.
+    ids = sorted(set().union(*cycles))
+    energy = {i:e for (a,i),e in E.items() if a==g}
+    closest = min(abs(energy[i]-e) for i in ids for j,e in energy.items() if i!=j)
+    check(closest>=SEPARATION,'witness failed all-ID exclusion')
+    seen = {(i,j) for a,i,j,d,_ in edges if a==g and d+ERR<=window}
+    check(all(tuple(sorted((i,j))) in seen for p in cycles
+              for i,j in zip(p,p[1:]+p[:1])), 'missing witness edge')
+    relative = {i:energy[i]-energy[ids[0]] for i in ids}
+    largest,residual = certificate(relative,cycles,k,window,tol)
+    print('    glass',g,'min separation from any other ID (1e-8 units)',closest)
+    print('    max edge',largest,'min residual (cycles longer than triangles)',residual,
+          'threshold',2*(tol+ERR),'(1e-8 units)')
+    print('    relative energies (ID: 1e-8 units)',relative)
+    print('    cycles',cycles)
+    return relative
 
 def interval_exp(x):
     # Taylor bounds for exp(-x), x in [0,2]
@@ -442,26 +477,24 @@ def interval_exp(x):
         total += term
     return total-term*x/25,total
 
-def witnesses():
+def square_test(sq):
     for x in (0,1234567,10**7,2*10**7):
         lo,hi = decay(x,10**7)
         a,b = interval_exp(Q(x,10**7))
         check(lo<=W*b and hi>=W*a, 'independent exponential enclosures disagree')
-    certificate(ENERGY,LOOPS,16)
-    certificate(SQ,[SQ_PATH],4)
     # Relative to the first vertex, use up to two edge errors.
     l,r = [Q(1)],[Q(1)]
     for k in SQ_PATH[1:]:
-        l.append(interval_exp(Q(SQ[k]+2*ERR,10**7))[0])
-        r.append(interval_exp(Q(SQ[k]-2*ERR,10**7))[1])
+        l.append(interval_exp(Q(sq[k]+2*ERR,10**7))[0])
+        r.append(interval_exp(Q(sq[k]-2*ERR,10**7))[1])
     det = (l[0]*l[2]-r[1]*r[3])/sum(r)**2
     check(det>0 and 8*det**2>Q('0.2'),'conditional entropy loss')
-    gap = abs(SQ[11]+SQ[13]-SQ[16]-SQ[19])
+    gap = abs(sq[11]+sq[13]-sq[16]-sq[19])
     check(Q(gap-2*ERR,2*10**7)>Q('1.55'),'odds loss')
-    print('PASS forced 16 levels and strict square, log odds error > 1.55, entropy error > 0.2 nat')
+    print('PASS strict square, energy-only binary fit at T=0.1: log odds error > 1.55, conditional KL > 0.2 nat')
     # A perfect 2-by-2 product with a zero rectangle residual must fail as evidence.
     try:
-        certificate({0:0,1:10000000,2:30000000,3:20000000},[[0,1,2,3]],4)
+        certificate({0:0,1:10000000,2:30000000,3:20000000},[[0,1,2,3]],4,*TESTS[-1])
     except ValueError as e:
         check(str(e)=='rectangle allowed','unexpected failure')
         print('PASS negative control rejected an additive rectangle as an obstruction')
@@ -489,36 +522,84 @@ def grid_lower(n,k):
     check(small(lo) and (hi==base or not small(hi)), 'binomial inversion')
     return lo
 
+def audit(z,t,n):
+    print('Tf=0.%d, prepared glasses %d' % (t,n))
+    head,edges,E = read_data(z,t)
+    strict = [r for r in edges if r[-1]]
+    pairs,tight = low(edges),low(strict)
+    check((head,pairs,tight)==OBS[t][:3], 'row audit and low windows '+str(t))
+    print('  matched, gross discrepancies (05250), primary screened:',head[2:])
+    print('  windows 1e-4/1e-3/1e-2 (pairs, glasses):',pairs,'strict',tight)
+    check(all(0<h<=g<=n and h<=b<=a for (a,g),(b,h) in zip(pairs,tight)), 'count order')
+    print('  lower hit probabilities in 1e-4 units:',[grid_lower(n,g) for a,g in pairs])
+    print('  observed pairs/volume (exact):',', '.join(str(Q(a*9,8000*n)) for a,g in pairs))
+
+    bad = excluded_ids(E)
+    clean = [r for r in edges if (r[0],r[1]) not in bad and (r[0],r[2]) not in bad]
+    print('  all endpoint IDs',len(E),'excluded at distance <1e-4',len(bad),
+          'remaining primary edges before W cut',len(clean))
+    labels = ('W=T=0.01 delta=0.05','W=T=0.1 delta=0.02','W=T=0.4 delta=0.05',
+              'W=T=0.4 delta=0.05 strict')
+    for index,(window,tol) in enumerate((*TESTS,TESTS[-1])):
+        selected = [r for r in clean if r[-1]] if index==3 else clean
+        stats,found = graph_test(selected,E,window,tol)
+        print('  graph',labels[index],stats)
+        check(stats==OBS[t][3+index], 'graph '+str(t)+' '+labels[index])
+        if t==488 and index==1:
+            check(len(found)==1 and len(found[0][1])==16, 'missing W=T=0.1 line')
+            g,line,cycles = found[0]
+            replay_line(g,compact_cycles(line,cycles),16,edges,E,window,tol)
+            print('  PASS W=T=0.1 delta=0.02: 16 states after all-ID exclusions')
+        if t==509 and index==2:
+            check(any(g==477 and len(line)==16 for g,line,_ in found), 'glass 477')
+            replay_line(477,LOOPS,16,edges,E,window,tol)
+            print('  PASS W=T=0.4 delta=0.05: 16 states after all-ID exclusions')
+        if t==488 and index==3:
+            square_test(replay_line(119,[SQ_PATH],4,strict,E,window,tol))
+
+    # Keep the unfiltered union E in the partition sum, even for removed IDs.
+    for j,(T,temp) in enumerate((('0.1',10**7),('0.4',4*10**7))):
+        score = catalog(clean,E,temp)
+        check(score==SCORES[t][j], 'catalog KL '+str(t)+' T='+T)
+        m,h,total,peak = score
+        check(0<h<=min(m,n) and peak<=total<=peak*h,'score totals')
+        print('  W=0.4 T='+T,'rectangles',m,'glasses',h,'score',total,'peak',peak,
+              'mean KL lower bound in 1e-8 nats',total//(n*10000))
+
 def main():
+    if len(sys.argv)==1:
+        root = Path(__file__).resolve().parent
+        path = root/'dataset2.zip'
+        if not path.is_file():
+            path = root/'raw'/'dataset2.zip'
+    elif len(sys.argv)==3 and sys.argv[1] in ('--raw-zip','--archive'):
+        path = Path(sys.argv[2])
+    else:
+        raise SystemExit('Usage: python3 verify_all.py [--raw-zip dataset2.zip]')
+    if not path.is_file():
+        raise SystemExit('Missing archive. Download https://zenodo.org/records/7117711/files/dataset2.zip '
+                         'and run verify_all.py --raw-zip PATH')
+    with path.open('rb') as fp:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: fp.read(1024*1024), b''):
+            digest.update(chunk)
+        check(digest.hexdigest()==SHA,'archive SHA-256 mismatch: '+digest.hexdigest())
+        print('PASS Zenodo 7117711 dataset2.zip',fp.tell(),'bytes SHA-256',digest.hexdigest())
+        fp.seek(0)
+        with zipfile.ZipFile(fp) as z:
+            names = [name for name in z.namelist() if '/' not in name and name.endswith('.csv')]
+            expected = [member(t,m) for t in TEMPS for m in MASSES]
+            check(sorted(names)==sorted(expected),'expected eight original CSV members')
+            print('Raw replay. Graph tuple: glasses forcing >=3, >=4, >=8, >=16, max states, edge-disjoint cycles.')
+            print('Assume correct minima and saddles, signed energy error <=1e-5. Energy-only, one-coordinate tests.')
+            print('Catalog KL: product fits on selected squares, normalized over all recorded IDs per glass.')
+            print('Assume error <=1e-5 per vertex up to a common shift. Score and peak in 1e-12 nats.')
+            for t,n in TEMPS.items():
+                audit(z,t,n)
+    print('PASS eight CSVs, low windows, graph tests and catalog KL bounds at both probes')
     axial_test()
     global_test()
     constants()
-    witnesses()
-    if len(sys.argv)==3 and sys.argv[1]=='--archive':
-        path = sys.argv[2]
-        with open(path,'rb') as fp:
-            check(hashlib.sha256(fp.read()).hexdigest()==SHA,'archive digest')
-        with zipfile.ZipFile(path) as z:
-            for t in TEMPS:
-                check(summarize(z,t)==OBS[t], 'archive audit '+str(t))
-        print('PASS Zenodo 7117711 dataset2.zip, eight CSVs, all counts and witnesses',file=sys.stderr)
-    elif len(sys.argv)==1:
-        print('Offline calculation from embedded observations. Use --archive dataset2.zip for CSV audit.',file=sys.stderr)
-    else:
-        raise SystemExit('Usage: python3 verify_all.py [--archive dataset2.zip]')
-    print('External observations from Zenodo 7117711. The optional --archive mode checks the raw data.')
-    print('Tf x 1000, Ng, raw counts, (pairs,glasses) at 1e-4/1e-3/1e-2, strict')
-    for t,n in TEMPS.items():
-        head,pairs,strict,*loops = OBS[t]
-        print(t,n,head,pairs,strict)
-        check(all(0<h<=g<=n and h<=b<=a for (a,g),(b,h) in zip(pairs,strict)), 'count order')
-        print('  lower hit probabilities in 1e-4 units:',[grid_lower(n,g) for a,g in pairs])
-        print('  observed pairs/volume (exact):',', '.join(str(Q(a*9,8000*n)) for a,g in pairs))
-        print('  loops (>=3,>=4,>=8,>=16,max,edge-disjoint):',*loops)
-        for T,(m,h,total,peak) in zip(('.1','.4'),SCORES[t]):
-            check(0<h<=min(m,n) and peak<=total<=peak*h,'score totals')
-            print('  T='+T,'rectangles',m,'glasses',h,'score',total,'peak',peak,
-                  'mean lower bound in 1e-8 nats',total//(n*10000))
     print('PASS')
 
 if __name__=='__main__':
