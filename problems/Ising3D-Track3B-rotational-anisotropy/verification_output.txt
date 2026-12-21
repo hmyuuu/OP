@@ -1,0 +1,20 @@
+Block 9 | exact integer and rational checks | serial
+PASS transfer pole and divided differences 30 including both eigenvalue signs
+REJECTED leave a degree-d short-distance term | divided difference (8)
+PASS spanning projections 342 and sector inequality 1296
+REJECTED omit a spanning normal | coplanar triple
+PASS exponent family N>=13 and delta=1/8, overlap/radial/low/high 20/21 27/188 2083/16000 9/64
+REJECTED replace angular frequency four by two | angular decay
+REJECTED use limiting rectangle height | overlap height
+REJECTED claim the endpoint 1/6 | radial inversion margin
+REJECTED cut the logarithmic strip at pi/2 | one-coordinate strip
+REJECTED insufficient integrations by parts | spatial inversion margin
+PASS exact centered spin and bond Gram matrix axial site size 32 rank 28 states 262144
+PASS exact centered spin and bond Gram matrix diagonal site size 30 rank 28 states 262144
+PASS exact centered spin and bond Gram matrix axial bond size 21 rank 21 states 262144
+REJECTED ignore support delay for the neighbor sum | nonnegative reflection pivot
+PASS independent-spin support-delay witness, determinant -46
+REJECTED exact finite-scale isotropy of cubic dispersion | quartic coefficients differ
+PASS axis/diagonal lattice dispersion test
+PASS 9 negative controls rejected
+Scope: finite examples and algebra. The analytic estimates require review.
