@@ -1,0 +1,22 @@
+200 keV coherent electron splitter verification
+stdlib-only, single-threaded numerical checks
+kinematics gamma=1.391390237 beta=0.695314471 p_c_keV=494.367858988
+de_broglie_m=2.507934044375e-12 kd_order_spacing_rad=4.869774843447e-06
+bessel_norm_at_0.2=1.000000000
+amorphous carbon: passes=50 phase_A_over_pi=0.020000 MFP_nm=160.0
+  eta0=0.361299224 eta1=0.361345907 T_bs=0.722645131 imbalance=0.000064600 V_ideal=0.999999998
+  inelastic_loss=0.268384371 aperture_loss=0.008970498 total_loss=0.277354869
+  no_aperture_useful_with_inelastic=0.398053551
+  no_loss_unblocked_high_order=0.455925305
+  no_loss_aperture_survival=0.987738783
+gold: passes=17 phase_A_over_pi=0.058000 MFP_nm=84.0
+  eta0=0.402694197 eta1=0.385778593 T_bs=0.788472790 imbalance=0.021453630 V_ideal=0.999769844
+  inelastic_loss=0.183216287 aperture_loss=0.028310923 total_loss=0.211527210
+  no_aperture_useful_with_inelastic=0.451758347
+  no_loss_unblocked_high_order=0.446905784
+  no_loss_aperture_survival=0.965338532
+KD_Raman_Nath beta_opt=1.841200000 eta_minus1=0.338567139 eta_plus1=0.338567139
+  T_two_selected=0.677134278 other_orders_loss=0.322865722 V_ideal=1.000000000
+amorphous carbon recombination Imax=0.722645130 Imin=0.000000001
+gold recombination Imax=0.788382054 Imin=0.000090736
+STATUS: PASS
