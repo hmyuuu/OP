@@ -1,0 +1,38 @@
+PC-141 / YM-C2 | exact finite checks | single-threaded Python
+Analytic bounds and uniformity require expert review.
+PASS quaternion mixed derivative, nonzero commutators = 86 of 90
+PASS 13-site frames, environments = 13 bonds each = 36
+PASS D0 = 116/41, coefficient = 123/116
+PASS finite stencils, 81 rectangles, links = 16848
+PASS tapered slabs, link counts = [162, 6262, 3254, 17346, 7136]
+PASS taper products, 1200 side lengths
+PASS log profiles, floor(1000 times rational energy upper estimate) = [(4, 8298), (8, 12760), (16, 17151), (32, 21536), (48, 24092)]
+PASS grid, bisection and terminal splits = [4, 22, 76, 236]
+PASS collar (4, 1) edges, max path, max vertex multiplicity = (1494, 3, 1)
+PASS collar (8, 2) edges, max path, max vertex multiplicity = (9516, 3, 1)
+PASS collar (11, 2) edges, max path, max vertex multiplicity = (19308, 3, 1)
+PASS collar (13, 3) edges, max path, max vertex multiplicity = (35202, 3, 1)
+PASS cube radius 1 (M, I, K) = (6, 1, 0)
+PASS cube radius 2 (M, I, K) = (108, 27, 28)
+PASS cube radius 4 (M, I, K) = (1176, 343, 540)
+PASS cube radius 6 (M, I, K) = (4356, 1331, 2300)
+PASS cube radius 9 (M, I, K) = (15606, 4913, 8960)
+PASS shell iteration and color scales, 415 integer samples
+PASS spherical generator identity, monomials = 714
+PASS total variation estimates, 117 frequency-ratio samples
+Negative controls (intended failures)
+  REJECTED discard commutator - quaternion mixed derivative
+  REJECTED full diagonal frame - two-path axis
+  REJECTED alter amplitude - stencil optimum
+  REJECTED reduce corner margin - shared slab plaquette
+  REJECTED count oriented twice - unoriented profile energy sample
+  REJECTED split thin cell - scale decrease
+  REJECTED omit projection - surface image
+  REJECTED lose saturation - surface path
+  REJECTED omit tree root - Haar exponent
+  REJECTED weak contraction - terminal term
+  REJECTED touching buffers - conditional separation
+  REJECTED wrong Casimir - spherical eigenvalue
+  REJECTED smaller ratio denominator - frequency ratio
+PASS all finite checks and 13 negative controls
+The logarithmic gain stops at b^(1/4). The area law remains open.
