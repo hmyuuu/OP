@@ -1,0 +1,23 @@
+PC-141 / YM-C6 | finite checks | integer and rational arithmetic
+PASS | free trees L=2..6 | reflected face incidence L=4,6 (all orientations)
+PASS | exact cubical Hodge and Maxwell numerator stencils (6 orientations)
+PASS | six-face word reduces to identity and signs give -d (4 cube types)
+PASS | rational quaternion probes (deficit, score, inverse, moving frame)
+PASS | (2a) 256 quaternion coefficients, squared norm 64, exponent loss 28
+PASS | partition bounds, tail exp(80-u/8), L8(A)<=704, L16(F)<=40
+PASS | link, insertion, cube and product bounds in (7)-(8)
+PASS | weighted heat cost 4*(112+448)=2240 <= 2500; (10) <= 10^15 r h^2
+PASS | dyadic interpolation identities, (11), one-slot cumulant error
+PASS | simultaneous fifth difference and covariance budget (12)
+PASS | power 1 | scaled lower bound 4217/103680 >= 1/25
+PASS | power 2 | scaled lower bound 829239599/107495424000 >= 7/1000
+PASS | (15) affine error <= (1+|Q|)/10000 for beta>=10^120 n^20
+PASS | Q>=-1/500; d1<=10*d2; d4<=64*d2; beta^2 C(n)>=n^-8/200
+PASS | x=lambda^n in [2^-18,1/2] | lower coefficient 3/640000 >= 1/1000000
+PASS | (24) rational factor 2203992115/5376 multiplying (log 2)^8/pi^4
+PASS | reflected seams L=2,3,4, pressure powers, limiting variance 3/8
+REJECTED as expected | omit block reflection | unmatched tangential edges
+REJECTED as expected | Euclidean constant used for l1 | Poisson l1 moment
+REJECTED as expected | replace fifth by fourth difference | missing third difference
+REJECTED as expected | move lower cut to 2^-16 | insufficient middle weight
+PASS | all finite checks; analytic arguments require review
