@@ -1,0 +1,15 @@
+PASS  H(alpha)=1 puts alpha in (0.1892896249152, 0.1892896249153)
+PASS  0.316099683370 < g(alpha) < 0.316099683371 < 0.31698 < Rains
+PASS  rho(0.328) > 0.357 and 2 alpha < 0.379
+PASS  tail saddle, order and invariant identities as rational polynomials
+PASS  a=0.18928   coefficients -++----+   evaluations -++-0
+PASS  a=0.18929   coefficients -++----+   evaluations -++-0
+PASS  y(0.18928,0) in (.27, .28)
+PASS  y(0.18928,0.25) in (.15, .16)
+PASS  y(0.18929,0.316) in (.094, .095)
+PASS  low endpoint gap in (-.001227, -.001226)
+PASS  high endpoint gap in (.000109, .000110)
+PASS  negative control rejected rho=0.34 (positive low endpoint gap)
+PASS  20807 shadow recurrence checks against binomial sums
+PASS  degenerate [[6,1,3]] example, shadow, Fourier and high-weight mass
+All checks passed.
