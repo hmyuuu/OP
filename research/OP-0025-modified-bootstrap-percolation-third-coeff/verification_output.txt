@@ -1,0 +1,21 @@
+PASS draft structure, 12 headings, source locators, target and theorem transcription
+PASS lambda_1 in (1.64493406, 1.64493407)
+PASS lambda_2 in (0.92387953, 0.92387954)
+PASS lambda_3 in (3.27482177, 3.27482178)
+PASS scaled theorem endpoints [lambda_3 - p^(1/20), C]
+PASS all 8192 initial diamonds, synchronous axis and diagonal rules agree
+PASS counts for tau <= 2 by initial size 0..13 [0, 1, 16, 122, 485, 1107, 1634, 1696, 1285, 715, 286, 78, 13, 1]
+PASS permutation fills for n=1..6, full [1, 2, 6, 22, 90, 394] single seed [1, 2, 6, 20, 68, 232]
+PASS extra full-process fills for n=4 2143, 3412
+REJECT missing form field (headings)
+REJECT relaxed inequality (strict target)
+REJECT wrong update (growth rule)
+REJECT wrong coefficient (displayed mathematics)
+REJECT wrong correction sign (displayed mathematics)
+REJECT wrong rescaling (rescaled bound)
+REJECT wrong conjecture (source locators)
+REJECT wrong arXiv ID (source URLs)
+REJECT premature consent (unsigned draft)
+REJECT nonvanishing scaled remainder (endpoint algebra)
+PASS 10 negative controls
+PASS offline checks only. The limiting assertion requires a proof.
