@@ -1,0 +1,30 @@
+PASS 256 four-pair label strings and recurrence
+Threshold exponent [3.82637782, 3.82637783]
+eta 3/4 b 1 additive variance 1/2
+  grid rate (40 bins, half-width 1/512, depth <= 5) [0.06157560, 0.06157561]
+  grid rate (16 bins, half-width 1/16, depth <= 5) [0.06030988, 0.06030989]
+  PASS negative control rejected grid rate > 0.062
+  amplifier cutoff 512 intervals 17852 sample lower 559085/10^7
+  attenuator cutoff 256 intervals 123 sample lower 0/10^7
+  upper target for both Gaussian optimizations [0.05591000, 0.05591000]
+  PLOB [0.41503749, 0.41503750]
+eta 99/100 b 31 additive variance 8/25
+  grid rate (40 bins, half-width 1/512, depth <= 5) [0.31504543, 0.31504544]
+  grid rate (16 bins, half-width 1/16, depth <= 5) [0.31081839, 0.31081840]
+  amplifier cutoff 65536 intervals 708 sample lower 2429698/10^7
+  attenuator cutoff 65536 intervals 151 sample lower 2305422/10^7
+  upper target for both Gaussian optimizations [0.24310000, 0.24310000]
+  PLOB [0.67342847, 0.67342848]
+eta 99/100 b 39 additive variance 2/5
+  grid rate (40 bins, half-width 1/512, depth <= 5) [0.16542212, 0.16542213]
+  grid rate (16 bins, half-width 1/16, depth <= 5) [0.16272386, 0.16272387]
+  amplifier cutoff 2097152 intervals 9574 sample lower 99313/10^7
+  attenuator cutoff 2097152 intervals 3130 sample lower 53991/10^7
+  upper target for both Gaussian optimizations [0.01000000, 0.01000000]
+  PLOB [0.46290214, 0.46290215]
+Fock/Bell comparison at eta=99/100, b=31, input n=0..64 and n tending to infinity
+  G=131/100 finite window bound 296194072700/10^12 plus < 0.00001 tail. All gaps >= 40 below 0.30.
+  gain 99/100 large-level limsup below 29141/10^5
+  G=131/99 finite window bound 295774731450/10^12 plus < 0.00001 tail. All gaps >= 40 below 0.30.
+  gain 100/99 large-level limsup below 28981/10^5
+PASS all certificates

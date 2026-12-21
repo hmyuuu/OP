@@ -1,0 +1,20 @@
+n=1 reduced instances=8 zeros=1 orders 1..6 unpaired=[0, 0, 0, 0, 0, 0]
+n=2 reduced instances=256 zeros=21 orders 1..6 unpaired=[0, 0, 0, 0, 0, 0]
+n=3 reduced instances=32768 zeros=2113 orders 1..6 unpaired=[0, 0, 0, 1152, 115200, 7948800]
+NEGATIVE control rejected: all contributing tuples pair at t=4 - nonzero unpaired count at n=3
+t=1 self-orthogonal spaces=2 permutation spaces=1 other unordered bases=1
+t=2 self-orthogonal spaces=11 permutation spaces=2 other unordered bases=11
+t=3 self-orthogonal spaces=122 permutation spaces=6 other unordered bases=509
+t=4 self-orthogonal spaces=2981 permutation spaces=24 other unordered bases=136397
+Q32 separation lower bound = 275/512
+Laguerre identities and constants passed; t times correlation >= 11259/1310720
+n=3 j=1 Fourier modes of X^j=57 distinct-list fraction=7/8 squared distance=0
+n=3 j=2 Fourier modes of X^j=833 distinct-list fraction=105/256 squared distance=295/2048
+n=3 j=3 Fourier modes of X^j=5609 distinct-list fraction=315/4096 squared distance=12357/32768
+j=1 affinely spanning reference bases=4
+j=2 affinely spanning reference bases=2688
+regular suffix sets checked = 17592
+NEGATIVE control rejected: drop the all-ones condition - extra prefix difference (-1, -1)
+shift laws and normalization passed; interference identities=12288 including zeros=1361
+mixed-moment residual, Taylor constants, dyadic bounds and projections passed
+PASS: all finite checks passed; both false strengthenings rejected.
