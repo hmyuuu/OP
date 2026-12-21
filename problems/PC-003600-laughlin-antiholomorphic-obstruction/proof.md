@@ -1,18 +1,20 @@
-# PC-3600 — An isometric quasielectron construction and a constraint on antiholomorphic insertions
+# PC-3600 — Isometric CFT trial defects and conditional bounds on antiholomorphic insertions
 
 ## Result and scope
 
-I obtain the requested charge, electronic analyticity, exchange monodromy and vanishing residual Berry phase for a **mixed-chirality CFT insertion with a fixed mode prescription for the electron field**. The empty correlator gives exactly the Laughlin state. The construction uses the continuum sphere as a regulator and takes a flat bulk limit. The density and Berry formulas below hold already at finite flux. They require no assumption about screening of an interacting plasma.
+**Partial result.** Equation (1) defines a family of trial states on the continuum sphere. The empty correlator is exactly the Laughlin state. With identical insertions, the electronic polynomial stays in the lowest Landau level (LLL). Equations (4) and (8)–(11) give the exact finite-flux one-body density matrix and Berry connection without a plasma screening hypothesis. In the flat, well-separated bulk limit each defect has **limiting mean charge** $-e/m$, defined by integrating its local mean excess electron density and multiplying by $-e$.
 
-There are two qualifications. The operator depends on both $\eta$ and $\bar\eta$, even projectively. Also, the electron field in the enlarged CFT is a mode operator, with a convergent regularization in the relevant correlators. Its action on sectors with insertions is different from that of the bare Laughlin vertex. If $\mathcal P(\bar\eta)$ requires an antiholomorphic ray, or insertion into the unchanged bare vertex correlator, this is a **partial result**. I prove a quantitative obstruction to the former. In particular, if the local real curvature flux converges to the electromagnetic value on every fixed disk, a nonconstant radial profile cannot approach its background faster than the Gaussian exponent $2/m$ in $x=\text{distance}^2/(2\ell^2)$ in the sense of (18). I do not have a no-go theorem for general cores.
+The transport result concerns the **normalized trial line for identical defects**. For the bulk paths for which (12) tends to zero, its Aharonov–Bohm (AB) subtracted holonomy tends to $e^{i\pi w/m}$ for braid exponent sum $w$. In the section (1) this factor comes from endpoint continuation. The residual connection integral tends to zero. Section 5 gives a bounded parent-interaction energy expectation and estimates for fixed local orbital correlations far from the defects.
 
-I use charge to mean the integral of the local **mean excess density** times $-e$. I also prove a bounded parent-interaction energy and recovery of local Laughlin correlations far from the defects. Berry transport means the connection of the normalized trial line. I do not prove a spectral gap or that a given physical pinning Hamiltonian realizes the line. The last section separately checks the proposed projected disk state at $m=3$.
+**Identification with the physical Laughlin quasielectron remains open.** At $m=3$ the local density moment of (5) is $-1/3$, whereas the conventional antiparticle of the Laughlin quasihole has moment $-2/3$. Section 3 shows that the trial value is incompatible with the expected mutual braid if one assumes screened local fusion with an ordinary quasihole to the vacuum. Neither that fusion process nor a mixed braid is constructed here.
+
+The insertion depends on both $\eta$ and $\bar\eta$ even projectively. It uses a fixed, regularized electron mode prescription in an enlarged CFT that changes the action of the bare Laughlin vertex in sectors with insertions. Section 6 proves conditional occupation and decay bounds for strictly antiholomorphic rays. It leaves general cores and the unchanged Laughlin vertex problem open. Section 7 checks a separate projected disk proposal at $m=3$.
 
 ### Comparison with the sources
 
 * [Hansson, Hermanns, Simon and Viefers, Sec. V.C](https://arxiv.org/abs/1601.01697) explain the branch cuts from fusing inverse holes onto mobile electrons, and give regularizations with integer exchange exponents. Here all fractional powers involve external points only.
 * [Kjäll, Ardonne, Dwivedi, Hermanns and Hansson, Sec. VII](https://arxiv.org/abs/1711.01211) discuss screening, shifts on the cylinder, and, separately in VII.D, a projected Girvin–Jach proposal. I use neither their cylinder prescription nor their modified ground state in the theorem.
-* A particularly relevant precedent is [Bochniak, Nussinov, Seidel and Ortiz, Sec. IV, especially Eqs. (30)–(39)](https://arxiv.org/abs/2110.06216), also [published here](https://doi.org/10.1038/s42005-022-00946-8). The fusion of one electron with $m-1$ quasiholes and the splitting of the connection are theirs. Their cluster term involves the interacting hole wave function. My change is to take the **one-particle polar isometry before lifting to the electrons**. This generally changes the state even at one defect. For $n=2,m=3$ at the origin, the Slater terms with indices $(0,3)$ and $(1,2)$ acquire unequal magnitudes under multiplication by $z^2$ on each particle, whereas their magnitudes remain equal under the isometry. It makes the entire cluster term a known multiple of a filled-band calculation, gives a bound on the braid error, and permits a proof of the spatial extent of the excitation. Multiplying an old wave function by a scalar branch alone would leave its physical holonomy unchanged.
+* A particularly relevant precedent is [Bochniak, Nussinov, Seidel and Ortiz, Sec. IV, especially Eqs. (30)–(39)](https://arxiv.org/abs/2110.06216), also [published here](https://doi.org/10.1038/s42005-022-00946-8). The fusion of one electron with $m-1$ quasiholes and the splitting of the connection are theirs. Their cluster term involves the interacting hole wave function. My change is to take the **one-particle polar isometry before lifting to the electrons**. This generally changes the state even at one defect. For $n=2,m=3$ at the origin, the Slater terms with indices $(0,3)$ and $(1,2)$ acquire unequal magnitudes under multiplication by $z^2$ on each particle, whereas their magnitudes remain equal under the isometry. The isometry reduces the cluster term to a multiple of a filled-band calculation and permits bounds on the trial connection and the mean-density tails. Multiplying a wave function by a scalar branch alone would leave its total geometric holonomy unchanged.
 
 ## 1. State and monodromy
 
@@ -23,9 +25,9 @@ Let $m\ge3$ be odd, $r=m-1$, $k$ the number of defects, $N=n+k$ the electron num
  \nu_n=\frac{n}{D+1}=\frac1m+\frac{r}{m(D+1)}.
 ```
 
-Use a sphere of flux $F$ with $R^2=F\ell^2/2$ for $`F>0`$. In an affine chart the degree- $b$ LLL $H_b$ has orthonormal basis $`e^b_j(z)=\sqrt{\binom bj}\,z^j`$, $0\le j\le b$. The metric factor $(1+|z|^2)^{-b/2}$ is implicit. Equivalently these are symmetric powers of a two-dimensional unitary spinor. With uniform probability measure $d\mu$ on the sphere the squared norm is $(b+1)\int |f(z)|^2(1+|z|^2)^{-b}d\mu$. In particular $K_b(z,u)=(1+z\bar u)^b$ reproduces evaluation.
+Use a sphere of flux $F$ with $R^2=F\ell^2/2$ for $`F>0`$. In an affine chart the LLL $H_b$ of degree $b$ has orthonormal basis $`e^b_j(z)=\sqrt{\binom bj}\,z^j`$, $0\le j\le b$. The metric factor $`(1+|z|^2)^{-b/2}`$ is implicit. Equivalently these are symmetric powers of a two-dimensional unitary spinor. With uniform probability measure $d\mu$ on the sphere the squared norm is $`(b+1)\int |f(z)|^2(1+|z|^2)^{-b}d\mu`$. In particular $K_b(z,u)=(1+z\bar u)^b$ reproduces evaluation.
 
-Let $L_n$ be the unit vector proportional to $`\prod_{i<j}(z_i-z_j)^m`$ in $\bigwedge^n H_D$. In homogeneous spinors every difference is a determinant. Thus $L_n$ is an $SU(2)$ singlet. Its one-body density matrix commutes with the spin- $D/2$ representation, so is $\nu_n I$ by irreducibility and trace $n$. Equivalently it is diagonal by axial rotations and its consecutive diagonal entries agree by the raising operator.
+Let $L_n$ be the unit vector proportional to $`\prod_{i<j}(z_i-z_j)^m`$ in $\bigwedge^n H_D$. In homogeneous spinors every difference is a determinant. Thus $L_n$ is an $SU(2)$ singlet. Its one-body density matrix commutes with the representation of spin $D/2$, so is $\nu_n I$ by irreducibility and trace $n$. Equivalently it is diagonal by axial rotations and its consecutive diagonal entries agree by the raising operator.
 
 For distinct finite points define
 
@@ -47,9 +49,9 @@ Here $M$ is injective, the square root is positive and $U^\dagger U=I$. Write $`
 
 Exterior products use the convention that distinct orthonormal orbitals give a unit Slater vector. In particular the empty prescription returns $L_N$.
 
-Let $J_s$ be the matrix with columns $`\partial_{\bar\eta_a}^jK_F(\cdot,\eta_a)`$ for $`0\le j<s`$, grouped by point. Write $P_s$ for the orthogonal projector onto its range. Orthogonality to its columns means vanishing to order $s$ at every point, by differentiating evaluation. Thus $J_s$ has rank $ks$ for $1\le s\le r$, and $UU^\dagger=I-P_r$. The occupied coherent orbitals are orthogonal to the entire image of $U$. This proves nonvanishing for distinct points, with squared norm $`|\Delta|^{2\beta}\det(J_1^\dagger J_1)`$. At coincidence the unnormalized section stays finite and may vanish. All electronic coordinates are antisymmetrized degree-at-most- $F$ polynomials with the LLL metric, including when electronic positions coincide with defect positions.
+Let $J_s$ be the matrix with columns $`\partial_{\bar\eta_a}^jK_F(\cdot,\eta_a)`$ for $`0\le j<s`$, grouped by point. Write $P_s$ for the orthogonal projector onto its range. Orthogonality to its columns means vanishing to order $s$ at every point, by differentiating evaluation. Thus $J_s$ has rank $ks$ for $1\le s\le r$, and $UU^\dagger=I-P_r$. The occupied coherent orbitals are orthogonal to the entire image of $U$. This proves nonvanishing for distinct points, with squared norm $`|\Delta|^{2\beta}\det(J_1^\dagger J_1)`$. At coincidence the unnormalized section stays finite and may vanish. The electronic polynomial is antisymmetric, of degree at most $F$ in each coordinate, and regular even at the defect positions. The LLL metric is implicit.
 
-The isometry is single-valued and symmetric in the defect labels. Along an elementary counterclockwise exchange, the first wedge changes sign and the scalar gives $e^{i\pi\beta}$. Since $1+\beta=m-1+1/m$, the product is $e^{i\pi/m}$. A braid of exponent sum $w=\Delta_{\rm path}\arg\Delta/\pi$ gives $e^{i\pi w/m}$. This is continuation along physical paths of a real-analytic multivalued section. We use $A=i\langle\widehat\Psi,d\widehat\Psi\rangle$ and add the endpoint phase to $\int A$ for the total geometric phase. Our positive orientation is that of the holomorphic electronic coordinate. The coherent electron has positive Berry curvature in this convention.
+The isometry is single-valued and symmetric in the defect labels. Along an elementary counterclockwise exchange, the first wedge changes sign and the scalar gives $e^{i\pi\beta}$. Since $1+\beta=m-1+1/m$, the product is $e^{i\pi/m}$. A braid of exponent sum $w=\Delta_{\rm path}\arg\Delta/\pi$ gives $e^{i\pi w/m}$. This is continuation of a real-analytic multivalued section along paths in the space of defect positions. We use $A=i\langle\widehat\Psi,d\widehat\Psi\rangle$ and add the endpoint phase to $\int A$ for the total geometric phase. Our positive orientation is that of the holomorphic electronic coordinate. The coherent electron has positive Berry curvature in this convention.
 
 ## 2. One repeated CFT insertion
 
@@ -63,7 +65,7 @@ Use an ordinary chiral boson $\phi$ with vertex $V_q={:}\exp(iq\phi){:}$ and con
       \bar\psi^\dagger(\bar\eta).                            \tag{2}
 ```
 
-As usual take the charge-cancelling outgoing boson vacua at infinity. For $\phi$ the total charge is $(mN-k)/\sqrt m$ and for the two auxiliary currents it is $(k,k)$. With the charge grading $q_\phi/\sqrt m$ minus auxiliary fermion number, each electron term below has grading $1$ and (2) has grading $-1/m$. The physical charge sign of the excitation will be checked by density.
+As usual take the charge-cancelling outgoing boson vacua at infinity. For $\phi$ the total charge is $(mN-k)/\sqrt m$ and for the two auxiliary currents it is $(k,k)$. With the charge grading $q_\phi/\sqrt m$ minus auxiliary fermion number, each electron term below has grading $1$ and (2) has grading $-1/m$. Section 3 determines the limiting mean electric charge independently from the density.
 
 Use the sector of flux $F$ and auxiliary charge $k=J_0$. Set $D=F-rk$. For $`h>0`$, the positive current mode $J_h$ has eigenvalue $`\sum_a\eta_a^h`$ on the product of auxiliary vertices acting on the vacuum. Indeed the simple current pole gives $`[J_h,W(\eta)]=\eta^h W(\eta)`$, and the vacuum contribution vanishes. The barred formula is conjugate. All these modes commute. Define the polynomial of modes
 
@@ -89,17 +91,17 @@ For regularization index $l$ the electron mode operator is
 
 The inner brackets take the first $F+1$ polynomial coefficients, expressed in the orthonormal basis. Concretely one may first use formal variables for the $V$'s, extract their coefficients in the boson block by contours and reassemble the indicated linear combinations. That block has only nonnegative integer powers in these electron variables. All currents in (3) act to the left of the auxiliary vertices in the sense of the ordered product $`\langle{\rm out}|\prod_i\mathcal E_l(z_i)\prod_a\mathcal P_a|0\rangle`$, with the currents acting on the ket to their right. The $\phi$ block can then be continued to any electronic coordinates. For each $l$ these are finite mode operations. At $k=0$ the first term is exactly the projected original vertex and the second term gives no contractions. The sector rules in (3) are fixed once for all $k$.
 
-To evaluate the correlator, exactly $k$ fermionic electron terms must contract. Their determinant has entries $`(1+z_i\bar\eta_a)^F`$ by the mode anticommutator. The auxiliary bosons give $|\Delta|^2$ and the $\phi$ block gives $\Delta^\beta$ times the $n$-electron Laughlin polynomial multiplied by $p$ on every one of those $n$ coordinates. The cross power $r$ is even. Expansion with the fermionic signs gives the exterior product in (1) with $U$ replaced by
+To evaluate the correlator, exactly $k$ fermionic electron terms must contract. Their determinant has entries $`(1+z_i\bar\eta_a)^F`$ by the mode anticommutator. The auxiliary bosons give $`|\Delta|^2`$ and the $\phi$ block gives $\Delta^\beta$ times the $n$-electron Laughlin polynomial multiplied by $p$ on every one of those $n$ coordinates. The cross power $r$ is even. Expansion with the fermionic signs gives the exterior product in (1) with $U$ replaced by
 
 ```math
  U_l=c\,q_l(c^2 MM^\dagger)M .
 ```
 
-The extra $|\Delta|^2$ is positive away from collisions and changes neither the normalized connection nor the monodromy.
+The extra $`|\Delta|^2`$ is positive away from collisions and changes neither the normalized connection nor the monodromy.
 
-For convergence, multiplication by one linear factor from degree $b$ to $b+1$ is, up to rotations and the factor $\sqrt{1+|\eta|^2}$, multiplication by $z$. Its singular values are $\sqrt{(j+1)/(b+1)}$. The singular values of $cM$ therefore lie in $(0,1]$ with lower bound $c\sqrt{D!/F!}$. Each singular value $y$ is iterated by $y\mapsto y(3-y^2)/2$, increasing to $1$. This proves the limit (1), with the same answer in all bounded charts using this affine coordinate. It also gives convergence of first derivatives on compact sets at fixed flux. Indeed, on the input space $`T_l=I-U_l^\dagger U_l`$ obeys $`T_{l+1}=(3T_l^2+T_l^3)/4`$, so after its norm becomes small both it and its derivative tend to zero by the product rule. Then $`U_l=U(I-T_l)^{1/2}`$ with a smooth positive square root. The prescription takes the limit in correlators. It makes no claim of a norm limit for the electron mode on arbitrary CFT states.
+For convergence, multiplication by one linear factor from degree $b$ to $b+1$ is, up to rotations and the factor $`\sqrt{1+|\eta|^2}`$, multiplication by $z$. Its singular values are $\sqrt{(j+1)/(b+1)}$. The singular values of $cM$ therefore lie in $(0,1]$ with lower bound $c\sqrt{D!/F!}$. Each singular value $y$ is iterated by $y\mapsto y(3-y^2)/2$, increasing to $1$. This proves the limit (1), with the same answer in all bounded charts using this affine coordinate. It also gives convergence of first derivatives on compact sets at fixed flux. Indeed, on the input space $`T_l=I-U_l^\dagger U_l`$ obeys $`T_{l+1}=(3T_l^2+T_l^3)/4`$, so after its norm becomes small both it and its derivative tend to zero by the product rule. Then $`U_l=U(I-T_l)^{1/2}`$ with a smooth positive square root. The prescription takes the limit in correlators. It makes no claim of a norm limit for the electron mode on arbitrary CFT states.
 
-Thus (2) is a point insertion in a conformal block of the enlarged theory. It has nontrivial self-braiding. The nonlocal work has been placed in the electron modes (3). This distinction matters if one restricts admissible regularizations to smearing only the quasielectron in the original chiral theory.
+Thus (2) is a point insertion in a conformal block of the enlarged theory with the identical-insertion monodromy of Section 1. The electron modes (3) act nonlocally. A point label in this block therefore supplies no proof that a local pinning potential in the Laughlin fluid realizes the trial line.
 
 ### A finite-mode variant
 
@@ -126,7 +128,61 @@ Indeed the span of the $k$ added orbitals is fully occupied, its orthogonal comp
                                                                \tag{5}
 ```
 
-This follows from the binomial-to-Poisson limit of the coherent-state orbital probabilities. The integral is $1-r/m=1/m$ electrons, giving $-e/m$. At finite size the total excess over the constant $\nu_n I$ is $k(1-r\nu_n)$. Its per-point limit is the same. The uniform background differs from the thermodynamic one by $O(1/F)$ in magnetic units.
+This follows from the binomial-to-Poisson limit of the coherent-state orbital probabilities. The integral is $1-r/m=1/m$ excess electrons, giving limiting mean charge $-e/m$. At finite size the total excess over the constant $\nu_n I$ is $k(1-r\nu_n)$ by the ranks in (4). The uniform background differs from the thermodynamic one by $O(1/F)$ in magnetic units.
+
+### Local density moment and the mutual braid
+
+Write $T$ for one trial defect and $\delta\rho_T$ for (5), a **number** density. Use the moment of [Nardin and Mazza, Eq. (14)](https://arxiv.org/pdf/2306.13972#page=4) in units of $\hbar$. First take the flat limit about the centre at fixed radial cutoff $x\le X$, then send $X$ to infinity. For fixed $X$ the orbital probabilities converge uniformly on the disk and the uniform background correction contributes $O((X+X^2)/F)$ to the moment. This order of limits excludes any global angular momentum from the regulator. The limiting profile has an integrable polynomial times Gaussian tail.
+
+After angular integration the area element is $`2\pi\ell^2\,dx`$. The moment of orbital $j$ is $`\int_0^\infty (x-1)e^{-x}\frac{x^j}{j!}\,dx=\frac{(j+1)!-j!}{j!}=j`$. Hence
+
+```math
+ J_T=\int_{\mathbb R^2}(x-1)\,\delta\rho_T\,d^2z_{\rm phys}
+     =0-\frac1m\sum_{j=0}^{r-1}j
+     =-\frac{(m-1)(m-2)}{2m}.
+```
+
+At $m=3$ the radial excess is $`(2-x)e^{-x}\,dx/3`$, giving $J_T=-1/3$. For comparison, [Nardin and Mazza, Eq. (15)](https://arxiv.org/pdf/2306.13972#page=4) give the conventional Laughlin series $J_p=-p^2/(2m)+p/2$, with $p=+1$ for the ordinary quasihole $H$ and $p=-1$ for its antiparticle $E$. The latter is the target for a physical quasielectron in the Laughlin phase. The paper distinguishes this target from the spin of Laughlin's original derivative ansatz. At $m=3$, $J_H=+1/3$ and $J_E=-2/3$. The difference $`J_T-J_E=1/3`$ survives reduction modulo one.
+
+[Nardin, Ardonne and Mazza, Eq. (9)](https://arxiv.org/pdf/2211.07788#page=3) give $`\kappa_{aa}=2J_a-J_{aa}`$ modulo one for a full braid of identical particles. Their [extension immediately following (9)](https://arxiv.org/pdf/2211.07788#page=4) gives
+
+```math
+ \kappa_{ab}\equiv J_a+J_b-J_{ab}\pmod 1 .
+```
+
+Here $\kappa$ is the AB-subtracted phase of a full counterclockwise braid in turns, and $J_{ab}$ is the moment of the rotationally symmetric stacked object. The disk argument uses rotationally covariant transport and screening. Far from the edge, two separated local density perturbations add, and the edge angular momentum is unchanged as the same pair is moved and stacked. Integrality for the centred stack then fixes that edge term modulo one. Applying the formula to $T,H$ would require such a common family, with the isolated moments above. Local fusion to the vacuum is an **additional** condition giving $J_{TH}\equiv0$ modulo one. Cancellation of mean charges alone does not imply it.
+
+Under these conditions, at $m=3$ the two predictions in turns are
+
+```math
+ \begin{aligned}
+ \kappa_{TH}&\equiv -1/3+1/3-0=0,\\
+ \kappa_{EH}&\equiv -2/3+1/3-0=-1/3
+ \end{aligned}
+ \qquad\pmod 1 .
+```
+
+The second line is the expected Laughlin mutual braid. In fact, for every odd $m\ge3$ the discrepancy is $`J_T-J_E=2-m/2-1/(2m)\equiv(m-1)/(2m)`$ modulo one. A common change of spin convention linear in the charge cancels for opposite charges. Recovering $-1/3$ at $m=3$ with the trial moment and the same relation would require $J_{TH}\equiv1/3$, inconsistent with vacuum fusion. The zero above is a **conditional prediction**. We have no mixed trial path on which to compute a holonomy.
+
+### What the identical-defect test measures
+
+Put two identical centres at $0,t$ in (1) and let $t\to0$ at fixed flux. The ray has a limit even though the displayed section vanishes. Discard the scalar branch and divide the coherent wedge by $\bar t$. Expanding the kernel gives
+
+```math
+ \frac{K_F(\cdot,0)\wedge K_F(\cdot,t)}{\bar t}
+ \longrightarrow e_0^F\wedge \sqrt F\,e_1^F .
+```
+
+The multiplier tends to $z^{2r}$, still injective, so its polar isometry tends to the shift by $2r$ in the orthonormal bases. Thus in the flat limit the first two orbitals are filled and the uniform sea is missing from the first $2r$ orbitals. The same moment calculation gives
+
+```math
+ J_{TT}=1-\frac{(2r)(2r-1)}{2m},\qquad
+ 2J_T-J_{TT}=\frac{r^2}{m}-1\equiv\frac1m\pmod 1 .
+```
+
+At $m=3$ this gives $J_{TT}=-1$ and the combination is $+1/3$, consistent with the identical-defect full braid in Section 4. This algebraic agreement involves no ordinary quasihole. Equation (1) supplies no mixed family, screened transport through stacking with $H$, or vacuum fusion channel. The sphere has no disk edge, and neither the density tails below nor the correlation and energy estimates in Section 5 establish those hypotheses or a gapped local Hamiltonian realizing the rays. The trial moment, the screened vacuum-fusion assumptions and the expected mutual braid cannot all hold together. We have not determined which physical hypothesis would fail in an attempted extension.
+
+### Spatial bounds for separated centres
 
 Here are estimates justifying localization and controlling derivatives used below. Use
 
@@ -135,7 +191,7 @@ Here are estimates justifying localization and controlling derivatives used belo
  ds_F=\sqrt F\,|d\eta|/(1+|\eta|^2),
 ```
 
-where $\theta$ is the central angle. In the flat limit these lengths are in units of $\sqrt2\ell$. Let $`d=\min_{a\ne b}d_{ab}`$ for $k\ge2$. Constants in the estimates can depend on fixed $m,k$. An orthonormal frame for each $s$-jet space is obtained by rotating the first $s$ orbitals at zero. Indeed the subspace orthogonal to it consists of sections with an order- $s$ zero there, a rotation-invariant description.
+where $\theta$ is the central angle. In the flat limit these lengths are in units of $\sqrt2\ell$. Let $`d=\min_{a\ne b}d_{ab}`$ for $k\ge2$. Constants in the estimates can depend on fixed $m,k$. An orthonormal frame for each $s$-jet space is obtained by rotating the first $s$ orbitals at zero. Indeed the subspace orthogonal to it consists of sections with a zero of order at least $s$ there, a rotation-invariant description.
 
 Between two such frames, matrix elements for bounded indices $i,j$ are bounded by
 
@@ -195,7 +251,7 @@ Put $`a(u)=\mathrm{Im}(\bar u\,du)/(1+|u|^2)`$ and $d^c=i(\bar\partial-\partial)
  =s(F-s+1)\sum_a a(\eta_a)+d^c\log g_s.                     \tag{10}
 ```
 
-For the second equality, going from the original columns to orthonormal frames at each point divides the Gram determinant by the product of its one-point determinants. At $u$ the one-point determinant is a constant times $(1+|u|^2)^{s(F-s+1)}$. For an explicit derivation rotate the point to zero with $z=(u+v)/(1-\bar u v)$. The unitary spinor action on sections multiplies $f(z)$ by $(1-\bar u v)^F/(1+|u|^2)^{F/2}$. The derivative evaluation rows at zero are triangular combinations of the rows at $u$ with diagonal $(1+|u|^2)^{j-F/2}$. Taking the squared determinant gives the stated power. Finally $d^c\log(1+|u|^2)=a(u)$.
+For the second equality, going from the original columns to orthonormal frames at each point divides the Gram determinant by the product of its one-point determinants. At $u$ the one-point determinant is a constant times $`(1+|u|^2)^{s(F-s+1)}`$. For an explicit derivation rotate the point to zero with $z=(u+v)/(1-\bar u v)$. The unitary spinor action on sections multiplies $f(z)$ by $`(1-\bar u v)^F/(1+|u|^2)^{F/2}`$. The derivative evaluation rows at zero are triangular combinations of the rows at $u$ with diagonal $`(1+|u|^2)^{j-F/2}`$. Taking the squared determinant gives the stated power. Finally $`d^c\log(1+|u|^2)=a(u)`$.
 
 One coherent electron has connection $F a$ and curvature corresponding to the magnetic flux, since $da$ is half solid angle. The electromagnetic subtraction for $-e/m$ is $`A_{\rm AB}=(F/m)\sum_a a(\eta_a)`$. Combining (8)–(10) gives the finite-size identity
 
@@ -218,7 +274,16 @@ For a braid let $L$ be its total length in $ds_F$, and $\mathcal S$ its total si
        + L(1+d)^{2r}e^{-d^2/4}\right).                       \tag{12}
 ```
 
-This follows directly from (7) and (11). For $k=1$ the determinant and winding corrections are absent. The bound goes to zero for ordinary fixed-shape bulk braids scaled to large separation with $d^2/F\to0$, or in the iterated flat and large-separation limits. It also states how to treat more general paths. It is not uniform over arbitrarily many repetitions of a loop, nor does it discard the curvature phase of a macroscopic spherical cap. The statistical phase in this limit is precisely the monodromy of (1).
+This follows directly from (7) and (11). For $k=1$ the determinant and winding corrections are absent. The bound goes to zero for ordinary fixed-shape bulk braids scaled to large separation with $d^2/F\to0$, or in the iterated flat and large-separation limits. It is not uniform over arbitrarily many repetitions of a loop, nor does it discard the curvature phase of a macroscopic spherical cap.
+
+For the normalized trial line, adding the endpoint phase from Section 1 gives the AB-subtracted holonomy
+
+```math
+ \exp\!\left(i\pi w/m+i\int_{\rm path}(A-A_{\rm AB})\right)
+ \longrightarrow e^{i\pi w/m}
+```
+
+for fixed $w$ when (12) vanishes. This gives $1/(2m)$ turn for a counterclockwise exchange and $1/m$ turn for a full counterclockwise braid of **identical** defects. A scalar rephasing of the section shifts the endpoint and connection contributions oppositely. The limit concerns their sum.
 
 ### A numerical scale for two defects at $m=3$
 
@@ -244,7 +309,7 @@ Each numerator decreases and each denominator increases on this interval. At 24 
 
 For fixed $m,k$ with $k$ positive the total expectation of any fixed positive linear combination of the usual forbidden pair projectors of relative angular momentum $1,3,\ldots,m-2$ is $O_{m,k}(1)$ as $F\to\infty$ (with fixed coefficients). This tests the short-distance pair correlations of the state independently of its one-body density.
 
-Rotate a test point to the origin using the same spinor rotation in degrees $D,F$. This transforms $M$ into multiplication by the rotated homogeneous polynomial, up to a constant. Write $u$ for the smallest distance from the test point to a defect in the units of (6). Consider $u\gg1$. Divide the multiplier by its nonzero constant coefficient to get $`1+b_1 z+\cdots+b_{rk}z^{rk}`$. Since each rotated zero has modulus at least $u/\sqrt F$, including the possible zero at infinity, $|b_h|\le\binom{rk}h(\sqrt F/u)^h$. Call the scaled multiplication matrix $B$ and set $\alpha=b_1/\sqrt F$.
+Rotate a test point to the origin using the same spinor rotation in degrees $D,F$. This transforms $M$ into multiplication by the rotated homogeneous polynomial, up to a constant. Write $u$ for the smallest distance from the test point to a defect in the units of (6). Consider $u\gg1$. Divide the multiplier by its nonzero constant coefficient to get $`1+b_1 z+\cdots+b_{rk}z^{rk}`$. Since each rotated zero has modulus at least $u/\sqrt F$, including the possible zero at infinity, $`|b_h|\le\binom{rk}h(\sqrt F/u)^h`$. Call the scaled multiplication matrix $B$ and set $\alpha=b_1/\sqrt F$.
 
 Identify bounded-index basis vectors in the two spaces by index. With $`a^\dagger e_j=\sqrt{j+1}e_{j+1}`$ and $a$ its adjoint, on every fixed initial segment
 
@@ -286,7 +351,7 @@ For clarity, consider a normalized highest-weight pair of relative angular momen
 
 After normalization the coefficients at $b=F,D$ differ by $O(1/F)$ by expansion of the fixed-length products of binomial factors. At $D$ this pair annihilator kills $L_n$ because every occupied pair has the factor $`(z_1-z_2)^m`$, hence has no terms of total degree $h$. Every rotation kills it as well. By (14) the norm of the corresponding pair annihilation on (1) is $O(u^{-2})$ when far from the centres. At other points it is bounded by a constant because the number of orbital terms is fixed.
 
-Integrating the rank-one pair projectors of these rotated highest weights over $d\mu$ gives the spin- $(F-h)$ projector divided by $2(F-h)+1$. Indeed the orbit spans the irreducible spin multiplet by successive lowerings, the integral commutes with rotations, and its trace is one. The expectation summed over unordered electron pairs equals the corresponding squared pair-annihilation norm summed over an orthonormal basis of the multiplet, by exterior algebra. Thus it is bounded by
+Integrating the rank-one pair projectors of these rotated highest weights over $d\mu$ gives the projector onto spin $F-h$ divided by $2(F-h)+1$. Indeed the orbit spans the irreducible spin multiplet by successive lowerings, the integral commutes with rotations, and its trace is one. The expectation summed over unordered electron pairs equals the corresponding squared pair-annihilation norm summed over an orthonormal basis of the multiplet, by exterior algebra. Thus it is bounded by
 
 ```math
  C F\int (1+u)^{-4}d\mu
@@ -297,9 +362,9 @@ This also bounds the contribution from test centres farther than $b\gg1$ from ev
 
 ## 6. Why strict antiholomorphy poses a separate obstacle
 
-The following necessary condition applies even without a CFT ansatz. At a moving centre $t$ in the plane in units $\sqrt2\ell$, let $c_j(t)$ annihilate the $j$-th translated LLL orbital. Put $`n_j=\langle c_j^\dagger c_j\rangle`$ and $`f_j=\langle c_{j+1}^\dagger c_j\rangle`$ in a smooth unit vector $\psi(t)$. Suppose its ray is antiholomorphic, i.e. locally a nonzero vector depending analytically on $\bar t$ times a scalar. Write $v=(I-|\psi\rangle\langle\psi|)\partial_{\bar t}\psi$. The perpendicular part of $\partial_t\psi$ is zero. Its Berry curvature in $t=X+iY$ is $`2\|v\|^2\,dX\wedge dY`$ by differentiating $i\langle\psi,d\psi\rangle$.
+The following necessary condition applies even without a CFT ansatz. At a moving centre $t$ in the plane in units $\sqrt2\ell$, let $c_j(t)$ annihilate the $j$-th translated LLL orbital. Put $`n_j=\langle c_j^\dagger c_j\rangle`$ and $`f_j=\langle c_{j+1}^\dagger c_j\rangle`$ in a smooth unit vector $\psi(t)$. Suppose its ray is antiholomorphic, i.e. locally a nonzero vector depending analytically on $\bar t$ times a scalar. Write $`v=(I-|\psi\rangle\langle\psi|)\partial_{\bar t}\psi`$. The perpendicular part of $\partial_t\psi$ is zero. Its Berry curvature in $t=X+iY$ is $`2\|v\|^2\,dX\wedge dY`$ by differentiating $i\langle\psi,d\psi\rangle$.
 
-With orbitals $e^{z\bar t-|t|^2/2}(z-t)^j/\sqrt{j!}$ one gets
+With orbitals $`e^{z\bar t-|t|^2/2}(z-t)^j/\sqrt{j!}`$ one gets
 
 ```math
  \partial_t f_j
@@ -309,7 +374,7 @@ With orbitals $e^{z\bar t-|t|^2/2}(z-t)^j/\sqrt{j!}$ one gets
 
 Indeed differentiation of the ket orbital $j+1$ gives $-\sqrt{j+1}$ times orbital $j$ plus a diagonal scalar. Differentiation of the bra orbital $j$ gives $\sqrt{j+1}$ times bra $j+1$ and the opposite scalar. The parallel state derivatives cancel by unit normalization. The squared norm multiplying $v$ is the probability of occupation of $j$ and vacancy of $j+1$, bounded by $`\min(n_j,1-n_{j+1})`$.
 
-For a disk or smooth domain $\Omega$, denote area averages by brackets and put $\Phi=\int_\Omega dA$ where $A$ is the Berry one-form. Integrating (15), using $|f_j|\le1$, the divergence theorem and Cauchy–Schwarz gives
+For a disk or smooth domain $\Omega$, denote area averages by brackets and put $\Phi=\int_\Omega dA$ where $A$ is the Berry one-form. Integrating (15), using $`|f_j|\le1`$, the divergence theorem and Cauchy–Schwarz gives
 
 ```math
  \sqrt{j+1}\,|\langle n_{j+1}-n_j\rangle_\Omega|
@@ -318,7 +383,7 @@ For a disk or smooth domain $\Omega$, denote area averages by brackets and put $
     \min(\langle n_j\rangle_\Omega,1-\langle n_{j+1}\rangle_\Omega)}. \tag{16}
 ```
 
-Here the flux is real and has no $2\pi$ ambiguity. If the area-normalized curvature tends to the AB value $\Phi/(2|\Omega|)\to 1/m$ on large disks, and the mean central occupation tends to one, then
+Here the flux is real and has no $2\pi$ ambiguity. If the area-normalized curvature tends to the AB value $`\Phi/(2|\Omega|)\to 1/m`$ on large disks, and the mean central occupation tends to one, then
 
 ```math
  \liminf\langle n_1\rangle_\Omega\ \ge\ 1-1/m .
@@ -332,7 +397,7 @@ For (1) the occupied evaluation vector and empty first derivative orbital at eac
 
 Here is a more general obstruction. It uses a bulk condition on **unwrapped** Berry fluxes. Let $\nu=1/m$. On each fixed disk of the moving coordinate $t$, eventually assume nonvanishing antiholomorphic lifts $s_N(\bar t)$ of the rays. Other defects can recede to infinity. Suppose the curvature measures converge weakly on compact subsets to $`2\nu\,dX\,dY`$. This follows, for example, from AB convergence of the real Berry integrals in smooth single-valued gauges on every fixed disk (arbitrary centre and radius), since the measures are positive. To see the implication, masses on compact sets are bounded by larger disks. Integrate the disk-mass convergence against continuous compactly supported functions of the disk centre at fixed small radius, use Fubini and divide by disk area. The disk averages of the test functions approximate them uniformly as the radius shrinks. A large-loop condition alone, or convergence only modulo $2\pi$, is not assumed to imply this local condition.
 
-Take any $t$-independent observable $0\le Q_N\le I$ and suppose its **normalized** expectations averaged over the angle of $t$ tend to $p(x)$ at $|t|^2=x$, where $p$ is continuous. An example is occupation of the coherent orbital at a fixed observation point while the defect moves around it. In a homogeneous bulk this is the radial density profile in units of the filled LLL density. Then necessarily
+Take any $t$-independent observable $0\le Q_N\le I$ and suppose its **normalized** expectations averaged over the angle of $t$ tend to $p(x)$ at $`|t|^2=x`$, where $p$ is continuous. An example is occupation of the coherent orbital at a fixed observation point while the defect moves around it. In a homogeneous bulk this is the radial density profile in units of the filled LLL density. Then necessarily
 
 ```math
  p(x)=e^{-\nu x}\sum_{j\ge0} a_j\frac{(\nu x)^j}{j!},
@@ -355,9 +420,9 @@ $`\nabla^2\log\|s_N\|^2=4 b_N`$ and $b_N\ge0$. On this disk form
  u_N(t)=\frac2\pi\int_{|z|<R}\log|t-z|\, b_N(z)\,d^2z,
 ```
 
-and let $u$ be the same expression with $b_N$ replaced by $\nu$. The identity $\nabla^2\log|t|=2\pi\delta_0$ follows by integrating the radial derivative around a small circle. The masses are uniformly bounded and the boundary has zero limiting mass. Hence $u_N$ is uniformly bounded above and $u_N\to u$ in local $L^1$. In detail, replace the logarithm by $\max(\log|t-z|,\log\epsilon)$. The truncated integrals converge pointwise by weak convergence and are bounded at fixed $\epsilon$. The integrated truncation error is bounded by a constant times $\int_0^\epsilon s\log(\epsilon/s)ds$ uniformly, by positivity and Fubini.
+and let $u$ be the same expression with $b_N$ replaced by $\nu$. The identity $`\nabla^2\log|t|=2\pi\delta_0`$ follows by integrating the radial derivative around a small circle. The masses are uniformly bounded and the boundary has zero limiting mass. Hence $u_N$ is uniformly bounded above and $u_N\to u$ in local $L^1$. In detail, replace the logarithm by $`\max(\log|t-z|,\log\epsilon)`$. The truncated integrals converge pointwise by weak convergence and are bounded at fixed $\epsilon$. The integrated truncation error is bounded by a constant times $\int_0^\epsilon s\log(\epsilon/s)ds$ uniformly, by positivity and Fubini.
 
-The difference $`\log\|s_N\|^2-(u_N-u+\nu|t|^2)`$ is harmonic. On a disk it is twice the real part of an antiholomorphic function, by harmonic conjugation. Rescale the lift by the exponential of minus that function. Its squared norm now tends in local $L^1$ to $e^{\nu |t|^2}$ and is locally uniformly bounded above, using the upper bound on the potentials. This gauge change leaves normalized expectations fixed.
+The difference $`\log\|s_N\|^2-(u_N-u+\nu|t|^2)`$ is harmonic. On a disk it is twice the real part of an antiholomorphic function, by harmonic conjugation. Rescale the lift by the exponential of minus that function. Its squared norm now tends in local $L^1$ to $`e^{\nu |t|^2}`$ and is locally uniformly bounded above, using the upper bound on the potentials. This gauge change leaves normalized expectations fixed.
 
 Expand the new lift as $`\sum_j v_{N,j}\bar t^j`$. The angle averages of its norm squared and its unnormalized $Q_N$ expectation are respectively power series in $x$ with coefficients $`\|v_{N,j}\|^2`$ and $`\langle v_{N,j},Q_N v_{N,j}\rangle`$. Each second coefficient lies between zero and the corresponding first one. The series converge in local $L^1(dx)$ to $e^{\nu x}$ and $e^{\nu x}p(x)$, respectively. For the second assertion multiply the normalized expectations by the squared norm, replace the latter by its radial limit using $0\le Q_N\le I$, and apply bounded convergence to the angular averages.
 
@@ -370,13 +435,13 @@ On any smaller closed interval $[0,\rho]$ with $`\rho<R^2`$, a bound at some $x_
  =\sum_{j\ge0}\frac{(a_j-p_\infty)\nu^j}{(s+\nu)^{j+1}}.
 ```
 
-The series is analytic outside $|s+\nu|\le\nu$ and vanishes at infinity. Under (18) the integral is analytic in $`\mathrm{Re}s>-\alpha`$, which contains the entire closed disk. The overlap is connected, so the two representations glue to an entire function vanishing at infinity. By Liouville's theorem it is zero. Uniqueness of the Laurent coefficients gives $`a_j=p_\infty`$ for all $j$.
+The series is analytic outside $`|s+\nu|\le\nu`$ and vanishes at infinity. Under (18) the integral is analytic in $`\mathrm{Re}s>-\alpha`$, which contains the entire closed disk. The overlap is connected, so the two representations glue to an entire function vanishing at infinity. By Liouville's theorem it is zero. Uniqueness of the Laurent coefficients gives $`a_j=p_\infty`$ for all $j$.
 
 The exponent $2\nu$ is sharp with only the ray and bounded-observable hypotheses. For instance $a_j=\nu+2\nu^2(-1)^j$ lies in $[0,1]$ for the stated fillings. In an orthonormal basis $e_j$ take $`s(\bar t)=\sum_j(\sqrt\nu\,\bar t)^j e_j/\sqrt{j!}`$ and diagonal $`Q e_j=a_j e_j`$. Its half-curvature is $\nu$ and its excess is $2\nu^2e^{-2\nu x}$, even integrating to $\nu$ in $dx$. This establishes sharpness for abstract rays and bounded observables only. Ordinary exponential decay in **distance** is compatible with the obstruction, since (18) concerns squared distance.
 
 ## 7. Independent check of the disk proposal
 
-I interpret the proposed droplet test as the local operator of [Kjäll et al., Eqs. (59)–(61) and the text immediately following](https://arxiv.org/abs/1711.01211), distinct from the cylinder zero-mode modifications. Use the full planar LLL projector without a hard angular-momentum cutoff. Write $z,t$ in units of $\sqrt2\ell$, $x=|t|^2$, and $`\delta(z)=\prod_{i<j}(z_j-z_i)`$. At $m=3$ their ground state before projection has polynomial $\delta^4\bar\delta$. With the prescribed Gaussian the projection integral against the Bargmann kernel has weight $e^{-\lambda\sum |w_i|^2}$, $\lambda=4/3$. Up to fixed factors per variable,
+I interpret the proposed droplet test as the local operator of [Kjäll et al., Eqs. (59)–(61) and the text immediately following](https://arxiv.org/abs/1711.01211), distinct from the cylinder zero-mode modifications. Use the full planar LLL projector without a hard angular-momentum cutoff. Write $z,t$ in units of $\sqrt2\ell$, $`x=|t|^2`$, and $`\delta(z)=\prod_{i<j}(z_j-z_i)`$. At $m=3$ their ground state before projection has polynomial $\delta^4\bar\delta$. With the prescribed Gaussian the projection integral against the Bargmann kernel has weight $`e^{-\lambda\sum |w_i|^2}`$, $\lambda=4/3$. Up to fixed factors per variable,
 
 ```math
  \int_{\mathbb C}e^{z\bar w} w^a\bar w^b e^{-\lambda |w|^2}\frac{d^2w}{\pi}
@@ -420,12 +485,14 @@ Thus the matched result on this interval is farther than $1/3$ turn modulo one f
 ### Reproduction and checks
 
 Run the accompanying standard-library verifier with Python 3.9 or later using
-```
-python3 -I -B -S verify_all.py > verification_output.txt
-```
-The captured output includes both conventions for the mutual factor. All disk arithmetic prior to decimal display is integral or rational. The following details specify the algorithm and the scope of the checks.
 
-1. Let $C_a$ be the coefficient in $\delta^4$ of a monomial with exponents sorted in decreasing order. Symmetry permits sorting. If $`a_1>4(N-1)`$ the coefficient is zero, and equality reduces to deleting the first variable. Otherwise
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 python3 -B -IS -W error verify_all.py > verification_output.txt
+```
+
+The captured output includes both conventions for the scalar factor between the two identical disk insertions. All disk arithmetic prior to decimal display is integral or rational. The following details specify the algorithm and the scope of the checks.
+
+**Vandermonde coefficients.** Let $C_a$ be the coefficient in $\delta^4$ of a monomial with exponents sorted in decreasing order. Symmetry permits sorting. If $`a_1>4(N-1)`$ the coefficient is zero, and equality reduces to deleting the first variable. Otherwise
 
 ```math
  (a_1-4(N-1))C_a
@@ -433,7 +500,8 @@ The captured output includes both conventions for the mutual factor. All disk ar
 ```
 
 This follows by applying $`z_1\partial_1`$ to the product and expanding $`z_1/(z_1-z_j)`$ in $`z_j/z_1`$. Each recursion increases the largest power or reduces the variable count. The base constant is $1$.
-2. For increasing $a$ of sum $3N(N-1)/2$, the coefficient of $G$ is
+
+**Projected Slater coefficients.** For increasing $a$ of sum $3N(N-1)/2$, the coefficient of $G$ is
 
 ```math
  \frac{\sum_{\sigma}\mathrm{sgn}(\sigma)C_{\mathrm{sort}(a+\sigma)}
@@ -441,8 +509,10 @@ This follows by applying $`z_1\partial_1`$ to the product and expanding $`z_1/(z
 ```
 
 where $\sigma$ permutes $0,\ldots,N-1$. Enumerating $a_i-(i-1)$ in one-based indexing as a partition enumerates all possible Slaters with $a_N\le4(N-1)$. The verifier splits the determinant by subsets and stores multisets in a base greater than $N$, so count addition has no carries. For $N=3,4$ it independently multiplies the full polynomial and differentiates by brute force.
-3. Acting by $D_t$ on a determinant lowers each exponent by zero or one, with derivative coefficient equal to the original exponent for each lowering. Repeats give zero and the remaining order cannot reverse. The factor $(-1)^j$ is common to a sector and drops out of its norm. Add amplitudes before squaring. For the interval certificate form the numerator $`x(W_2'W_1-W_1'W_2)`$ and denominator $`W_1W_2`$. Substitute $x=(t+(t+1)u)/(20(1+u))$ for integers $`140\le t<180`$ and clear the denominator to degree $14$. Both strict inequalities hold coefficient by coefficient, including the leading terms for the endpoints $u=\infty$. These intervals cover $[7,9]$.
-4. The sphere checks compare two exact calculations for $k=2$ at $0,t$ under rigid rotation. If $L_z$ here counts polynomial degree, the direct connection in turns is $\mathrm{Tr}(\gamma L_z)-nD/2-2rn-\beta$. Indeed the rotating multiplier is $`e^{2ir\theta}e^{-i\theta L_z^{F}}M e^{i\theta L_z^D}`$, and the polar part transforms identically. Independently, after removing the first $s$ rows spanned by the fixed jet at zero, Cauchy–Binet gives the moving jet determinant up to a constant as
+
+**Disk interval certificate.** Acting by $D_t$ on a determinant lowers each exponent by zero or one, with derivative coefficient equal to the original exponent for each lowering. Repeats give zero and the remaining order cannot reverse. The factor $(-1)^j$ is common to a sector and drops out of its norm. Add amplitudes before squaring. For the interval certificate form the numerator $`x(W_2'W_1-W_1'W_2)`$ and denominator $`W_1W_2`$. Substitute $x=(t+(t+1)u)/(20(1+u))$ for integers $`140\le t<180`$ and clear the denominator to degree $14$. Both strict inequalities hold coefficient by coefficient, including the leading terms for the endpoints $u=\infty$. These intervals cover $[7,9]$.
+
+**Sphere connection.** The sphere checks compare two exact calculations for $k=2$ at $0,t$ under rigid rotation. If $L_z$ here counts polynomial degree, the direct connection in turns is $\mathrm{Tr}(\gamma L_z)-nD/2-2rn-\beta$. Indeed the rotating multiplier is $`e^{2ir\theta}e^{-i\theta L_z^{F}}M e^{i\theta L_z^D}`$, and the polar part transforms identically. Independently, after removing the first $s$ rows spanned by the fixed jet at zero, Cauchy–Binet gives the moving jet determinant up to a constant as
 
 ```math
  \sum_{\substack{I\subset\{s,\ldots,F\}\\|I|=s}}
@@ -451,8 +521,11 @@ where $\sigma$ permutes $0,\ldots,N-1$. Enumerating $a_i-(i-1)$ in one-based ind
   |t|^{2(\sum_{i\in I}i-s(s-1)/2)}.
 ```
 
-The derivative rows give falling factorials with monic leading terms, hence the Vandermonde. Its logarithmic derivative with respect to $\log |t|^2$ gives the jet turns in (8)–(9). Omitting the fractional correction is an intentionally failing control. For non-rigid tangents at three and four real centres the verifier also recovers $p$ independently from the power sums and checks (9) by differentiating $M$ and $J_r$ along imaginary velocities. For either full column rank matrix $C$ the unit-wedge connection is $`-\mathrm{Im}\mathrm{Tr}[(C^\dagger C)^{-1}C^\dagger dC]`$ by differentiating the wedge determinant and removing its real normalization derivative.
-5. A 70-digit decimal calculation additionally iterates the polar map, forms all four-electron amplitudes at $m=3$, $n=2$, $k=2$, $t=1$, and checks the norm, occupations and angular Berry integral against the exact results. This is a numerical cross-check. For (13), rational Taylor bounds through order 180 with a geometric bound on the remaining terms enclose the exponential and the displayed remainder before rounding.
+The derivative rows give falling factorials with monic leading terms, hence the Vandermonde. Its logarithmic derivative with respect to $`\log |t|^2`$ gives the jet turns in (8)–(9). Omitting the fractional correction is an intentionally failing control. For non-rigid tangents at three and four real centres the verifier also recovers $p$ independently from the power sums and checks (9) by differentiating $M$ and $J_r$ along imaginary velocities. For either full column rank matrix $C$ the unit-wedge connection is $`-\mathrm{Im}\mathrm{Tr}[(C^\dagger C)^{-1}C^\dagger dC]`$ by differentiating the wedge determinant and removing its real normalization derivative.
 
-The finite computations check the formulas and a finite droplet prediction. The bulk statement for the mixed-chirality family follows from the analytical bounds (6)–(12). Obtaining the same properties with a strictly antiholomorphic insertion in the bare Laughlin correlator remains unresolved.
+**Numerical cross-checks.** A 70-digit decimal calculation additionally iterates the polar map, forms all four-electron amplitudes at $m=3$, $n=2$, $k=2$, $t=1$, and checks the norm, occupations and angular Berry integral against the exact results. This is a numerical cross-check. For (13), rational Taylor bounds through order 180 with a geometric bound on the remaining terms enclose the exponential and the displayed remainder before rounding.
+
+**Local moments.** For $m=3,5,7$ the verifier integrates the one-defect and stacked two-defect excess profiles by factorial moments. It checks the identical moment combination and the arithmetic of the conditional comparison with the ordinary quasihole. This calculation assumes the vacuum value for the mixed stacked moment solely to test compatibility.
+
+The finite computations check the formulas and a finite droplet prediction. Bounds (6)–(12) control the limiting mean charge and the identical-defect trial-line holonomy. The antiholomorphic results are conditional on the hypotheses in Section 6. Both identification with the physical Laughlin quasielectron and a strictly antiholomorphic insertion in the unchanged Laughlin correlator remain open.
 

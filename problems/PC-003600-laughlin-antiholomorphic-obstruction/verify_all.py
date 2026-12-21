@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PC-3600. Single-process stdlib checks. Run with python3 -I -B verify_all.py."""
+"""PC-3600. Single-process stdlib checks. Run with python3 -B -IS -W error verify_all.py."""
 import os
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "RAYON_NUM_THREADS"):
     os.environ[name] = "1"
@@ -363,8 +363,42 @@ def polar_decimal():
         print("4-electron polar iteration and direct Slater lift agree with rational checks to 1e-55.")
 
 
+def trial_moments(m, count):
+    """Integrate the excess number and (x-1) moment of one or two stacked trial defects."""
+    # After angle integration the excess is exp(-x) times a polynomial in x.
+    coeff = [(int(j < count) - Q(1, m))/factorial(j) for j in range(count*(m-1))]
+    number = sum(c*factorial(j) for j, c in enumerate(coeff))
+    radial = sum(c*factorial(j+1) for j, c in enumerate(coeff))
+    return number, radial-number
+
+
+def spin_comparison():
+    print("Flat local number and density moments. Mixed comparison assumes screening and vacuum fusion.")
+    for m in (3, 5, 7):
+        number, jt = trial_moments(m, 1)
+        pair_number, jtt = trial_moments(m, 2)
+        require((number, pair_number) == (Q(1, m), Q(2, m)), "trial excess numbers")
+        require(jt == -Q((m-1)*(m-2), 2*m), "single trial moment")
+        require(jtt == 1-Q((m-1)*(2*m-3), m), "stacked trial moment")
+        identical = (2*jt-jtt) % 1
+        require(identical == Q(1, m), "identical moment combination")
+
+        # arXiv:2306.13972 (15), then the mutual relation after arXiv:2211.07788 (9).
+        # Set J_ab = 0 mod 1 as an extra hypothesis. No mixed path is computed.
+        jh, je = (Q(p, 2)-Q(p*p, 2*m) for p in (1, -1))
+        mixed, expected = jt+jh, je+jh
+        require(expected == -Q(1, m), "conventional mutual sign")
+        require((mixed-expected) % 1 == Q(m-1, 2*m), "mutual discrepancy modulo one")
+        if m == 3:
+            require((jt, jtt, jh, je, mixed, expected) ==
+                    (-Q(1, 3), -1, Q(1, 3), -Q(2, 3), 0, -Q(1, 3)), "m=3 comparison")
+        print(f"m={m} excess={number} J_T={jt} J_TT={jtt} (2J_T-J_TT) mod 1={identical}")
+        print(f"  J_H={jh} J_E={je} (J_T+J_H) mod 1={mixed % 1} "
+              f"J_E+J_H={expected} mismatch mod 1={(mixed-expected) % 1}")
+
+
 def flat():
-    print("Flat limit, m=3. Statistical Berry remainder in turns after AB subtraction.")
+    print("Flat limit, m=3. Identical-defect trial Berry remainder in turns after AB subtraction.")
     for x in (4, 8, 12, 16, 20, 24, 32, 40):
         # Taylor bounds on exp(x) and reciprocal interval for exp(-x).
         k = 180
@@ -395,6 +429,7 @@ def main():
     general_tangent(3, 4, [Q(-2, 5), Q(0), Q(3, 7)], [1, -2, 4])
     general_tangent(5, 3, [Q(-1, 2), Q(0), Q(1, 5), Q(2, 3)], [2, 1, 0, -1])
     polar_decimal()
+    spin_comparison()
     flat()
     print("All checks passed.")
 
