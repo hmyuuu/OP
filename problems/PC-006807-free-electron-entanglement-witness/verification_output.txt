@@ -1,0 +1,15 @@
+Figure weights 864186 2941026 / exact integer and rational checks
+Negative control rejected: violated direct minor
+Negative control rejected: violated transpose minor
+NPT crop mass (polynomial) 0.99248187 TV upper (rounded up) 0.01501588
+Separable crop mass (polynomial) 0.99279284 TV upper (rounded up) 0.01902740
+Reflected NPT crop mass (polynomial) 0.99228106 TV upper (rounded up) 0.00267771
+All states margin > 0.02769417 off span < 2.00000103 negativity coefficient <= 0
+PPT margin > 0.03418840 off span < 2.00000372 negativity coefficient <= 0.62105502
+Reflected PPT margin > 0.01685574 off span < 2.00000282 negativity coefficient <= 0.64130190
+Narrow PPT margin > 0.04867964 off span < 1.45647863 negativity coefficient <= 0.97075372
+Prospective narrow-range iid test: size <= 0.01, example power >= 0.99
+Two-mode Bell prediction: acceptance > 0.547, correlation > 0.679
+256+256 accepted iid trials: size < 0.01, example miss < 1e-6
+512+512 iid heralds: size < 0.001, example miss < 0.003
+PASS. Deterministic model comparisons only. No experimental p-value.
