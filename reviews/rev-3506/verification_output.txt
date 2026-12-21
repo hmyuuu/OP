@@ -1,0 +1,275 @@
+Review of #3506 | 2026-12-21 | commit 1bb37b67d35984ec7df3c5f9e1018385acba4544
+Section labels and environment lines added. Individual program streams below are verbatim (stderr merged).
+Binary wheels in the temporary PYTHONPATH, bytecode disabled, BLAS thread caps set to one.
+
+----- 1. #3506 | python3.12 -B -S -u submission/verify.py | exit 0 -----
+Python 3.12.14 NumPy 1.26.4 SciPy 1.15.3 mpmath 1.3.0
+=== PC-90394 Independent Verification ===
+
+[1] Exact & Rational Bound Certification: PASS
+    eps_star: 0.00510257216821901803
+    area_lb_3366: 1.27234954607e-5
+    E_lb_dk: 0.000905823873267759
+    E_lb_alg: 0.000723216575779896
+    rational_cert_E_dk: 4529/5000000
+    rational_cert_E_alg: 113/156250
+    improvement_over_3366_dk: 71.19300478932593
+    improvement_over_3366_alg: 56.84102910367694
+    ratio_eps_star_to_E_lb_dk: 5.633073182109335
+    L_bound_at_eps_star: 0.0406122874039
+    ell_dk_at_eps_star: 0.0961415288878
+    ell_alg_at_eps_star: 0.12162857227
+
+[2] Negative Control (C=0, N=4 exact flat projector): PASS
+    E=6.66e-16, C=+6.58e-16, L=0.500000, min_y lam2(A(y))=0.500000 >> E (confirms C != 0 is essential)
+
+[3] Theorem 1-4 Stress-Test Across Multi-Orbital Models (N=2, 3, 4, 5):
+    PASS A_star_N2              (N=2, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS A_star_N3              (N=3, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS A_star_N4              (N=4, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS Perturbed_A_star_N3    (N=3, C=+1): E=0.070618, L=0.00019<=0.52505, min_Ay/E=0.166, lam4=0.00000, ell2=0.00108<=1.53525
+    PASS Perturbed_A_star_N4    (N=4, C=+1): E=0.082382, L=0.00097<=0.60476, min_Ay/E=0.384, lam4=-0.03218, ell2=0.00505<=1.75999
+    PASS Perturbed_A_star_N5    (N=5, C=+1): E=0.078954, L=0.00038<=0.58176, min_Ay/E=0.567, lam4=-0.00432, ell2=0.00251<=1.69542
+    PASS Opt_Hof_1x3_L0.0       (N=3, C=+1): E=0.005589, L=0.00190<=0.04446, min_Ay/E=0.967, lam4=0.00000, ell2=0.00463<=0.10554 | E_hat=0.032594 <= 0.033755
+    PASS Opt_Hof_1x3_L0.06      (N=3, C=+1): E=0.006047, L=0.01910<=0.04809, min_Ay/E=0.937, lam4=0.00000, ell2=0.04515<=0.11443 | E_hat=0.031576 <= 0.036757
+    PASS Opt_Hof_1x3_L0.25      (N=3, C=+1): E=0.051008, L=0.16560<=0.38725, min_Ay/E=0.997, lam4=0.00000, ell2=0.33407<=1.08653
+    PASS Opt_Hof_1x4_L0.0       (N=4, C=+1): E=0.005602, L=0.00194<=0.04457, min_Ay/E=0.965, lam4=-0.00000, ell2=0.00468<=0.10580 | E_hat=0.032609 <= 0.033842
+    PASS Opt_Hof_1x4_L0.25      (N=4, C=+1): E=0.045773, L=0.18785<=0.34942, min_Ay/E=0.998, lam4=0.02956, ell2=0.32837<=0.96360
+    PASS Opt_Hof_1x5_L0.25      (N=5, C=+1): E=0.045741, L=0.18771<=0.34919, min_Ay/E=0.998, lam4=0.02957, ell2=0.32799<=0.96286
+
+Summary JSON:
+{"valid": true, "problem": "PC-90394", "claim": "partial_result", "theorems_verified": ["LargeCut", "Global3PlaneConfinement", "Global2PlaneLeakage", "UniversalLowerBound"], "universal_lower_bound_dk": "0.000905823873267759", "universal_lower_bound_rational": "4529/5000000", "improvement_factor_over_3366": 71.19, "L_ceiling_at_eps_star": "0.0406122874039", "models_checked": 12, "elapsed_sec": 3.21}
+
+----- 2. #3506 | python3 -B -S -u submission/verify.py | exit 0 -----
+Python 3.14.7 NumPy 2.5.5 SciPy 1.18.1 mpmath 1.4.1 SymPy 1.14.0
+=== PC-90394 Independent Verification ===
+
+[1] Exact & Rational Bound Certification: PASS
+    eps_star: 0.00510257216821901803
+    area_lb_3366: 1.27234954607e-5
+    E_lb_dk: 0.000905823873267759
+    E_lb_alg: 0.000723216575779896
+    rational_cert_E_dk: 4529/5000000
+    rational_cert_E_alg: 113/156250
+    improvement_over_3366_dk: 71.19300478932593
+    improvement_over_3366_alg: 56.84102910367694
+    ratio_eps_star_to_E_lb_dk: 5.633073182109335
+    L_bound_at_eps_star: 0.0406122874039
+    ell_dk_at_eps_star: 0.0961415288878
+    ell_alg_at_eps_star: 0.12162857227
+
+[2] Negative Control (C=0, N=4 exact flat projector): PASS
+    E=8.88e-16, C=+4.66e-16, L=0.500000, min_y lam2(A(y))=0.500000 >> E (confirms C != 0 is essential)
+
+[3] Theorem 1-4 Stress-Test Across Multi-Orbital Models (N=2, 3, 4, 5):
+    PASS A_star_N2              (N=2, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS A_star_N3              (N=3, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS A_star_N4              (N=4, C=+1): E=0.005103, L=-0.00000<=0.04061, min_Ay/E=1.000, lam4=0.00000, ell2=0.00000<=0.09614 | E_hat=0.030609 <= 0.030609
+    PASS Perturbed_A_star_N3    (N=3, C=+1): E=0.070618, L=0.00019<=0.52505, min_Ay/E=0.166, lam4=0.00000, ell2=0.00108<=1.53525
+    PASS Perturbed_A_star_N4    (N=4, C=+1): E=0.082382, L=0.00097<=0.60476, min_Ay/E=0.384, lam4=-0.03218, ell2=0.00505<=1.75999
+    PASS Perturbed_A_star_N5    (N=5, C=+1): E=0.078954, L=0.00038<=0.58176, min_Ay/E=0.567, lam4=-0.00432, ell2=0.00251<=1.69542
+    PASS Opt_Hof_1x3_L0.0       (N=3, C=+1): E=0.005589, L=0.00198<=0.04446, min_Ay/E=0.968, lam4=0.00000, ell2=0.00480<=0.10554 | E_hat=0.032536 <= 0.033754
+    PASS Opt_Hof_1x3_L0.06      (N=3, C=+1): E=0.006048, L=0.01910<=0.04809, min_Ay/E=0.937, lam4=0.00000, ell2=0.04515<=0.11443 | E_hat=0.031577 <= 0.036759
+    PASS Opt_Hof_1x3_L0.25      (N=3, C=+1): E=0.051809, L=0.16724<=0.39300, min_Ay/E=1.000, lam4=0.00000, ell2=0.33894<=1.10557
+    PASS Opt_Hof_1x4_L0.0       (N=4, C=+1): E=0.005590, L=0.00137<=0.04447, min_Ay/E=0.967, lam4=0.00048, ell2=0.00348<=0.10555 | E_hat=0.032861 <= 0.033760
+    PASS Opt_Hof_1x4_L0.25      (N=4, C=+1): E=0.045790, L=0.18779<=0.34954, min_Ay/E=0.998, lam4=0.02948, ell2=0.32836<=0.96399
+    PASS Opt_Hof_1x5_L0.25      (N=5, C=+1): E=0.045776, L=0.18776<=0.34944, min_Ay/E=0.998, lam4=0.02945, ell2=0.32804<=0.96367
+
+Summary JSON:
+{"valid": true, "problem": "PC-90394", "claim": "partial_result", "theorems_verified": ["LargeCut", "Global3PlaneConfinement", "Global2PlaneLeakage", "UniversalLowerBound"], "universal_lower_bound_dk": "0.000905823873267759", "universal_lower_bound_rational": "4529/5000000", "improvement_factor_over_3366": 71.19, "L_ceiling_at_eps_star": "0.0406122874039", "models_checked": 12, "elapsed_sec": 3.95}
+
+----- 3. #3506 | mutations on separate copies, Python 3.12, assertions enabled | all three failed as expected -----
+Mutation root [('Q(425629, 10**7)', 'Q(425628, 10**7)')]
+=== PC-90394 Independent Verification ===
+
+Traceback (most recent call last):
+  File "<tmp>/rev3506.dzu4NFHE/mut_root.py", line 471, in <module>
+    main()
+  File "<tmp>/rev3506.dzu4NFHE/mut_root.py", line 403, in main
+    bounds = exact_symbolic_and_certified_bounds()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/rev3506.dzu4NFHE/mut_root.py", line 80, in exact_symbolic_and_certified_bounds
+    assert u_rat * u_rat >= 2 * E0_dk
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+Mutation trial [('Q(9058, 10**7)', 'Q(9059, 10**7)'), ('Q(425629, 10**7)', 'Q(425660, 10**7)')]
+=== PC-90394 Independent Verification ===
+
+Traceback (most recent call last):
+  File "<tmp>/rev3506.dzu4NFHE/mut_trial.py", line 471, in <module>
+    main()
+  File "<tmp>/rev3506.dzu4NFHE/mut_trial.py", line 403, in main
+    bounds = exact_symbolic_and_certified_bounds()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/rev3506.dzu4NFHE/mut_trial.py", line 85, in exact_symbolic_and_certified_bounds
+    assert strictly_below_eps_star_rational(eta0_dk), "Rational cert for E_lb_dk failed!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rational cert for E_lb_dk failed!
+exit 1
+Mutation scale [('alpha = 2.0 /', 'alpha = 2.2 /')]
+=== PC-90394 Independent Verification ===
+
+[1] Exact & Rational Bound Certification: PASS
+    eps_star: 0.00510257216821901803
+    area_lb_3366: 1.27234954607e-5
+    E_lb_dk: 0.000905823873267759
+    E_lb_alg: 0.000723216575779896
+    rational_cert_E_dk: 4529/5000000
+    rational_cert_E_alg: 113/156250
+    improvement_over_3366_dk: 71.19300478932593
+    improvement_over_3366_alg: 56.84102910367694
+    ratio_eps_star_to_E_lb_dk: 5.633073182109335
+    L_bound_at_eps_star: 0.0406122874039
+    ell_dk_at_eps_star: 0.0961415288878
+    ell_alg_at_eps_star: 0.12162857227
+
+[2] Negative Control (C=0, N=4 exact flat projector): PASS
+    E=6.66e-16, C=+6.58e-16, L=0.500000, min_y lam2(A(y))=0.500000 >> E (confirms C != 0 is essential)
+
+[3] Theorem 1-4 Stress-Test Across Multi-Orbital Models (N=2, 3, 4, 5):
+Traceback (most recent call last):
+  File "<tmp>/rev3506.dzu4NFHE/mut_scale.py", line 471, in <module>
+    main()
+  File "<tmp>/rev3506.dzu4NFHE/mut_scale.py", line 423, in main
+    res = check_theorems_on_model(f"A_star_N{N}", build_A_star(N))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/rev3506.dzu4NFHE/mut_scale.py", line 235, in check_theorems_on_model
+    assert E_hat <= rhs + 1e-3, f"{name}: Theorem 4 E_hat={E_hat} > rhs={rhs}"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: A_star_N2: Theorem 4 E_hat=0.08367030723713453 > rhs=0.030609370215576796
+exit 1
+
+----- 4. #3506 | N=3 frontier comparison, Python 3.12 | exit 0 -----
+N=3, Hofstadter (1,3), L_min=0.06, refined cut y = -2.2002853231018957e-06 lambda2 = 0.005665063584280806
+grid 64 E_grid 0.006047490616495093 at 21 0 band (ascending, zero-based) 0 C_grid 1.0 L_grid 0.019101998191639713 cut/E_grid 0.9367626910951822
+grid 128 E_grid 0.006048476032550632 at 43 0 band (ascending, zero-based) 0 C_grid 0.9999999999999997 L_grid 0.019101998191640934 cut/E_grid 0.936610073974594
+grid 256 E_grid 0.006048476032550632 at 86 0 band (ascending, zero-based) 0 C_grid 0.9999999999999997 L_grid 0.019101998191640712 cut/E_grid 0.936610073974594
+
+----- 5. #3404 | python3 -ISB entry.py and python3 -ISB verify.py | both exited 0 -----
+projection constants passed
+corner exclusion 7/5 3/2 margin 196579011621487/2200450000000000
+corner exclusion 3/2 2 margin 323278332162157/2362625000000000
+corner exclusion 2 3 margin 63059428634411607/52393250000000000
+corner exclusion 3 5 margin 855104897088079/236275000000000
+verified 0 512 multipliers, four exact remainders
+verified 1 512 multipliers, four exact remainders
+verified 2 512 multipliers, four exact remainders
+verified 3 512 multipliers, four exact remainders
+verified 4 509 multipliers, four exact remainders
+
+----- 6. #3404 | two in-memory changes to the multiplier lists | both rejected -----
+list 0 first diagonal 1038710003/8000000000 changed to -1038710003/8000000000
+EXPECTED REJECTION multiplier 0 pivot 0
+list 4 first diagonal 5998052240993/1000000000000 changed to 599805224099300000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000
+EXPECTED REJECTION not homogeneous
+
+----- 7. #3408 | python3 -BS active.py and python3 -BS column.py | both exited 0 -----
+rank 15 nullity 12 positive 7 orbit 5
+det(t I + R) coefficients [1, 72240, 1888560000, 21491910144000, 103758221376000000, 220781271905280000000, 177208714690560000000000, 13747940927078400000000000, 0, 0, 0, 0, 0]
+leakage margin above 1/57 confirmed
+clear denominator 6000
+1 3161.825543188996
+2 2176379.4049492525
+3 5073695627.559566
+4 3440467140914.279
+5 6131299169482.583
+6 3992469990125538.0
+7 9.307456733142843e+18
+8 6.060663371137522e+21
+9 9.415085253596961e+24
+10 2.976420470147943e+29
+11 5.340602426235689e+33
+12 3.848847152153472e+37
+13 5.6090030317204514e+41
+14 2.0542884060385277e+43
+15 1.0650419021520298e+46
+16 1.806677662791778e+49
+17 5.1937067543209196e+48
+18 3.437495307839342e+51
+18 positive minors; weight signs and both annihilators verified
+
+----- 8. #3534 | python3 -ISB verify_all.py | exit 0, comparison only -----
+PASS: nine basis functions, mixed signs, interpolation and sign average.
+PASS: benchmark squared norm, unique positive south preimage, 0.005102 < e_* < 0.005103.
+PASS: proved threshold exceeds 270 times the quoted area-bound floor.
+Assumed E <= 7/2000   delta = 7/1000   tau <= 34749063/200000000
+Global checks passed. z <= 153455517/500000000  t <= 155828563/500000000
+Domain: 0 <= R <= 1/2, 0 <= D <= 1/2
+Area covered: 1/4
+Exact cover passed: 1077 energy boxes, 19 angular boxes.
+Maximum quadtree depth: 7
+Minimum certified energy slack >= 7601/500000000
+EXPECTED FAIL: E <= 37/10000, R = 3/25, D = 2/25, computed slack < -9/1000 after 50 passes.
+PASS: E > 7/2000 for odd Chern number. Strict improvement over e_* remains undecided.
+
+----- 9. Independent | python3.12 -BSu verify_review.py --models --pinned-dir PC-90394 | exit 0 -----
+SHA256 924a469acb5c29f4c725744fe9889af453d84ef405f7307be7ae414bd801368d README.md
+SHA256 8bc4b6cb8b59b5d6cee0880aa1fe3105d5f033c83aaf6e7303f0e6670df49306 check_output.txt
+SHA256 cbbf6394ee6593330b0a5fd400a601fc39f84a39efa02aa0eec18ab5cdf034f2 log.md
+SHA256 e96a122104cb04c28e35c120058e86ba745afe82a97ae379ca2cd814b640fd90 submission/solution.md
+SHA256 f6a0161f83aa4bfd496bb69e7871709221598e9a4230718b3468601396bdc527 submission/verify.py
+PASS Fourier cancellations, corner coefficients, even-C equality and C=0 control
+eps* [0.005102572168219018027159252, 0.005102572168219018027159253]
+mean at eps* [0.0406122874038970775, 0.0406122874038970776]
+DK at eps* [0.0961415288877922873, 0.0961415288877922874]
+algebraic at eps* [0.1216285722698361660, 0.1216285722698361661]
+area simple bound |C|=1 [0.000012723495460660351141, 0.000012723495460660351142]
+area simple bound |C|=2 [0.001081747706239203572336, 0.001081747706239203572337]
+dk root [0.000905823873267758989977853, 0.000905823873267758989977854]
+alg root [0.000723216575779896416697887, 0.000723216575779896416697888]
+min root [0.000905823873267758989977853, 0.000905823873267758989977854]
+DK/area [71.1930047893259, 71.1930047893260]
+alg/area [56.8410291036769, 56.8410291036770]
+eps*/DK [5.6330731821093, 5.6330731821094]
+rational DK square margin 4507528646697339938960000886354920597040828904900/168889900016190331410554727309288289835376648788289049
+rational algebraic square margin 845626938277600/36609735564645398401
+E+ell*=1/2 at [0.023819727584128514016, 0.023819727584128514017]
+L248: 0.0239 fails the gate; L289: eta has a pole between 0.09 and 0.10
+extra angle estimate certifies even the rounded-up endpoint, square margin [0.00001427910296, 0.00001427910297]
+reported pair .1400 .03385 L/E [4.13589364, 4.13589365]
+reported pair .1877 .04547 L/E [4.12799648, 4.12799649]
+reported pair .2348 .05746 L/E [4.08632091, 4.08632092]
+N=4 C_grid=+1 E_grid=0.007295658 E_cap=0.009102572 L_grid=3.76575816e-06 max2=1.61638547e-05 max3=1.61637568e-05 Ehat_grid=0.053324048 eta=0.057706059 Chat=+1
+N=4 C_grid=-1 E_grid=0.007295658 E_cap=0.009102572 L_grid=3.76575816e-06 max2=1.61638547e-05 max3=1.61637568e-05 Ehat_grid=0.053324048 eta=0.057706059 Chat=-1
+N=4 C_grid=+2 E_grid=0.085972544 E_cap=0.089786438 L_grid=3.73067243e-06 max2=2.71426271e-05 max3=1.9142547e-05 compression gate closed
+N=4 C_grid=-2 E_grid=0.085972544 E_cap=0.089786438 L_grid=3.73067243e-06 max2=2.71426271e-05 max3=1.9142547e-05 compression gate closed
+EXPECTED REJECTION harmonic - uncancelled harmonic
+EXPECTED REJECTION strict-cut - cut inequality failed for second=(Fraction(3, 2), -1) and E=(Fraction(3, 2), -1)
+EXPECTED REJECTION drop-chern - cut inequality failed for second=1/2 and E=0
+EXPECTED REJECTION point-constant - four-corner leakage coefficients
+EXPECTED REJECTION small-sqrt - radical majorant too small
+EXPECTED REJECTION overclaim - trial reaches or exceeds benchmark
+EXPECTED REJECTION rounded-root - trial reaches or exceeds benchmark
+EXPECTED REJECTION mean-ceiling - mean RHS exceeds cap
+EXPECTED REJECTION point-ceiling - point RHS exceeds cap
+PASS independent checks and 9 negative controls
+
+----- 10. Independent | explicit mutation processes with -O | each must exit 1 -----
+python3 -O -ISB verify_review.py --mutate harmonic
+REJECTED uncancelled harmonic
+exit 1
+python3 -O -ISB verify_review.py --mutate strict-cut
+REJECTED cut inequality failed for second=(Fraction(3, 2), -1) and E=(Fraction(3, 2), -1)
+exit 1
+python3 -O -ISB verify_review.py --mutate drop-chern
+REJECTED cut inequality failed for second=1/2 and E=0
+exit 1
+python3 -O -ISB verify_review.py --mutate point-constant
+REJECTED four-corner leakage coefficients
+exit 1
+python3 -O -ISB verify_review.py --mutate small-sqrt
+REJECTED radical majorant too small
+exit 1
+python3 -O -ISB verify_review.py --mutate overclaim
+REJECTED trial reaches or exceeds benchmark
+exit 1
+python3 -O -ISB verify_review.py --mutate rounded-root
+REJECTED trial reaches or exceeds benchmark
+exit 1
+python3 -O -ISB verify_review.py --mutate mean-ceiling
+REJECTED mean RHS exceeds cap
+exit 1
+python3 -O -ISB verify_review.py --mutate point-ceiling
+REJECTED point RHS exceeds cap
+exit 1
