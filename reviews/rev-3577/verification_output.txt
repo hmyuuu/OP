@@ -1,0 +1,143 @@
+PC-90388 / issue 3577 / f8d96f085aa4a47e3246238c176c7d30b3ae8617
+Replay from a disposable PC-90388 copy. Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1.
+$ env/bin/python3 -IB submission/verify.py
+=== Independent Verification Suite for PC-90388 ===
+[1] Verifying Theorem 1 & Corollary 1A (Real-gauge + 1 arbitrary complex unitary)...
+    m=3, n=64: observed max dist = 0.003657 <= bound 0.049082 (PASS)
+    m=4, n=64: observed max dist = 0.004858 <= bound 0.049082 (PASS)
+    m=6, n=64: observed max dist = 0.003273 <= bound 0.049082 (PASS)
+[2] Verifying Corollary 1B (Coded Diffraction Patterns & Prime MUBs)...
+    CDP m=4, n=1024 (L=7): 4-sparse dist = 0.072130 <= bound 0.445042 (PASS)
+    CDP m=5, n=1024 (L=4): 4-sparse dist = 0.178722 <= bound 0.765367 (PASS)
+    CDP m=6, n=1024 (L=3): 4-sparse dist = 0.402870 <= bound 1.000000 (PASS)
+    Prime MUBs (m=5, A=4, p=127): 4-sparse dist = 0.168376 <= bound 0.197573 (PASS)
+[3] Verifying Corollary 1C (Time-evolution snapshots of real symmetric Hamiltonians)...
+    Time-evolution m=4, n=256 (L=6): dist = 0.024038 <= bound 0.517638 (PASS)
+    Time-evolution m=5, n=256 (L=3): dist = 0.024479 <= bound 1.000000 (PASS)
+[4] Verifying Theorem 2 (Exact Real Minimum m_R = 3 constants & Ricci curvature)...
+    Union bound at n=45, t=2^-17: log2(P_fail) = -17.338 < -2 (P_fail < 1/4), C_R = 262144 (PASS)
+    Direct Lie-algebra check: Ric(so(n), HS) = (n-2)/4 for n=3,4,5,8 (PASS)
+    Fourth-moment tail integral (a=16): numerical = 512.000000, exact = 512.0 (PASS)
+[5] Verifying Theorem 3 (Tangent-Projection Bound, W(u) Spectrum, & Free Edge delta^2/8)...
+    n=24: exact spectral identity matched to <1e-10; balanced witness dist=0.03347 <= 0.05874 (PASS)
+    Free-probability edge at delta=0.05: exact=0.0002983, delta^2/8 - delta^3/8 + delta^4/4 = 0.0002984 (PASS)
+    Haar n=150, delta=0.1: min eig T_A(u)|_{u^perp} = 0.001203 (free limit = 0.001146) (PASS)
+[6] Verifying Proposition 5.1 (Zero-Index Lemma for complex unitaries)...
+    Zero-Index isometric bijection R^T: ker(J^T) -> ker(J) verified for n=6,10,16 (PASS)
+[7] Running negative/adversarial sanity checks...
+    Sanity checks passed (trivial pair d=0, n=3 4-MUB min_rand=0.6919, real exponent sign flip m=2->3) (PASS)
+=== ALL VERIFICATION CHECKS PASSED ===
+exit=0
+diff -u check_output.txt replay.out produced no output (exit=0).
+
+One-change sensitivity test in replay directory (disposable extended.py).
+
+Line 381 only. Append 0.005 to [0.2, 0.1, 0.05, 0.02].
+
+$ env/bin/python3 -IB -u extended.py
+=== Independent Verification Suite for PC-90388 ===
+[1] Verifying Theorem 1 & Corollary 1A (Real-gauge + 1 arbitrary complex unitary)...
+    m=3, n=64: observed max dist = 0.003657 <= bound 0.049082 (PASS)
+    m=4, n=64: observed max dist = 0.004858 <= bound 0.049082 (PASS)
+    m=6, n=64: observed max dist = 0.003273 <= bound 0.049082 (PASS)
+[2] Verifying Corollary 1B (Coded Diffraction Patterns & Prime MUBs)...
+    CDP m=4, n=1024 (L=7): 4-sparse dist = 0.072130 <= bound 0.445042 (PASS)
+    CDP m=5, n=1024 (L=4): 4-sparse dist = 0.178722 <= bound 0.765367 (PASS)
+    CDP m=6, n=1024 (L=3): 4-sparse dist = 0.402870 <= bound 1.000000 (PASS)
+    Prime MUBs (m=5, A=4, p=127): 4-sparse dist = 0.168376 <= bound 0.197573 (PASS)
+[3] Verifying Corollary 1C (Time-evolution snapshots of real symmetric Hamiltonians)...
+    Time-evolution m=4, n=256 (L=6): dist = 0.024038 <= bound 0.517638 (PASS)
+    Time-evolution m=5, n=256 (L=3): dist = 0.024479 <= bound 1.000000 (PASS)
+[4] Verifying Theorem 2 (Exact Real Minimum m_R = 3 constants & Ricci curvature)...
+    Union bound at n=45, t=2^-17: log2(P_fail) = -17.338 < -2 (P_fail < 1/4), C_R = 262144 (PASS)
+    Direct Lie-algebra check: Ric(so(n), HS) = (n-2)/4 for n=3,4,5,8 (PASS)
+    Fourth-moment tail integral (a=16): numerical = 512.000000, exact = 512.0 (PASS)
+[5] Verifying Theorem 3 (Tangent-Projection Bound, W(u) Spectrum, & Free Edge delta^2/8)...
+    n=24: exact spectral identity matched to <1e-10; balanced witness dist=0.03347 <= 0.05874 (PASS)
+Traceback (most recent call last):
+  File "<tmp>/rev3577.c1o9dRGr/extended.py", line 507, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<tmp>/rev3577.c1o9dRGr/extended.py", line 499, in main
+    test_theorem_3_tangent_and_free(rng)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<tmp>/rev3577.c1o9dRGr/extended.py", line 388, in test_theorem_3_tangent_and_free
+    assert rel_err3 < 5.0 * (delta ** 3), f"Free edge O(delta^5) mismatch at delta={delta}: {exact} vs {asymp3}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Free edge O(delta^5) mismatch at delta=0.005: 3.109534301129681e-06 vs 3.10953125e-06
+exit=1
+
+Independent offline verifier. Runs below include expected negative controls.
+$ python3 -IB verify_review.py --pinned-dir /tmp/rev3577.c1o9dRGr
+Authenticated file checks for commit f8d96f085aa4a47e3246238c176c7d30b3ae8617
+  SHA-256 6159dc5e958c4d6d1e355f2966f4e60f76a0d5b0141e2dc656c0d1879d4cdb07 README.md
+  SHA-256 d99174a9dea871bc80877606d1adfc26db5904b9b23efd215993265bce492342 check_output.txt
+  SHA-256 76ba87d75fa4f457ba0118e61d8284e6925c64eecbf1fc96abacc64e4c3c8b60 log.md
+  SHA-256 d70ddeb8c0e12d8eeb4d5752145f7dcfb966d57ce2703828fb7fb8b08246a451 submission/solution.md
+  SHA-256 d7f5a8acd9ef2aee325e9bdbe524c71539a1ccba56a483d281646212e4682caa submission/verify.py
+PASS Lemma 3.1 non-invariant plane, both roots and isotropic first vector
+PASS 1A wraparound midpoints n=2,3,6,9 and exact n=3 collision
+PASS 1B integer bins, 4-point DFT, n=5,10,35,130,257
+PASS 1B count and restricted witnesses on 43 primes. Proper subset D=0. Complete p=41, A=40: lower=0.154303350, claimed upper=0.153098506
+PASS 1C time shift and real eigenbasis, n=33. Arbitrary J need not preserve moduli
+PASS real net log2(bound at 45)=-17.338057015, ratio=49/256, C=262144. Full Ricci n=3,4,5,7. Tail integral=512 L^4
+PASS 625 scalar pairs incl. zeros, spectral identity, balanced and setting-3-zero witnesses
+PASS line 307 output split=0.140719509 <= 0.141421356 < input split=0.199004999
+PASS Prop. 5.1 both kernel bijections with unequal left/right subspaces
+PASS free model x* coefficients 1..3 = 1/2, -1/2, 19/16
+  edge coefficients 2..5 = 1/8, -1/8, 33/128, -19/32
+  delta      edge (bisection)       scaled quartic   rel.error(1/4)/delta^3
+  0.2       4.28642665781011E-3  0.1790166611    3.31200529
+  0.1       1.14605559236129E-3  0.2105559236    3.44172452
+  0.05      2.98322006723274E-4  0.2315210757    3.09714400
+  0.02      4.90394438087119E-5  0.2465238044    1.41771410
+  0.005     3.10953430119424E-6  0.2548819108    7.84990662
+  0.001     1.24875257220294E-7  0.2572202935    57.82004920
+  0.000001  1.24999875000258E-13  0.2578119063    62495.31250757
+EXPECTED FAIL phase-copy: unit or orthogonality check failed
+EXPECTED FAIL input-phase: unit or orthogonality check failed
+EXPECTED FAIL sparse-phase: unit or orthogonality check failed
+EXPECTED FAIL all-indices: complete p=41 requires D>=0.154303350 > 0.153098506
+EXPECTED FAIL arbitrary-J: Hadamard times conjugation changes moduli
+EXPECTED FAIL coarse-net: probability bound 1.00285e+30
+EXPECTED FAIL half-tangent: scalar bound z=(-2-2j) w=(-2-2j)
+EXPECTED FAIL input-cut: line 307 input split 0.199004999 > 0.141421356
+EXPECTED FAIL transpose: kernel inverse
+EXPECTED FAIL eq17: cubic is -1/8, tested 0
+EXPECTED FAIL readme: quartic is 33/128, tested 1/4
+PASS 10 independent checks, 11 controls rejected.
+These checks include counterexamples. A pass is not acceptance of the submission.
+exit=0
+$ python3 -IB verify_review.py --mutate phase-copy
+FAIL unit or orthogonality check failed
+exit=1
+$ python3 -IB verify_review.py --mutate input-phase
+FAIL unit or orthogonality check failed
+exit=1
+$ python3 -IB verify_review.py --mutate sparse-phase
+FAIL unit or orthogonality check failed
+exit=1
+$ python3 -IB verify_review.py --mutate all-indices
+FAIL complete p=41 requires D>=0.154303350 > 0.153098506
+exit=1
+$ python3 -IB verify_review.py --mutate arbitrary-J
+FAIL Hadamard times conjugation changes moduli
+exit=1
+$ python3 -IB verify_review.py --mutate coarse-net
+FAIL probability bound 1.00285e+30
+exit=1
+$ python3 -IB verify_review.py --mutate half-tangent
+FAIL scalar bound z=(-2-2j) w=(-2-2j)
+exit=1
+$ python3 -IB verify_review.py --mutate input-cut
+FAIL line 307 input split 0.199004999 > 0.141421356
+exit=1
+$ python3 -IB verify_review.py --mutate transpose
+FAIL kernel inverse
+exit=1
+$ python3 -IB verify_review.py --mutate eq17
+FAIL cubic is -1/8, tested 0
+exit=1
+$ python3 -IB verify_review.py --mutate readme
+FAIL quartic is 33/128, tested 1/4
+exit=1
