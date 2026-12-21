@@ -1,0 +1,28 @@
+PASS | c=1, rates 1/3 and 2/3, N=1..5 | product law, J_N=2/9
+PASS | N=c=2, rates 1/3 and 1/3 | weights 9 9 0 / 6 15 9 / 4 6 9 over 67
+PASS | all 9 balance equations, entry, bond and exit | J_2=16/67
+PASS | unit exit, c=1, entry 1/3, M=1..4 | 1/4, 4/17, 17/74, 37/163
+PASS | unit exit, c=2, entry 1/3, M=1..4 | 4/13, 8/27, 111572/385285, 10201214670642279776568/35810059473035576955979
+PASS | N=2, c=2, rates 3/10 and 2/5 | J_N=7014/29059 | reflected law checked
+PASS | N=3, c=2, rates 3/10 and 2/5 | J_N=45737053028202/186927093877333 | reflected law checked
+PASS | N=4, c=2, rates 3/10 and 2/5 | J_N=374805047734243519094497876040756729394/1530069989970819105083001815428298589065 | reflected law checked
+PASS | N=3, c=3, rates 3/10 and 2/5 | J_N=3265788554361463834959561703482/12001843457002677149380935691481 | reflected law checked
+PASS | c=1 reduction on 25 rate pairs, tied, endpoint and interior optima
+PASS | c=2, rates 1/3 and 1/3 | predicted limit 2/9, J_2 minus prediction 10/603
+EXPECTED FAIL | limit substituted for J_2 | wrong finite current
+EXPECTED FAIL | rounded current | current must be an exact fraction
+EXPECTED FAIL | missing zero-mass state | state coverage
+EXPECTED FAIL | extra mass | normalization
+EXPECTED FAIL | mass moved between two states | stationary balance
+EXPECTED FAIL | negative probability | probability format/sign
+EXPECTED FAIL | missing floor | reference table shape
+PASS | draft title, 12 fields, model, formula, baseline, source links, unchecked boxes
+EXPECTED FAIL | draft mutation ### Field -> ### Topic | issue headings
+EXPECTED FAIL | draft mutation q_i>q_{i+1} -> q_i\ge q_{i+1} | model domain/rule
+EXPECTED FAIL | draft mutation J_M(r,1;k) -> J_M(1,1;k) | reference limit
+EXPECTED FAIL | draft mutation c-\ell+1 -> c-\ell | limiting formula
+EXPECTED FAIL | draft mutation 16/67 -> 16/68 | baseline transcription
+EXPECTED FAIL | draft mutation 2603.13610 -> missing-id | primary link
+EXPECTED FAIL | draft mutation - [ ] -> - [x] | unconfirmed consent
+PASS | all enabled checks passed and all negative controls were rejected
+Scope: finite baselines and transcription only. The limiting conjecture remains unverified.
