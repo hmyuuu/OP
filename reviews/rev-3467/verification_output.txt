@@ -1,0 +1,119 @@
+PC-90395 / #3467 / 52a500a95e24647d26dc7e5f9388eeb36bd49857
+Extracted commit, replay from repository root. OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1.
+runfile is python3 -IB -c 'import sys,runpy; sys.path.insert(0,"../deps"); runpy.run_path(sys.argv[1],run_name="__main__")'
+Python 3.14.7 python-flint 0.9.0 NumPy 2.5.5 SciPy 1.18.1
+
+$ runfile submission/levels.py
+32 2552146101 [0.999999999204982966363787230205868803413 +/- 9.07e-40] [1.007812499204982966363787230205868803413 +/- 7.39e-40]
+2048 27528062 [0.99999992452886048645341626610755721825 +/- 4.54e-39] [1.489061787709411479522834126994582836544 +/- 8.78e-40]
+4095 13862943 [0.99999971827734333653795522760530762540 +/- 2.14e-39] [1.73205041858102248937783900940021090494 +/- 2.54e-39]
+certified cells 4064 excessive controls rejected 4064
+sum /(2N) [0.7240214178978719102999167366127444678 +/- 7.24e-38]
+
+$ runfile submission/finite.py
+primal/dual matches 272 unit 136 max error 2.78e-16
+differences above 1e-6 when omitting the odd factor 52
+
+$ runfile submission/direct.py
+32 trial s 1.007812499205; boundary residuals -7.95e-10 +1.16e-09
+64 trial s 1.015624997713; boundary residuals -2.29e-09 +1.62e-09
+121 trial s 1.029541012263; boundary residuals -3.36e-09 +4.03e-09
+297 trial s 1.072509758006; boundary residuals -7.62e-09 +1.06e-08
+512 trial s 1.124999971793; boundary residuals -1.88e-08 +1.28e-08
+1024 trial s 1.249931331286; boundary residuals -3.24e-08 +3.37e-08
+1600 trial s 1.388237940134; boundary residuals -6.01e-08 +5.6e-08
+2048 trial s 1.489061787709; boundary residuals -7.55e-08 +9.75e-08
+2600 trial s 1.596395408769; boundary residuals -1.57e-07 +1.15e-07
+3000 trial s 1.657529868704; boundary residuals -1.44e-07 +2.12e-07
+3600 trial s 1.716466310899; boundary residuals -2.47e-07 +2.18e-07
+4000 trial s 1.731463791803; boundary residuals -2.02e-07 +2.97e-07
+4095 trial s 1.732050418581; boundary residuals -2.82e-07 +2.18e-07
+
+$ runfile submission/propose.py > ../candidate-trials.txt
+levels stdout present verbatim in check_output.txt: True
+finite stdout present verbatim in check_output.txt: False
+direct stdout present verbatim in check_output.txt: True
+candidate lines 4064 identical to trials.txt: True
+different integers 0
+
+Mutation in a separate copy: add five to the first trial only.
+$ runfile ../mutant/levels.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy; sys.path.insert(0,"../deps"); runpy.run_path(sys.argv[1],run_name="__main__")
+                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "../mutant/levels.py", line 47, in <module>
+    assert check(4096, 32) > arb("0.72402")
+           ~~~~~^^^^^^^^^^
+  File "../mutant/levels.py", line 34, in check
+    assert M < 1 and s > 1, (i, M, s)
+           ^^^^^^^^^^^^^^^
+AssertionError: (32, [1.00000000115820601798108418038132625512 +/- 4.96e-39], [1.007812501158206017981084180381326255116 +/- 7.46e-40])
+Exit 1 (expected failure)
+
+Mutation in a separate copy: drop 1/z from the dual weight.
+$ runfile ../mutant/finite.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy; sys.path.insert(0,"../deps"); runpy.run_path(sys.argv[1],run_name="__main__")
+                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "../mutant/finite.py", line 81, in <module>
+    cases = [test(L) for L in range(5, 13)]
+             ~~~~^^^
+  File "../mutant/finite.py", line 72, in test
+    assert err < 1e-8, (L, m, i, err)
+           ^^^^^^^^^^
+AssertionError: (5, 9, 0, np.float64(4.2249326081207095e-05))
+Exit 1 (expected failure)
+
+Additional comparison, #3453 interpolation.md (2) and final expressions, Arb 175 bits
+Titov bands 50 sum widths in thousandths 1484 minimum at 48 [0.001200595432851855368710639552439180713974483050843 +/- 8.66e-52]
+proposal integral [0.646071434093856669863027375114585746990601399697310 +/- 5.07e-52]
+weakened lower expression [0.717696733644440952805637475051654848536686390051713 +/- 3.13e-52]
+full expression [0.717715419160443982625398417460147159288591005365816 +/- 7.65e-52]
+
+$ python3 -IB -u verify_review.py
+prior expressions (float) proposal 0.646071434094 weakened 0.717696733644 full 0.717715419160
+exact rational targets 160 unit 80 odd-factor discrepancies 40 unclipped discrepancies 80
+REJECTED omit odd factor - exact rational maxima differ
+REJECTED omit clipping - exact rational maxima differ
+nine polygon mixtures passed
+REJECTED coincident polygon phases - polygon spectrum
+band cap, mass, nine transform samples passed, max error 5.03e-07
+REJECTED reverse radical branch - mass or off-axis transform discrepancy
+Independent integer enclosures on fresh grid
+REJECTED d+15 at 48 - cannot certify M < 1
+n 6144 baseline 48 verified 6096 min certified slack 0.000000002357587674801502
+overshoots 3 min excess 0.000000003502065855415778
+lower rectangle sum in 0.724036058834807887084929 .. 0.724036058835183745460025
+REJECTED claim 0.7241 from this sum - lower sum fails threshold
+PASS
+
+$ python3 -IB -u verify_review.py --pinned-dir /tmp/rev3467.14CrzfVY/pin
+prior expressions (float) proposal 0.646071434094 weakened 0.717696733644 full 0.717715419160
+exact rational targets 160 unit 80 odd-factor discrepancies 40 unclipped discrepancies 80
+REJECTED omit odd factor - exact rational maxima differ
+REJECTED omit clipping - exact rational maxima differ
+nine polygon mixtures passed
+REJECTED coincident polygon phases - polygon spectrum
+band cap, mass, nine transform samples passed, max error 5.03e-07
+REJECTED reverse radical branch - mass or off-axis transform discrepancy
+Independent integer enclosures on fresh grid
+REJECTED d+15 at 48 - cannot certify M < 1
+n 6144 baseline 48 verified 6096 min certified slack 0.000000002357587674801502
+overshoots 3 min excess 0.000000003502065855415778
+lower rectangle sum in 0.724036058834807887084929 .. 0.724036058835183745460025
+REJECTED claim 0.7241 from this sum - lower sum fails threshold
+Independent integer enclosures on pinned grid
+REJECTED d+5 at 32 - cannot certify M < 1
+n 4096 baseline 32 verified 4064 min certified slack 0.000000000795009233507667
+overshoots 4064 min excess 0.000000000897452213968445
+lower rectangle sum in 0.724021417897683189075341 .. 0.724021417898059025344363
+REJECTED claim 0.7241 from this sum - lower sum fails threshold
+PASS
