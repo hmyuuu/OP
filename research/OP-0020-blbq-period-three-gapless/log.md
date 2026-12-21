@@ -1,6 +1,6 @@
 # OP-0020 research and verification log
 
-21 December 2026, Asia/Taipei (UTC+8). Times below group related actions by approximate minute. This is a redacted record of searches, decisions, tests and results. No material was posted or submitted.
+21 December 2026, UTC (UTC+8). Times below group related actions by approximate minute. This is a redacted record of searches, decisions, tests and results. No material was posted or submitted.
 
 ## Research sequence
 
