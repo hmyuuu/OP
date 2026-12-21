@@ -1,0 +1,31 @@
+PC-141 / YM-E4 | rational finite audits | one process, one thread
+No continuum scaling assumptions are tested by this script.
+PASS calibration differences = 64 spectral trace samples = 32
+PASS cardinal derivative maxima = ['11/6', '3', '3', '11/6']
+PASS tensor cubics = 320 single comparison factor = 200
+PASS fourth cumulants = 125 doubling checks = 76
+PASS rescaled mixed derivative, dyadic covariance budget per term = 129
+PASS dyadic tail coefficient = 1/10 limit separation = 1/81
+  n= 8 b=1  [300.0009765773, 300.0009765775]
+  n= 8 b=2  [300.0132771831, 300.0132771832]
+  n=12 b=1  [300.0000610351, 300.0000610352]
+  n=12 b=2  [300.0124039086, 300.0124039087]
+  n=16 b=1  [300.0000038146, 300.0000038147]
+  n=16 b=2  [300.0123493184, 300.0123493185]
+  n=20 b=1  [300.0000002384, 300.0000002385]
+  n=20 b=2  [300.0123459064, 300.0123459065]
+Negative controls (intended failures)
+  REJECTED bilinear counterterm - affine cancellation
+  REJECTED project inside rectangle - charged segment
+  REJECTED wrong cardinal sign - stencil reproduction
+  REJECTED smaller interpolation budget - interpolation budget
+  REJECTED drop a moment direction - cumulant bound
+  REJECTED multiply by wrong power of two - power correction
+  REJECTED scale space twice - reciprocal scaling
+  REJECTED wrong shift ratio - dyadic shift
+  REJECTED insufficient area coefficient - uniform force sign
+  REJECTED larger discarded gap - discarded dyadic energies
+  REJECTED reverse covariance sign - force spike
+  REJECTED alter relative mass - finite force enclosure
+PASS all finite checks and 12 negative controls
+Counterexample concerns rectangle data only. YM-E4 remains open.
