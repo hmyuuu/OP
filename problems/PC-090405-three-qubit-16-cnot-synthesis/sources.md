@@ -6,3 +6,4 @@
 4. **V. V. Shende, I. L. Markov, and S. S. Bullock (2004):** *Minimal universal two-qubit controlled-NOT-based circuits*, *Phys. Rev. A* **69**(6), 062321 — https://doi.org/10.1103/PhysRevA.69.062321
 5. **C.-G. Kang and H. Oh (2026):** *Quantum Circuit Synthesis for Unitaries via the Quantum Multiplicative Inverse Eigenvalue Problem* (`arXiv:2611.37362v2`) — https://arxiv.org/abs/2611.37362v2
 6. **B. Pawlowski (2026):** *Real 3-qubit gate decompositions via triality* (`arXiv:2512.18049v2`) — https://arxiv.org/abs/2512.18049v2
+7. **Dong and Fan (2026, concurrent V1):** Theorem 1.1 establishing the exact unrestricted count $k_3^* = 14$ in the same three-qubit model — https://doi.org/10.5281/zenodo.25332391
