@@ -1,0 +1,30 @@
+PC-141 / YM-D11 | one process, one thread | integer and rational checks
+No Monte Carlo, continuum-limit assumptions or Gibbs tightness tests.
+PASS noncommuting transported cubes = 22
+PASS 3^4 torus, zero divergences = 81
+PASS independent gradients, global and local dissipation, links = 324
+PASS face jets and longitudinal completion, signed faces = 282
+PASS absorption constants, force bracket = 1537/262144
+PASS walk series orders = 13 closed words = 17
+PASS Haar/character coefficients = 288
+PASS axis multiplicity and 9 N^4 / beta mean budget
+PASS flux seam and translation checks, faces = 10575
+PASS scaled boxes and time windows = 60
+PASS symmetrized trace limits = 1 and 2/3
+Negative controls (expected failures)
+  REJECTED forward product of sides - cube order
+  REJECTED wrong reverse sign - vertex divergence
+  REJECTED wrong side for inverse variation - left variation
+  REJECTED omit one conjugation - force jet
+  REJECTED use transverse neighbors alone - longitudinal completion
+  REJECTED larger curvature time - curvature absorption
+  REJECTED larger force time - force absorption
+  REJECTED larger energy threshold - curvature absorption
+  REJECTED opposite connector omitted - ribbon closure
+  REJECTED wrong representation dimension - character dimension
+  REJECTED omit doubling of face weight - axis multiplicity
+  REJECTED remove compensating seam - seam curvature
+  REJECTED wrong translation volume - box scaling
+  REJECTED quarter-turn area - half-turn discrepancy
+PASS all finite checks and 14 negative controls
+The selected physical Wilson trajectory still requires positive-time control and reference convergence.
