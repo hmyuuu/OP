@@ -1,0 +1,299 @@
+PC-90389   #3474   DelicateNorman/pc-90389-radial@378b860e0f18d8ffa82ce0635561ad30d8feaa9e
+GitHub tree vs reconstructed temporary checkout, Git blob IDs
+0d1b15a8804436fcebe1d2f23f09e9f40a14fd64 4768 README.md MATCH
+608eb83837f8bcf79d67793fde09d1cd53c951f5 1757 check_output.txt MATCH
+d465d79bed276227d82541b02ed6cb8de0d0aca1 4027 log.md MATCH
+f6027ca1fc6045fe0a48adc9e6c8cbbc5819d6d5 306831 proof.pdf MATCH
+c0a1129d89b0b35bbae88b3128bf1d864d57c8e7 1015 style.tex MATCH
+d1b420d3b4de995da31d3b5396d84e3bde628bdb 2431 submission/certify.py MATCH
+9a2e07cd0a68f9ef291585582548f00d47ebe247 4775 submission/independent.py MATCH
+2fb82b7dbcbebcf89ae0a13f9f0ef62aafa89984 1645 submission/integer.py MATCH
+20d7ba32acaadc686755c56d0a943b8103d3defd 461 submission/nodes.txt MATCH
+5ac5da0a9db4fcae2533b4ff0f2fff0bc68139e5 23046 submission/proof.md MATCH
+fe84442ea8be90c59b99f1d6c94ed0536e3b7d9e 1373 submission/propose.py MATCH
+d9401109489e30ad7cd1dbaf1e2aac47b68a2013 50639 trace/actions.jsonl MATCH
+Python 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]
+python-flint 0.9.0
+mpmath 1.3.0
+sympy 1.14.0
+scipy 1.18.1
+numpy 2.5.5
+pypdf 7.4.2
+OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=VECLIB_MAXIMUM_THREADS=1
+trace events by nondecreasing start: 62
+PDF pages: 12
+PDF p. 11, proof.md and nodes.txt match
+nodes sha256 a2b44d60ce8ea99860c4f56913731af5c0d836d1d3b5b15438467ee66381b2fd
+
+=== Pristine submission replay ===
+
+$ python3 -I -B submission/certify.py
+cap mass [0.1159341832979682135504735157295700738702181 +/- 5.84e-44] dimension surplus [5.2603873542004360588043244327801547782e-6 +/- 1.78e-44] attenuation [0.0464535989614852622865782826176816862600844 +/- 9.47e-45]
+ordered-pair cost control: insufficient dimension
+signal [1.607605922396036876711505525775854862784585 +/- 5.53e-43] upper exponent [17.65143925134491966620488931349048842448127 +/- 8.11e-42]
+error decay rates, hull [3.178456347060747633602209120708105010141986 +/- 2.19e-43] [3.178456356185007283581728867974226555752596 +/- 1.59e-43]
+smallest slack at least [5.409786981413765853487034524440491974792913e-5 +/- 1.81e-48]
+all 49 cells passed
+zero node control [-0.383304351140609146481739571122061095229333 +/- 6.57e-43]
+[exit 0]
+stdout equals corresponding check_output.txt block: True
+
+$ python3 -I -B submission/integer.py
+integer comparison: 48 interior maxima and w=1 all below 0.0416498986 < exp(-3.17845634)
+[exit 0]
+stdout equals corresponding check_output.txt block: True
+
+$ python3 -I -B submission/independent.py
+triangular remainders: 4 symbolic identities, boundary and incorrect split checked
+15 annulus samples: max quadrature error 9.27302e-68 ; inner and missing-density tests passed
+layers 8 degree 469 inner edge log growth / H 0.00998387412602
+layers 32 degree 121551 inner edge log growth / H 0.0275678438571
+layers 128 degree 31120781 inner edge log growth / H 0.0408324628794
+layers 512 degree 7966936159 inner edge log growth / H 0.0450328236755
+repeated paired nodes: 36 kernel identities; 18 omitted-last-term failures
+inversion symmetry holds; unpaired control fails
+[exit 0]
+stdout equals corresponding check_output.txt block: True
+
+$ python3 -I -B submission/propose.py
+48 True 1.0041376213930224 17.651078359991814 1.1311840353300795e-11
+all 48 proposals match nodes.txt after rounding
+[exit 0]
+stdout equals corresponding check_output.txt block: False
+
+=== Submitted checkers with log.md mutations, fresh directories ===
+
+--- repeat 5158701 -> 1394765 ---
+
+$ python3 -I -B submission/certify.py
+cap mass [0.1159341832979682135504735157295700738702181 +/- 5.84e-44] dimension surplus [5.2603873542004360588043244327801547782e-6 +/- 1.78e-44] attenuation [0.0464535989614852622865782826176816862600844 +/- 9.47e-45]
+ordered-pair cost control: insufficient dimension
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/repeat/submission/certify.py", line 28, in <module>
+    assert all(x < y for x, y in zip(nodes, nodes[1:]))
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
+
+$ python3 -I -B submission/integer.py
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/repeat/submission/integer.py", line 11, in <module>
+    assert len(U) == 48 and 0 < min(U) < max(U) < S and len(set(U)) == 48
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
+
+--- missing 597544868 -> (deleted) ---
+
+$ python3 -I -B submission/certify.py
+cap mass [0.1159341832979682135504735157295700738702181 +/- 5.84e-44] dimension surplus [5.2603873542004360588043244327801547782e-6 +/- 1.78e-44] attenuation [0.0464535989614852622865782826176816862600844 +/- 9.47e-45]
+ordered-pair cost control: insufficient dimension
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/missing/submission/certify.py", line 27, in <module>
+    assert p == 48 and 0 < nodes[0] < nodes[-1] < 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
+
+$ python3 -I -B submission/integer.py
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/missing/submission/integer.py", line 11, in <module>
+    assert len(U) == 48 and 0 < min(U) < max(U) < S and len(set(U)) == 48
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
+
+--- displaced 597544868 -> 595544868 ---
+
+$ python3 -I -B submission/certify.py
+cap mass [0.1159341832979682135504735157295700738702181 +/- 5.84e-44] dimension surplus [5.2603873542004360588043244327801547782e-6 +/- 1.78e-44] attenuation [0.0464535989614852622865782826176816862600844 +/- 9.47e-45]
+ordered-pair cost control: insufficient dimension
+signal [1.607596950883714124546347296770733152959847 +/- 3.14e-43] upper exponent [17.65138942753649577556173511665050016140990 +/- 5.69e-42]
+error decay rates, hull [3.177102198622083998369677567764764238948209 +/- 1.62e-43] [3.180313406006984241728992668221526998913184 +/- 3.78e-43]
+smallest slack at least [-0.001291079056526745421543947801789161535316050 +/- 4.65e-46]
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/displaced/submission/certify.py", line 72, in <module>
+    assert all(x > D + pi / 2 for x in low)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
+
+$ python3 -I -B submission/integer.py
+Traceback (most recent call last):
+  File "<tmp>/rev3474.EfSVsUfb/displaced/submission/integer.py", line 49, in <module>
+    check(lo, hi)
+    ~~~~~^^^^^^^^
+  File "<tmp>/rev3474.EfSVsUfb/displaced/submission/integer.py", line 31, in check
+    assert (j * 10**10) ** 1920 * v**31 < (416498986 * D) ** 1920 * (2 * S * D) ** (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        96 * 31
+        ^^^^^^^
+    )
+    ^
+AssertionError
+[exit 1]
+Rejections via AssertionError: 6/6
+
+=== Independent offline verifier ===
+$ python3 -I -B verify_review.py
+Regenerated 48 integers, SHA256 a2b44d60ce8ea99860c4f56913731af5c0d836d1d3b5b15438467ee66381b2fd
+eta [0.1159341832979682135, 0.1159341832979682136] 
+cap surplus [0.0000052603873542004, 0.0000052603873542005] 
+E [0.0464535989614852622, 0.0464535989614852623]
+cell 00 minimum [3.1784563561850072835, 3.1784563561850072836]
+cell 01 minimum [3.1784563481343947699, 3.1784563481343947700]
+cell 02 minimum [3.1784563517013005243, 3.1784563517013005244]
+cell 03 minimum [3.1784563508577688543, 3.1784563508577688544]
+cell 04 minimum [3.1784563470610064175, 3.1784563470610064176]
+cell 05 minimum [3.1784563495205688209, 3.1784563495205688210]
+cell 06 minimum [3.1784563494041987483, 3.1784563494041987484]
+cell 07 minimum [3.1784563526505969503, 3.1784563526505969504]
+cell 08 minimum [3.1784563545073877689, 3.1784563545073877690]
+cell 09 minimum [3.1784563513196331390, 3.1784563513196331391]
+cell 10 minimum [3.1784563501089314542, 3.1784563501089314543]
+cell 11 minimum [3.1784563481280211794, 3.1784563481280211795]
+cell 12 minimum [3.1784563471222301896, 3.1784563471222301897]
+cell 13 minimum [3.1784563482735789711, 3.1784563482735789712]
+cell 14 minimum [3.1784563511381205554, 3.1784563511381205555]
+cell 15 minimum [3.1784563519363415453, 3.1784563519363415454]
+cell 16 minimum [3.1784563526991937320, 3.1784563526991937321]
+cell 17 minimum [3.1784563496222320233, 3.1784563496222320234]
+cell 18 minimum [3.1784563509113208263, 3.1784563509113208264]
+cell 19 minimum [3.1784563471263823964, 3.1784563471263823965]
+cell 20 minimum [3.1784563497827995436, 3.1784563497827995437]
+cell 21 minimum [3.1784563507901830023, 3.1784563507901830024]
+cell 22 minimum [3.1784563503068704784, 3.1784563503068704785]
+cell 23 minimum [3.1784563504911293704, 3.1784563504911293705]
+cell 24 minimum [3.1784563500647577324, 3.1784563500647577325]
+cell 25 minimum [3.1784563512001714977, 3.1784563512001714978]
+cell 26 minimum [3.1784563516310901210, 3.1784563516310901211]
+cell 27 minimum [3.1784563510727543009, 3.1784563510727543010]
+cell 28 minimum [3.1784563520676107227, 3.1784563520676107228]
+cell 29 minimum [3.1784563497162094690, 3.1784563497162094691]
+cell 30 minimum [3.1784563513375723680, 3.1784563513375723681]
+cell 31 minimum [3.1784563504738477952, 3.1784563504738477953]
+cell 32 minimum [3.1784563490417966670, 3.1784563490417966671]
+cell 33 minimum [3.1784563505582870309, 3.1784563505582870310]
+cell 34 minimum [3.1784563516078615384, 3.1784563516078615385]
+cell 35 minimum [3.1784563493011759741, 3.1784563493011759742]
+cell 36 minimum [3.1784563505105262246, 3.1784563505105262247]
+cell 37 minimum [3.1784563506063910414, 3.1784563506063910415]
+cell 38 minimum [3.1784563511093531977, 3.1784563511093531978]
+cell 39 minimum [3.1784563520084581333, 3.1784563520084581334]
+cell 40 minimum [3.1784563519101766030, 3.1784563519101766031]
+cell 41 minimum [3.1784563504882298777, 3.1784563504882298778]
+cell 42 minimum [3.1784563500372478418, 3.1784563500372478419]
+cell 43 minimum [3.1784563507639940990, 3.1784563507639940991]
+cell 44 minimum [3.1784563516109401487, 3.1784563516109401488]
+cell 45 minimum [3.1784563502293579346, 3.1784563502293579347]
+cell 46 minimum [3.1784563502923027226, 3.1784563502923027227]
+cell 47 minimum [3.1784563501295151209, 3.1784563501295151210]
+cell 48 minimum [3.1784563507692042586, 3.1784563507692042587]
+D* [1.6076059223960368767, 1.6076059223960368768] 
+F [17.6514392513449196662, 17.6514392513449196663] 
+C* [3.1784563470610064175, 3.1784563470610064176] 
+slack [0.0000540978700729216, 0.0000540978700729217]
+minimizing cell (0 = endpoint) 4
+-log(0.0416498986) [3.1784563449460784665, 3.1784563449460784666]
+ordered surplus [-0.0116559537942409700, -0.0116559537942409699] 
+zero-node slack [-0.3833043511406091465, -0.3833043511406091464]
+REJECT ordered near cost, zero nodes, E > 0.04646 or F < 17.6514 for these witnesses
+REJECT repeat strict node order
+REJECT missing node count
+REJECT displaced last node minus 2000000 units, slack [-0.0012910790503440610, -0.0012910790503440609]
+REJECT small shift last node minus 1000 units, slack [0.0000534162251998574, 0.0000534162251998575]
+Cap integral at 21 radii, max discrepancy 1.39e-17
+30 exact triangular identities, pure-power mutation rejected at u*v^n
+General pairs: 112 max residual 3.64e-14, three cap orders passed
+REJECT missing complex conjugation in 87 cases
+Real off-diagonal DFT: 1260 tests, max residual 2.11e-16
+REJECT omit reflection 1260 discrepancies > 1e-11
+REJECT first difference 1164 discrepancies > 1e-11
+REJECT omit reverse order 1260 discrepancies > 1e-11
+REJECT odd-grid symmetry and dropping alias 8,-6 at M=14, moment ratio 0.311192831
+Exact polynomial projection, 12 stages, 11 points. REJECT last-term deletion at 5 off-node points
+PASS independent scalar certificates, diagnostics and negative controls
+[exit 0]
+
+=== Additional local pin comparison ===
+$ python3 -I -B verify_review.py --pinned-dir /tmp/rev3474.EfSVsUfb/pinned
+Regenerated 48 integers, SHA256 a2b44d60ce8ea99860c4f56913731af5c0d836d1d3b5b15438467ee66381b2fd
+Local nodes.txt and proof.md agree with regenerated witness
+eta [0.1159341832979682135, 0.1159341832979682136] 
+cap surplus [0.0000052603873542004, 0.0000052603873542005] 
+E [0.0464535989614852622, 0.0464535989614852623]
+cell 00 minimum [3.1784563561850072835, 3.1784563561850072836]
+cell 01 minimum [3.1784563481343947699, 3.1784563481343947700]
+cell 02 minimum [3.1784563517013005243, 3.1784563517013005244]
+cell 03 minimum [3.1784563508577688543, 3.1784563508577688544]
+cell 04 minimum [3.1784563470610064175, 3.1784563470610064176]
+cell 05 minimum [3.1784563495205688209, 3.1784563495205688210]
+cell 06 minimum [3.1784563494041987483, 3.1784563494041987484]
+cell 07 minimum [3.1784563526505969503, 3.1784563526505969504]
+cell 08 minimum [3.1784563545073877689, 3.1784563545073877690]
+cell 09 minimum [3.1784563513196331390, 3.1784563513196331391]
+cell 10 minimum [3.1784563501089314542, 3.1784563501089314543]
+cell 11 minimum [3.1784563481280211794, 3.1784563481280211795]
+cell 12 minimum [3.1784563471222301896, 3.1784563471222301897]
+cell 13 minimum [3.1784563482735789711, 3.1784563482735789712]
+cell 14 minimum [3.1784563511381205554, 3.1784563511381205555]
+cell 15 minimum [3.1784563519363415453, 3.1784563519363415454]
+cell 16 minimum [3.1784563526991937320, 3.1784563526991937321]
+cell 17 minimum [3.1784563496222320233, 3.1784563496222320234]
+cell 18 minimum [3.1784563509113208263, 3.1784563509113208264]
+cell 19 minimum [3.1784563471263823964, 3.1784563471263823965]
+cell 20 minimum [3.1784563497827995436, 3.1784563497827995437]
+cell 21 minimum [3.1784563507901830023, 3.1784563507901830024]
+cell 22 minimum [3.1784563503068704784, 3.1784563503068704785]
+cell 23 minimum [3.1784563504911293704, 3.1784563504911293705]
+cell 24 minimum [3.1784563500647577324, 3.1784563500647577325]
+cell 25 minimum [3.1784563512001714977, 3.1784563512001714978]
+cell 26 minimum [3.1784563516310901210, 3.1784563516310901211]
+cell 27 minimum [3.1784563510727543009, 3.1784563510727543010]
+cell 28 minimum [3.1784563520676107227, 3.1784563520676107228]
+cell 29 minimum [3.1784563497162094690, 3.1784563497162094691]
+cell 30 minimum [3.1784563513375723680, 3.1784563513375723681]
+cell 31 minimum [3.1784563504738477952, 3.1784563504738477953]
+cell 32 minimum [3.1784563490417966670, 3.1784563490417966671]
+cell 33 minimum [3.1784563505582870309, 3.1784563505582870310]
+cell 34 minimum [3.1784563516078615384, 3.1784563516078615385]
+cell 35 minimum [3.1784563493011759741, 3.1784563493011759742]
+cell 36 minimum [3.1784563505105262246, 3.1784563505105262247]
+cell 37 minimum [3.1784563506063910414, 3.1784563506063910415]
+cell 38 minimum [3.1784563511093531977, 3.1784563511093531978]
+cell 39 minimum [3.1784563520084581333, 3.1784563520084581334]
+cell 40 minimum [3.1784563519101766030, 3.1784563519101766031]
+cell 41 minimum [3.1784563504882298777, 3.1784563504882298778]
+cell 42 minimum [3.1784563500372478418, 3.1784563500372478419]
+cell 43 minimum [3.1784563507639940990, 3.1784563507639940991]
+cell 44 minimum [3.1784563516109401487, 3.1784563516109401488]
+cell 45 minimum [3.1784563502293579346, 3.1784563502293579347]
+cell 46 minimum [3.1784563502923027226, 3.1784563502923027227]
+cell 47 minimum [3.1784563501295151209, 3.1784563501295151210]
+cell 48 minimum [3.1784563507692042586, 3.1784563507692042587]
+D* [1.6076059223960368767, 1.6076059223960368768] 
+F [17.6514392513449196662, 17.6514392513449196663] 
+C* [3.1784563470610064175, 3.1784563470610064176] 
+slack [0.0000540978700729216, 0.0000540978700729217]
+minimizing cell (0 = endpoint) 4
+-log(0.0416498986) [3.1784563449460784665, 3.1784563449460784666]
+ordered surplus [-0.0116559537942409700, -0.0116559537942409699] 
+zero-node slack [-0.3833043511406091465, -0.3833043511406091464]
+REJECT ordered near cost, zero nodes, E > 0.04646 or F < 17.6514 for these witnesses
+REJECT repeat strict node order
+REJECT missing node count
+REJECT displaced last node minus 2000000 units, slack [-0.0012910790503440610, -0.0012910790503440609]
+REJECT small shift last node minus 1000 units, slack [0.0000534162251998574, 0.0000534162251998575]
+Cap integral at 21 radii, max discrepancy 1.39e-17
+30 exact triangular identities, pure-power mutation rejected at u*v^n
+General pairs: 112 max residual 3.64e-14, three cap orders passed
+REJECT missing complex conjugation in 87 cases
+Real off-diagonal DFT: 1260 tests, max residual 2.11e-16
+REJECT omit reflection 1260 discrepancies > 1e-11
+REJECT first difference 1164 discrepancies > 1e-11
+REJECT omit reverse order 1260 discrepancies > 1e-11
+REJECT odd-grid symmetry and dropping alias 8,-6 at M=14, moment ratio 0.311192831
+Exact polynomial projection, 12 stages, 11 points. REJECT last-term deletion at 5 off-node points
+PASS independent scalar certificates, diagnostics and negative controls
+[exit 0]
+Except for the extra comparison result, both independent runs had identical output.
