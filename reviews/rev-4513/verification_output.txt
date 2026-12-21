@@ -1,0 +1,42 @@
+PIN dbfaaf83305a10a1682f66962b434b5a8ac9c390
+OK 770574993d97941d567f3cab886293abf2e70e6d7e447a5ca9065442cf5ae94d README.md
+OK 81080459ac0c9ca9082fe88dee8af3d04d413d1863fc98abc8e47261941d4175 PC1678.pdf
+OK c42981e12bcb2bb0bbefed7582ac68e4191729e1e9657bd31959dcb2ffe71948 PC1678.tex
+OK fa76fc4cd2c0d49002f3dd6c3863db1f5ec996a939086bbc625274eabf81b4e4 check.py
+OK 2dd395887449620caa987a5315b25087572a2ed333438f4b06672af8ef40cc24 checks.txt
+REPLAY Python 3.14.7 SymPy 1.14.0
+--- submitted stdout ---
+graph volume and Killing current OK
+directional second variation multiplied by W cubed OK
+throat coordinates, lapse, shift and inverse radial coefficient OK
+throat barrier divergence OK
+ordinary horizon extension OK
+ordinary horizon lower barrier divergence OK
+Euclidean lower barrier and radial flux OK
+oriented electromagnetic momentum and magnetic potential OK
+Gaussian null Ricci equations at a degenerate cut OK
+Gaussian null electromagnetic equations at a degenerate cut OK
+--- exit 0, empty stderr, 10/10 byte match after filename ---
+PASS graph determinant, projection, Hessian and flux, 104 spacelike slopes
+PASS Gaussian-null curvature, stress, invertibility and Maxwell derivative, 16 rational jets
+PASS throat, ordinary and flat models, both barrier polarities and null extension
+PASS scaling e=L^-3, d=1/2, d1=3/4, alpha=3/4, d'=1/3, strip and flux margins
+PASS stress and potential, 20 two-forms, RN shells of both types and charge obstruction
+CONTROL current exit 1 | FAIL projection of K
+CONTROL orientation exit 1 | FAIL regular-level flux direction
+CONTROL ricci exit 1 | FAIL cut Ricci tensor
+CONTROL maxwell exit 1 | FAIL transverse Maxwell derivative
+CONTROL time exit 1 | FAIL cylindrical pullback
+CONTROL throat exit 1 | FAIL throat current derivative
+CONTROL ordinary exit 1 | FAIL ordinary inward flux
+CONTROL reflection exit 1 | FAIL regular null coordinates
+CONTROL flat exit 1 | FAIL flat barrier sign
+CONTROL scale exit 1 | FAIL vanishing scaled height
+CONTROL tilt exit 1 | FAIL negative strip edges
+CONTROL decay exit 1 | FAIL uniform flat error
+CONTROL momentum exit 1 | FAIL Codazzi source
+CONTROL half exit 1 | FAIL staticity coefficient
+CONTROL magnetic exit 1 | FAIL RN magnetic boundary
+CONTROL charges exit 1 | FAIL independent charge pairs
+PASS 16/16 intended mutations rejected
+PASS independent finite checks

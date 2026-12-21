@@ -1,0 +1,21 @@
+geometry: 12 faces at a vertex, 33 faces meeting a face (self included)
+locality: shell sum 1412, log cost per mass <= 5651/1208925819614629174706176 < 1/2
+bits per mass: deletion 86, prescribed walls 88, chains 43
+total 131, rounded loss 132, minimum b 160
+shell slope at b=160: 100880631653098597/576460752303423480 > 1/6, integrated slope > 1/48
+aligned deficit: template < 1/48 < lower bound for all other pure states
+b=160, R=128, a=1, k=20: TV <= Pr[K>k] + 2^-764
+b=512, q=2^-512: horizontal absolute remainder <= 2^-2279
+a priori 2x2x4 cap width / q^4 <= 2^-992
+a priori 2x2x6 cap width / q^4 <= 2^-3024
+a priori 2x2x6 midpoint absolute error < 2^-2278
+target end-cap bracket width / q^4 <= 2^-220
+  2x2x2 cap bracket width / q^4 <= 2^2047
+  2x2x4 cap bracket width / q^4 <= 2^-1023
+  2x2x6 cap bracket width / q^4 <= 2^-3071
+exact cap widths respect both a priori bounds
+infinite flat state: |2^2048 Pr[first upper spin is +] - 1| < 2^-220
+exhaustive spin check: 256 configurations, minimum excess at site 4, across x 6
+direct Boltzmann sum agrees with transfer for both 2x2x2 end caps
+negative control: REJECTED fictitious crossing cost 7 (actual minimum 6 is smaller than 7)
+PASS: exact finite checks and error budgets. The infinite-volume argument is in proof.md.
