@@ -1,0 +1,73 @@
+Pinned revision 99e1253ff3815fef9b1d4d16142e82b6167eb107
+Manifest SHA-256 OK 82adc5fbd260ce5a97647e78e9d5f256bd08bb6c3aa762fb71a3609c6100e8d3
+SHA-256 OK d524f98fe085acf2bc518ea1cf459c1939df5be2b187b6121ca868b83ab7a1b9 PC90518.pdf
+SHA-256 OK 64d8220d6eb8663f5b421e1413ae8dba1087073a12f623e099b5720e49dac352 PC90518.tex
+SHA-256 OK ed5685dc34985fa6d3de28887decf4f16ad09a16006b046a3b6b22ee2eb48f9e README.md
+SHA-256 OK f2f4c3a0adc979e43f9b104c2ee606740f167f555607d9eeb449a6721b69cd50 independent/INTERFACE-REVIEW.md
+SHA-256 OK 97d25516281feaf7993fdd82749bda6ede36619add9aa2e6198c383d3cb2fc02 independent/interface_audit.py
+Trace SHA-256 OK 23acd59cd31e15091092d32073672f1f2bf8bc2d4e4dd70e17c6aaaab33f5176
+64 events, 4 sessions, chronological 2026-12-21T09:32:57.775Z 2026-12-21T10:06:15.464Z
+Event 63 occurrences of same pdftotext command 2
+Replay with Python 3.14.7 -ISB independent/interface_audit.py
+--- begin submitted stdout ---
+ambiguous continuations 160708
+arc 219412
+double marks 70992
+dry loop 1328
+first dry tests 5390
+j=0 11488
+j=1 21920
+j=2 6352
+j>=3 2808
+rectangles 74954
+singletons 8720
+wet loop 628
+long two-turn witnesses 2
+--- end submitted stdout ---
+Replay exit 0 stderr bytes 0
+All submitted counters match. Replay directory deleted.
+--- independent checks ---
+All 1..4 by 1..4 masks (all cyclic pieces counted before omissions)
+  ambiguous continuations 160708
+  arc 219412
+  clean hits 21560
+  descriptions selecting a mark 21648
+  descriptions with reused cells 512
+  double marks 70992
+  dry loop 1328
+  first dry tests 5390
+  first hits 67148
+  loop seams 2960
+  loops with at least two marks 1336
+  pieces j=0 12816
+  pieces j=1 21920
+  pieces j=2 6352
+  pieces j=3+ 2816
+  rectangles 74954
+  singletons 8720
+  wet loop 628
+All arc and cyclic pieces 43904 minus one per eligible loop gives 42568
+Asymmetric notch tests 384 positive arms 288 selected arm edges 1032
+3x2 ternary dynamics 729 single-site forcing comparisons 2916
+Star-connected sets in 3x3 388 with holes 16 lattice edge crossings 4592
+Root coefficient 61469755347 transition coefficients 4224 51840 861696 1161600
+Sufficient A=10^4 C=10^50 c=10^-51, Cc=1/10
+Composition, powers and integer geometry for n,H=1..256 passed
+Elementary bounds use c=1. Geometric tails use Cc=1/10.
+L   log10 union(i)   log10 Markov(ii)  log10 column  log10 arc-tail  log10 loop-tail
+  3        1.06381        5.89679        3.81761      -53.66998       47.65033
+ 10      -21.55959        3.17771        1.09853     -167.22981       47.77019
+ 30      -89.75357       -5.33874       -7.41792     -270.68840       47.63190
+100     -331.64955      -35.60776      -37.68694     -383.62775       47.37225
+300    -1025.38076     -122.37380     -124.45298     -487.23934       47.08096
+Positive entries mean a vacuous bound at that L. No clipping or asymptotic inference.
+--- mutation controls ---
+EXPECTED FAIL | join wet quadrants on 2x2 | forced cells and convex marks differ
+EXPECTED FAIL | select span+2 on a 17x7 notch | two-turn arm unavailable
+EXPECTED FAIL | omit mark rebate on interior L triomino | outside charge
+EXPECTED FAIL | use two neighbors on one axis | terminal dry set is not greatest admissible set
+EXPECTED FAIL | allow 2n-3 loop turns | net log exponent
+EXPECTED FAIL | use modulus 12 | same-class boxes share a site
+EXPECTED FAIL | radius 1/2 on a diagonal pair | pinched perimeter
+Rejected 7 of 7 mutants with matching baseline passes
+PASS. Finite tests only. See review.md for the infinite-volume argument.

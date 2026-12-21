@@ -1,0 +1,36 @@
+Periodic colored Fredkin ring | exact integer checks | one thread
+s N words components zero_modes
+1 3 8 4 4
+1 4 16 6 6
+1 5 32 6 6
+1 6 64 8 8
+1 7 128 8 8
+1 8 256 10 10
+1 9 512 10 10
+1 10 1024 12 12
+2 3 64 44 20
+2 4 256 150 42
+2 5 1024 484 76
+2 6 4096 1672 158
+2 7 16384 5524 284
+2 8 65536 19088 590
+3 3 216 168 60
+3 4 1296 914 182
+3 5 7776 4870 514
+3 6 46656 26678 1568
+PASS | two exact partitions agree on 145344 words across 18 rings
+PASS | uncolored theorem and colored baselines
+PASS | relabeled partition, distinct translates, indirect mismatch
+REJECT as expected | cut ring | wrong baseline
+REJECT as expected | no recoloring | wrong baseline
+REJECT as expected | duplicate JSON key | duplicate key
+REJECT as expected | truncated certificate | wrong length
+REJECT as expected | integer flag | row type
+REJECT as expected | join frozen words | merged classes
+REJECT as expected | split connected words | split class
+REJECT as expected | ignore indirect penalty | wrong survival flag
+PASS | title, 12 headings, unmarked consent, all 10 table rows
+REJECT as expected | wrong heading | heading order
+REJECT as expected | altered count | table
+REJECT as expected | reversed peak | move or penalty text
+PASS | finite verification only. The all-length classification needs proof.

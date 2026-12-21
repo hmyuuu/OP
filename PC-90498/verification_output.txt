@@ -1,0 +1,13 @@
+Icosahedron verified, 20 supporting faces and 60 oriented edges.
+Disk perimeter 4 : 4 words x 60 starts, 0 closures.
+Disk perimeter 6 : 90 words x 60 starts, 0 closures.
+Disk perimeter 8 : 1016 words x 60 starts, 0 closures.
+Perimeter contradictions checked for all 7 pure vertex counts.
+q = 0.5   g(alpha - pi/3) > 0.24795   triangular tiling upper bound 20
+Forced vertex distance exceeds 0.238 degrees.
+q = 0.5102   g(alpha - pi/3) > 0.22694   triangular tiling upper bound 20
+Forced vertex distance exceeds 0.581 degrees.
+q = 0.5249   g(alpha - pi/3) > 0.20038   triangular tiling upper bound 21
+Negative control rejected (reversed link): oriented link
+Negative control rejected (overstated price): inverse chord price
+PASS. The bounds apply under the geometric hypotheses in proof.md.
