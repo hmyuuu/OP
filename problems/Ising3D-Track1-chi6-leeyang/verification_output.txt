@@ -1,0 +1,20 @@
+Block 8 | serial | exact integers and rational arithmetic
+PASS two Laplace images, residue sums, factored kernel signs
+PASS image shifts, cotangent and arctangent identities, ratio constants
+REJECTED wrong sixth Laplace coefficient | Laplace image
+REJECTED lost double-pole derivative | residue E
+REJECTED wrong odd partial fraction | cotangent partial fractions
+REJECTED sixth ratio 401/100 | sixth derivative conversion
+REJECTED edge factor 1/13 | edge conversion in units of pi squared
+PASS pi^2/12 in [0.82246703342411321, 0.82246703342411322]
+PASS cube exp(2 beta)=1 exact A=1/4, theta=pi/2, B=pi^2/12
+REJECTED improve R lower endpoint past 4 | independent-spin sixth ratio
+REJECTED improve B upper endpoint below 0.822 | independent-spin edge
+PASS cube exp(2 beta)=2 A [0.213027257071, 0.213027257072] theta [0.346069168321, 0.346069168344] B [0.668973359913, 0.668973359998]
+REJECTED wrong largest-root bracket | sign change
+REJECTED broken spin inversion | spin inversion
+PASS cube exp(2 beta)=3 A [0.238694279443, 0.238694279444] theta [0.235292773693, 0.235292773716] B [0.778912578044, 0.778912578189]
+PASS cube exp(2 beta)=5 A [0.248249554069, 0.248249554070] theta [0.202531060880, 0.202531060903] B [0.815909584433, 0.815909584610]
+PASS cube exp(2 beta)=9 A [0.249792114256, 0.249792114257] theta [0.197140720156, 0.197140720179] B [0.821701954237, 0.821701954420]
+PASS 9 negative controls rejected
+Scope: exact algebra and finite spin checks. Analytic steps require review.
