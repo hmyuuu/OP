@@ -4,7 +4,7 @@ import sys
 from fractions import Fraction as F
 from math import comb
 
-if not __debug__:
+if sys.flags.optimize:
     raise SystemExit("Refusing optimized execution. Run python3 verify_all.py")
 
 
@@ -132,6 +132,42 @@ def check_stress():
     # Light-cylinder moment, x*d/dx(q*d/dx(x^2)).
     equal(x*(2*(1-x*x)).diff("x"), -4*x*x, "strip moment")
     print("PASS  stress divergence, interface traction, radial and strip identities")
+    return xx
+
+
+def check_flux(normal_stress, arc=F(1), cylinder=F(2), wall=F(1, 2)):
+    # Rotate the normal/tangent frame to e_r, e_theta. Multiply the arc
+    # integrand by s, so s*R*q/R^2 = h^2-s^2 with h=1/R, u=R*psi_r,
+    # v=psi_theta. At infinity u,h -> 0, v -> F' and A -> -s*F'.
+    h, s, u, v, A = variables("h s u v A")
+    scaled = normal_stress.subst(q=h*h-s*s, a=u, b=v, V=A*A/2)
+    equal(scaled, ((h*h-s*s)*(u*u-v*v)+A*A)/2, "scaled outer arc")
+    # Both signs of the gradient term are bounded on 0 <= h <= s.
+    grad = scaled.subst(A=0)
+    bound = s*s*(u*u+v*v)/2
+    equal(bound+grad, (h*h*u*u+(2*s*s-h*h)*v*v)/2, "arc lower bound")
+    equal(bound-grad, (h*h*v*v+(2*s*s-h*h)*u*u)/2, "arc upper bound")
+    nonnegative(2-Poly("t")**2, "arc coefficient with t=h/s")
+    potential = scaled.subst(u=0, v=0)
+    C = Poly("C")
+    equal(potential.subst(A=C*s*s), C*C*s**4/2, "scaled current at the pole")
+    wind = (s*v)**2  # s times the density of k in (3)
+    gradient = grad.subst(h=0, u=0)
+    current = potential.subst(A=-s*v)
+    equal(gradient, wind/2, "wind gradient share")
+    equal(current, wind/2, "wind current share")
+    equal(scaled.subst(h=0, u=0, A=-s*v), gradient+current, "wind split")
+    equal(gradient+current, arc*wind, "total outer flux")
+
+    # I is the integrated A^2/r on x=1. The exterior normal is -e_x.
+    # The interior normal is +e_x and the interior multiplier is halved.
+    k, I = variables("k I")
+    traction = normal_stress.subst(q=0, V=I/2)
+    equal(traction, I/2, "full radial wall traction")
+    exterior_bulk = arc*k-traction
+    equal(2*exterior_bulk, cylinder*k-I, "(2) cylinder bound")
+    equal(wall*k-traction/2, exterior_bulk/2, "(13) interior wall allowance")
+    return wall
 
 
 def check_reference():
@@ -171,7 +207,11 @@ def check_multiplier():
     r = Poly("r")
     density = (1-r*r*t)*((4*t-5*t*t)*(1+t*t/2)/2+t*t*(1-t)*(1+t))
     equal(density.subst(t=0), 0, "cap constant")
-    equal(density.diff("t").subst(t=0), 2, "cap leading coefficient")
+    leading = density.diff("t").subst(t=0)
+    equal(leading, 2, "cap leading coefficient")
+    # Integral of sin(theta) up to theta_s is asymptotic to theta_s^2/2.
+    cap_share = leading.c[()]/2
+    require(cap_share == 1, "(16) one cap in units of P/R^2")
     print("PASS  polar cap angular component and leading flux coefficient")
     # Cartesian differentiation, with f_x/f=-mx/r^2, f_z/f=-mz/r^2.
     # Multiplying by r^4 clears normalization by f*r^2 and t=x^2/r^2.
@@ -218,6 +258,8 @@ def check_multiplier():
     nonnegative(a2*c2-t*(1-t)*off.subst(m=2)**2-(a2+c2)/12,
                 "N2 determinant over trace")
     print("PASS  cubic field, dipole sign, all matrix entries and cone certificates")
+    return cap_share
+
 
 def check_cutoffs_and_energy():
     t, a, b, c = variables("t a b c")
@@ -258,24 +300,80 @@ def check_cutoffs_and_energy():
     require(F(1,1000)*F(1,2)*F(1,2) >= F(1,10**4), "annulus coefficient")
     require(F(1,10**4)/(4*16*2*8**2) >= F(1,10**9), "projection bound")
     # e < 3, and the cone parameter is at most one.
-    require(cap**3 / (2048*3**64) > F(2,10**110), "wall case")
-    require(F(1,10**9) >= F(2,10**110), "contact case")
+    floor = F(2,10**110)
+    require(F(1,8)*F(1,2)**2*(F(1,32)-F(1,64)) == F(1,2048), "(18) trace")
+    require(cap**3 / (2048*3**64) > floor, "wall case")
+    require(F(1,10**9) >= floor, "contact case")
     print("PASS  cutoff derivatives, Hardy absorption, wall and projection constants")
+    return floor
 
 
-def check_luminosity():
+def check_budget(wall, cap_share, floor):
+    k, J, B, E, Io, Ih, S = variables("k J B E Io Ih S")
+    # S=P/R^2. Sum the two left-minus-right differences after (9), (15).
+    open_part = wall*k+Io-J-B
+    equal(open_part, k/2+Io-J-B, "(13) open strip")
+    comparison = J+Ih-E
+    net = (open_part+comparison).subst(Io=cap_share*S, Ih=cap_share*S)
+    equal(net, k/2+2*S-B-E, "(17) interface cancellation and both caps")
+
+    # Multiply the available energy by eta^2 and insert R=eta/L.
+    eta, L, P = variables("eta L P")
+    available = net+B+E
+    scaled = available.subst(k=eta**2*k, S=L**2*P)
+    equal(scaled, eta**2*k/2+2*L**2*P, "(21) upper bound times eta^2")
+    equal(eta*scaled/2, eta**3*k/4+L**2*eta*P, "geometric budget times L^2")
+    require(floor/2 == F(1,10**110), "(1) normalization of c")
+    nonnegative(1-Poly("t")**2/4, "(1) 1/(4L^2) <= 1 with t=1/L")
+    print("PASS  (13), (17), (21) wall k/2, two caps and (1) geometric constant")
+    return available.c[("k",)], available.c[("S",)]
+
+
+def check_luminosity(wall, caps, conversion=F(1,32)):
     # Clear r^2 in the Cauchy inequality for the horizontal trace.
     x, z, a, b = variables("x z a b")
     equal((1+z*z)*(x*x*a*a+b*b)-(x*a+z*b)**2, (x*z*a-b)**2,
           "cylinder trace square")
     # The coefficient integral is <=(1+z^2)/z<=2z for z>=1.
-    nonnegative(1-Poly("t")**2, "coefficient integral with t=1/z")
-    require(F(3,32)+F(1,8) < F(1,4), "half flux on logarithmic interval")
-    require(F(1,2)*F(1,4)*F(1,8) == F(1,64), "logarithmic energy")
-    require(F(1,128)*2 == F(1,64), "k/4 conversion using P>=c/2")
-    require(8+F(1,64) <= 9, "right side of alternative")
-    require(64*9 == 576 and 576 <= 1024, "universal ratio")
-    print("PASS  cylinder trace square, magnetic dominance and luminosity budgets")
+    t = Poly("t")
+    nonnegative(1-t**2, "coefficient integral with t=1/z")
+    # z>=1. The two path costs are <=1 and <=log(4z)<2+log(z).
+    equal((1+z)**2-1-z*z, 2*z, "vertical path denominator squared")
+    nonnegative(4-2*(1+t), "2(1+z) <= 4z for t=1/z")
+    require((1+1+F(1,2))**2 > 4, "e^2 > 4 by the exponential series")
+    threshold = F(1,32)
+    length = F(1,8)
+    require(3*threshold+length < F(1,4), "half flux on logarithmic interval")
+    energy = F(1,2)*F(1,2)**2*length
+    require(energy == F(1,64), "(21) lower bound in units of P^4/k")
+
+    # For k<P and eta<=1, (1) implies c<=2*eta*P<=2*P.
+    eta, P, k = variables("eta P k")
+    equal(2*eta*P-(eta**3*k+eta*P), eta*(P-k)+eta*k*(1-eta**2),
+          "geometric bound for k<P")
+    nonnegative(1-t*t, "eta^2 <= 1")
+    require(threshold/2 == F(1,64), "large branch k >= cP/64")
+    # Small branch: k/2 < P^2/64 <= P^3/(32c), 1/eta <= 2P/c.
+    require(wall*threshold == F(1,64), "wall in units of P^2")
+    require(2*wall*threshold == conversion, "wall in units of P^3/c")
+    cap_bound = caps*2**2
+    require(cap_bound == 8, "caps in units of L^2 P^3/c^2")
+    nonnegative(9-cap_bound-conversion*t, "8+t/32 <= 9 for t=c/L^2")
+    small = energy/9
+    require(small == F(1,576), "small branch k >= c^2 P/(576 L^2)")
+    ratio = F(1,1024)  # kappa = ratio*c^2/L^2
+    require(0 < ratio <= small, "small branch implies k >= kappa P")
+    nonnegative(threshold/2-ratio*t, "large branch comparison for t=c/L^2")
+    nonnegative(1-ratio*t*t, "kappa <= 1 for t=c/L")
+    # Write each new difference as a sum of nonnegative terms.
+    c, kap, amp, slope = variables("c kap amp slope")
+    equal(2*k-kap*c, kap*(P+k-c)+(k-kap*P)+(1-kap)*k,
+          "uniform luminosity bound")
+    equal(2*P*amp-kap*c, 2*(P*amp-k)+(2*k-kap*c), "current amplitude bound")
+    equal((P**2/2).diff("P"), P, "integrating the linear current bound")
+    equal(P**2*slope-kap*c, 2*(P**2*slope/2-k)+(2*k-kap*c),
+          "current derivative bound")
+    print("PASS  (20) trace, (21) lower bound, P^3/(32c), 8+1/32 <= 9, 576 and 1024")
 
 
 def expect_rejection(label, test):
@@ -288,11 +386,19 @@ def expect_rejection(label, test):
 
 
 def main():
-    check_stress()
+    normal = check_stress()
+    wall = check_flux(normal)
+    print("PASS  outer gradient k/2 + current k/2 = k, (2) I <= 2k, I/4 <= k/2")
     check_reference()
-    check_multiplier()
-    check_cutoffs_and_energy()
-    check_luminosity()
+    cap_share = check_multiplier()
+    floor = check_cutoffs_and_energy()
+    wall, caps = check_budget(wall, cap_share, floor)
+    check_luminosity(wall, caps)
+    expect_rejection("outer flux k/2", lambda: check_flux(normal, arc=F(1,2)))
+    expect_rejection("I <= k from this balance", lambda: check_flux(normal, cylinder=1))
+    expect_rejection("wall budget k/4", lambda: check_flux(normal, wall=F(1,4)))
+    expect_rejection("old P^3/(64c) conversion",
+                     lambda: check_luminosity(wall, caps, conversion=F(1,64)))
     t, a, g = variables("t a g")
     expect_rejection("uncorrected matrix on the full quadrant",
                      lambda: nonnegative(F(1,8)-57*t/16, "wrong cone"))

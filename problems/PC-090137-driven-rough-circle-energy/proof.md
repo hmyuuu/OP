@@ -13,18 +13,27 @@ Use the radius $R=1+0.03\cos(20t)$, wall speed $U=R'/2$, period $P=\pi/10$, $`R_
 
 The following statements concern the exact elastic first-contact dynamics. A regular prefix has finitely many hits, all transverse, with the disk strictly inside between hits.
 
-1. **Upper envelope.** Uniformly on every regular prefix of every launch in the question, at physical time $T$,
+**1. Upper envelope.** A single constant $C$ works for all prescribed angles and all physical times $T$ on their regular prefixes, including impacts.
 
 ```math
-   E(T)\le \tfrac34\kappa^2 e^{-4L(T)/3} T^2
-              +O(1+T).
-   \tag{1}
+ E(T)\le \tfrac34\kappa^2 e^{-4L(T)/3} T^2+C(1+T).
+ \tag{1}
 ```
 
-   Here $`0.02041129<\kappa<0.02041130`$. In particular, subject only to almost-everywhere existence, $`\limsup M(T)/T^2\le 3\kappa^2/4<0.00031247`$. This estimate includes arbitrary changes of regime. The relative normal speed at impacts is separately $O((1+T)^{1/3})$. The leading envelope is attained asymptotically by some actual elastic trajectories with other initial data.
-2. **A sufficient finite entrance condition.** In a sufficiently fast rolling region, a smooth arc of post-impact data crossing the strip in Section 6 contains an accelerating orbit. For all large $T$ an interval of parameter length at least $c/T$ on that arc has energy at least $c'T^2$ at the *same time* $T$. Thus a crossing by a regular finite iterate of the given launch curve would imply $M(T)\ge c'' T$ for all large $T$, subject to almost-everywhere existence. The strip threshold here is existential. I have not established such a crossing for the specified launches.
-3. **A criterion using one launch plus stability.** If even one regular launch has $E(t)/t^{2/3}\to\infty$ and $\limsup E(t)/t=\infty$, the same linear lower bound on the mean follows, subject to almost-everywhere existence. Section 7 proves this by showing that such a trajectory must enter and stay in the strip. I do not prove these two growth hypotheses for any prescribed angle.
-4. **Regularity.** All prescribed launches are regular through $31P$. Over all finite impact indices combined, at most countably many angles encounter a nontransverse contact. Any finite accumulation of transverse hits must satisfy the simultaneous degeneracies in Section 4. In particular its phase lies within $0.14$ radians before or at minimum radius, the limiting slip relative to the wall is zero, and the limiting energy is below $9$. Such accumulation really occurs for other initial data, as shown in Section 4.1. I have not ruled out a positive-measure set reaching this particular type of accumulation from the prescribed launches.
+Here $`0.020411295<\kappa<0.020411296`$. Whenever the flow exists on regular prefixes through $T$ for almost every launch angle, (1) also holds with $M(T)$ in place of $E(T)$. Under this hypothesis for each $T$,
+
+```math
+ \limsup_{T\to\infty}\frac{M(T)}{T^2}
+ \le \tfrac34\kappa^2<0.00031247 .
+```
+
+The bound allows arbitrary changes of regime. The relative normal speed at impacts is separately $O((1+T)^{1/3})$. Some actual elastic trajectories with other initial data attain the leading term of (1) asymptotically.
+
+**2. A sufficient finite entrance condition.** In a sufficiently fast rolling region, a smooth arc of post-impact data crossing the strip in Section 6 contains an accelerating orbit. For all large $T$ an interval of parameter length at least $c/T$ on that arc has energy at least $c'T^2$ at the *same time* $T$. Thus a crossing by a regular finite iterate of the given launch curve would imply $M(T)\ge c'' T$ for all large $T$, subject to almost-everywhere existence. The strip threshold here is existential. I have not established such a crossing for the specified launches.
+
+**3. A criterion using one launch plus stability.** If even one regular launch has $E(t)/t^{2/3}\to\infty$ and $\limsup E(t)/t=\infty$, the same linear lower bound on the mean follows, subject to almost-everywhere existence. Section 7 proves this by showing that such a trajectory must enter and stay in the strip. I do not prove these two growth hypotheses for any prescribed angle.
+
+**4. Regularity.** All prescribed launches are regular through $31P$. Over all finite impact indices combined, at most countably many angles encounter a nontransverse contact. Any finite accumulation of transverse hits must satisfy the simultaneous degeneracies in Section 4. In particular its phase lies within $0.14$ radians before or at minimum radius, the limiting slip relative to the wall is zero, and the limiting energy is below $8.81989$. Such accumulation really occurs for other initial data, as shown in Section 4.1. I have not ruled out a positive-measure set reaching this particular type of accumulation from the prescribed launches.
 
 ### Comparison
 
@@ -239,7 +248,7 @@ Here the first term on the right bounds the $A$ contribution to $2w_j/m$, and th
 
 This contradicts (11), since $`\delta_i/3-M/4-(\delta_i-M)/6\ge\delta_i/12`$. This completes (7).
 
-Finally (7) gives $`240(1-0.12)\sin(20t_*)\le8\sqrt{12}`$. On the allowed half of the positive sine lobe this puts the phase in $(\pi-0.14,\pi]$. Here $b^2\le11.64$, $|R'|\le0.084$, $|U|\le0.042$, $s\to U-b$, and $`\frac12(R'^2+b^2)+\frac14(U-b)^2<9`$. The relative slip tends to zero. These conditions alone give no measure bound for accumulation on the prescribed launch curve.
+Finally (7) gives $`240(1-0.12)\sin(20t_*)\le8\sqrt{12}`$. On the allowed half of the positive sine lobe this puts the phase in $(\pi-0.14,\pi]$. Here $b^2\le11.64$, $|R'|\le0.084$, $|U|\le0.042$, $s\to U-b$, and $`\frac12(R'^2+b^2)+\frac14(U-b)^2<8.81989`$. The relative slip tends to zero. These conditions alone give no measure bound for accumulation on the prescribed launch curve.
 
 ### 4.1 A genuine accumulating elastic orbit for other data
 
@@ -355,16 +364,34 @@ Multiply by $h(1-\rho_i h+O(h^2))$ from integrating $R_i^2/R^2$. The two terms $
 
 For $`h>1`$ all of $w,b_{\rm act}$ are bounded on that flight and integration over any piece costs at most $C$ times its length divided by $N$. Short end pieces cost $O((1+w)/N)$ by (16) and bounded variation of $w$ there. Alternating (17) proves (13),(14). In (14) a long complete flight can also be included as both endpoint terms are $O(1/N)$. The cancellation does not require comparable flight times or a lower bound on either $A_\pm$.
 
-If the prefix ends inside a flight whose arrival has not been included, for purposes of estimates one can use the true next first root, even if tangent. At an interior time the actual energy satisfies
+If the prefix ends inside a flight, use its true next first root for the interpolation, even if that root is tangent. For an observation in this flight (including its departure) let $\sigma$ be the active sign, $b=u+\sigma q$, $`\delta=b_{\rm act}(t_i)-b`$, and $s=U-u+2\sigma q$. The label $b$ is an interpolation, so the speed in the energy must still be taken from departure. The exact split is
 
 ```math
- \sqrt{E(t)}=\frac{\sqrt3}{2}\sqrt{u^2+q^2/2}+O(1)
-                    +O\left(\frac{1+w^2}{|(u,q)|}\right)
- \quad (|(u,q)|\ge1).
+ \begin{aligned}
+ 2b^2+(s-U)^2 &= 3u^2+6q^2,\\
+ 4E(t)&=3u^2+6q^2+2(n_i^+)^2+4b\delta+2\delta^2
+                          +2U(s-U)+U^2 .
+ \end{aligned}
+```
+
+For clarity, the following bound works at all sizes with $d=|(u,q)|$.
+
+```math
+ |4E(t)-3(u^2+2q^2)|\le 260+10d+5w^2 .
+```
+
+Indeed $`|\delta|\le \|R'\|_\infty V_i h_i/R_*<1.3`$. For $h_i\le1/3$, (2) gives $`|w-w_i|\le 240(1.12)h_i^2/6<7`$. For $`h_i>1/3`$ both nonnegative endpoints are at most $`1.03(3\cdot2.06+0.6)<7`$, so the same difference bound holds. Hence $`|n_i^+|\le8+w/R_*`$ and $`2(n_i^+)^2\le256+4w^2/R_*^2`$. Use $`|b|\le \sqrt2\,d`$, $`|s-U|\le\sqrt5\,d`$, and $|U|\le0.3$ in the split above.
+
+Dividing the difference of squares by the sum of the square roots gives
+
+```math
+ \sqrt{E(t)}=\frac{\sqrt3}{2}\sqrt{u^2+2q^2}+O(1)
+                    +O\left(\frac{1+w^2}{d}\right)
+ \qquad (d\ge1).
  \tag{18}
 ```
 
-Indeed, at departure $`V_i^2=b_{\rm act}(t_i)^2+O(1+w_i^2)`$. The active component varies by at most a constant over a flight since $`V_i h_i\le2.06`$ and $R$ is bounded above and below. Also $|w-w_i|=O(1)$ on all flights. Insert $s=U-u\pm2q$ and expand the squares. The crude upper bound $C(1+|y|+w)$ holds at all sizes.
+In particular $\sqrt E\le C(1+|y|+w)$ by horizontal comparability. At a hit use the new departing flight throughout.
 
 ### 5.2 Bounding the normal velocity separately
 
@@ -430,9 +457,47 @@ For any field $J$ put $`(\phi_l)_*J(y)=D\phi_l(\phi_{-l}y)J(\phi_{-l}y)`$. Diffe
  \tag{20}
 ```
 
-I claim $|\mathcal B|\le\kappa$, with equality at $q=0$ where $\mathcal B=(-\kappa,0)$.
+For $`b>0`$ write $`\|v\|_b=(v_1^2+bv_2^2)^{1/2}`$. We use two weights, $\beta=5/2$ for the size of $y$ and $\gamma=8/3$ for its averaged velocity. I first prove
 
-Here are details for the norm bound. Along $\phi_l$, $dm/dl=m n^2$ and $(n^2)'=-2m^2 n^2$. The symmetric part of $DF$ has diagonal entries $2(m+n^2)/3,(n^2-m)/3$ and off-diagonal $-(3+m)n/6$. The second diagonal is at most $5/12$. Using $2(2/3)|nXY|\le (16/9)n^2 X^2+Y^2/4$ in the quadratic form, its largest eigenvalue is at most $2/3+(22/9)n^2$. Since $`0\le L<1/16`$, the differential from a direction with initial $n=n_0$ has norm at most $\exp(2L/3+(22/9)L n_0^2)$. Thus (19) gives the bound $(2/9)e^{2L/3}$ on the transported field by $(1-z)e^z\le1$ for $0\le z\le1$. Now $\rho U\ge0$, which proves the claim. At either horizontal ray the differential is diagonal with entries $e^{2L/3},e^{-L/3}$. Equations (19) and (20) also give the transverse expansion
+```math
+ \|\mathcal B(y)\|_\gamma\le\kappa \qquad (y\ne0).
+```
+
+Along $\phi_l$ one has $m'=m n^2$ and $(n^2)'=-2m^2 n^2$. The entries of $J=DF$ are
+
+```math
+ J=\tfrac13
+ \begin{pmatrix}
+ 2(m+n^2)&-2(1+m)n\\
+ -(1-m)n&n^2-m
+ \end{pmatrix}.
+```
+
+For a variational vector $(X,Y)$ the derivative of half its squared $\gamma$-norm is $`J_{11}X^2+(J_{12}+\gamma J_{21})XY+\gamma J_{22}Y^2`$. Since $-1\le m\le1$, $J_{22}\le5/12$ by completing the square, and $2(1+m)+\gamma(1-m)\le2\gamma$. Thus the mixed term is at most
+
+```math
+ \tfrac{2\gamma}{3}|nXY|
+ \le \tfrac{4\gamma}{9}n^2X^2+\tfrac{\gamma}{4}Y^2 .
+```
+
+So the logarithmic norm growth rate is at most $2/3+2n^2$, using $`2/3+4\gamma/9=50/27<2`$. We have $`0\le L\le\log(103/97)<1/16`$. Put $\xi=n^2$ at the starting direction $\phi_{-L}(y)$. Since $n^2$ decreases weakly, (19) gives
+
+```math
+ \|(\phi_L)_*H(y)\|_\gamma
+ \le \tfrac29 e^{2L/3}
+       (1-\xi)\sqrt{1+5\xi/3}\,e^{\xi/8}
+ \le \tfrac29 e^{2L/3}.
+```
+
+Indeed for $0\le\xi\le1$,
+
+```math
+ (1-\xi)\sqrt{1+5\xi/3}
+ \le (1-\xi)(1+5\xi/6)
+ \le 1-\xi/8\le e^{-\xi/8}.
+```
+
+Now (20) and $\rho U\ge0$ give the claimed norm bound. At either horizontal ray $D\phi_L$ is diagonal with entries $e^{2L/3},e^{-L/3}$ and $\mathcal B=(-\kappa,0)$. Equations (19) and (20) also give
 
 ```math
  \mathcal B(-1,r)=(-\kappa+O(r^2),\,2\kappa r+O(r^2)).
@@ -441,18 +506,28 @@ Here are details for the norm bound. Along $\phi_l$, $dm/dl=m n^2$ and $(n^2)'=-
 
 The horizontal column of $D\phi_L$ has second entry $O(r^2)$ there because homogeneity and reflection symmetry imply that the second component of $\phi_L(u,q)$ is $e^{-L/3}q+O(q^3/u^2)$ near a ray. The ratio $q/u$ at $\phi_{-L}(-1,r)$ is $-e^L r+O(r^2)$, giving the stated derivative.
 
-The final phase factor follows from a separate metric estimate. For $y=\phi_L(u,q)$,
+**Phase comparison.** In the full three-dimensional flow, uniformly in $a$, for $`y=\pi_2\Phi_L(u,q,a)`$ we have
 
 ```math
- \sqrt{u^2+q^2/2}\le e^{-2L/3}|y| .
+ \sqrt{u^2+2q^2}\le e^{-2L/3}\|y\|_\beta .
  \tag{22}
 ```
 
-Indeed the logarithmic radial rate under $\phi_l$ is $m(1+3m)/6$, whose deficit from $2/3$ is $(1-m)(4+3m)/6$. Along the flow $1-m(l)\le e^{2l}(1-m(0))$. The integrated deficit is at most $(7/6)L e^{2L}(1-m(0))\le (1-m(0))/8$. Meanwhile the logarithm of the left norm relative to the Euclidean norm is $\frac12\log(1-(1-m(0))/4)\le-(1-m(0))/8$. This proves (22). For the three-dimensional flow with $|y|\ge1$, evenness in the third component and the second derivative bound add at most $Cw^2/|y|$ to its right side, by applying the inverse flow to $`(y,w/R_*)`$.
+In fact let $`(u_l,q_l,a_l)=\Phi_l(u,q,a)`$, $`D_l=u_l^2+q_l^2+a_l^2`$ and $`\chi_l=u_l^2/D_l\in[0,1]`$ off the origin. Directly from (12),
+
+```math
+ \begin{aligned}
+ (e^{-4l/3}q_l^2)'&=-\tfrac23(1+2\chi_l)e^{-4l/3}q_l^2,\\
+ \big(e^{-4l/3}(u_l^2+\beta q_l^2)\big)'
+ &=-\tfrac23\big[4\chi_l+\beta(1+2\chi_l)\big] e^{-4l/3}q_l^2 .
+ \end{aligned}
+```
+
+The first line bounds $e^{-4l/3}q_l^2$ by $q^2$. The loss in the second line integrated from $0$ to $L$ is at most $(23/3)Lq^2\le(23/48)q^2$. Therefore $`e^{-4L/3}\|y\|_\beta^2\ge u^2+(97/48)q^2\ge u^2+2q^2`$. The origin is immediate. Equality in (22) holds on the horizontal ray $q=0$ even for nonzero $a$.
 
 ### 5.4 Long-time conclusion and the remainder in (1)
 
-We give details to keep the error bounded in speed. On a late period $I=[t,t+P]$ where $|y(s)|\ge\eta s$ for fixed $`\eta>0`$, use $N=\eta t$ in (13). In this section constants can depend on $\eta$. Write $`W_0=1+\sup_I w=O(t^{1/3})`$. The oscillation of $y$ on $I$ is bounded by a constant by (13), applied also to subintervals. In fact $w|w'|\le C$ by (2),(4). Both tangential labels and $w$ vary by only $O(1)$ even on a full flight overlapping the period, by (3), $`V_i h_i\le2.06`$ and bounded $U$. Consequently $|Z|\ge c t$ on these flights and $w\le C W_0$ there.
+Fix $`0<\eta<\kappa`$. On a late period $I=[t,t+P]$ where $`\|y(s)\|_\beta\ge\eta s`$, use $N=\eta t/\sqrt\beta$ in (13), since $`|y|\le\|y\|_\beta\le\sqrt\beta\,|y|`$. In this section constants can depend on $\eta$. Write $`W_0=1+\sup_I w=O(t^{1/3})`$. The oscillation of $y$ on $I$ is bounded by a constant by (13), applied also to subintervals. In fact $w|w'|\le C$ by (2),(4). Both tangential labels and $w$ vary by only $O(1)$ even on a full flight overlapping the period, by (3), $`V_i h_i\le2.06`$ and bounded $U$. Consequently $|Z|\ge c t$ on these flights and $w\le C W_0$ there.
 
 Use a continuous endpoint correction, for flight sign $\sigma=\pm1$ and $`z=(s-t_i)/h_i`$,
 
@@ -468,38 +543,88 @@ The signs alternate so both definitions agree at each hit. The correction is $O(
 
 over the period. Indeed one can freeze $y$ at $p$ with error $O(1/t)$ and set $Y_3=0$ at cost $O(W_0^2/t^2)$.
 
-There is a constant $`c_0>0`$ such that $e\cdot\mathcal B(e)\le\kappa-c_0 r^2$. Near a horizontal ray the norm estimate after (20) has a quadratic gap since $`(1-n_0^2)\exp((22/9)L n_0^2)\le1-c n_0^2`$ and $n_0^2$ is comparable to $r^2$ there. Off the coordinate axes the norm estimate is strict. On the vertical axis the transported field is horizontal and its radial component is zero. Compactness supplies the rest. Thus when $r$ is bounded away from zero, the norm increment of $\widetilde y$ is at most $P\kappa$ for sufficiently late periods.
-
-For $r$ small we sharpen the radial estimate to
+Let $`v=\nabla\|p\|_\beta=(p_1,\beta p_2)/\|p\|_\beta`$. The two weights give a uniform directional estimate. By weighted Cauchy–Schwarz,
 
 ```math
- e\cdot\Delta\widetilde y=P e\cdot\mathcal B(p)
+ \begin{aligned}
+ v\cdot\mathcal B(p)
+ &\le \|\mathcal B(p)\|_\gamma
+        \sqrt{v_1^2+v_2^2/\gamma}\\
+ &\le \kappa\sqrt{1-(1-\beta/\gamma)
+                       \frac{\beta p_2^2}{\|p\|_\beta^2}}
+ \le \kappa(1-r^2/32).
+ \end{aligned}
+```
+
+Here $1-\beta/\gamma=1/16$, $`\beta p_2^2/\|p\|_\beta^2\ge r^2`$ and $\sqrt{1-z}\le1-z/2$ for $0\le z\le1$. For $r$ bounded below by any fixed positive number this strict loss absorbs the coarse error and the $O(1/t)$ Taylor error in the norm increment for all sufficiently late periods. Indeed the increment vector is bounded and the norm Hessian is $O(1/|p|)$.
+
+For $r$ small we need the finer estimate
+
+```math
+ v\cdot\Delta\widetilde y=P v\cdot\mathcal B(p)
           +O(W_0 r/t+W_0^2/t^2).
  \tag{23}
 ```
 
-The following details apply also to projection onto the nearer signed horizontal unit vector in place of $e$.
+The same formula holds for either horizontal unit vector in place of $v$. In each case $|v_1|\le1$ and $|v_2|\le\beta r$.
 
-* Freezing in the integral of $B$ now costs $O(r/t+W_0^2/t^2)$. On the horizontal plane its first component is even in the second variable and homogeneous of degree zero, hence its gradient vanishes on the horizontal ray. The second component has gradient $O(1/t)$ and projection weight at most $r$.
-* Both active velocities are comparable in magnitude to $|p|$ on the overlapping flights for small $r$, by invertibility, reflection symmetry and homogeneity of the change of variables. In particular $h\le C W_0/t^2$ there by (2), so the integrated contribution from $w'$ is $O(W_0^2/t^3)$. In (15), $|e\cdot Q|\le C(r+1/t)/t$ on the period. Indeed the first component of $Q$ vanishes at $q=0$ since the difference of the two fields there points along $q$, and $D\Phi_L$ preserves that direction. The horizontal ratio $|q|/|(u,q)|$ is $O(r+1/t)$ by the inverse change and bounded oscillation.
-* Differentiating the correction replaces the unsigned term $A_{\rm act}Q$ in (15) by
+**Freezing the field.** Freezing in the projected integral of $B$ costs $O(r/t+W_0^2/t^2)$. First remove the third argument by evenness. In the horizontal plane the first component is even in the second variable and homogeneous of degree zero, so its gradient vanishes on the horizontal ray. The Hessian is $O(t^{-2})$ on the segments from $p$ to $y(s)$, and the gradient at $p$ is $O(r/t)$ by smoothness on the unit circle. The second component has gradient $O(1/t)$.
+
+**Short flights.** For small $r$ both tangential magnitudes on the overlapping flights are at least $ct$. Indeed, $w/|p|=o(1)$, the inverse flow preserves the horizontal axis and is uniformly continuous on compact sets of directions and phases, and the labels change by $O(1)$ on each such flight. Thus $h\le C W_0/t^2$ by (2), $|w'|\le Ch$, and the integrated contribution from $w'$ is $O(W_0^2/t^3)$. In (15), $|v\cdot Q|\le C(r+1/t)/t$. The first component of $Q$ vanishes at $q=0$ since the difference of the two fields there points along $q$ and $D\Phi_L$ preserves that direction. The ratio $|q|/|(u,q)|$ is $O(r+1/t)$ by (12), the inverse change and bounded oscillation.
+
+**Endpoint terms.** Differentiating the correction replaces the unsigned term $A_{\rm act}Q$ in (15) by
 
 ```math
    (A_{\rm act}-b)Q+bQ-(w_i Q_i+w_{i+1}Q_{i+1})/h,
    \qquad b=(w_i+w_{i+1})/h .
 ```
 
-  Pointwise $`|A_{\rm act}-b|\le C W_0`$ by (2), the departure identity used in (16), and $`h(1+V_i^2)\le C W_0`$. Hence the projected first term contributes $O(W_0(r+1/t)/t)$. For a complete flight the integral of the last two terms has norm at most $`C(W_0 h^2+|w_i-w_{i+1}|h)/t`$, by the trapezoid error for $Q$ and $|Q'|+|Q''|\le C/t$. On the at most two cut flights, subtract $Q(s)$ from the two endpoint values to bound the integrand by $C W_0/t$. Summation using $h\le C W_0/t^2$ gives $O(W_0^2/t^3)$.
+Pointwise $`|A_{\rm act}-b|\le C W_0`$ by (2), the departure identity used in (16), and $`h(1+V_i^2)\le C W_0`$. Hence the projected first term contributes $O(W_0(r+1/t)/t)$. For a complete flight the integral of the last two terms has norm at most $`C(W_0 h^2+|w_i-w_{i+1}|h)/t`$, by the trapezoid error for $Q$ and $|Q'|+|Q''|\le C/t$. On the at most two cut flights, subtract $Q(s)$ from the two endpoint values to bound the integrand by $C W_0/t$. Summation using $h\le C W_0/t^2$ gives $O(W_0^2/t^3)$.
 
-This proves (23). The component of $\Delta\widetilde y$ perpendicular to $e$ is $O(r+W_0/t)$ by smoothness and the coarse period estimate. Passing from radial increment to norm increment costs at most $C(r+W_0/t)^2/t$. Absorb $C W_0 r/t$ into the negative quadratic term plus $C'W_0^2/t^2$. Altogether
+This proves (23). Write $\Delta=\Delta\widetilde y$. By smoothness of $\mathcal B$ at both horizontal rays and the coarse estimate, $|\det(e,\Delta)|=O(r+W_0/t)$. The exact identity
 
 ```math
- |\widetilde y(t+P)|-|\widetilde y(t)|\le P\kappa+O(t^{-4/3}).
+ \|p+\Delta\|_\beta^2
+ =(\|p\|_\beta+v\cdot\Delta)^2
+    +\frac{\beta\det(p,\Delta)^2}{\|p\|_\beta^2}
 ```
 
-The error is summable. Any remainder of length below $P$ costs $O(1)$ by (13).
+shows that the error in passing from the projection to the norm increment is $O((r+W_0/t)^2/t)$, because $`\|p\|_\beta+v\cdot\Delta\ge ct`$ at late times. With $`A=P\kappa/32>0`$, the norm increment is therefore at most
 
-Take $`\eta<\kappa`$ and start at the last crossing of $|y|=\eta t$, or a fixed initial time if already above it throughout. If below the threshold at $T$ the estimate is immediate. This proves $|y(T)|\le\kappa T+O(1)$. For $|y(T)|\ge\eta T$, (18),(22) and the normal bound imply (1). Below that threshold the crude bound following (18) suffices on choosing $\eta$ sufficiently small. All constants can be taken uniformly on bounded initial data at the wall. In particular, (1) integrates directly whenever the observable exists almost everywhere.
+```math
+ P\kappa-Ar^2+C\left(r^2/t+W_0r/t+W_0^2/t^2\right).
+```
+
+For late periods $C/t\le A/2$ and $`C W_0r/t\le Ar^2/2+C^2 W_0^2/(2At^2)`$. Combining both direction ranges gives
+
+```math
+ \|\widetilde y(t+P)\|_\beta-\|\widetilde y(t)\|_\beta
+ \le P\kappa+O(W_0^2/t^2)=P\kappa+O(t^{-4/3}).
+```
+
+Since $`4/3>1`$, the error sums to a bounded amount on any sequence of consecutive periods starting beyond a fixed late time $t_0$, independently of the first phase. If $`\|y(T)\|_\beta>\eta T`$, start at the last equality $`\|y(s)\|_\beta=\eta s`$ in $[t_0,T]$, or at $t_0$ if there is none. Continuity gives the required lower threshold thereafter. Use $s=t_0$ in the latter case. The starting size is at most $\kappa s+O(1)$ by $`\eta<\kappa`$ or the finite-time bounds. Sum the complete periods from $s$ using the continuous correction, which costs $O(1)$ at the two ends. A leftover interval of length less than $P$ costs $O(1)$ by (13). Including the cases below threshold and $T\le t_0$ yields
+
+```math
+ \|y(T)\|_\beta\le\kappa T+O(1).
+```
+
+**Energy and mean.** Use the all-size error bound preceding (18), (22), $`d\le\|y\|_\beta`$ and Section 5.2. Uniformly over all regular prefixes,
+
+```math
+ \begin{aligned}
+ 4E(T)&\le 3e^{-4L(T)/3}\|y(T)\|_\beta^2
+                 +C(1+\|y(T)\|_\beta+w(T)^2)\\
+ &\le 3e^{-4L(T)/3}\kappa^2T^2+O(1+T).
+ \end{aligned}
+```
+
+Indeed the bounded speed error costs $O(1+T)$ on squaring, and $w^2=O((1+T)^{2/3})$. This proves (1) without dividing by a possibly small speed. All constants can be chosen for a bounded set of initial data at the wall. In particular they are independent of launch angle, phase and impact count for the prescribed family. At each $T$ for which the prescribed dynamics exist almost everywhere, finite-index nontransverse contacts affect at most a countable set by Section 3. With no continuation past accumulation this leaves regular prefixes almost everywhere. Section 3 also gives measurability. Integration against $d\theta/(2\alpha)$ gives
+
+```math
+ M(T)\le \tfrac34\kappa^2 e^{-4L(T)/3}T^2+C(1+T)
+```
+
+with the same $C$ as in (1). Dividing by $T^2$ and using $L(T)\ge0$ gives the stated conditional limsup. This requires no uniform choice of the exceptional null set in $T$.
 
 ## 6. Elastic trajectories near the fastest rolling ray
 
@@ -595,7 +720,16 @@ The $W$ displacement in total is at most $C' X_{\rm initial}$, so exit through t
 
 At $|S|\ge d/2$ the sign is preserved and the magnitude grows by at least $c'X^3|S|$ until exit, so exit occurs by divergence of $\sum X_i^3$ if the orbit stays in this band. The two endpoint parameters of (24) exit on opposite sides. Exits through the two sides are relatively open on the parameter interval because a boundary equality moves strictly outward on the next step, and the map is smooth on a neighborhood of the strip. Hence a parameter in the interior never exits. Moreover every infinite resident has $`|S_i|\le C'' X_i`$. Otherwise (29) from that index on forces growth by a factor at least $1+cX_i^3/2$ at each step until exit, because $X_i$ decreases.
 
-Along this orbit $w$ is bounded, $r=O(x)$, and $|y|\asymp t$ at large times, using (29), the time increments, and (3) between hits. Between section hits the extra change in $y$ is $O(x)$, so $y_2$ is bounded and the direction ratio in (23) is $O(1/t)$. Apply (23) with horizontal projection and bounded $w$. By (21) the first component of $\widetilde y$ changes by $-P\kappa+O(1/t^2)$ per period. Summation gives $y_1=-\kappa t+O(1)$, $y_2=O(1)$. Inverting the horizontal change at this ray gives $u=e^{-2L/3}y_1+O(1)$ and $q=O(1)$. Equation (18) proves (25). Arcs satisfying (24) exist among free post-impact initial data, e.g. take a fixed small $x$, fixed $w$ in the interval and vary $r$ from $-d$ to $d$ at time zero, inverting the displayed coordinate definitions.
+Along this orbit $w$ is bounded, $r=O(x)$, and $|y|\asymp t$ at large times, using (29), the time increments, and (3) between hits. Between section hits the extra change in $y$ is $O(x)$, so $y_2$ is bounded and the direction ratio in (23) is $O(1/t)$. Apply (23) with horizontal projection and bounded $w$. By (21) the first component of $\widetilde y$ changes by $-P\kappa+O(1/t^2)$ per period. Summation gives $y_1=-\kappa t+O(1)$, $y_2=O(1)$. The inverse flow has bounded differential and sends $`(y_1,0,w/R_*)`$ to $(e^{-2L/3}y_1,0,w/R)$. Hence $u=e^{-2L/3}y_1+O(1)$, $q=O(1)$ and $|(u,q)|\asymp t$. Since
+
+```math
+ 0\le\sqrt{u^2+2q^2}-|u|
+   =\frac{2q^2}{\sqrt{u^2+2q^2}+|u|}=O(1/t),
+```
+
+(18) gives (25) at all late times, including impacts. Squaring proves sharpness of the phase-dependent leading term in (1) for these other data.
+
+Arcs satisfying (24) exist among free post-impact initial data, e.g. take a fixed small $x$, fixed $w$ in the interval and vary $r$ from $-d$ to $d$ at time zero, inverting the displayed coordinate definitions.
 
 ### 6.3 The width estimate
 
@@ -632,7 +766,7 @@ The sum of $X^4$ is bounded by (29), and summing its last inequality bounds $\su
 
 Since the initial arc is compact with $X_0$ bounded away from zero, this bounds the ordinary parameter derivative of $S_i$ by $C_{\rm arc}(1+i)^{1/3}$ up to and including a first exit step. The infinite resident found above has $|S_i|\le d/2$ after choosing $\epsilon$ small. For each $N$, parameters within $c_{\rm arc}(1+N)^{-1/3}$ of that parameter stay through $N$ steps. Indeed, extend the connected interval about it with all $`|S_i|<3d`$ through $N$. At any interior boundary some $|S_i|$ must reach $3d$, impossible at smaller distance by integrating the derivative bound. Reduce the constant to stay inside the original parameter interval.
 
-Choose $N=\lceil C_{\rm arc}'(1+T)^3\rceil$ with the constant large enough that every such trajectory passes physical time $T$ before step $N$, by the lower duration bound. Conversely the upper duration bound implies that the pair containing $T$ has index at least $c_{\rm arc}' T^3$ for all sufficiently large $T$. Either flight has $`|b_{\rm act}(t_i)|\ge c/X_i`$ at departure, with $X_i$ the pair's starting inverse speed, by the uniform cone and (26). This proves the claimed $c/T$ width and $c'T^2$ energy bound, including at impacts. For a finite regular image of a launch interval, take the original angle as arc parameter. Dividing its contribution by $2\alpha=0.3$ gives the stated conditional mean bound.
+Choose $N=\lceil C_{\rm arc}'(1+T)^3\rceil$ with the constant large enough that every such trajectory passes physical time $T$ before step $N$, by the lower duration bound. Conversely the upper duration bound implies that the pair containing $T$ has index at least $c_{\rm arc}' T^3$ for all sufficiently large $T$. Throughout either flight in the pair, $|(u,q)|\ge c/X_i$ with $X_i$ the pair's starting inverse speed. Indeed at the section this follows from $|y_1|=1/x$ and horizontal comparability, and the labels change by $O(1)$ over the pair. With $w$ bounded, (18) and $\sqrt{u^2+2q^2}\ge |(u,q)|$ give $\sqrt{E(T)}\ge c/X_i-O(1)\ge c' T$ for large $T$, including impacts. Thus a parameter interval of length at least $c_1/T$ has energy at least $c_2T^2$ at this common time. For a finite regular image of a launch interval use launch angle as parameter. When the observable exists almost everywhere, its nonnegative integrand gives $`M(T)\ge c_1c_2T/(2\alpha)`$, with $2\alpha=0.3$.
 
 ## 7. A growth test on a single trajectory that implies a mean bound
 
@@ -645,7 +779,14 @@ Here is another way to apply the width result. For **any** regular trajectory fr
 
 there is the following dichotomy. Either $E(t)=O(1+t)$, or the trajectory satisfies (25) and eventually stays in the rolling region of Section 6 with $w$ bounded above and bounded away from zero. In the latter case, if it belongs to the stated angular family, then **assuming almost-everywhere existence**, $M(T)\ge cT$ for every sufficiently large $T$. Thus one cannot infer divergence just from a lone trajectory attaining arbitrarily large energy, but sufficiently persistent superlinear growth of one trajectory does suffice here.
 
-**Proof.** Use the corrected coordinates of Section 5.4 and sample every period. The crude energy estimate after (18) and the normal bound imply $|y|/t^{1/3}\to\infty$ under (31). Let $p=\widetilde y(t)$, $N=|p|$, $`d=w(t)/R_*`$, $e=p/N$, $z=e_1$. We have $d/N\to0$. On the next period the oscillation of $y$ is $O(1)$ by (13), applied until a possible first drop to half the starting size, which it excludes for large $t$. Every overlapping flight has $|Z|\ge c N$ by bounded change of the labels and $w$ per flight. The correction is $o(1)$.
+**Proof.** Use the continuous endpoint correction of Section 5.4 and sample every period. In this section lengths and directions are Euclidean. The all-size error bound preceding (18), together with (22), gives
+
+```math
+ E(t)\le C(1+\|y(t)\|_\beta^2+w(t)^2)
+       \le C'(1+|y(t)|^2+(1+t)^{2/3}).
+```
+
+Thus $|y|/t^{1/3}\to\infty$ under (31). Let $p=\widetilde y(t)$, $N=|p|$, $`d=w(t)/R_*`$, $e=p/N$, $z=e_1$. We have $d/N\to0$. On the next period the oscillation of $y$ is $O(1)$ by (13), applied until a possible first drop to half the starting size, which it excludes for large $t$. Every overlapping flight has $|Z|\ge c N$ by bounded change of the labels and $w$ per flight. The correction is $o(1)$.
 
 For fixed $(p,d)$ let $\mathcal D(p,d)=\langle B(s,(p,d))\rangle$ averaging over $s$. We have the vector estimate
 
@@ -684,9 +825,9 @@ From (32)–(34),
 
 In particular $z$ converges to one of $-1,-1/\sqrt2,1/\sqrt2,1$. To justify convergence, the steps tend to zero, and on each closed interval avoiding those four points the increments are eventually at least a positive constant times $1/N$. Distinct lower and upper limits would require repeated downward crossings of such an interval, impossible. A limit elsewhere is excluded by $\sum 1/N=\infty$, since (32) gives bounded increments of $p$.
 
-The limit $+1$ would give a strictly negative limiting increment of $N$ by (20), so is impossible. For either limit $\pm1/\sqrt2$, (35) implies $`\Delta(\log N-C_2 z)\le C_3/N^2`$ for a sufficiently large fixed $C_2$. Exponentiating, $N^2\exp(-2C_2z)$ can increase by at most a constant per period. Thus $N^2=O(t)$, and (18) and the oscillation bounds give $E(t)=O(1+t)$ at all times.
+The limit $+1$ would give a strictly negative limiting increment of $N$ by (20), so is impossible. For either limit $\pm1/\sqrt2$, (35) implies $`\Delta(\log N-C_2 z)\le C_3/N^2`$ for a sufficiently large fixed $C_2$. Exponentiating, $N^2\exp(-2C_2z)$ can increase by at most a constant per period. Thus $N^2=O(t)$. The endpoint correction is $o(1)$, and $y$ varies by $O(1)$ per period. The energy inequality at the start of this proof gives $E(t)=O(1+t)$ at all times.
 
-For limit $-1$, (32) gives $\Delta N\to P\kappa$, so $N\sim\kappa t$. The same horizontal direction and asymptotics hold between samples by bounded oscillation. Thus both tangential magnitudes are at least $ct$ at late impacts. By (2),
+For limit $-1$, (32) gives $\Delta N\to P\kappa$, so $N\sim\kappa t$. The same horizontal direction and asymptotics hold between samples by bounded oscillation. Inverting $\Phi_L$ with $w/t\to0$ gives $u=-e^{-2L/3}\kappa t+o(t)$ and $q=o(t)$, uniformly between samples. Thus both tangential magnitudes are at least $ct$ at late impacts. By (2),
 
 ```math
  h_i\le C w_i/t_i^2,\qquad |w_{i+1}/w_i-1|\le C h_i/t_i^2 .
@@ -705,6 +846,6 @@ The coefficient in (1) can be checked without evaluating trigonometric functions
 
 Expand the last factor by the binomial series. Odd moments vanish. Integration by parts gives $`\langle\sin^2 v\cos^{2j} v\rangle_v=m_j`$, where $m_0=1/2$ and $`m_{j+1}/m_j=(2j+1)/(2j+4)`$. Absolute binomial coefficients are at most one, so the omitted tail starting at degree 24 has magnitude at most $0.03^{24}/(1-0.03)$ before the prefactor. Cubing positive rationals brackets $`R_*^{-2/3}`$.
 
-The companion standard-library verifier uses rational arithmetic for the launch window, terminal phase and energy estimates, the mean coefficient by a convergent binomial series, polynomial identities in the fields and their bracket, and the weighted leading derivative spectrum. It includes deliberately incorrect inputs that must fail. These checks support the analytic proof. They do not certify a trajectory entering (24) or test the infinite-time claims by simulation.
+The companion standard-library verifier uses exact rational arithmetic and polynomial identities. In particular it checks the two active signs in (18), the weighted variational inequality after (20), the three-coordinate phase comparison (22), the directional loss and norm remainder in Section 5.4, and the arithmetic of the conditional mean. It also checks the launch and terminal estimates, bracket, spectrum, and series enclosure. Deliberately incorrect inputs must fail. The analytic estimates, convergence arguments and existence results are proved above. No simulation or formal verification of the full dynamics is claimed.
 
 The remaining problems are to control the measure of the simultaneous degeneracy (7) on this particular curve, and to obtain a genuine large-time lower bound or a uniform-in-time mean upper bound for this ensemble. In particular (1) can coexist with either answer to the original limsup question. The entrance condition is only sufficient, and the existence result for other initial data is not evidence of an intersection with this curve.

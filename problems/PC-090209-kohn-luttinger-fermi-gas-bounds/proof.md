@@ -30,7 +30,7 @@ The [catalogue question](https://github.com/jgmcm/problems/blob/main/catalogue/p
 
 ## 1. Conventions and reduction to excitation counts
 
-Write $V=L^3$, use $\int g(p)d\mu(p)=V^{-1}\sum_{p\in (2\pi/L)\mathbb Z^3}g(p)$, and set $`\mathrm{av}_x=V^{-1}\int_{\mathbb T_L^3}dx`$. In sums over modes without $d\mu$ we use ordinary counting measure. Constants are absolute for our fixed potential. Estimates can require $L\ge L_0(k)$. All such choices precede dilution. The finite-volume Hamiltonian on the prescribed sector has compact resolvent, by the discrete free spectrum and bounded interaction. Thus its ground projector has finite rank. Plane waves are normalized by $V^{-1/2}$ and our inner products are linear on the right.
+Write $V=L^3$, use $\int g(p)d\mu(p)=V^{-1}\sum_{p\in (2\pi/L)\mathbb Z^3}g(p)$, and set $`\mathrm{av}_x=V^{-1}\int_{\mathbb T_L^3}dx`$. In sums over modes without $d\mu$ we use ordinary counting measure. Unless a dependence is specified, constants are absolute for the fixed potential and may change from line to line. Estimates can require $L\ge L_0(k)$. All such choices precede dilution. The finite-volume Hamiltonian on the prescribed sector has compact resolvent, by the discrete free spectrum and bounded interaction. Thus its ground projector has finite rank. Plane waves are normalized by $V^{-1/2}$ and our inner products are linear on the right.
 
 Use the same set $B$ of $N/2$ lowest plane waves for each spin, breaking ties arbitrarily. Let $K$ be the last filled radius, so $K\to k$ as $L\to\infty$, by lattice cube comparison. Write $\nu=|B|/V$. Take the filled state as vacuum $\Omega$. In terms of physical annihilators $c_{p\sigma}$ use excitation annihilators $`a_{p\sigma}=c_{p\sigma}`$ off $B$ and $`a_{p\sigma}=c_{p\sigma}^\dagger`$ on $B$. These satisfy the canonical anticommutation relations (CAR)
 $`\lbrace a_i,a_j^\dagger\rbrace=\delta_{ij}`$, $`\lbrace a_i,a_j\rbrace=0`$. Hole labels are the momenta removed, hence their excitation momenta are **minus** their labels. With $d_i=\big||p|^2-K^2\big|$ the kinetic energy above the filled determinant is $`\sum_i d_i a_i^\dagger a_i`$. This uses equality of particle and hole counts in each spin, also on a partly filled shell. For a normalized vector $\psi$ let
@@ -40,7 +40,7 @@ $`\lbrace a_i,a_j^\dagger\rbrace=\delta_{ij}`$, $`\lbrace a_i,a_j\rbrace=0`$. Ho
  b=V^{-1}\sum_{|p|>2K,\sigma}\|a_{p\sigma}\psi\|^2.
 ```
 
-Always $m\le 4\nu\le Ck^3$. We will prove $m\le C(k^{9/2}+\sqrt{k\Delta e})$.
+On this sector $m\le 4\nu\le Ck^3$. We will prove $m\le C(k^{9/2}+\sqrt{k\Delta e})$.
 
 To see the implication, for a unit wedge vector with coefficients $g_{ij}$ in the orthonormal basis $`i<j`$, put $`A=\sum_{i<j}\overline{g_{ij}}c_j c_i`$. Its pair Rayleigh quotient is $`2\Vert A\psi\Vert ^2`$. For a sum of two excitation annihilators in each monomial with coefficient matrix $F$, the triangle and Cauchy–Schwarz inequalities bound its norm on $\psi$ by $`\Vert F\Vert _{\mathrm{HS}}\sqrt{Vm}`$, grouping by the rightmost mode and using the CAR norm of each linear form. The same holds for a creator times an annihilator. For a pure pair creator the squared bound increases by at most the squared wedge norm of the coefficients. Indeed the commutator of pair annihilation with its adjoint equals that scalar minus a positive one-body operator, as follows by expanding CAR (its one-body matrix is the Gram matrix of the antisymmetrically extended coefficients). Splitting into the two outside, mixed, and two inside parts thus gives $`2\Vert A\psi\Vert ^2\le C(1+Vm)`$. Approximation by finite sums suffices. This also proves the claims for mixtures by linearity and concavity of the square root, once the count bound holds.
 
@@ -98,17 +98,23 @@ Indeed replacing one of the four creators by its left derivative and then multip
 
 ## 3. Low external modes, including every hole
 
-Call an external label low if $|p|\le 10K$. Write $\ell=1+|\log k|$. The following estimates use no assumption on energy and $d_i^0$ means one also at the Fermi radius. Sums here over $i$ are low. For $\lambda=0,1$,
+Call an external label low if $|p|\le 10K$. Write $\ell=1+|\log k|$ and take $d_i^0=1$ also at the Fermi radius. The sums in (7) are over low labels. Here $\psi$ may be **any** normalized excitation vector with $m\le C_0 k^3$, with no energy or spin-balance assumption. The constants may depend on the fixed $C_0$. For $\lambda=0,1$ we have
 
 ```math
  \begin{aligned}
- V^{-1}\sum_i d_i^\lambda\|T_i\Omega\|^2 &\le C k^{5+2\lambda},\\
+ V^{-1}\sum_i d_i^\lambda\|T_i\Omega\|^2
+ &\le C k^{5+2\lambda},\\
  V^{-1}\sum_i d_i^\lambda
  \left|\|T_i\psi\|^2-\|T_i\Omega\|^2\right|
- &\le C k^{2+2\lambda}\ell^2 m .
+ &\le C k^{2+2\lambda}\ell^2 m,\\
+ V^{-1}\sum_i d_i^\lambda
+ \big(\|T_i\psi\|^2+\|T_i^\dagger\psi\|^2\big)
+ &\le C k^{5+2\lambda}.
  \end{aligned}
  \tag{7}
 ```
+
+The second line measures the change from the vacuum. The third is a separate uniform estimate for both orientations of the cubic field.
 
 We give the details because loss of a power here would affect the final exponent. For any fixed $A$, a particle output field also satisfies
 
@@ -120,20 +126,91 @@ We give the details because loss of a power here would affect the final exponent
 
 **Proof of (7).** For each $i$ the other three modes lie in three distinct spin and particle/hole classes. For a triple creator with tensor $t_{abc}$ in three orthogonal classes the anticommutator with its adjoint is the vacuum norm squared, minus the three one-body contractions, plus the three two-body contractions. In expectation the contractions are nonnegative sums of squares. For example with one free annihilator they are of the form $`\sum_{a,b}\Vert \sum_c\overline{t_{abc}}a_c\psi\Vert ^2`$ and with two they are $`\sum_a\Vert \sum_{b,c}\overline{t_{abc}}a_c a_b\psi\Vert ^2`$. This follows by reordering in each class using $\delta-a^\dagger a$. The terms of degree six cancel. For $`\Vert T_i\psi\Vert ^2`$ subtract also $`\Vert T_i^\dagger\psi\Vert ^2`$, the three-free-annihilator square. We bound all these terms separately.
 
-Use the Laplace integral of $(D+\epsilon)^{-1}$, writing the integrand as $e^{-\epsilon t}$ times the four factors $e^{-td_j}$. Represent $w$ by the integral of $W$, which only adds phases to individual legs and has bounded total variation. Apply the triangle inequality in the direct sum of the norm spaces **before squaring**. At a given $t$ the tensor has factor $1/V$, one momentum constraint with coefficients $\pm1$, and separate multipliers on the legs.
+Use the Laplace integral for $(D+\epsilon)^{-1}$ and the Fourier representation of $w$ by $W$. The latter only inserts phases on individual legs and costs at most $\int |W|$ by the triangle inequality. Work first with finite mode cutoffs. In each contraction take the norm in the direct sum over the external label (weight $d_i^\lambda/V$) and the contracted labels (counting measure). Apply the triangle inequality to the time and $W$ integrals **before squaring** this norm. For the vacuum use the same convention with all three internal labels contracted.
 
-Here are useful counting details. The mass of a leg means $\int |\text{multiplier}|^2d\mu$. For $t\le k^{-2}$ each hole and each restricted low leg has mass at most $Ck^3$, and unrestricted particle legs have mass at most $Ct^{-3/2}$. For $t\ge k^{-2}$ all masses are at most $C k^3/(1+k^2 t)$ after assigning $e^{-\epsilon t/2}$ in equal shares to the four factors. Including $d_i^\lambda$ in the external squared multiplier costs at most $Ck^{2\lambda}$ for low $i$. Indeed in the continuum the bounds follow by radial integration about $K$ (for the long-time bound change variable to $|p|^2-K^2$). Lattice cube comparison for the volumes of balls gives the same bounds for large $L$ with an extra $Ck^2/L$ for the long-time mass, absorbed by the assigned exponential for $L\gg k/\epsilon$. More explicitly the number per volume within energy distance $s$ of $K^2$ is at most $C(ks+s^{3/2}+k^2/L+L^{-3})$, by thickening the two bounding spheres by $C/L$. Integrating this against $2t e^{-2ts}ds$ proves the estimates.
+At time $t$ put $`q_j(p)=\mathbf1_{\text{leg }j}(p)e^{-td_p-\epsilon t/8}`$ times the phase of that leg. Leg zero is the external one. Apart from the momentum constraint with signs $\pm1$, the tensor is $`V^{-1}\prod_{j=0}^3 q_j`$ times the remaining scalar $e^{-\epsilon t/2}$. Set
 
-For clarity, let $E$ be the external mass including the weight, and $`A_1,A_2,A_3`$ the other masses. At fixed $t$ the following bounds are for the squared direct-sum norms with the factor $1/V$ for the external sum included.
+```math
+ A_j=\int |q_j(p)|^2d\mu(p),\qquad
+ E=\int d_p^\lambda |q_0(p)|^2d\mu(p)\le C k^{2\lambda} A_0 .
+```
 
-* The vacuum term costs $E$ times the product of any two internal masses, since the third momentum is fixed. For short times use a hole as one of the two, which is always possible.
-* With one free annihilator the cost is at most $`E \max_j A_j m`$. Fix the external and one contracted momentum, sum the other contracted momentum by using the free index instead, and bound its multiplier by one.
-* With two free annihilators the cost is also at most $`E \max_j A_j m`$. At fixed external index, summing over the contracted momentum after discarding its multiplier gives Parseval for a product of two fields. Bound one by its operator norm and use the mean square on the other.
-* With three free annihilators, discard the external multiplier except for the weight bounded by $Ck^{2\lambda}$. Parseval in the external momentum gives $`Ck^{2\lambda} A_j A_l m`$ for any two internal legs. Again choose a hole at short times. In both Parseval steps, a momentum shift or reflection leaves the sum unchanged. For example $`V^{-1}\sum_{b+c=q}g_b g_c' a_b a_c`$ is the Fourier coefficient in the spatial-average convention of the product of the two fields.
+For $`0<t\le k^{-2}`$ each hole and each restricted low leg has mass at most $Ck^3$, and every leg has mass at most $Ct^{-3/2}$. For $t\ge k^{-2}$ **all** masses satisfy
 
-The resulting vacuum **norm** integrand is bounded by $C k^{3+\lambda}t^{-3/4}$ at short times and $C k^{9/2+\lambda}(1+k^2t)^{-3/2}$ at long times. Each other norm integrand is bounded by $C\sqrt m  k^{3/2+\lambda}t^{-3/4}$ and $C\sqrt m  k^{3+\lambda}(1+k^2t)^{-1}e^{-\epsilon t/2}$ respectively. Integration and squaring give (7).
+```math
+ A_j\le C M(t),\qquad M(t)=\frac{k^3}{1+k^2t}.
+```
 
-**Proof of (8).** All three internal momenta are now bounded by $(A+2)K$. At fixed time the smeared triple is an integral of three creation fields against a function of $L^2(dx)$ norm at most $C_A k^{3/2}$, by Parseval in $r$. Phases from $W$ only translate fields. Each field mass is at most $`M_t=C_A k^3/(1+k^2t)`$ with the same shared damping. The operator norm of this triple integral is at most $C M_t$ times the test function norm. In fact use the anticommutator above and drop the negative terms. For each single contraction, Parseval over that leg bounds the square by the integral of the test function squared times the squared operator norms of the remaining two fields. For the vacuum term use the same argument on the vacuum with those two creators. Integrating $e^{-\epsilon t/2}M_t$ proves (8).
+Indeed, take $K\asymp k$ and $L\ge k/\epsilon=k^{-4}$ by enlarging $L_0(k)$. Thickening the two spheres bounding $d_p\le s$ by a lattice cube radius gives
+
+```math
+ \mu\{p:d_p\le s\}\le C(ks+s^{3/2}+k^2/L+L^{-3}).
+```
+
+The outer area error $Cs/L$ is absorbed by $C(s^{3/2}+L^{-3})$. Integrating this count against $2t e^{-2ts}ds$ gives $C(k/t+t^{-3/2}+k^2/L+L^{-3})$ before damping. At long times $t^{-3/2}\le k/t$, and the lattice remainder satisfies
+
+```math
+ (k^2/L+L^{-3})e^{-\epsilon t/4}
+ \le C k\epsilon e^{-\epsilon t/4}\le C k/t\le C M(t).
+```
+
+This includes any ties at $d_p=0$. At short times the same count gives $Ct^{-3/2}$, and the separate low bound follows from the ball volume.
+
+For each internal leg set $`F_j(x)=V^{-1/2}\sum_p e^{\pm ipx}q_j(p)a_p`$ with its own spin and Fourier sign, conjugating the multiplier as needed. The CAR give $`\|F_j(x)\|^2\le A_j`$ and, by Parseval,
+
+```math
+ H_j:=\mathrm{av}_x\|F_j(x)\psi\|^2
+ =\int |q_j(p)|^2\|a_p\psi\|^2d\mu(p)
+ \le \min(m,A_j).
+```
+
+The first bound on $H_j$ uses $|q_j|\le1$. The second uses $`0\le\|a_p\psi\|^2\le1`$ and retains the multiplier on the free leg.
+
+Here are the bounds on the **squared** direct-sum norms at fixed time, omitting the common scalar $e^{-\epsilon t/2}$ before taking norms. Write $a,b,c$ for distinct internal legs, choosing $c$ free whenever there are annihilators.
+
+* The vacuum costs at most $`E A_a A_b`$. Momentum conservation fixes the third label, whose multiplier has modulus at most one.
+* With one free annihilator $c$, the cost is at most $`E A_a H_c`$. For fixed external and contracted labels the free momentum is unique. Bound the multiplier on contracted leg $b$ by one and change its summation variable to the free momentum. The factors $V^{-1}$ from the external average and $V^{-2}$ from the squared tensor give the three normalized sums.
+* With two free annihilators $b,c$, the cost is at most $`E A_b H_c`$. At fixed external momentum discard the squared multiplier on contracted leg $a$ and extend its sum to the whole lattice. Up to a shift and reflection this sums the squared Fourier coefficients of $`F_b F_c\psi`$. Each coefficient is $V^{-1}$ times the constrained sum over $b,c$. Parseval gives the spatial mean square, bounded by $`A_b H_c`$.
+* With three free annihilators discard the external multiplier, bound $d_i^\lambda$ on its support by $Ck^{2\lambda}$, then extend the sum in $i$. The constrained $V^{-1}$ sum is $\sqrt V$ times the corresponding spatial-average Fourier coefficient of $`F_a F_b F_c\psi`$. The external $1/V$ cancels this squared factor. Parseval gives a bound $`Ck^{2\lambda} A_a A_b H_c`$.
+
+In the last two cases one may put any free leg on the right by anticommutation. At short times use $H_c\le m$. For the vacuum and the three-free case choose one of $a,b$ to be a hole, always possible since the quartet has two holes. Thus for the vacuum and for each nonvacuum term respectively the **norm** integrands are bounded by
+
+```math
+ C k^{3+\lambda}t^{-3/4},\qquad
+ C\sqrt m\, k^{3/2+\lambda}t^{-3/4}.
+```
+
+Integration up to $k^{-2}$ costs a factor $4k^{-1/2}$. Both integrals are at most $C k^{5/2+\lambda}$ under the stated count bound.
+
+At long times use $`H_c\le A_c`$. Each squared bound contains three masses after taking out $Ck^{2\lambda}$, including for the three-annihilator term $`\|T_i^\dagger\psi\|^2`$. Thus every norm integrand is bounded by
+
+```math
+ C k^\lambda M(t)^{3/2}
+ = C k^{9/2+\lambda}(1+k^2t)^{-3/2},\qquad
+ \int_{k^{-2}}^\infty(1+k^2t)^{-3/2}dt=\frac{\sqrt2}{k^2}.
+```
+
+Squaring the integrated bounds and summing the finitely many contraction types gives the first and third lines of (7).
+
+For the second line use instead $H_c\le m$ also at long times. Each nonvacuum norm integrand is then at most $`C\sqrt m\,k^\lambda M(t)e^{-\epsilon t/2}`$. With $u=k^2t$ the remaining integral satisfies
+
+```math
+ \int_{k^{-2}}^\infty M(t)e^{-\epsilon t/2}dt
+ = k\int_1^\infty\frac{e^{-k^3u/2}}{1+u}du\le C k\ell
+```
+
+by splitting at $u=k^{-3}$. Together with the short-time estimate this gives $Ck^{2+2\lambda}\ell^2m$ after squaring. The triangle inequality over the signed contractions bounds the sum of absolute differences in (7). For fixed positive time the finite-cutoff tensors converge in these norms by the same mass bounds applied to tails (one can retain half of each heat factor for decay). The integrable bounds above pass the estimates to the limit. Equivalently, finite excitation vectors form a dense core and the bounds extend by approximation in the number form norm.
+
+**Proof of (8).** All three internal momenta are bounded by $(A+2)K$. At fixed time and phase, apart from the scalar $e^{-\epsilon t/2}$ the smeared triple is an integral in $dy$ of three creation fields against
+
+```math
+ h(y)=V^{-1}\sum_r g_r q_0(r)e^{ir(x-y)},\qquad
+ \int |h(y)|^2dy=V^{-1}\sum_r |g_r q_0(r)|^2\le C_A k^3.
+```
+
+The external support here is that of (8). Choose the internal phases in $y$ according to $r=u+v-s$ for the up output and interchange the spins for the down output. Integration enforces precisely this constraint. Each internal mass is at most $`M_t=C_A k^3/(1+k^2t)`$ by the preceding lattice bounds.
+
+The operator norm of this integral is at most $`C M_t\|h\|_{L^2(dy)}`$. Indeed, bound its square by the anticommutator and keep only the vacuum and the three positive two-body terms. In each two-body term discard the squared multiplier on the contracted label and apply Parseval to its sum. The remaining integral is bounded by $\int |h(y)|^2 M_t^2dy$ since the two annihilation fields each have norm at most $\sqrt{M_t}$. The vacuum term has the same bound using two creation fields on the vacuum. Integrating $e^{-\epsilon t/2}M_t$ over all $t$ costs at most $C_A k\ell$, proving (8).
 
 ## 4. High particle outputs and a second cubic field
 
@@ -201,7 +278,18 @@ For a separable input multiplier the $X_s$ are Fourier coefficients of products 
  \tag{13}
 ```
 
-Consequently, with sums now over all modes, (7) and $m\le Ck^3$ imply
+Apply (12) also to $T$ and $S$ separately by keeping just the corresponding rectangles. For each operator its squared norm on $\psi$ is bounded by the expectation of its anticommutator with its adjoint. Since $b\le m\le Ck^3$, (13) gives
+
+```math
+ \begin{aligned}
+ V^{-1}\sum_{|r|>10K}(\|T_r\psi\|^2+\|Z_r\psi\|^2)
+ &\le C(k^6+k^3 b)/k\le Ck^5,\\
+ V^{-1}\sum_{|r|>10K}\|S_r\psi\|^2
+ &\le C k^3(m+b)/k\le C k^2m .
+ \end{aligned}
+```
+
+On low labels $S_i=0$ and $`Z_i=T_i`$. The **third line** of (7) at $\lambda=0$ supplies the low contribution directly. Combining the two ranges gives, over all modes,
 
 ```math
  V^{-1}\sum_i(\|T_i\psi\|^2+\|Z_i\psi\|^2)\le C k^5,\qquad
@@ -233,7 +321,7 @@ We spell out the needed accuracy in (12). In $`\sum_s X_s^\dagger X_s`$, order t
 
 In a cross term, contraction in one spin forces equality of the other labels by the common total momentum. Different rectangles then have zero contraction. This proves the list and also shows that the remaining terms have either two creators and two annihilators or one and three, up to adjoint. For the latter the three-annihilator side has a particle and two holes.
 
-Replacing $g_r$ by $g_r^0$ in (16) makes the expression nonpositive by the equality of particle and hole counts. The integrated weighted error of this replacement is at most $C k^4\ell m$ by (13). No replacement is made in the vacuum term. For $T$ alone, omitting the mixed rectangles, the absolute quadratic contribution integrated with $d_r$ is bounded by $C k^3 m$. All normal quartics can trivially be estimated by $C B_R^2 k^3 m$ per output, using a low-field norm twice and an integrated annihilator at each end. In particular (7), (12), (13) and (15) prove
+Replacing $g_r$ by $g_r^0$ in (16) makes the expression nonpositive by the equality of particle and hole counts. The integrated weighted error of this replacement is at most $C k^4\ell m$ by (13). No replacement is made in the vacuum term. For $T$ alone, omitting the mixed rectangles, the absolute quadratic contribution integrated with $d_r$ is bounded by $C k^3 m$. All normal quartics are bounded by $C B_R^2 k^3 m$ per output, using a low-field norm twice and an integrated annihilator at each end. In (12) for $T$ the commutator contributes at most $Ck^3b$ after weighting, and subtracting the adjoint square costs at most $Ck^4m$ by (15). For low labels the **second line** of (7) at $\lambda=1$ costs $Ck^4\ell^2m\le Ck^3m$. Thus
 
 ```math
  \left|V^{-1}\sum_i d_i\|T_i\psi\|^2-J\right|
@@ -261,14 +349,14 @@ The exponential terminates since each factor creates a hole of each spin, and th
  \tag{18}
 ```
 
-In this section take expectations in this state. By (14), $m\le Ck^5$. The kinetic excess plus $2\mathrm{Re}\langle P,H\rangle_W$ equals $-J+O(k^8)$ by (6), (17), (18). We still need the interaction square estimate
+In this section take expectations in this state. By (18) and (14), $m\le Ck^5$. By (6) and (18), the kinetic excess plus $2\mathrm{Re}\langle P,H\rangle_W$ equals $`-V^{-1}\sum_i(d_i+\epsilon/2)\|T_i\psi\|^2`$. This is $-J+O(k^8)$ by (17) and $\epsilon m=O(k^{10})$. We still need the interaction square estimate
 
 ```math
  \langle P+\phi H,P+\phi H\rangle_U\le C k^8 .
  \tag{19}
 ```
 
-First, the particle field $`\mathcal T_\sigma(x)=V^{-1/2}\sum_r e^{irx} T_{r\sigma}`$ (outside labels) has operator norm at most $C k^{5/2}\ell$. Use (8) on a smooth cutoff supported below $12K$ and equal to one up to $10K$. Partition the rest smoothly in dyadic annuli $R_0\gtrsim 10K$ with supports in $`R> 8K`$. In the Laplace representation used in (7) the inverse Fourier kernel of the external smooth annulus multiplier times $e^{-td_r}$ has $L^1(dx)$ norm at most $`C e^{-c_0 t R_0^2}`$ for some $`c_0>0`$. Indeed rescale by $R_0$, integrate by parts up to four times, absorbing polynomial factors in $t R_0^2$ into the exponential, and periodize the inverse transform. The other particle is automatically in a comparable ball, of field norm at most $C R_0^{3/2}$, and each hole has field norm $Ck^{3/2}$. Convolution in the external variable and integration in $t$ therefore cost $C k^3 R_0^{-1/2}$ per annulus, summable from $R_0\asymp k$. This also constructs the field without a sharp ultraviolet cutoff. By (14) the two- $T$ product in (18) contributes at most $C k^{10}\ell^2$ to the squared mean in (19).
+First, the particle field $`\mathcal T_\sigma(x)=V^{-1/2}\sum_r e^{irx} T_{r\sigma}`$ (outside labels) has operator norm at most $C k^{5/2}\ell$. Use (8) on a smooth cutoff supported below $12K$ and equal to one up to $10K$. Partition the rest smoothly in dyadic annuli $R_0\gtrsim 10K$ with supports in $`R> 8K`$. In the Laplace representation used in (7) the inverse Fourier kernel of the external smooth annulus multiplier times $e^{-td_r}$ has $L^1(dx)$ norm at most $`C e^{-c_0 t R_0^2}`$ for some $`c_0>0`$. Indeed rescale by $R_0$, integrate by parts up to four times, absorbing polynomial factors in $t R_0^2$ into the exponential, and periodize the inverse transform. The other particle is automatically in a comparable ball, of field norm at most $C R_0^{3/2}$, and each hole has field norm $Ck^{3/2}$. Convolution in the external variable and integration in $t$ therefore cost $C k^3 R_0^{-1/2}$ per annulus, summable from $R_0\asymp k$. This also constructs the field without a sharp ultraviolet cutoff. By (14) the product of two $T$ fields in (18) contributes at most $C k^{10}\ell^2$ to the squared mean in (19).
 
 More explicitly, the product is bounded in squared mean by $`\sup_x\Vert \mathcal T_\uparrow(x)\Vert ^2`$ times $`V^{-1}\sum_{s\notin B}\Vert T_{s\downarrow}\psi\Vert ^2`$. The anticommutator in (18), after transforming the two particle labels, is
 
@@ -282,14 +370,21 @@ More explicitly, the product is bounded in squared mean by $`\sup_x\Vert \mathca
 
 Here and below products in phases mean dot products. We show $`\Vert C(x,y)-\phi(x-y)H(x,y)\Vert \le Ck^4`$ for $|x-y|\le1$.
 
-On $|p|\le 10K$ use the time representation. For fixed $p$ the two sums over $u,v$ are two fields. Their squared norms are bounded respectively by
+In (20), on $|p|\le 10K$ use the time representation. For fixed $p$ the two sums over $u,v$ are two fields. Their squared norms are bounded respectively by
 
 ```math
  A_t(p)=\int_{u\in B,\ u+p\notin B}
  e^{-2t(d_u+d_{u+p})}d\mu(u),\qquad A_t(-p).
 ```
 
-The mean of the two bounds dominates their geometric mean. Integrated over these $p$, either bound is at most $Ck^6/(1+k^2t)^2$ with the shared damping, by summing independently over a hole and an outside mode of radius at most $11K$. Thus this piece is $O(k^4)$. The low part of the inverse transform (3) times $H$ also costs $O(k^4)$, using the discrete sum with $p=0$ omitted. The full discrete inverse transform converges uniformly on $|x-y|\le1$ to (3), by the integrable radial majorants at zero and infinity (annulus counting) and ordinary Riemann sums in between. Its error can be taken smaller than $k$ at fixed $k$.
+The mean of the two bounds dominates their geometric mean. More explicitly,
+
+```math
+ e^{-\epsilon t}\int_{|p|\le 10K} A_t(\pm p)d\mu(p)
+ \le C k^6/(1+k^2t)^2.
+```
+
+Indeed, sum independently over a hole and an outside mode of radius at most $11K$, assigning $e^{-\epsilon t/4}$ to each squared multiplier as in Section 3. Thus this piece is $O(k^4)$. The low part of the inverse transform (3) times $H$ also costs $O(k^4)$, using the discrete sum with $p=0$ omitted. The full discrete inverse transform converges uniformly on $|x-y|\le1$ to (3), by the integrable radial majorants at zero and infinity (annulus counting) and ordinary Riemann sums in between. Its error can be taken smaller than $k$ at fixed $k$.
 
 For $`|p|>10K`$ the restrictions are automatic. Expand the reciprocal about $2|p|^2$. The zeroth order gives the desired discrete transform. The term linear in $p\cdot(u-v)$ is odd in $p$ and gains $\min(1,|p|)$ by pairing $p,-p$ in the phase. Each factor of an input momentum costs at most $CK$ in the corresponding field norm relative to the bound $Ck^{3/2}$. Specifically the linear term costs at most
 
@@ -313,7 +408,7 @@ By excitation number modulo four the terms involving one mixed pair and $P$ or $
                  +2\mathrm{Re}\langle P,H\rangle_W
 ```
 
-combines these estimates with the kinetic comparison. For each equal spin, the two-hole creator has norm $O(k^4)$ at separation at most one, by subtracting one hole field from the other and using $|e^{ipz}-1|\le |p||z|$. For two same-spin particles the second derivative in (18) vanishes identically. The mixed norm bound is unchanged. Thus both equal-spin interaction densities are $O(k^8)$ as well. We have proved
+combines these estimates with the kinetic comparison. For each equal spin, the two-hole creator has norm $O(k^4)$ at separation at most one, by subtracting one hole field from the other and using $|e^{ipz}-1|\le |p||z|$. For two particle outputs of the same spin, $`\{a_j,T_i\}=0`$ because each quartet has just one particle of that spin. The $`T_iT_j`$ term in (18) remains and has squared mean at most $Ck^{10}\ell^2$ by the same field bound and (14). The mixed norm bound is unchanged. Thus both equal-spin interaction densities are $O(k^8)$ as well. We have proved
 
 ```math
  e_{\mathrm{gs}}\le e_{\ast}+Ck^8 .
@@ -329,7 +424,7 @@ Return to arbitrary balanced $\psi$. Let
  n(s)=V^{-1}\sum_{||p|-K|>sK,\sigma}\|a_{p\sigma}\psi\|^2 .
 ```
 
-The high estimates and (7) guarantee finiteness for form vectors. From (14), for $`0<s\le1`$,
+The weighted bounds (7), (12) and (13) give finiteness for form vectors. On $`\big||p|-K\big|>sK`$ we have $d_p\ge K^2s$. Use $`a_i=(a_i+Z_i)-Z_i`$ and the squared triangle inequality, and take $s=1$ for $b=n(1)$. By (14), for $`0<s\le1`$,
 
 ```math
  n(s)\le C(k^5+\mathcal D/(k^2s)),\qquad
@@ -358,7 +453,13 @@ Here a normally ordered product has all creators to the left and the stated boun
  \tag{24}
 ```
 
-Indeed if only one side has a far endpoint the other side supplies a near middle field. The same estimate works for the second type if the three annihilators include a near one. If all three are near take two for the norm bound. If some are far take a far one at the right end and keep a near one in the middle. By (22) and $k/\tau=\sqrt k$ the expression (24) satisfies (23) for sufficiently small $k$.
+Indeed if only one side has a far endpoint the other side supplies a near middle field. The same estimate works for the second type if the three annihilators include a near one. If all three are near take two for the norm bound. If some are far take a far one at the right end and keep a near one in the middle. Using $`2\sqrt{\tau m n_f}\le\tau m+n_f`$ and then (22), we bound (24) by
+
+```math
+ C(k^{7/2}m+k^8+k^{1/2}\mathcal D).
+```
+
+Here $k^3 n_f\le C(k^8+(k/\tau)\mathcal D)$ uses precisely the uniform $k^5$ term of (22). Taking $k$ small at fixed $\eta$ gives (23).
 
 It remains to treat three far annihilators. Choose a particle among them and move it rightmost. On $\psi$ replace that field by the corresponding field of $-T$ plus an error of mean squared norm
 
@@ -366,7 +467,15 @@ It remains to treat three far annihilators. Choose a particle among them and mov
  \le C\left(\mathcal D/(k^2\tau)+k^2 m\right).
 ```
 
-This follows by writing $a+T=(a+Z)-S$ and using (14). The error in the quartic average is bounded by $C k^3\sqrt{m(\mathcal D/(k^2\tau)+k^2m)}$, which satisfies (23) by Young's inequality. For the replacement term write it as $A^\dagger B C T$ with $T$ the smeared triple. The CAR give
+This follows by writing $a+T=(a+Z)-S$ and using (14) on the selected far modes. The error in the quartic average is bounded by
+
+```math
+ C k^3\sqrt{m(\mathcal D/(k^2\tau)+k^2m)}
+ \le \eta\mathcal D+C_\eta(k^4/\tau+k^4)m
+ \le \eta\mathcal D+C_\eta k^{7/2}m .
+```
+
+For the replacement term write the product as $A^\dagger B C T$ with $T$ the smeared triple. The CAR give
 
 ```math
  B C T=T B C-\{B,T\}C+\{C,T\}B+[B,\{C,T\}] .
@@ -382,7 +491,7 @@ In particular the normal quartics after (16) obey (23) times $C B_R^2$ per outpu
  \tag{25}
 ```
 
-Here the commutator error integrates to $C k^3 b$, the quadratic replacement costs $Ck^4\ell m$, and the low error is $C k^4\ell^2m$. In applying (23) under a bounded integral we choose its $\eta$ smaller by the corresponding fixed constant.
+Here the commutator error integrates to $C k^3 b\le C(k^8+k\mathcal D)$ by (22). The quadratic replacement costs $Ck^4\ell m$, and the low error is $C k^4\ell^2m$ by the **second line** of (7). Both are at most $Ck^{7/2}m$ since $k^{1/2}\ell^2$ is bounded. In applying (23) under the bounded integral in (13) choose its coefficient of $\mathcal D$ small enough to contribute at most $\eta/2$, and then take $k$ small enough to absorb the commutator contribution into the remaining $\eta/2$.
 
 ## 7. The interaction and closure
 
@@ -399,7 +508,7 @@ Set $Y=H+M$. Expanding the first squared norm on the right proves the exact oppo
 
 Here the norms include the spatial average and action on $\psi$. Putting the **entire** high mixed term $F$ in the first square avoids estimating its product with the unrestricted $P$.
 
-Normal order the second term of (26). Its constant is $\nu^2\int U(1-\phi^2)$. After integration its quadratic part equals $-\nu b\int U(1-\phi^2)$ by the particle-hole count. In detail $H^\dagger H$ gives minus $\nu$ times the hole density, and the two diagonal mixed squares give plus $\nu$ times the density in $I$. A remaining linear contraction between rectangles vanishes since it would identify an inside and an outside momentum. The normal quartics are of the types in (23). The products of $F$ with $M$ have only the first quartic type after the same disjointness argument. Those with $H$ have one particle in a three-annihilator side after taking the appropriate adjoint. Its radius can be restricted to $\le 3K$ since it is balanced by three hole labels. Finally
+Normal order the second term of (26). Its constant is $\nu^2\int U(1-\phi^2)$. After integration its quadratic part equals $-\nu b\int U(1-\phi^2)$ by the particle-hole count. In detail $H^\dagger H$ gives minus $\nu$ times the hole density, and the two diagonal mixed squares give plus $\nu$ times the density in $I$. The magnitude of the quadratic part is at most $Ck^3b\le C(k^8+k\mathcal D)$ by (22). Any single contraction between different rectangles vanishes since it would identify an inside and an outside momentum. The normal quartics are of the types in (23). The products of $F$ with $M$ have only the first quartic type after the same disjointness argument. Those with $H$ have one particle in a three-annihilator side after taking the appropriate adjoint. Its radius can be restricted to $\le 3K$ since it is balanced by three hole labels. Finally
 $`\langle P-P_\chi,M\rangle_W`$ has the second type. Split the output multiplier as $`(1-\chi_r)+\chi_r(1-\chi_s)`$. One output then has radius at most $12K$ and the other at most $15K$ by momentum conservation. In each case cutoffs can be inserted before applying (23), since the averaging has imposed the momentum constraint. The spatial weights in these estimates have bounded integrals.
 
 Dropping the first square in (26) and the equal-spin interactions, (22)–(23) therefore leave the constant and
@@ -410,7 +519,7 @@ $`2\mathrm{Re}(\langle P,H\rangle_W+\langle P_\chi,M\rangle_W)`$, with lower err
  +\frac{\epsilon}{2V}\sum_i\mathrm{Re}\langle a_i\psi,T_i\psi\rangle
 ```
 
-for the kinetic and cross terms together. The regularization error is at most $C\epsilon\sqrt{m k^5}\le C k^9$ by (14). Thus (25) gives, with $e(\psi)$ the energy per volume,
+for the kinetic and cross terms together. The regularization error is at most $C\epsilon\sqrt{m k^5}\le C k^9$ by (14). Using (25) with $\eta=1/4$ and choosing the total lower error from (26) with the same coefficient gives, with $e(\psi)$ the energy per volume,
 
 ```math
  e(\psi)\ge e_{\ast}+\tfrac12\mathcal D-C(k^8+k^{7/2}m).
@@ -419,7 +528,7 @@ for the kinetic and cross terms together. The regularization error is at most $C
 
 All estimates used on finite Fourier vectors pass to normalized form vectors. In particular (14) gives bounded maps into the unweighted direct sum at fixed volume on the sector, and (7), (12)–(13) give the weighted version. The original integrated pair quadratic forms are continuous there by boundedness of the potential.
 
-By lattice counting and (22),
+For $s\ge k^{3/2}$ the lattice spacing is $O(k^4)=o(sK)$ uniformly in $L\ge L_0(k)$. The shell contains at most $CV k^3s$ modes for $s\le1$. CAR bounds each occupation by one. Adding (22) gives
 
 ```math
  m\le C(k^3s+k^5+\mathcal D/(k^2s))
@@ -427,7 +536,7 @@ By lattice counting and (22),
  \tag{28}
 ```
 
-Take $s=A k^{3/2}$ with $A$ a sufficiently large fixed constant. This absorbs the last $m$ error in (27) into a quarter of $\mathcal D$ and $C_A k^8$. Together with (21) we have proved
+Take $s=A k^{3/2}$, with $A\ge1$ fixed and $k$ sufficiently small that $s\le1$. Multiplying (28) by the coefficient of $m$ in the error of (27) gives at most $C(Ak^8+k^{17/2}+\mathcal D/A)$, with $C$ independent of $A$. Choose $A$ so that $C/A\le1/4$. Thus $`e(\psi)\ge e_{\ast}+\mathcal D/4-C_A k^8`$. Apply this first to a ground state and then to $\psi$ with $e(\psi)=e_{\mathrm{gs}}+\Delta e$. Together with (21) this proves
 
 ```math
  |e_{\mathrm{gs}}-e_{\ast}|\le C k^8,\qquad
@@ -435,7 +544,7 @@ Take $s=A k^{3/2}$ with $A$ a sufficiently large fixed constant. This absorbs th
  \tag{29}
 ```
 
-Putting $s=\max(k^{3/2},\sqrt{\Delta e/k^5})$ into (28) proves the asserted excitation estimate, using $m\le Ck^3$ if $`s>1`$. Section 1 proves (1). No selection of a sequence of complete shells or exchange of limits occurred.
+Set $s=\max(k^{3/2},\sqrt{\Delta e/k^5})$. For $s\le1$, (28) and (29) give $m\le C k^3 s$ since $k^8+\Delta e\le 2k^5s^2$. For $`s>1`$ the same conclusion follows from $m\le Ck^3$. Thus $m\le C(k^{9/2}+\sqrt{k\Delta e})$, and Section 1 proves (1). No selection of a sequence of complete shells or exchange of limits occurred.
 
 ## 8. Momentum dependence
 
@@ -443,8 +552,9 @@ The normalized projector commutes with translations and the two spin populations
 
 For the first class the squared norm for a normalized pair test is at most the number of edges, by Cauchy–Schwarz and the norm one bound for a monomial. For the second class it is at most $C(1+V n(s))$ in expectation. Indeed for two particles one can put a far annihilator at the right. For two holes take the adjoint, with commutator cost at most one, and do the same. In the mixed class take the adjoint if needed to put a far excitation annihilator on the right. Its commutator also costs at most one since distinct edges commute as even monomials and on each edge the self-commutator has norm at most one. Split into these finitely many cases before summing bounds. Disjointness ensures each chosen endpoint is counted at most once per case.
 
-For $Q\ne0$, the number of such double-shell edges per volume is at most
-$C k^3 s\min(1,sk/|Q|)$ for $k^{3/2}\le s\le 1/2$. Thicken by lattice cubes of radius $O(1/L)$ and use spherical coordinates about zero with polar axis $Q$. For each radius in the first shell the second shell cuts the cosine to an interval of length at most $C sk/|Q|$, by the cosine law. If the two shells cannot meet the count is zero. With $\theta=|Q|/k$ choose $s=k\theta^{1/3}$ for $k^{3/2}\le\theta\le1$ and $s=k$ for $\theta\ge1$. Then the count per volume plus (22) and (29) is at most $Ck^5(1+\theta^{-1/3})$. For $`\theta<k^{3/2}`$ use (1). This proves (2), with (22) applied to the mixture by averaging.
+For $Q\ne0$, the number of double-shell edges per volume is at most $C k^3 s\min(1,sk/|Q|)$ for $k^{3/2}\le s\le 1/2$. Thicken both shells by the lattice cube radius $O(1/L)=o(sK)$. In spherical coordinates about zero with polar axis $Q$, at fixed radius $r\asymp k$ the second shell restricts $|Q|^2+r^2-2r|Q|\cos\alpha$ to an interval of length at most $Cs k^2$. This gives the asserted cosine factor uniformly in $Q$.
+
+Write $\theta=|Q|/k$. Averaging (22) and (29) over the ground projector gives a far density at most $C(k^5+k^6/s)$. For $k^{3/2}\le\theta\le1$ choose $s=k\theta^{1/3}$. Then $k^{3/2}\le s\le k$ and $k^3s^2/\theta=k^6/s=k^5\theta^{-1/3}$. For $\theta\ge1$ choose $s=k$, so both contributions are $O(k^5)$. Dividing the resulting pair bound by $N\asymp Vk^3$ gives (2) in these ranges. For $`0<\theta<k^{3/2}`$ use (1) and $k^{3/2}\le k^2\theta^{-1/3}$.
 
 ## 9. Energy comparison in continuum variables
 
@@ -497,7 +607,7 @@ For large $L$, $\delta\asymp M_0/V\asymp k^{9/2}$ and $1/3\le h/M_0\le 2/3$, by 
 
 Start with the normalized $\xi$ proportional to $J_+^h\Omega'$ and take $\psi$ proportional to $\exp(-(B'_4)^\dagger)\xi$. The seed is an equal sum of configurations of $h$ disjoint hole pairs, each of momentum zero. The exponential preserves total momentum and physical counts, and its nonzero term of lowest excitation degree is $\xi$.
 
-The estimates (7), (8), (12)–(15) for $T$ still apply, since their proofs before the cancellation (16) use only the radius bounds, the CAR and $m\le Ck^3$. The last bound follows here from the size of $B'$ and the physical counts. For all modes except the shell holes, (18) holds in its first identity and in particular it holds through the second derivative for two particle outputs. Thus the density $m_p$ of outside particles and the density of holes below $\Sigma$ are each $O(k^5)$ by (14). The total hole density $`m_h=2\delta+m_p`$ gives $m=O(k^{9/2})$. On shell holes $d_i\le C k^{7/2}$. Consequently
+The estimates (7), (8), (12)–(15) for $T$ still apply with $K'\asymp k$. They precede the count cancellation in (16). Indeed the excitation number is at most $2|B'|+N\le C V k^3$ on the physical sector. For every mode except the shell holes we have $a_i\xi=0$, hence the first identity of (18) holds there, as does the second identity for two particle outputs. Thus (14) gives $m_p\le Ck^5$ for the outside particle density and the same bound for the hole density below $\Sigma$. The total hole density is $`m_h=2\delta+m_p`$, so $m=O(k^{9/2})$. Only shell holes contribute to the next square. There $d_i\le Ck^{7/2}$, and (14) bounds the square by $Ck^{7/2}(m_h+k^5)$, giving
 
 ```math
  V^{-1}\sum_i d_i\|(a_i+T_i)\psi\|^2\le C k^8 .
@@ -511,7 +621,7 @@ The estimates (7), (8), (12)–(15) for $T$ still apply, since their proofs befo
  \tag{33}
 ```
 
-For low outputs use (7). For high outputs (12) has commutator cost at most $C k^3 m_p$ and (15) costs $C k^4m$. In (16) for $T$ alone only the negative hole term occurs. Replace its coefficient as in Section 4, with integrated cost $Ck^4\ell m$. Its value is then
+The low difference from the vacuum costs $Ck^4\ell^2m=O(k^{17/2}\ell^2)=O(k^8)$ by the second line of (7). For high outputs (12) has commutator cost at most $C k^3 m_p=O(k^8)$ and (15) costs $C k^4m$. In (16) for $T$ alone only the negative hole term occurs. Replace its coefficient as in Section 4, with integrated cost $Ck^4\ell m=O(k^8)$. Its value is then
 
 ```math
  -\nu' m_h\, 2\int_{|r|>10K'} (|r|^2-(K')^2)
@@ -519,9 +629,9 @@ For low outputs use (7). For high outputs (12) has commutator cost at most $C k^
  =-\nu'm_h(A_0+O(k)).
 ```
 
-Indeed the two external spins give the factor two, the omitted small ball costs $O(k)$, and the $(K')^2$ term costs $O(k)$ by radial integration. Riemann errors can be made smaller than $k$. The remaining hole quartic costs $O(k^8)$ after integration. To verify this, in each separated product from Section 4 split each hole annihilator into the inner and shell parts. With an inner field in the pair move it to the right. The mean squared product is at most $C k^3 k^5$. With two shell fields it is at most $C k^{9/2} k^{9/2}$. Cauchy–Schwarz between two such pairs and (13) suffice. This proves (33).
+Indeed the two external spins give the factor two, the omitted small ball costs $O(k)$, and the $(K')^2$ term costs $O(k)$ by radial integration. Riemann errors can be made smaller than $k$. Since $\nu'm_p=O(k^8)$ and $k\nu'm_h=O(k^{17/2})$, the displayed expression is $-2\nu'\delta A_0+O(k^8)$. The remaining hole quartic costs $O(k^8)$ after integration. To verify this, in each separated product from Section 4 split each hole annihilator into the inner and shell parts. With an inner field in the pair move it to the right. The mean squared product is at most $C k^3 k^5$. With two shell fields it is at most $C k^{9/2} k^{9/2}$. Cauchy–Schwarz between two such pairs and (13) suffice. This proves (33).
 
-For the potential, the parity argument of Section 5 still holds since all degrees are $2h$ modulo four. The mixed norm squared is at most $Ck^3m_p$ and (19) and the same-spin estimates hold unchanged by the particle derivative identities. Normal ordering the $H$ term gives $((\nu')^2-\nu' m_h)G+O(k^8)$ by the same inner/shell quartic estimate. For the kinetic part subtract $2(K')^2\delta$ from $e'_F$ because the actual counts are lower. Now complete the kinetic square using (6), (32) and (33). We obtain
+For the potential, the parity argument of Section 5 still holds since all degrees are $2h$ modulo four. The mixed norm squared is at most $Ck^3m_p$ and (19) and the same-spin estimates hold unchanged by the particle derivative identities. Normal ordering the $H$ term gives $((\nu')^2-\nu' m_h)G+O(k^8)$ by the same inner/shell quartic estimate. For the kinetic part subtract $2(K')^2\delta$ from $e'_F$ because the actual counts are lower. Now complete the kinetic square using (6), (32) and (33). The regularizer costs $C\epsilon\sqrt{m k^5}=O(k^9)$ by (14), and $\nu'm_pG=O(k^8)$. We obtain
 
 ```math
  e(\psi)=e'_{\ast} -2(K')^2\delta-2\nu'\delta(G-A_0)+O(k^8).
@@ -538,16 +648,31 @@ For clarity the prime in $e'_{\ast}$ refers solely to the reference expression (
  \tag{35}
 ```
 
-To bound the second expression, the proof of (7), including the three-free-annihilator estimate, gives
+For the second estimate, restrict the third line of (7) with $\lambda=0$ to shell holes and use homogeneity. For every $\zeta$ supported on at most $C_0 V k^3$ excitations,
 
 ```math
  \sum_{i\text{ shell holes}}\big(\|T_i\zeta\|^2+\|T_i^\dagger\zeta\|^2\big)
- \le C V k^5\|\zeta\|^2
+ \le C V k^5\|\zeta\|^2 .
 ```
 
-on vectors with at most $C_0 V k^3$ excitations, for fixed $C_0$. This estimate only uses the total excitation count. Test the difference in (35) against any unit vector in that range, choosing $C_0$ large enough for the entire output, since the three types of products change the count by at most six. For each sum of $`a_jT_i`$, $`T_j a_i`$ or $`T_j T_i`$ use Cauchy–Schwarz **between the two legs** of the matrix element, summed over pairs. The $T$ leg costs $C\sqrt{Vk^5}$ on either side, and any ordinary leg costs at most $\sqrt{M_0}$. This proves (35).
+This includes the adjoint by the three-free-annihilator bound, with no balance requirement. Choose $C_0$ large enough that $2|B'|+N+6\le C_0Vk^3$. Each term of $`(\widetilde J_--J_-)\psi`$ increases excitation number by at most six, so it suffices to test against unit vectors $\zeta$ in this same subspace. With $i=(u,\uparrow)$ and $j=(-u,\downarrow)$, each label occurs once on its side. Hence
 
-Now $`\Vert J_+\Vert \le M_0`$ and $\sqrt{Vk^5/M_0}\le C k^{1/4}$. So $`\langle J_+J_-\rangle_\psi\ge c M_0^2`$ for small $k$. The commutator of these two collective pair operators costs at most $M_0$, and $J_+$ annihilates **physical** pairs. Testing on the normalized equal-weight pair gives $`\lambda_{\max}(\Gamma^{(2)}_{Q=0})\ge 2\Vert J_+\psi\Vert ^2/M_0\ge c M_0`$, proving (31).
+```math
+ \left|\sum_{u\in\Sigma}\langle\zeta,X_jY_i\psi\rangle\right|
+ \le \left(\sum_{u\in\Sigma}\|X_j^\dagger\zeta\|^2\right)^{1/2}
+      \left(\sum_{u\in\Sigma}\|Y_i\psi\|^2\right)^{1/2}.
+```
+
+For $(X,Y)=(a,T),(T,a)$ this is at most $C\sqrt{M_0Vk^5}$ by CAR and the displayed cubic bound. For $(T,T)$ it is at most $CVk^5$, which suffices since $Vk^5/M_0\le C k^{1/2}$. This proves (35).
+
+Since $`\Vert J_+\Vert \le M_0`$ and $\sqrt{Vk^5/M_0}\le C k^{1/4}$, (35) gives
+
+```math
+ \langle J_+J_-\rangle_\psi
+ \ge h(M_0-h+1)-C M_0^2 k^{1/4}\ge c M_0^2
+```
+
+for small $k$. The commutator of these two collective pair operators costs at most $M_0$ by disjointness of the slots. For sufficiently large $L$ this leaves $`\Vert J_+\psi\Vert^2\ge c M_0^2`$ after decreasing $c$. Since $J_+$ annihilates **physical** pairs, the normalized equal-weight pair test gives $`\lambda_{\max}(\Gamma^{(2)}_{Q=0})\ge 2\Vert J_+\psi\Vert ^2/M_0\ge c M_0`$, proving (31).
 
 ## 11. An opposite example arbitrarily close in energy density
 
@@ -561,4 +686,4 @@ These two constructions leave the projector question undecided. In particular th
 
 ## Verification scope
 
-The accompanying Python program checks finite CAR identities by exact normal ordering, tests a nontrivial quartic exponential, its first and second derivatives, and conjugation of a two-slot shell, checks pair normalization and exponent balances, and rejects four deliberately altered calculations. It does not certify the continuum inequalities or decide fixed-density order. The argument for those inequalities is the written proof above.
+The accompanying Python program checks finite CAR identities and, independently, forms the contraction matrices on a six-mode Fock space. It tests their bounds by exact Schur complements, checks the time-integral powers and constants, and follows the error powers through the energy and shell estimates. It also checks the trial and dressed-shell identities, the pair normalization and nine negative controls. The analytic bounds and limiting arguments rely on the written proof. The program does not decide fixed-density pairing.

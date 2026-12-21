@@ -31,7 +31,7 @@ Two further necessary conditions are
 
 ```math
  A'(0)=-2,\qquad
- \int_0^\infty\frac{A(\psi(1,z))^2}{\sqrt{1+z^2}}\,dz\le k .        \tag{2}
+ \int_0^\infty\frac{A(\psi(1,z))^2}{\sqrt{1+z^2}}\,dz\le 2k .       \tag{2}
 ```
 
 The argument leaves existence near the light cylinder and the exact cluster set open. It permits vanishing open flux with positive limiting luminosity, but forces the current amplitude to diverge in that case. It does not select between positive numerical extrapolations.
@@ -73,7 +73,7 @@ The constant of integration is zero at the pole. Hence
  k=\int_0^{\pi/2} A(F)^2\,d\theta/s .                              \tag{3}
 ```
 
-Here we used the strict increase, full $C^1$ endpoint data, and $F(0)=0,F(\pi/2)=P$. In particular $`\max_{\mathcal S}x<1`$.
+Here we used strict increase, the $C^1$ endpoint data, and $F(0)=0,F(\pi/2)=P$. In fact $`-A(p)>0`$ for $`0<p\le P`$ on the open side. If $A$ vanished at such a value, $F$ would reach it at a positive angle. The equation $F'=-A(F)/s$ has a locally Lipschitz right side in $F$ there, so uniqueness backwards would force $F$ to be constant locally. This also applies at $\pi/2$ using the one-sided data. In particular $`\max_{\mathcal S}x<1`$ by pressure balance.
 
 For completeness put $\alpha=-A'(0)$. Since $(\log F)'=(-A(F)/F)/s$, an $`\alpha<2`$ would give $F\ge c_1\tan(\theta/2)^\beta$ near zero for some $`\alpha<\beta<2`$, contradicting $F=O(s^2)$. To see the other inequality, for all sufficiently large $z$ use the entire open strip $`0<x<1`$. With
 
@@ -114,17 +114,48 @@ For $X=e_r=(x,z)/r$, $B_X=0$ and
  Q_X[p]=(x/r)p_r^2+(xr)^{-1}p_\theta^2
 ```
 
-where the components are orthonormal. In $`x>1`$ integrate (4) up to $r=R$. The equatorial contribution vanishes and the inner wall contributes $`-\int A(\psi(1,z))^2/(2\sqrt{1+z^2})\,dz`$. The outer arc integral is
+where the components are orthonormal. For $`R>1`$ set
 
 ```math
- \int_{\arcsin(1/R)}^{\pi/2}
- \frac{(1-R^2s^2)(\psi_r^2-R^{-2}\psi_\theta^2)+A^2}{2s}\,d\theta
- \longrightarrow k/2 .
+ D_R=\{x>1,\ z>0,\ r<R\},\qquad
+ \mathcal I(H)=\int_0^H\frac{A(\psi(1,z))^2}{\sqrt{1+z^2}}\,dz .
 ```
 
-Indeed the absolute gradient part is bounded by $`s((R\psi_r)^2+\psi_\theta^2)/2`$, the potential by $C s^3$ using $\psi=O(s^2)$. The limit uses (3) and the uniform convergence assumptions. Nonnegativity of $Q_X$ proves the remaining part of (2).
+The equatorial flux vanishes since $e_r$ is tangential and $\psi$ is constant along the equator. On $x=1$ the outward normal of $D_R$ is $-e_x$, $q=0$ and $V=A^2/2$. Since $`e_r\cdot(-e_x)=-1/r`$ there, the wall contributes $`-\mathcal I(\sqrt{R^2-1})/2`$. On the arc the normal is $e_r$ and the length element is $`R\,d\theta`$. Thus (4) gives the following balance for the outward arc flux $\Phi_R$.
 
-We will use $X=e_r/2$ on $r\ge1$. Thus the flux of $T_{\rm o}X$ out through $x=1$ from the inside is at most $k/4$.
+```math
+ \begin{aligned}
+ \Phi_R
+ &=\int_{\arcsin(1/R)}^{\pi/2}
+ \frac{(R^{-2}-s^2)((R\psi_r)^2-\psi_\theta^2)+A(\psi)^2}{2s}\,d\theta\\
+ &=\int_{D_R} Q_{e_r}[\nabla\psi]\,dx\,dz
+    +\tfrac12\mathcal I(\sqrt{R^2-1}).
+ \end{aligned}
+```
+
+Extend the arc integrands by zero to the pole. On the arc $R^{-2}\le s^2$, so the absolute gradient integrand is bounded by $`s((R\psi_r)^2+\psi_\theta^2)/2\le C s`$ for large $R$. The current integrand is at most $C s^3$ by $\psi=O(s^2)$ and $A(0)=0$ with $A$ Lipschitz. For each interior angle, $R\psi_r\to0$, $\psi_\theta\to F'$ and $\psi\to F$. Dominated convergence and (3) give
+
+```math
+ \lim_{R\to\infty}\Phi_R
+ =\int_0^{\pi/2}\frac{s(F')^2}{2}\,d\theta
+  +\int_0^{\pi/2}\frac{A(F)^2}{2s}\,d\theta
+ =\frac{k}{2}+\frac{k}{2}=k .
+```
+
+The bulk integral and the wall term on the right are nonnegative and nondecreasing in $R$. Hence
+
+```math
+ \int_{\{x>1,\ z>0\}} Q_{e_r}[\nabla\psi]\,dx\,dz
+       +\tfrac12\mathcal I(\infty)=k,
+ \qquad \mathcal I(\infty)\le 2k .
+```
+
+This proves (2). For the interior strip the outward normal at $x=1$ is $+e_x$. The multiplier in Section 4 equals $X=e_r/2$ on $r\ge1$, so the flux available there is
+
+```math
+ \int_0^\infty (T_{\rm o}X)(1,z)\cdot e_x\,dz
+       =\tfrac14\mathcal I(\infty)\le \tfrac{k}{2}.
+```
 
 ## 3. A closed-zone comparison field
 
@@ -330,10 +361,10 @@ In the open strip $`0<x<1`$, (4) has nonnegative right side by (7). The outward 
                           Q_X[\nabla\psi]\,dx\,dz .
 ```
 
-The wall estimate and the vanishing of the other boundary contributions give
+After the axis and top limits the net outward flux is $\mathcal I(\infty)/4+I_{\rm o}-J$. It dominates $\mathcal B$. The wall estimate from Section 2 therefore gives
 
 ```math
-                           k/4+ I_{\rm o}\ge J+\mathcal B.                     \tag{13}
+                           k/2+I_{\rm o}\ge J+\mathcal B .            \tag{13}
 ```
 
 Here and below the excision radius is the same in every term. For $h$, sum (4) separately in both pieces of $G$. The sum of the outward interface tractions, contracted with $X$, is
@@ -381,12 +412,11 @@ Its integral tends to $P/R^2$. The $V$ term tends to zero since $A(\psi)=O(\psi)
 
 * For (15), $|w|=O(r^2)$, $|\nabla w|=O(r)$ for fixed $R$. In the closed part $h=O(1),\nabla h=O(1)$. In the cap $h=O(t/r),\nabla h=O(s/r^2)$. These bounds make both small-circle terms of (15) vanish, including the angular weight $1/s$. They give absolute integrability of the terms in (15) and of $J_h$. For example the cap contribution from $qfr^2 t h_x^2$ per $dr$ is $O(f r^{-2}\theta_s^4)=O(f)$; for $h_z$ use $|d_z|\le C t/r^2$ from (5). On the curve $w=O(r^4)$, $h=P+O(r)$, and $qg=O(r^{-3})$. One may combine (13) and (14) before taking limits, so no separate absolute convergence of $J$ is needed.
 
-It follows from (9) and (13)–(16) that
+Add (13) and (14) at the same excision radius to cancel $J$. Use (8) and (15) for the remaining interface term. The two limits in (16) contribute $2P/R^2$ in total, and (9) bounds the corrected energy from below. This gives
 
 ```math
- \boxed{\displaystyle
- k/4+2P/R^2\ \ge\ \mathcal B+\mathcal E,\qquad
- \mathcal E=10^{-3}J_h+\int_{G\cap\{r\ge\eta\}} Q_X[\nabla h] .}            \tag{17}
+ k/2+2P/R^2\ \ge\ \mathcal B+\mathcal E,\qquad
+ \mathcal E=10^{-3}J_h+\int_{G\cap\{r\ge\eta\}} Q_X[\nabla h] .      \tag{17}
 ```
 
 This step uses both one-sided fields. Treating the open cap as a regular boundary point would miss the term $2P/R^2$.
@@ -426,8 +456,21 @@ On this annulus the energy density in (17) is at least $10^{-4}|\nabla h|^2/x$, 
 
 The trace estimates apply to the continuous piecewise $C^1$ field, also by one-dimensional Sobolev restriction on almost all slices.
 
-From (18) in the capped case and (19) otherwise,
-$\eta^3\mathcal E\ge 2\cdot10^{-110}\delta^3$ (even $`e<3`$ suffices). Multiplying (17) by $\eta^3$ and using $R=\eta/L$ proves (1). In particular no sequence with $x_Y\to1^-$ can have both coordinates tend to zero.
+If $\eta=\eta_0$, (18) gives $`\eta^3\mathcal E\ge 10^{-60}e^{-64}/2048>2\cdot10^{-110}`$ using $`e<3`$. Otherwise (19) gives $\eta^3\mathcal E\ge10^{-9}\delta^3$. Since $`0<\delta<1`$, (17) with $R=\eta/L$ and $\mathcal B\ge0$ now yields
+
+```math
+ \tfrac12\eta^3 k+2L^2\eta P\ \ge\ \eta^3\mathcal E
+     \ \ge\ 2\cdot10^{-110}\delta^3 .
+```
+
+Dividing by $2L^2$ and using $L\ge1$ proves (1) with the stated constant.
+
+```math
+ \eta^3 k+\eta P\ \ge\ \frac{\eta^3 k}{4L^2}+\eta P
+       \ \ge\ 10^{-110}\delta^3/L^2=c .
+```
+
+In particular no sequence with $x_Y\to1^-$ can have both coordinates tend to zero.
 
 ## 7. Luminosity alone stays positive
 
@@ -438,7 +481,7 @@ Here the open component's energy $\mathcal B$ matters. For $`z>1`$, the function
 ```
 
 The integral of the coefficient on the right over $`0<x<1`$ is
-$2(1+z^2)(\sqrt{1+z^2}-z)\le2z$. Thus Cauchy–Schwarz on horizontal lines gives
+$`2(1+z^2)/(\sqrt{1+z^2}+z)\le(1+z^2)/z\le2z`$. Thus Cauchy–Schwarz on horizontal lines gives
 
 ```math
                \mathcal B\ge\frac12\int_1^\infty
@@ -458,27 +501,42 @@ From the equator at $x=1+z$, go vertically to height $z$, then horizontally to $
                    \le 3+\log z .
 ```
 
-Another Cauchy–Schwarz inequality, this time in flux, gives
+Indeed the vertical term is at most $1$, and the horizontal term is at most $\log(2(1+z))\le\log(4z)\le 2+\log z$. Another Cauchy–Schwarz inequality, this time in flux, gives
 
 ```math
           (P-\psi(1,z))^2\le k\,U_1(\psi(1,z))\le k(3+\log z).
 ```
 
-If $`k<P^2/32`$, then $\psi(1,z)\ge P/2$ throughout $1\le z\le\exp(P^2/(8k))$, since $`3/32+1/8<1/4`$. Equations (17) and (20) yield the useful alternative
+If $`k<P^2/32`$, then $\psi(1,z)\ge P/2$ throughout $1\le z\le\exp(P^2/(8k))$, since $`3/32+1/8<1/4`$. On this interval (20) gives $\mathcal B\ge (P^2/8)(P^2/(8k))$. Using (17), $\mathcal E\ge0$ and $R=\eta/L$ gives the alternative
 
 ```math
            k\ge P^2/32\quad\text{or}\quad
-           \frac{P^4}{64 k}\le\mathcal B\le k/4+2L^2P/\eta^2 .       \tag{21}
+           \frac{P^4}{64 k}\le\mathcal B\le k/2+2L^2P/\eta^2 .       \tag{21}
 ```
 
-To prove the theorem it suffices to consider $`k<P`$, since otherwise $k\ge\kappa P$ already. By (1), $\eta\ge c/(2P)$ and $P\ge c/2$. In the first case of (21), $k\ge cP/64$. In the second case with $`k<P^2/32`$,
+Since $`0<c\le1\le L`$, we have $\kappa\le1$, so $k\ge P$ already implies $k\ge\kappa P$. Suppose $`k<P`$. By (1) and $\eta\le1$,
 
 ```math
-   k/4+2L^2P/\eta^2\le P^3/(64c)+8L^2P^3/c^2
-                           \le9L^2 P^3/c^2 .
+ c\le\eta^3 k+\eta P\le 2\eta P,\qquad
+ \eta\ge\frac{c}{2P},\qquad P\ge\frac c2 .
 ```
 
-Hence $k\ge c^2P/(576L^2)$. Both cases give $k\ge\kappa P$, and $c\le P+k$ now gives $k\ge c\kappa/2$.
+If $k\ge P^2/32$, then $k\ge cP/64$. If $`k<P^2/32`$, the two terms on the right of (21) satisfy
+
+```math
+ \frac k2<\frac{P^2}{64}\le\frac{P^3}{32c},\qquad
+ \frac{2L^2P}{\eta^2}\le\frac{8L^2P^3}{c^2}.
+```
+
+Since $c/L^2\le1$, we obtain
+
+```math
+ \frac{P^4}{64k}\le\mathcal B\le\frac k2+\frac{2L^2P}{\eta^2}
+ \le\left(8+\frac{1}{32}\right)\frac{L^2P^3}{c^2}
+ \le\frac{9L^2P^3}{c^2}.
+```
+
+Cancelling $`P^3>0`$ gives $k\ge c^2P/(576L^2)$. Both $c/64$ and $c^2/(576L^2)$ dominate $\kappa=c^2/(1024L^2)$. Thus $k\ge\kappa P$ in all cases. Finally (1) gives $c\le P+k\le k/\kappa+k\le 2k/\kappa$, so $k\ge c\kappa/2$.
 
 Consequently, in the extended quadrant,
 
@@ -487,7 +545,7 @@ Consequently, in the extended quadrant,
  \{(P_*,k_*):\ k_*\ge\max(c\kappa/2,\kappa P_*)\}.
 ```
 
-If a sequence has $P\to0$, then $`\|A\|_\infty\ge c\kappa/(2P)`$ and $`\|A'\|_\infty\ge c\kappa/P^2`$ by integrating from $A(0)=0$. In particular any branch with uniformly bounded current amplitude has flux bounded away from zero as well. The argument assumes no such bound.
+Since $A(0)=0$, integrating $`|A(p)|\le\min(\|A\|_\infty,p\|A'\|_\infty)`$ gives $`k\le\min(P\|A\|_\infty,P^2\|A'\|_\infty/2)`$. Thus $`\|A\|_\infty\ge c\kappa/(2P)`$ and $`\|A'\|_\infty\ge c\kappa/P^2`$. In particular any branch with uniformly bounded current amplitude has flux bounded away from zero as well. The argument assumes no such bound.
 
 ## 8. Comparison and verification scope
 
@@ -497,4 +555,4 @@ The underlying equation is that of [Scharlemann and Wagoner (1973)](https://doi.
 
 The separate confined construction in [Contopoulos et al. (2024)](https://arxiv.org/abs/2404.05408) has no open wind of the stipulated kind. Our exclusion concerns its proposed interpretation as a joint zero endpoint of admissible open solutions. The finite-radius extrapolation in [Rigas et al. (2026), Fig. 9 and Table 3](https://arxiv.org/abs/2606.10686), the numerical sequences in [Timokhin (2006)](https://arxiv.org/abs/astro-ph/0511817), and the time-dependent estimates in [Spitkovsky (2006)](https://arxiv.org/abs/astro-ph/0603147) are compatible with this very small lower bound. It does not certify any of those solutions or their extrapolations.
 
-The accompanying Python verifier uses exact polynomial identities and rational bounds. It checks the multiplier algebra, signs, cutoff and trace budgets and the final inequalities, with deliberately false inputs as negative controls. It does not formalize elliptic regularity, the integration by parts or the geometric projection argument. No numerical PDE solve enters the proof.
+The accompanying Python verifier uses exact polynomial identities and rational bounds. It checks the two wind contributions, the wall factors in (2), (13), (17) and (21), the multiplier algebra, cutoff and trace estimates, and the final constants. Six negative controls test that incorrect inputs are rejected. The limiting arguments, elliptic regularity, integration by parts and geometric projection argument are analytic. No numerical PDE solve enters the proof.

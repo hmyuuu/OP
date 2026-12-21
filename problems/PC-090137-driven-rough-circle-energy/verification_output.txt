@@ -2,9 +2,19 @@ PASS regularity through 31 periods; potential drop > 752.948 > 744
 NEGATIVE rejected: claim 32 periods from the same budget - window cost exceeds certified potential drop
 PASS phase independence coefficients, flight moments and accumulation bounds
 PASS terminal energy < 8.81989
-PASS exact collision exchange, weighted fields, alternating remainders and full bracket
-PASS bracket, angular and radial derivatives, phase envelope
+PASS weighted fields, alternating remainders, normal drift and (33) full bracket
+PASS (19)-(21) planar bracket, Jacobian, direction derivatives and ray factors
 NEGATIVE rejected: reverse the averaging bracket - transported bracket sign/coefficient
+PASS (18) both signs and collision exchange; |4E-3u^2-6q^2| <= 260+10d+5w^2
+NEGATIVE rejected: old q^2/2 in (18) - nonzero-q energy split
+PASS (20) velocity weight 8/3; growth 50/27 < 2; full scalar envelope
+NEGATIVE rejected: increase transport weight to 3 - transport scalar envelope
+PASS (22) size weight 5/2; phase loss <= 23/48; q^2 coefficient >= 97/48 > 2
+NEGATIVE rejected: Euclidean size in (22) - insufficient phase margin for q^2
+PASS (23) dual deficit 1/16, radial loss r^2/32 and exact norm remainder
+NEGATIVE rejected: double the directional loss - directional loss exceeds certified margin
+PASS summable t^(-4/3), (1) O(1+T), normalized upper mean and strip powers
+NEGATIVE rejected: use only the square-root normal bound - period error is not summable
 PASS leading weighted spectrum (-3, 1, 0, -1) times a_0
 PASS kappa in (0.020411295022811701, 0.020411295022811702)
 PASS 3*kappa^2/4 in (0.000312465723381193, 0.000312465723381194)
