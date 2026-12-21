@@ -1,0 +1,104 @@
+===== 2026-12-21 UTC | PC-90393 #3544 | bef73791ad3964511962ff86e15788e3d3d0ebb9 | Python, NumPy, mpmath and input SHA-256 =====
+3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)] 2.5.5 1.3.0
+68a85372735a195411b5e83496b7ab61ece9426e1d7ebd6a6f7a5bfef1ddcfc7  README.md
+85aa995a5f88c79f1ba13815e8815113eb078fea6b51758f219a8556aeba2dd6  check_output.txt
+edbdfde87ef6d5556c441f440c80d7d4224dca4acb7016ad3876f2d68c1c50ca  log.md
+f2c2121a88815a8b0185249fa0f36358523e8e642c9f435e852150bc1d7e29e7  submission/solution.md
+61fe5d8b65a99bdfb5bab7ffa7b5338011018a4beed2046bdc5cab2b5eacb806  submission/verify.py
+ab1e011651597433c32b89ef60cdd3bf11a8fd94ab39a2ea51732466dee52484  submission/witnesses_data.json
+
+===== Unmodified replay | env/bin/python -IB submission/verify.py | exit 0 | stdout and stderr verbatim | byte-identical to check_output.txt =====
+=== PART A: Rigorous 60-digit Interval Certification of Odd-Ring Witnesses ===
+  N= 9: PASS | R < 1.933876 | D > 0.101995 | s= 2 | eta=3.48e-45 | q=7.68e-18 | gap_sep > 1.17e+00 | cart_res=1.53e-38
+  N=11: PASS | R < 3.470893 | D > 0.101996 | s= 2 | eta=6.38e-46 | q=8.14e-18 | gap_sep > 2.19e-02 | cart_res=1.05e-38
+  N=13: PASS | R < 2.772032 | D > 0.105002 | s= 4 | eta=4.06e-45 | q=1.23e-18 | gap_sep > 1.97e-02 | cart_res=3.98e-38
+  N=15: PASS | R < 5.360321 | D > 0.101995 | s= 6 | eta=4.11e-46 | q=1.08e-18 | gap_sep > 7.24e-03 | cart_res=5.12e-38
+  N=17: PASS | R < 4.709100 | D > 0.102002 | s= 8 | eta=2.98e-45 | q=1.63e-18 | gap_sep > 8.45e-04 | cart_res=2.98e-38
+  N=19: PASS | R < 10.991939 | D > 0.104999 | s=10 | eta=3.24e-45 | q=1.26e-18 | gap_sep > 1.43e-03 | cart_res=1.11e-37
+  N=21: PASS | R < 15.355362 | D > 0.105001 | s=12 | eta=4.55e-45 | q=2.21e-18 | gap_sep > 7.01e-02 | cart_res=1.06e-37
+
+=== PART B: Independent Verification of Analytical Theorems 1-4 ===
+  Theorems 1 & 2 (Parseval moving-arc & sharpened R^101 integral): PASS (Parseval diff=9.85e-05)
+  Theorem 3 (Exact regular-N-gon integral identity): PASS (max err=2.98e-40)
+    C^4 Psi N= 17: smin(Ap)/N=0.08549, smin(Ac)/N=0.08241, s^T v=0.81204
+    C^4 Psi N= 31: smin(Ap)/N=0.09072, smin(Ac)/N=0.09077, s^T v=0.61900
+    C^4 Psi N= 61: smin(Ap)/N=0.09415, smin(Ac)/N=0.09416, s^T v=0.48854
+    C^4 Psi N=121: smin(Ap)/N=0.09604, smin(Ac)/N=0.09604, s^T v=0.40266
+    C^4 Psi N=241: smin(Ap)/N=0.09703, smin(Ac)/N=0.09703, s^T v=0.34214
+  Theorem 4 (Exact NN telescoping U F_NN U = W(S - S^-1)): PASS (max err=2.43e-63, W=0.019411)
+    SSH domain wall N=31: gap_ratio=4.0, smin(Ap)=0.3330 (smin/N=0.0107), s^T v=4.7853, signed_w=True
+    SSH domain wall N=51: gap_ratio=4.0, smin(Ap)=0.3271 (smin/N=0.0064), s^T v=4.8224, signed_w=True
+    SSH domain wall N=61: gap_ratio=4.0, smin(Ap)=0.3419 (smin/N=0.0056), s^T v=5.1141, signed_w=True
+
+{"valid": true, "problem": "PC-90393", "certified_witnesses": {"9": {"R_upper": 1.933876, "D_lower": 0.101995, "s_chg": 2}, "11": {"R_upper": 3.470893, "D_lower": 0.101996, "s_chg": 2}, "13": {"R_upper": 2.772032, "D_lower": 0.105002, "s_chg": 4}, "15": {"R_upper": 5.360321, "D_lower": 0.101995, "s_chg": 6}, "17": {"R_upper": 4.7091, "D_lower": 0.102002, "s_chg": 8}, "19": {"R_upper": 10.991939, "D_lower": 0.104999, "s_chg": 10}, "21": {"R_upper": 15.355362, "D_lower": 0.105001, "s_chg": 12}}, "theorems_verified": ["Theorem_1_Rank1_DipoleExtinction", "Theorem_2_Sharpened_R101", "Theorem_3_C4_FullRank_NoGo", "Theorem_4_NN_Telescoping_and_SSH"]}
+
+===== Additional probes on altered input copies | probes.py stdout verbatim | exit 0 =====
+Submitted certify_witness on altered copies of N=9
+offset REJECT Krawczyk test failed: 0.0001001053420884634775329757200498127759565932761060585574262896509792693 + 0.000000000000000007673846248034882783202911033307463849157146909683757648770656777903046*0.00000000000000000001 >= 0.00000000000000000001
+small_t REJECT D_lower = 0.000004923028604037658622031276808128007507233679675201421739792834805983957 <= 0.1
+false_s ACCEPT recalculated R, s = 1.933875415387826 2
+negative_c REJECT Non-positive mass enclosure: m_min_lower = -2.313796775451119584753106679235479366963626085041965674476306901291312
+invalid_R ACCEPT recalculated R, s = 1.933875415387826 2
+Submitted main, separate empty-list data file, unaltered verifier
+exit 0 final line {"valid": true, "problem": "PC-90393", "certified_witnesses": {}, "theorems_verified": ["Theorem_1_Rank1_DipoleExtinction", "Theorem_2_Sharpened_R101", "Theorem_3_C4_FullRank_NoGo", "Theorem_4_NN_Telescoping_and_SSH"]}
+
+===== Independent | python3 -B -IS -W error verify_review.py --pinned-dir REPLAY --midpoints REPLAY/mid.json | exit 0 | stdout verbatim =====
+REJECT printed N=5 prefactor 0.1051 -> N=5 prefactor
+REJECT printed high-mode factor > 3/4 -> high-mode inequality
+uniform coefficient N=5~0.1000855204237 low~0.103168650285 printed high factor~0.741025403784
+sign-change constant gain log10(C_old/C_new)~974.17546021
+N=12m+1 wall geometry sampled, dimer norm bound pi^2/24 < 1
+NN N=21 W~0.01941091320 edge flow errors <1e-90
+REJECT change two NN gaps, preserve circumference -> NN edge flow
+moving windows exact energy=61/175 floating spectral tail~1.51853e-05
+REJECT omit imaginary part -> Fourier energy
+floating integral vs regular sums N=3,5,9,17 all modes max err=1.78e-15
+REJECT drop finite-size tanh -> polygon quadrature
+floating regular N=9 min/N~0.10870817 sTv~1.17985918
+floating regular N=13 min/N~0.10954474 sTv~0.92691863
+floating regular N=17 min/N~0.10986537 sTv~0.80092828
+floating regular N=161 min/N~0.11031275 sTv~0.37337117
+REJECT regular polygon claimed to have unique gap -> unique gap
+SSH N=31 full_ratio=8 sigma in .3330 +/-0.00005 sTv~4.785319695 null_axis=1 negative_component=True
+SSH N=51 full_ratio=8 sigma in .3271 +/-0.00005 sTv~4.822355739 null_axis=1 negative_component=True
+SSH N=61 full_ratio=4 sigma in .3419 +/-0.00005 sTv~5.114101124 null_axis=1 negative_component=True
+REJECT semicircle used as full N=31 gaps -> circular gap ratio
+N=41 extrapolated rule only: sigma_p~267.58613 sTv~0.0045148
+log grid n=2 at (2.00655,3.141) sigma_p=0.22848718 +/-5e-8 <0.22849
+pure profile N=9 indices_of_5=(0, 3) sTv=1.96683708 +/-5e-9
+pure profile N=13 indices_of_5=(0, 5) sTv=1.40876659 +/-5e-9
+pure profile N=17 indices_of_5=(0, 7) sTv=1.11508839 +/-5e-9
+pure profile N=21 indices_of_5=(1, 6, 8) sTv=.98086081 +/-5e-9
+pure profile N=25 indices_of_5=(1, 8, 10) sTv=.88543062 +/-5e-9
+pure profile N=9 indices_of_5=(0,1) sigma_p/N=0.06030705 +/-5e-9 <0.064
+smooth N= 17 sigma_p/N=.08549 sigma_c/N=.08241 sTv=.81204 (each within 0.000005)
+smooth N= 31 sigma_p/N=.09072 sigma_c/N=.09077 sTv=.61900 (each within 0.000005)
+smooth N= 61 sigma_p/N=.09415 sigma_c/N=.09416 sTv=.48854 (each within 0.000005)
+smooth N=121 sigma_p/N=.09604 sigma_c/N=.09604 sTv=.40266 (each within 0.000005)
+smooth N=241 sigma_p/N=.09703 sigma_c/N=.09703 sTv=.34214 (each within 0.000005)
+Pinned input hash OK. eta,q,kappa and gap diagnostics display approximate values.
+N= 9 eta_bound~3.47994e-45 q_bound~7.02693e-18 kappa_bound~3.05687e-19 min_m~0.8131819335 R<1.933876 D>0.101995 s=2 gap~1.17154271292 printed_gap>1.17: True full_F_box_contains_zero=True
+N=11 eta_bound~6.38065e-46 q_bound~7.61569e-18 kappa_bound~2.57772e-19 min_m~0.4275384643 R<3.470893 D>0.101996 s=2 gap~0.0218651241134 printed_gap>.0219: False full_F_box_contains_zero=True
+N=13 eta_bound~4.06387e-45 q_bound~1.1018e-18 kappa_bound~1.87129e-19 min_m~0.4121527869 R<2.772032 D>0.105002 s=4 gap~0.019651347169 printed_gap>.0197: False full_F_box_contains_zero=True
+N=15 eta_bound~4.1147e-46 q_bound~9.47357e-19 kappa_bound~2.92439e-19 min_m~0.2133939458 R<5.360321 D>0.101995 s=6 gap~0.00723501960625 printed_gap>.00724: False full_F_box_contains_zero=True
+N=17 eta_bound~2.98067e-45 q_bound~1.47957e-18 kappa_bound~2.43866e-19 min_m~0.2453000000 R<4.709100 D>0.102002 s=8 gap~0.000844692820414 printed_gap>.000845: False full_F_box_contains_zero=True
+N=19 eta_bound~3.24151e-45 q_bound~1.03546e-18 kappa_bound~5.86227e-19 min_m~0.1049796635 R<10.991939 D>0.104999 s=10 gap~0.00143458749256 printed_gap>.00143: True full_F_box_contains_zero=True
+N=21 eta_bound~4.54718e-45 q_bound~1.95673e-18 kappa_bound~3.86722e-19 min_m~0.0741350202 R<15.355362 D>0.105001 s=12 gap~0.0700846928204 printed_gap>.0701: False full_F_box_contains_zero=True
+PASS 7 exact equilibria. FALSE printed gap inequalities N=11,13,15,17,21
+REJECT missing last case -> witness coverage
+REJECT move one angle by 1e-4 -> center residual
+REJECT reverse free angles -> angle order
+REJECT nearly symmetric -> D lower
+REJECT negative axial mass -> positive masses
+REJECT false cyclic count -> cyclic count
+REJECT false ratio metadata -> ratio metadata
+REJECT lower R cap by 1e-6 -> R upper
+midpoint N= 9 max|Fm|~1.53313175817e-38 <=1.11e-37
+midpoint N=11 max|Fm|~1.05438199187e-38 <=1.11e-37
+midpoint N=13 max|Fm|~3.97525921047e-38 <=1.11e-37
+midpoint N=15 max|Fm|~5.11504453417e-38 <=1.11e-37
+midpoint N=17 max|Fm|~2.98204367236e-38 <=1.11e-37
+midpoint N=19 max|Fm|~1.10931603587e-37 <=1.11e-37
+midpoint N=21 max|Fm|~1.06201833645e-37 <=1.11e-37
+Audit checks complete. All enabled mutation controls rejected.
+
