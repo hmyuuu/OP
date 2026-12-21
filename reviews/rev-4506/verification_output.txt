@@ -15,40 +15,40 @@ q 8 irreducible N 9, r 2, K 2, dZ 3, ordered bases 3528 diagonal 0
 exit=0 stderr=empty stdout=265 bytes, identical to checks.txt
 Submitted mutation: infinity sign
 Traceback (most recent call last):
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
+  File "/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
     for label in ['split','double','irreducible']:run(11,label)
                                                   ~~~^^^^^^^^^^
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 47, in run
+  File "/tmp/pc4506-6_t5dheo/check.py", line 47, in run
     assert all(pair(ell,monomial(7,j))==0 for j in range(8))
            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError
 REJECT submitted: infinity sign exit=1 AssertionError line 47 (mutated copy)
 Submitted mutation: physical weight
 Traceback (most recent call last):
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 85, in <module>
+  File "/tmp/pc4506-6_t5dheo/check.py", line 85, in <module>
     for label in ['split','double','irreducible']:run(11,label)
                                                   ~~~^^^^^^^^^^
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 61, in run
+  File "/tmp/pc4506-6_t5dheo/check.py", line 61, in run
     assert all(pair(w,b,y)==0 for b in W for y in Y)
            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError
 REJECT submitted: physical weight exit=1 AssertionError line 61 (mutated copy)
 Submitted mutation: split with a repeated root
 Traceback (most recent call last):
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
+  File "/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
     for label in ['split','double','irreducible']:run(11,label)
                                                   ~~~^^^^^^^^^^
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 54, in run
+  File "/tmp/pc4506-6_t5dheo/check.py", line 54, in run
     assert g.count(0)==(1 if kind=='double' else 2)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError
 REJECT submitted: split with a repeated root exit=1 AssertionError line 54 (mutated copy)
 Submitted mutation: wrong basis count
 Traceback (most recent call last):
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
+  File "/tmp/pc4506-6_t5dheo/check.py", line 84, in <module>
     for label in ['split','double','irreducible']:run(11,label)
                                                   ~~~^^^^^^^^^^
-  File "/private/tmp/pc4506-6_t5dheo/check.py", line 80, in run
+  File "/tmp/pc4506-6_t5dheo/check.py", line 80, in run
     assert good==(2*(q-1)**2+1 if kind=='split' else 0)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError
