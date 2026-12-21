@@ -1,0 +1,101 @@
+# Physics Commons #4112, PC-8524
+# Commit 4c20faa8ccd268b8f067d29fd2dd4c68ba0541bf
+# Replay in a disposable directory. No changes to the pin.
+Python 3.14.7 python-flint 0.9.0 mpmath 1.3.0 __debug__ True
+$ sh verify.sh
+{"D": 1778, "Lambda": 400, "T": 245, "alpha_floor_7": "1.0013600", "cardy_M_cutoff": "5/2", "cover_min_margin_lower": "0.0000023588", "delta": "21/5000", "gamma_floor_7": "0.0013600", "headline": "alpha >= 1.00136", "lambda": "490", "mu": "4103/500000", "problem": "PC-008524", "rho_upper": "0.99869533", "toy_bk_exact": "42/64", "valid": true}
+sh verify.sh exit 0
+stdout == pinned check_output.txt (bytewise)
+certificate.json == pinned certificate.json (bytewise)
+
+# Second pass in the replay directory with a line tracer at verify.py lines
+# 124, 294, 302 and 582. Counts are for positive margins, determinate
+# differences, strictly positive radicands and active cutoffs.
+{"D": 1778, "Lambda": 400, "T": 245, "alpha_floor_7": "1.0013600", "cardy_M_cutoff": "5/2", "cover_min_margin_lower": "0.0000023588", "delta": "21/5000", "gamma_floor_7": "0.0013600", "headline": "alpha >= 1.00136", "lambda": "490", "mu": "4103/500000", "problem": "PC-008524", "rho_upper": "0.99869533", "toy_bk_exact": "42/64", "valid": true}
+256-bit branch checks: {'diff': 98000, 'radical': 98000, 'active': 240, 'subinterval': 2000}
+
+# Separate copies with one change each, assertions enabled.
+MUTATION cover n_per_ring = 889 -> n_per_ring = 888
+$ sh verify.sh
+Traceback (most recent call last):
+  File "<tmp>/rev4112.IdlMUtiB/mutant-cover/verify.py", line 718, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<tmp>/rev4112.IdlMUtiB/mutant-cover/verify.py", line 549, in main
+    cover_cert = verify_two_ring_cover(
+        lam_scale, delta_f, eps_r_f, n_per_ring, h0_f, n_subdiv=2000
+    )
+  File "<tmp>/rev4112.IdlMUtiB/mutant-cover/verify.py", line 125, in verify_two_ring_cover
+    raise AssertionError(
+        f"2-ring cover failed on subinterval {k}: margin={margin}"
+    )
+AssertionError: 2-ring cover failed on subinterval 1999: margin=[-1.62069817752311587650443692543929170008793019145061025378237441393471e-6 +/- 4.61e-75]
+exit 1
+MUTATION contraction Fraction(8206, 10**6) -> Fraction(8209, 10**6)
+$ sh verify.sh
+Traceback (most recent call last):
+  File "<tmp>/rev4112.IdlMUtiB/mutant-contraction/verify.py", line 718, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<tmp>/rev4112.IdlMUtiB/mutant-contraction/verify.py", line 619, in main
+    assert rho < arb(1), f"Contraction failed: rho = {rho}"
+           ^^^^^^^^^^^^
+AssertionError: Contraction failed: rho = [1.0001644904914360024238852154866409493849465351292177251618121964290968489 +/- 4.76e-74]
+exit 1
+MUTATION exponent Fraction(8206, 10**6) -> Fraction(8205, 10**6)
+$ sh verify.sh
+Traceback (most recent call last):
+  File "<tmp>/rev4112.IdlMUtiB/mutant-exponent/verify.py", line 718, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<tmp>/rev4112.IdlMUtiB/mutant-exponent/verify.py", line 634, in main
+    assert alpha_lb > arb("1.00136")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+
+# Independent checker
+$ python3 -IBS verify_review.py --pinned-dir /tmp/rev4112.IdlMUtiB/pinned
+PC-8524 / #4112 independent verification, Python standard library
+2000 cover cells, minimum certified margin [0.000002358862637835006467, 0.000002358862637835006468]
+pi [3.141592653589793238462643, 3.141592653589793238462644] q0 [0.0003882032039267662472, 0.0003882032039267662473]
+C0 [1.4263482556253197100152, 1.4263482556253197100153] log U/q^2 majorant [-0.3743555284438594298494, -0.3743555284438594298493]
+  M=5/2 1-C/(C0 exp(-pi M/3)) [0.000000086115261969589770353288072212312923169964, 0.000000086115284217110550179751099889955056661811]
+  M=3 1-C/(C0 exp(-pi M/3)) [0.000000003721378343100724038991082200195261614484, 0.000000003721378384646694820313180417273672409978]
+  M=4 1-C/(C0 exp(-pi M/3)) [0.000000000006949460976734269697656169567813622272, 0.000000000006949460976879154721260647475654522571]
+  M=6 1-C/(C0 exp(-pi M/3)) [0.000000000000000024235149617234727958885795459034, 0.000000000000000024235149617234729720913226368293]
+  M=10 1-C/(C0 exp(-pi M/3)) [0.000000000000000000000000000294737146431019448595, 0.000000000000000000000000000294737146431019448596]
+  M=15 1-C/(C0 exp(-pi M/3)) [0.000000000000000000000000000000000000000006693778, 0.000000000000000000000000000000000000000006693779]
+245 thresholds, 98000 strip evaluations, 435610 labelled quads
+minimum |physical shift difference| >= 0.0000004637523433 minimum radicand >= 0.0485176138574214
+active 1..240, Mlow[1] [40.260696652534006138, 40.260696652534006139] Mlow[240] [2.516853364697178828, 2.516853364697178829] Mlow[241] [2.474622982372548267, 2.474622982372548268]
+tilted sum [0.0000100746323802540880621, 0.0000100746323802540880622]
+  i, eta*10^6, Mlow floor, p ceiling = 1 103 40.260696 0.000000000001
+  i, eta*10^6, Mlow floor, p ceiling = 25 193 34.610140 0.000000000001
+  i, eta*10^6, Mlow floor, p ceiling = 50 385 28.532983 0.000000000001
+  i, eta*10^6, Mlow floor, p ceiling = 75 787 22.705414 0.000000000068
+  i, eta*10^6, Mlow floor, p ceiling = 100 1630 17.500368 0.000000015675
+  i, eta*10^6, Mlow floor, p ceiling = 125 3392 13.123751 0.000001533370
+  i, eta*10^6, Mlow floor, p ceiling = 150 7081 9.596597 0.000061626649
+  i, eta*10^6, Mlow floor, p ceiling = 175 14810 6.848175 0.001095794988
+  i, eta*10^6, Mlow floor, p ceiling = 245 117153 2.311552 1.000000000000
+rho [0.998695328788824295174850, 0.998695328788824295174851] gamma [0.001360071542135802219991, 0.001360071542135802219992]
+1+gamma [1.001360071542135802219991, 1.001360071542135802219992] excess over 1.00136 [0.000000071542135802219991, 0.000000071542135802219992]
+toy p1=46/64 p2=63/64 P(B)=42/64 RHS [12.140369347121345822, 12.140369347121345823]
+Hex n=1: 1/2 open LR, opposite closed TB in complement
+Hex n=2: 8/16 open LR, opposite closed TB in complement
+Hex n=3: 256/512 open LR, opposite closed TB in complement
+Hex n=4: 32768/65536 open LR, opposite closed TB in complement
+diagnostic cover: 1071 positions, maximum 0.004197991901
+diagnostic ellipse: eta=0.0005 n=1390 min=0.000570236982
+diagnostic ellipse: eta=0.002 n=1346 min=0.000580717839
+diagnostic ellipse: eta=0.01 n=1256 min=0.000624695483
+diagnostic ellipse: eta=0.05 n=1120 min=0.000816321873
+PASS read-only pin comparison: 5 digests and all 9 profile rows
+EXPECTED FAIL N=888: cover fails in cell 1999, margin [-0.000001620698177524, -0.000001620698177523]
+EXPECTED FAIL mu=0.008209: rho not below one [1.000164490491436002, 1.000164490491436003]
+EXPECTED FAIL mu=0.008205: exact power test fails for mu=1641/200000
+EXPECTED FAIL reuse witnesses: toy counts 46,63,63
+EXPECTED FAIL rounded strict comparison: equal decimals
+PASS numerical inequalities and 5 negative controls
+exit 0
