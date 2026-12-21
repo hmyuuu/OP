@@ -1,0 +1,24 @@
+PASS exact four-mode characteristic polynomial in L, X, Y, z
+PASS B=pi corner symmetry on all four parity classes
+PASS h=3/10, B=pi/2, k=(1/2,1/2), box [-6,7]^2
+PASS exterior lower bound = 617/200
+PASS exact inertia counts (lower 1, upper 1, lower 2, upper 2) = [0, 1, 1, 2]
+PASS -125894569/100000000 < E1 < -125894568/100000000
+PASS -116129315/100000000 < E2 < -116129313/100000000
+PASS 0.09765253 < E2-E1 < 0.09765256
+REJECT erase plaquette flux - wrong polynomial
+REJECT drop reflection sign - T squared is not -I
+REJECT assert E1 > -1.25 - failed lower count
+REJECT use B=0 for the pi/2 brackets - failed lower count
+REJECT discard tail on a two-site-wide box - invalid interval or tail
+PASS proposal headings, model, quantifiers, IDs, baseline, blank consents
+REJECT missing section - issue headings
+REJECT include endpoint - model or quantifiers
+REJECT allow equality - model or quantifiers
+REJECT wrong phase - model or quantifiers
+REJECT wrong paper - missing pinned primary PDF
+REJECT wrong sample - baseline parameters or interval
+REJECT wrong gap - baseline parameters or interval
+REJECT prechecked consent - human confirmations must stay blank
+PASS all invoked checks and negative controls
+Scope: one certified interior point and baseline identities. Conjecture 1 remains open.
