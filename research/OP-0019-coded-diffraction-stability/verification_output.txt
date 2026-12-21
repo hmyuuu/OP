@@ -1,0 +1,20 @@
+PASS mask (8): sign symmetry, E[d]=E[d^2]=0, absolute moments 1 and 2
+PASS n=4: 625 masks x 4 frequencies, direct intensity equals lifted measurement
+PASS 256 Gram entries: E[Q(H)] = ||H||_F^2 + (tr H)^2
+PASS n=4, L=16: Gram decomposition and PSD equality witness give sharp c=1/2
+PASS given pixel erased in every mask: probability (1/2)^L, Q(projector)=0
+PASS n=4, L=1,2,3: exact unseen-pixel union probabilities on 4,368 binary patterns
+REJECT (expected) real-only nonzero entries -> nonzero moment E[d^2]
+REJECT (expected) unitary DFT in place of unnormalized -> wrong Gram entry (0,0)
+REJECT (expected) overclaim for 16 masks -> ratio 1/2 below 501/1000
+REJECT (expected) positive bound on erased pixel -> ratio 0 below 1/1000
+PASS draft: 12 form sections, unchecked permissions, model, target, baseline, ID and links
+REJECT (expected) missing heading -> missing, reordered or empty form section
+REJECT (expected) wrong squared exponent -> incorrect baseline
+REJECT (expected) wrong denominator -> missing model or target term \frac{1}{nL}
+REJECT (expected) mistyped citation -> inconsistent arXiv ID
+PASS sources: primary, adjacent PDFs, snapshots, keyword audit and state=all record
+REJECT (expected) missing adjacent PDF -> missing sources audit term https://arxiv.org/pdf/2509.10300
+REJECT (expected) missing state filter -> missing sources audit term state=all
+PASS package: README and log document local reproduction, limits and disposition
+PASS all requested checks. Finite checks do not settle the open probability bound.
