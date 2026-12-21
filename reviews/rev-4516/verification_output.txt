@@ -1,0 +1,121 @@
+PC-677 / #4516   pc-677-timed-visits @ c35175e6530f70e0e5d73d61a21ba83251007f2d
+Python 3.14.7
+
+=== Submitted replay in disposable copy ===
+
+$ python3 -I -B check.py
+exact Gram shifts, reversal, KL and cap: 72 AR blocks + 4 non-AR blocks
+u=1 r=1/2 C=129/64 full=128/387
+8 visits, exp(-eps)=99/100, B=6.60402685, rate=0.016464543, next covariance=0.6912809
+8 visits, exp(-eps)=9999/10000, B=6.66604440, rate=0.000165368, next covariance=0.7532565
+8 visits, exp(-eps)=999999/1000000, B=6.66666044, rate=0.000001654, next covariance=0.7538998
+8 physical reversal cost integrals within 1e-11; constant-mean controls strictly higher
+18000 cropped lists checked with an unlabelled gap exceeding 100000, both directions
+exit 0
+$ cmp replay.txt checks.txt
+exit 0, identical, 547 bytes, SHA256 ff60dc77d748e02ac66c8b4760be363d45d00f2ea598449ae6f1d782e82fad71
+
+=== Reference fingerprints against trace.jsonl entries 15 through 26 ===
+OK 25b7be21463671c9b3dddbbe96830ba8faa4976d0aa5c2997f97728ac2b252d2 issue-13.md
+OK 1aa187706571738e8362dad9fd4128696a96678c2767c9ab13e85d2d208597f2 issue-124.md
+OK 5127756a078e57a8ee55cc0c4ebfa8544bbba3e7e2fb13acb27bc10365edc07c issue-134.md
+OK d4ce501627491b63d7980fc764b1e394bd7ba5b134869e46a6853ab979c61586 issue-240.md
+OK bc19bec9b41fd49d102f63250b302be382d40b46b25d85506e4174f5629d81f1 proof13.md
+OK c8c2cda8948c3854c2f6437f759e954dd1319897bb42e29e0081fa2a140bfc59 source-124-hidden.md
+OK f8155684c0e2a657ece401183761ae77414ed6595cad4becc1f2047c6616040c source-124-model-class.md
+OK 499f317739d40e9d8b8166fd0b44834b31cc43c968d317f6cec39c1a80c6e463 source-124-kinetic.md
+OK a4f561f0df7119779847e177adbe9db7576106f5fa77678c75111e8038f52cab source-124-refinement.md
+OK 898d9b7952e6c0ff8d0685e99e216c3d2c3303e247acf454dca8cf218bcd9a6a source-134-pc-677_README.md
+OK 522f0b36c1b78897bf9cef8d4cc871580848208fcf98a94c7cb6a5bc69977e9e source-240-research_openrsi_pc-677_proof.md
+OK e7bad635f4df716c7495e3d7ed5caf5754c8e7fb8cbed6caf1617f99e9ec9fb5 public4505.md
+
+=== Pin integrity, submitted-code controls and independent tests ===
+
+$ python3 -I -B "$root/verify_review.py" --pinned-dir . --test-pinned
+Manifest SHA256 71fc41fda8b72717ddfcc5518d4f2f8cb6d0dec5b6edaa005227adb4f06aae5b
+OK a08f0fe7524225aa28a9fccbfeab729bf6eefa2599da1feab39555c34eb0882d README.md
+OK a0038d4ca62655e7a8463262a501c49ee15497085594e7fb4022511b65dd0ffb check.py
+OK ff60dc77d748e02ac66c8b4760be363d45d00f2ea598449ae6f1d782e82fad71 checks.txt
+OK 8505eca8682ce71c055c43bce151af0e7a8d4de4528e0506b95c020609f23902 log.md
+OK 0ee7e4d4ab6e5731e6dcfc19860b39157e38d826bcf6dfd4a76bc2cbdfea593a proof.md
+OK 0a91351605f9568d7a15934496214b1f0b10cfe4c0aefe1efe258d0fb9251d3d review.md
+OK ffb57067eb594aaa1f126933c5ab74974ffd2b353e0ddf88aaab0e978455b24a trace.jsonl
+PASS trace: 32 entries, 6 notes, 8 snapshot digests, 5 final files, 2 recorded runs
+restore trace line 9 metric defect exit 1
+Traceback (most recent call last):
+  File "<stdin>", line 143, in <module>
+  File "<stdin>", line 69, in test_gram
+  File "<stdin>", line 53, in gram_shift
+AssertionError
+reverse the damping correction exit 1
+Traceback (most recent call last):
+  File "<stdin>", line 143, in <module>
+  File "<stdin>", line 69, in test_gram
+  File "<stdin>", line 47, in gram_shift
+AssertionError
+omit transition-mean derivative exit 1
+exact Gram shifts, reversal, KL and cap: 72 AR blocks + 4 non-AR blocks
+u=1 r=1/2 C=129/64 full=128/387
+8 visits, exp(-eps)=99/100, B=6.60402685, rate=0.016464543, next covariance=0.6912809
+8 visits, exp(-eps)=9999/10000, B=6.66604440, rate=0.000165368, next covariance=0.7532565
+8 visits, exp(-eps)=999999/1000000, B=6.66666044, rate=0.000001654, next covariance=0.7538998
+Traceback (most recent call last):
+  File "<stdin>", line 144, in <module>
+  File "<stdin>", line 107, in cost
+AssertionError
+halve the decoded odd value exit 1
+exact Gram shifts, reversal, KL and cap: 72 AR blocks + 4 non-AR blocks
+u=1 r=1/2 C=129/64 full=128/387
+8 visits, exp(-eps)=99/100, B=6.60402685, rate=0.016464543, next covariance=0.6912809
+8 visits, exp(-eps)=9999/10000, B=6.66604440, rate=0.000165368, next covariance=0.7532565
+8 visits, exp(-eps)=999999/1000000, B=6.66666044, rate=0.000001654, next covariance=0.7538998
+8 physical reversal cost integrals within 1e-11; constant-mean controls strictly higher
+Traceback (most recent call last):
+  File "<stdin>", line 145, in <module>
+  File "<stdin>", line 130, in clocks
+AssertionError
+PASS 4/4 submitted-code mutants rejected at the expected assertions
+PASS rational LDL and DC-atom split: 81 AR, 8 mixtures, 576 cap tests
+PASS exact C=129/64, intensity=256/129, full rate=128/387, D8=20/3
+PASS a=99/100 B=6.60402685 rate=0.016464543 lag8=0.6912809 (rational enclosures)
+PASS a=9999/10000 B=6.66604440 rate=0.000165368 lag8=0.7532565 (rational enclosures)
+PASS a=999999/1000000 B=6.66666044 rate=0.000001654 lag8=0.7538998 (rational enclosures)
+PASS 18 joint OU path KLs, 8 Simpson checks, max discretization error 2.3242E-13
+PASS smooth clock samples, physical tilt, exit partition, 21672 exact time windows
+PASS seeded lists: 18000 crops, 10320 contain a gap >100000, max inverse error 1.11e-14
+REJECTED multiply instead of undoing damping -> wrong damped covariance
+REJECTED negate every quadrature -> rotation reversed incorrectly
+REJECTED allow r > exp(-epsilon) -> nonpositive LDL pivot
+REJECTED hold OU mean constant -> OU bridge loses information
+REJECTED replace microscopic B by observed d -> stopped bound violated
+REJECTED omit odd flank swap -> clock fails reversal
+REJECTED omit W occupation weight -> wrong physical occupation
+REJECTED keep unfinished final visit -> partial visit admitted
+REJECTED sample exits in proportion to length -> length-biased exits
+PASS 9/9 independent mutants rejected for the expected reason
+PASS independent finite checks (analytical arguments reviewed separately)
+exit 0
+
+=== Standalone run in review workspace ===
+
+$ python3 -I -B verify_review.py
+PASS rational LDL and DC-atom split: 81 AR, 8 mixtures, 576 cap tests
+PASS exact C=129/64, intensity=256/129, full rate=128/387, D8=20/3
+PASS a=99/100 B=6.60402685 rate=0.016464543 lag8=0.6912809 (rational enclosures)
+PASS a=9999/10000 B=6.66604440 rate=0.000165368 lag8=0.7532565 (rational enclosures)
+PASS a=999999/1000000 B=6.66666044 rate=0.000001654 lag8=0.7538998 (rational enclosures)
+PASS 18 joint OU path KLs, 8 Simpson checks, max discretization error 2.3242E-13
+PASS smooth clock samples, physical tilt, exit partition, 21672 exact time windows
+PASS seeded lists: 18000 crops, 10320 contain a gap >100000, max inverse error 1.11e-14
+REJECTED multiply instead of undoing damping -> wrong damped covariance
+REJECTED negate every quadrature -> rotation reversed incorrectly
+REJECTED allow r > exp(-epsilon) -> nonpositive LDL pivot
+REJECTED hold OU mean constant -> OU bridge loses information
+REJECTED replace microscopic B by observed d -> stopped bound violated
+REJECTED omit odd flank swap -> clock fails reversal
+REJECTED omit W occupation weight -> wrong physical occupation
+REJECTED keep unfinished final visit -> partial visit admitted
+REJECTED sample exits in proportion to length -> length-biased exits
+PASS 9/9 independent mutants rejected for the expected reason
+PASS independent finite checks (analytical arguments reviewed separately)
+exit 0
