@@ -1,0 +1,25 @@
+PC-627 | local derivative and anisotropic brick certificate
+square: spin/FK identity, sharp coefficient 400/43173 balanced r0 10003/6682 increasing events 168
+NEGATIVE CONTROL rejected coefficient above optimum - exchange inequality
+NEGATIVE CONTROL rejected excess finite decrease - falling edge loses marginal
+brick (4, 4, 3) internal counts [36, 36, 32] outward 80 free leaves 40 leaf ratio 277769/188840
+direct spin sums agree (2, 2, 2) assignments 128
+direct spin sums agree (3, 2, 2) assignments 2048
+upper corner, rounded down to 12 places
+  pinned x mean 0.779496952408
+  pinned xy covariance 0.007360531027
+cell (105, 105, 105) slope brackets x32 [(686, 687), (622, 623), (536, 537)] min power / target^32 >= 201.83125871
+cell (105, 105, 115) slope brackets x32 [(688, 689), (624, 625), (575, 576)] min power / target^32 >= 8.80902196
+cell (105, 115, 105) slope brackets x32 [(689, 690), (665, 666), (538, 539)] min power / target^32 >= 29.47260842
+cell (105, 115, 115) slope brackets x32 [(691, 692), (667, 668), (577, 578)] min power / target^32 >= 1.00488309
+cell (115, 105, 105) slope brackets x32 [(729, 730), (625, 626), (538, 539)] min power / target^32 >= 1515.59741445
+cell (115, 105, 115) slope brackets x32 [(731, 732), (627, 628), (577, 578)] min power / target^32 >= 51.37815807
+cell (115, 115, 105) slope brackets x32 [(733, 734), (669, 670), (540, 541)] min power / target^32 >= 179.12235462
+cell (115, 115, 115) slope brackets x32 [(735, 736), (671, 672), (579, 580)] min power / target^32 >= 4.74023036
+axis exchange verified at all 27 grid vertices
+83 transfer evaluations, 8 cells, 64 corner inequalities
+p_x^2 times conditional covariance >= 23/25000 and 4 Var(omega_x) <= 142311/160000
+response ratio >= 736/711555 >= 1/1000
+NEGATIVE CONTROL rejected overstated tangent target - insufficient tangent margin
+NEGATIVE CONTROL rejected overstated response - variance margin
+PASS | exact finite checks only; no across-base-point universality verdict

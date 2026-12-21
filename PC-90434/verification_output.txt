@@ -1,0 +1,14 @@
+Rational quadrature (2048 intervals): 0.3186602 < H < 0.3186604
+0.321015 < C < 0.321016; 1 + 1/C > 4.1151
+Negative control rejected: 1 + 1/C >= 4.1152
+All edge, neighbor, interpolation and degree-transfer bounds passed
+Pure cubic specialization: coefficient > 4.415
+Finite bound for n = 128, L = 5: g - a >= 244
+Finite bound for n = 1024, L = 10: g - a >= 2493
+Finite bound for n = 4096, L = 16: g - a >= 10808
+Fourier ranks over F_257: all 1364 cuts for n = 1,...,5 passed
+Negative control rejected: constant phase in the one-bit transform
+Nonbacktracking edge and neighbor correlations: 378 passed
+Exhaustive two-stage cut accounting: 282 signing pairs passed
+Discrete sign derivatives and polynomial weight identities passed
+PASS

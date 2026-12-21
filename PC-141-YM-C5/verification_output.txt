@@ -1,0 +1,41 @@
+PC-141 / YM-C5 | exact finite checks | single process, single thread
+No external inputs. This does not check the full mathematical proof.
+PASS scalar inequalities
+  connector cost times R <= 9/8589934592
+  E J <= 549755813888625/2199023255552   bad probability <= 61/32768
+  net size <= 53551875   conditional variance >= 1/30147025818348899270656
+  squared high-energy tail <= 1/19807040628566084398385987584
+PASS ordered tree, L=2..7, distinct selected faces summed over boxes = 10899
+PASS oscillator identities = 16956
+PASS rational SU(3) words, charge, covariance and Hessian cases = 9
+PASS ordered eigenvalue trials including degeneracies = 1521
+PASS mixed stationary example, lag pairings = 33
+PASS correlated-cycle residuals, weighted configurations = 512
+PASS grid exceptional measure <= 1/64 per sign, simultaneous coverage >= 31/32
+R | square edges | sum of squared connector occupancies | affected plaquettes
+1 | 16 | 2 | 18
+2 | 128 | 36 | 1440
+3 | 432 | 181 | 10584
+4 | 1024 | 600 | 39600
+5 | 2000 | 1400 | 106470
+6 | 3456 | 3056 | 235008
+7 | 5488 | 5419 | 454860
+8 | 8192 | 9604 | 801504
+9 | 11664 | 15142 | 1316250
+10 | 16000 | 23494 | 2046240
+11 | 21296 | 33429 | 3044448
+12 | 27648 | 49136 | 4369680
+16 | 65536 | 154412 | 14321088
+21 | 148176 | 454022 | 43602678
+PASS rectangle geometry, tree exclusion, weight collar and insertions
+Negative controls (expected failures)
+  REJECTED unstaggered lanes - square overlap
+  REJECTED shifted strip - bottom insertions
+  REJECTED missing factorial - normal ordering
+  REJECTED wrong far-link sign - Hessian orientation
+  REJECTED wrong color axis - median response
+  REJECTED subtract only global mean - stationary projection
+  REJECTED coarse net - rank-one net radius
+  REJECTED too small energy cut - high-energy tail
+  REJECTED adjacent residuals - residual separation
+PASS all finite checks and 9 negative controls
