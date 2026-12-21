@@ -1,0 +1,23 @@
+negative control rejected: overfilled cut
+negative control rejected: negative mass
+negative control rejected: excess sector rate
+negative control rejected: obsolete midpoint
+eight sites: 48 conditional classes, 13 equiprobable symbols each
+eight-site hard recurrence upper 3.5849625007215
+policy rows (soft, hard) 2805 24030
+n=9 m=4 one-loss lower 4.2245062329197
+sector ceiling checks passed for evaluated public and private splits
+midpoint 192 74 0.3076407245986
+midpoint 192 76 0.3076707160517
+midpoint 192 78 0.3075210180921
+midpoint 192 79 0.3073385989904
+midpoint 192 80 0.3071935659122
+midpoint 192 81 0.3068388297713
+midpoint 192 82 0.3065394489702
+midpoint 192 84 0.3058179378539
+midpoint 192 86 0.3049371839254
+midpoint 192 88 0.3038877001205
+minimum certified cell margin 0.0000284218638 on cell 422 of 1000
+rail margin at 9/10 0.0006597487816
+certified uniform ratio > 9514 / 10000 on 0 < p < 1
+PASS
