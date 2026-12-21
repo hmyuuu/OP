@@ -1,0 +1,20 @@
+PASS | comparison graph sites, edges, patterns, orbits | 100 202 1024 123
+EXPECTED REJECTION | inflated two-way budget | directional budget exceeded
+PASS | independent s=0 contractions | 123
+PASS | panels, minimum and maximum floor sums | 7 2990785173 12242250929
+PASS | path, chord, vertex rows | (6400, 676, 240)
+PASS | minimum slacks in grid units (last multiplied by 2000) | (1, 1, 24078)
+EXPECTED REJECTION | inflated vertex gain | infeasible local charge
+EXPECTED REJECTION | push lower endpoint too far | susceptibility bound lost
+PASS | strict high-temperature convergence bound at 154204179/100000000
+PASS | star sites, leaves, favorable exterior sites | 34 21 9
+PASS | source odds floor(10^9 b), worst cap in nano-units | 70664817 -147131/400
+PASS | log-r slope upper 454, ordered residual strictly below -2e-8
+EXPECTED REJECTION | weaker source odds with same flow | cap exceeds -367 nano-units
+EXPECTED REJECTION | doubled displacement with same budget | budget exhausted
+PASS | new r endpoints | 154204179/100000000 4718749996421/2982500000000
+PASS | 0.2165536879706 < beta_c < 0.2293910291335
+PASS | strict improvement at both ends, beta width reduced by > 1 percent
+PASS | all new checks and five expected rejections
+Inputs assumed: Qiu arXiv:2611.31872v1 and archived fixed-point certificates.
+The 16-step transfer and the original shell-word traversals are not rerun.

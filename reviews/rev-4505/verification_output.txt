@@ -1,0 +1,108 @@
+Read-only source: DTitovAI/physics-commons-research b7bcb1ef9b02b921cbb331e27233cc0280f3d589 pc-1362-identical-energy-data
+=== Disposable replay ===
+$ python3 --version
+Python 3.14.7
+$ shasum -a 256 SHA256SUMS
+536e9b764fd3af354f5eabe62987d5dc773ab2bfc142cdf0de0c0c1344a216de  SHA256SUMS
+$ shasum -a 256 -c SHA256SUMS
+README.md: OK
+check.py: OK
+checks.txt: OK
+log.md: OK
+proof.md: OK
+review.md: OK
+trace.jsonl: OK
+$ python3 -B check.py
+invariant law checked 32768 1
+exchange 1 Gibbs b 2 full energy Taylor orders 0..4 both log coefficients match
+exchange 1 Gibbs b 3 full energy Taylor orders 0..4 both log coefficients match
+invariant law checked 32768 -1
+exchange -1 Gibbs b 2 full energy Taylor orders 0..4 both log coefficients match
+exchange -1 Gibbs b 3 full energy Taylor orders 0..4 both log coefficients match
+label determinant [-6905844,-6905843] / 1000000000
+ratio for slower minus [2155092442,2155092443] / 1000000000
+delta = 1e-18: 3 disjoint cubic brackets, nodes 1/6,1/4,1/3 +/- 0.001
+uniform per-mean perturbation bound 6561/125000000000000
+3 positive times, two temperatures, both alternatives: certified
+exit 0
+$ cmp replay.stdout checks.txt
+exit 0
+=== Independent checks ===
+$ python3 -B verify_review.py --pinned-dir /tmp/rev4505.IH1x8iL0
+PASS pin, seven digests, five snapshots and two archived outputs
+PASS 512 joint spin/parity cases, both conditional flux factors and marginals
+PASS six-site backward closure on 128 spin/sign cases, nonunit resets, 60 Gibbs arcs
+PASS 30 rational cosine tests and six image-walk leading/subleading pairs
+PASS both beta brackets, det L [-6905844, -6905843] / 1000000000, ||inverse||_inf < 158, K- ratio [2155092442, 2155092443] / 1000000000
+PASS epsilon 6561/125000000000000, min |P0| 62491/9000000000, max polynomial error < 2.551e-10
+PASS two exact 5x5 mixed jet ranks, three dyadic truncations through order four
+PASS numerical A/B reconstruction, max label rate change 1.42223E-13, max of 12 absolute residuals 8.8581E-76
+EXPECTED FAIL unsigned - signed involution
+EXPECTED FAIL fair-outer - joint Gibbs flux
+EXPECTED FAIL lost-exchange - residual lifetime
+EXPECTED FAIL unconditioned - conditioned Gibbs arc
+EXPECTED FAIL double-slope - Gaussian second moment
+EXPECTED FAIL one-even - label determinant
+EXPECTED FAIL wide-box - cubic sign margin
+EXPECTED FAIL duplicate-rate - jet rank
+EXPECTED FAIL zero-value - jet rank
+EXPECTED FAIL missing-tail - tail mass/jet bound
+EXPECTED FAIL omit-shift - three-time energy residual
+PASS 7 independent suites and 11 negative controls
+exit 0
+=== Individual negative controls, standalone runs ===
+$ python3 -B verify_review.py --mutate unsigned
+FAIL signed involution
+exit 1
+$ python3 -B verify_review.py --mutate fair-outer
+FAIL joint Gibbs flux
+exit 1
+$ python3 -B verify_review.py --mutate lost-exchange
+FAIL residual lifetime
+exit 1
+$ python3 -B verify_review.py --mutate unconditioned
+FAIL conditioned Gibbs arc
+exit 1
+$ python3 -B verify_review.py --mutate double-slope
+FAIL Gaussian second moment
+exit 1
+$ python3 -B verify_review.py --mutate one-even
+FAIL label determinant
+exit 1
+$ python3 -B verify_review.py --mutate wide-box
+FAIL cubic sign margin
+exit 1
+$ python3 -B verify_review.py --mutate duplicate-rate
+FAIL jet rank
+exit 1
+$ python3 -B verify_review.py --mutate zero-value
+FAIL jet rank
+exit 1
+$ python3 -B verify_review.py --mutate missing-tail
+FAIL tail mass/jet bound
+exit 1
+$ python3 -B verify_review.py --mutate omit-shift
+FAIL three-time energy residual
+exit 1
+=== Standalone run after removing disposable copy ===
+$ python3 -B verify_review.py
+PASS 512 joint spin/parity cases, both conditional flux factors and marginals
+PASS six-site backward closure on 128 spin/sign cases, nonunit resets, 60 Gibbs arcs
+PASS 30 rational cosine tests and six image-walk leading/subleading pairs
+PASS both beta brackets, det L [-6905844, -6905843] / 1000000000, ||inverse||_inf < 158, K- ratio [2155092442, 2155092443] / 1000000000
+PASS epsilon 6561/125000000000000, min |P0| 62491/9000000000, max polynomial error < 2.551e-10
+PASS two exact 5x5 mixed jet ranks, three dyadic truncations through order four
+PASS numerical A/B reconstruction, max label rate change 1.42223E-13, max of 12 absolute residuals 8.8581E-76
+EXPECTED FAIL unsigned - signed involution
+EXPECTED FAIL fair-outer - joint Gibbs flux
+EXPECTED FAIL lost-exchange - residual lifetime
+EXPECTED FAIL unconditioned - conditioned Gibbs arc
+EXPECTED FAIL double-slope - Gaussian second moment
+EXPECTED FAIL one-even - label determinant
+EXPECTED FAIL wide-box - cubic sign margin
+EXPECTED FAIL duplicate-rate - jet rank
+EXPECTED FAIL zero-value - jet rank
+EXPECTED FAIL missing-tail - tail mass/jet bound
+EXPECTED FAIL omit-shift - three-time energy residual
+PASS 7 independent suites and 11 negative controls
+exit 0
