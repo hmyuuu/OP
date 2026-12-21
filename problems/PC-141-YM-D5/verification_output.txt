@@ -1,0 +1,28 @@
+PC-141 YM-D5 | exact structural tests | single-threaded
+  all 4095 nonempty subgraphs, rank minima [1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5]
+  unordered tree splits -> number of omitted pairs [(28, 36), (34, 24), (36, 6)]
+  net savings 58/27 89/27 25/9 106/27 92/27 41/9 109/27 95/27 14/3 112/27 85/27 58/27
+  REJECTED single tree only -> inverse moments
+  REJECTED do not fix a largest coordinate -> tail exponent
+  REJECTED use just nine independent edges -> inverse moments
+  REJECTED assume a square-integrable inverse-square pole -> inverse moments
+  REJECTED omit the moving row space -> pseudoinverse derivative
+  REJECTED reverse sign on the inverse ray -> one-face change
+  REJECTED invert a collinear star -> full rank
+  rational SU(2) star rank 12, 144 face variations, derivative and gauge covariance
+  REJECTED differentiate only the scalar smearing -> translated product
+  REJECTED omit a repeated scalar -> translated product
+  centered scalar identity for a repeated word and varying vector test
+  REJECTED allow a conserved first-derivative ambiguity -> symmetric jets
+  REJECTED add an unconserved second-derivative term -> double curl kernel
+  jet dimensions (domain, target, rank) [(6, 9, 6), (18, 18, 18), (36, 30, 30)] double curls 6
+  REJECTED omit central-difference correction -> shell flux
+  compact shell readings 251/26 805/26 -697/26
+  REJECTED use four-dimensional trace fraction -> scalar filter
+  REJECTED treat dual curl as a true tensor -> pseudotensor reflection
+  scalar and null annihilation, timelike spin rank 2, axial sign checked
+  REJECTED round 9/146 up to 1/16 -> contact constant
+  REJECTED omit the central face in the second difference -> three-face chain rule
+  three-face contact tests 243 sharp event coefficient 9/146
+PASS all finite checks and 16 failing negative controls
+The analytic bounds and the physical stress identification are outside these tests.
