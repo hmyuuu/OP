@@ -1,0 +1,422 @@
+Target #4493
+Materials commit 3f34357e3cf2245cf54853e909d56a3500865cb6
+$ shasum -a 256 submission.tar.gz
+0769cbc4b4f601b3437e82b4874f9884288cd1d0fcc988c23debaa01aaaf1a8f  submission.tar.gz
+$ .venv/bin/python -B [installed versions in requirements order]
+camb 2.0.5 True
+contourpy 1.4.0 True
+cycler 0.12.1 True
+emcee 3.1.6 True
+fonttools 4.69.1 True
+kiwisolver 1.5.1 True
+matplotlib 3.11.2 True
+mpmath 1.3.0 True
+numpy 2.5.5 True
+packaging 26.4 True
+pillow 13.0.0 True
+pyparsing 3.3.4 True
+pypdf 7.4.2 True
+python-dateutil 4.0.0 True
+scipy 1.18.1 True
+sympy 1.14.0 True
+tzdata 2026.6 True
+
+=== Submitted input verification and summary replay on the archived results ===
+$ bash code/download_data.sh  # check all populated inputs
+ok desi_dr1_bao/desi_2024_gaussian_bao_ALL_GCcomb_cov.txt
+ok desi_dr1_bao/desi_2024_gaussian_bao_ALL_GCcomb_mean.txt
+ok desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_cov.txt
+ok desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_mean.txt
+ok sdss_bao/BAO_consensus_covtot_dM_Hz.txt
+ok sdss_bao/README.md
+ok sdss_bao/sdss_DR12Consensus_bao.dat
+ok sdss_bao/sdss_DR12_LRG_BAO_DMDH.dat
+ok sdss_bao/sdss_DR12_LRG_BAO_DMDH_covtot.txt
+ok sdss_bao/sdss_DR16_LRG_BAO_DMDH.dat
+ok sdss_bao/sdss_DR16_LRG_BAO_DMDH_covtot.txt
+ok sn_desdovekie/DES-Dovekie_HD.csv
+ok sn_desdovekie/config.dataset
+ok sn_desdovekie/covtot_inv_000.npz
+ok sn_desy5/DES-SN5YR_HD.csv
+ok sn_desy5/config.dataset
+ok sn_desy5/covsys_000.txt
+ok sn_pantheonplus/Pantheon+SH0ES.dat
+ok sn_pantheonplus/Pantheon+SH0ES_STAT+SYS.cov
+ok sn_pantheonplus/config.dataset
+ok sn_union3/full_long.dataset
+ok sn_union3/lcparam_full.txt
+ok sn_union3/mag_covmat.txt
+$ .venv/bin/python --version
+Python 3.12.14
+$ .venv/bin/python code/summarize.py && .venv/bin/python code/make_results.py
+DR2_C1_H0 n=1000 err=0 | p_bin 0.0020 [0.0002,0.0072] p_LEE 0.0160 [0.0092,0.0259] | asimov LRG2 -0.00 obs 4.13
+DR2_C1_HA n=1000 err=0 | p_bin 0.1550 [0.1331,0.1789] p_LEE 0.4100 [0.3793,0.4412] | asimov LRG2 1.51 obs 4.13
+DR2_C1_HArest n=500 err=0 | p_bin 0.0480 [0.0310,0.0706] p_LEE 0.1600 [0.1290,0.1951] | asimov LRG2 0.72 obs 4.13
+DR2_C2_H0 n=1000 err=0 | p_bin 0.0000 [0.0000,0.0037] p_LEE 0.0010 [0.0000,0.0056] | asimov LRG2 -0.00 obs 3.79
+DR2_C2_HA n=1000 err=0 | p_bin 0.0570 [0.0435,0.0732] p_LEE 0.2180 [0.1928,0.2449] | asimov LRG2 0.83 obs 3.79
+DR2_C2_HArest n=500 err=0 | p_bin 0.0400 [0.0246,0.0611] p_LEE 0.1660 [0.1344,0.2016] | asimov LRG2 0.71 obs 3.79
+wrote results/results.json
+mock_tests.json byte-identical
+results.json byte-identical
+$ .venv/bin/python -c [one DESY5 mock and memory measure]
+{'dchi2': 22.009009549382426, 'S1': 1.3093063030785288, 'share': 0.05614926529697675, 'S2': 0.12954655308491145, 'w0': -0.738378145142329, 'wa': -0.808599311209926, 'chi2pred_lcdm': 4.376254238368602, 'chi2pred_w0wa': 3.068134015294881, 'ndof': 2}
+ru_maxrss 272695296
+
+=== Submitted full pipeline, populated results directory ===
+$ NPROC=3 bash code/run_all.sh
+ratio ranges rs 1.0000159709122194 1.0000171852988515 rd 1.000015606187911 1.0000169342203558
+{
+ "dtheta_rel": {
+  "maxabs": 1.263532236639442e-05,
+  "mean": 4.4859884442456046e-07
+ },
+ "drd_rel": {
+  "maxabs": 1.0659955671954435e-05,
+  "mean": 4.6253357816843685e-07
+ },
+ "dDM_rel_max": {
+  "maxabs": 1.995507766028304e-06,
+  "mean": 1.217780049645694e-06
+ },
+ "dH_rel_max": {
+  "maxabs": 3.4395835835088207e-07,
+  "mean": 2.0021643566284615e-07
+ },
+ "n_points": 56,
+ "theta_star_sigma_rel": 0.00024717158864145066
+}
+DR2 C0 dchi2 4.66 S1(LRG2) 2.80 Asimov S1(LRG2) HA 0.99 HArest 0.46
+DR2 C1 dchi2 8.03 S1(LRG2) 4.13 Asimov S1(LRG2) HA 1.51 HArest 0.72
+DR2 C2 dchi2 17.99 S1(LRG2) 3.79 Asimov S1(LRG2) HA 0.83 HArest 0.71
+DR2 C3 dchi2 7.58 S1(LRG2) 2.27 Asimov S1(LRG2) HA 0.35 HArest 0.27
+DR2 C4 dchi2 13.80 S1(LRG2) 3.61 Asimov S1(LRG2) HA 0.79 HArest 0.64
+DR2 C5 dchi2 10.79 S1(LRG2) 2.84 Asimov S1(LRG2) HA 0.55 HArest 0.45
+DR1 C0 dchi2 3.76 S1(LRG2) 0.56 Asimov S1(LRG2) HA 0.14 HArest 0.15
+DR1 C1 dchi2 5.93 S1(LRG2) 3.00 Asimov S1(LRG2) HA 1.14 HArest 0.74
+DR1 C2 dchi2 15.28 S1(LRG2) 4.06 Asimov S1(LRG2) HA 0.93 HArest 0.68
+DR1 C3 dchi2 6.26 S1(LRG2) 2.68 Asimov S1(LRG2) HA 0.42 HArest 0.25
+DR1 C4 dchi2 11.69 S1(LRG2) 3.41 Asimov S1(LRG2) HA 0.78 HArest 0.55
+DR1 C5 dchi2 9.46 S1(LRG2) 3.44 Asimov S1(LRG2) HA 0.69 HArest 0.47
+DR2_LRG2 C0 {'LRG2': (4.66, 2.8, 0.99)}
+DR2_LRG2 C1 {'LRG2': (8.03, 4.13, 1.51)}
+DR2_LRG2 C2 {'LRG2': (17.99, 3.79, 0.83)}
+DR1_LRG2_in_DR2 C0 {'LRG2': (2.56, 0.7, 0.2)}
+DR1_LRG2_in_DR2 C1 {'LRG2': (5.49, 1.59, 0.33)}
+DR1_LRG2_in_DR2 C2 {'LRG2': (16.37, 2.17, 0.3)}
+DR2increment_LRG2_in_DR2 C0 {'LRG2': (4.12, 2.26, 0.67)}
+DR2increment_LRG2_in_DR2 C1 {'LRG2': (6.63, 2.74, 0.96)}
+DR2increment_LRG2_in_DR2 C2 {'LRG2': (16.12, 1.93, 0.53)}
+eBOSS070_for_LRG2 C0 {'LRG2': (2.46, 0.59, 0.25)}
+eBOSS070_for_LRG2 C1 {'LRG2': (4.26, 0.37, 0.33)}
+eBOSS070_for_LRG2 C2 {'LRG2': (14.0, -0.2, 0.23)}
+BOSS051_for_LRG1 C0 {'LRG1': (2.83, -0.9, 0.88)}
+BOSS051_for_LRG1 C1 {'LRG1': (6.87, -0.51, 0.83)}
+BOSS051_for_LRG1 C2 {'LRG1': (18.2, -0.24, 0.73)}
+both_SDSS C0 {'LRG2': (0.88, 0.27, 0.12), 'LRG1': (0.88, -0.1, 0.35)}
+both_SDSS C1 {'LRG2': (3.26, -0.1, 0.21), 'LRG1': (3.26, 0.18, 0.45)}
+both_SDSS C2 {'LRG2': (13.9, -0.42, 0.28), 'LRG1': (13.9, 0.41, 0.7)}
+C0 {'DESI_DR2': -1.83, 'DESI_DR1': -1.84, 'DESI_DR2_increment': -1.1, 'eBOSS_DR16': 0.56} {'-2sigma_DV': (4.19, 2.76), '+0sigma_DV': (0.99, 0.0), '+2sigma_DV': (-1.42, 2.76)}
+C1 {'DESI_DR2': -2.31, 'DESI_DR1': -2.12, 'DESI_DR2_increment': -1.48, 'eBOSS_DR16': 0.31} {'-2sigma_DV': (6.22, 2.83), '+0sigma_DV': (1.51, 0.0), '+2sigma_DV': (-2.08, 2.83)}
+C2 {'DESI_DR2': -2.61, 'DESI_DR1': -2.3, 'DESI_DR2_increment': -1.73, 'eBOSS_DR16': 0.15} {'-2sigma_DV': (4.37, 3.26), '+0sigma_DV': (0.83, 0.0), '+2sigma_DV': (-2.39, 3.26)}
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C1_HA.json: exists or running, skipped
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C1_H0.json: exists or running, skipped
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C2_HA.json: exists or running, skipped
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C2_H0.json: exists or running, skipped
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C1_HArest.json: exists or running, skipped
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/mocks/DR2_C2_HArest.json: exists or running, skipped
+C1 0.0 {'power': {'obs': 6.192920756125363, 'k': 12, 'n': 300, 'p': 0.04, 'p_plus1': 0.04318936877076412, 'ci95': [0.020836576306413702, 0.0688289881894961], 'mock_median': 1.312361251059916, 'mock_q95': 5.814983105561865}, 'median_S1': 1.312361251059916, 'mean_S1': 1.5190288711702573}
+C1 -1.0 {'power': {'obs': 6.192920756125363, 'k': 53, 'n': 300, 'p': 0.17666666666666667, 'p_plus1': 0.17940199335548174, 'ci95': [0.1352256170814055, 0.22462688674139333], 'mock_median': 3.407588781817826, 'mock_q95': 8.490233338390519}, 'median_S1': 3.407588781817826, 'mean_S1': 3.673657944628033}
+C1 -2.0 {'power': {'obs': 6.192920756125363, 'k': 134, 'n': 300, 'p': 0.44666666666666666, 'p_plus1': 0.4485049833887043, 'ci95': [0.38951633387344736, 0.504880680845673], 'mock_median': 5.791086653139498, 'mock_q95': 11.648135410160533}, 'median_S1': 5.791086653139498, 'mean_S1': 6.08872964925811}
+C1 -3.0 {'power': {'obs': 6.192920756125363, 'k': 215, 'n': 300, 'p': 0.7166666666666667, 'p_plus1': 0.717607973421927, 'ci95': [0.6620360460817216, 0.7669599073682996], 'mock_median': 8.46374264253603, 'mock_q95': 15.1143285263576}, 'median_S1': 8.46374264253603, 'mean_S1': 8.750109271115274}
+C1 2.0 {'power': {'obs': 6.192920756125363, 'k': 0, 'n': 300, 'p': 0.0, 'p_plus1': 0.0033222591362126247, 'ci95': [0.0, 0.01222097469429355], 'mock_median': -1.830709861479494, 'mock_q95': 1.272503446683376}, 'median_S1': -1.830709861479494, 'mean_S1': -1.9886472489910283}
+/tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/.venv/lib/python3.12/site-packages/emcee/moves/red_blue.py:99: RuntimeWarning: invalid value encountered in scalar subtract
+  lnpdiff = f + nlp - state.log_prob[j]
+The chain is shorter than 50 times the integrated autocorrelation time for 1 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 120;
+tau: [103.12147722 119.93233578 130.89503166  99.52406065]
+DR2_C0_full {'w0': (-0.474, 0.264), 'wa': (-1.656, 0.987), 'Om': (0.351, 0.038)} n/tau=46 rhat_max=1.012 t=16s
+DR2_C0_noLRG2 {'w0': (-0.602, 0.295), 'wa': (-1.349, 1.057), 'Om': (0.342, 0.038)} n/tau=71 rhat_max=1.004 t=14s
+DR2_C1_full {'w0': (-0.443, 0.215), 'wa': (-1.67, 0.625), 'Om': (0.351, 0.022)} n/tau=79 rhat_max=1.002 t=245s
+DR2_C1_noLRG2 {'w0': (-0.593, 0.245), 'wa': (-1.261, 0.695), 'Om': (0.338, 0.024)} n/tau=74 rhat_max=1.002 t=250s
+DR2_C2_full {'w0': (-0.762, 0.058), 'wa': (-0.803, 0.238), 'Om': (0.319, 0.006)} n/tau=91 rhat_max=1.001 t=645s
+DR2_C2_noLRG2 {'w0': (-0.779, 0.059), 'wa': (-0.763, 0.247), 'Om': (0.32, 0.006)} n/tau=92 rhat_max=1.002 t=404s
+E_loo {'BGS': 1.9, 'LRG1': 0.71, 'LRG2': 56.36, 'LRG3+ELG1': 8.75, 'ELG2': 2.15, 'QSO': 0.75, 'Lya': 1.0} LRG2 E-share 0.787
+real 16.89 [-0.85576756 -0.42899686] {'BGS': np.float64(1.32), 'LRG1': np.float64(-0.13), 'LRG2': np.float64(8.82), 'LRG3+ELG1': np.float64(4.58), 'ELG2': np.float64(1.56), 'QSO': np.float64(-0.55), 'Lya': np.float64(0.02)}
+HA {'p_bin_S1': (0.115, [0.0959, 0.1364]), 'p_LEE_S1': (0.34, [0.3106, 0.3703]), 'p_bin_share': (0.0581, [0.0444, 0.0744]), 'p_LEE_share': (0.2182, [0.193, 0.2451]), 'p_bin_Eshare': (0.041, [0.0296, 0.0552]), 'p_LEE_Eshare': (0.194, [0.1699, 0.2199])}
+H0 {'p_bin_S1': (0.0, [0.0, 0.0037]), 'p_LEE_S1': (0.0, [0.0, 0.0037]), 'p_bin_share': (0.1093, [0.0857, 0.1367]), 'p_LEE_share': (0.6411, [0.6017, 0.6791]), 'p_bin_Eshare': (0.0, [0.0, 0.0037]), 'p_LEE_Eshare': (0.0, [0.0, 0.0037])}
+DR2_C1_H0 n=1000 err=0 | p_bin 0.0020 [0.0002,0.0072] p_LEE 0.0160 [0.0092,0.0259] | asimov LRG2 -0.00 obs 4.13
+DR2_C1_HA n=1000 err=0 | p_bin 0.1550 [0.1331,0.1789] p_LEE 0.4100 [0.3793,0.4412] | asimov LRG2 1.51 obs 4.13
+DR2_C1_HArest n=500 err=0 | p_bin 0.0480 [0.0310,0.0706] p_LEE 0.1600 [0.1290,0.1951] | asimov LRG2 0.72 obs 4.13
+DR2_C2_H0 n=1000 err=0 | p_bin 0.0000 [0.0000,0.0037] p_LEE 0.0010 [0.0000,0.0056] | asimov LRG2 -0.00 obs 3.79
+DR2_C2_HA n=1000 err=0 | p_bin 0.0570 [0.0435,0.0732] p_LEE 0.2180 [0.1928,0.2449] | asimov LRG2 0.83 obs 3.79
+DR2_C2_HArest n=500 err=0 | p_bin 0.0400 [0.0246,0.0611] p_LEE 0.1660 [0.1344,0.2016] | asimov LRG2 0.71 obs 3.79
+wrote results/results.json
+Matplotlib is building the font cache; this may take a moment.
+figures written to /tmp/rev4493.LOfLnXZv/openrsi-pc-15120-3f34357e3cf2245cf54853e909d56a3500865cb6/code/../results/figures
+run_all exit=0
+
+=== Comparison to the preserved archive after full pipeline ===
+camb_validation.json byte-identical True
+realdata.json byte-identical True
+controls.json byte-identical True
+repro.json byte-identical True
+power_C1.json byte-identical True
+fixedbg.json byte-identical True
+mock_tests.json byte-identical True
+mcmc.json byte-identical False
+results.json byte-identical False
+CAMB numeric tables equal True
+results.json non-MCMC differences []
+fixedbg.json non-MCMC differences []
+rerun DR2_C0_full n/tau 45.83825622786469 max Rhat 1.011823982264696 mean changes in archived SD {'w0': -0.01579132600690902, 'wa': 0.028892832093492436}
+rerun DR2_C0_noLRG2 n/tau 71.15991132070155 max Rhat 1.0037579106740564 mean changes in archived SD {'w0': 0.03376857384160104, 'wa': -0.04198316146892491}
+rerun DR2_C1_full n/tau 79.10081959663314 max Rhat 1.0022117876538672 mean changes in archived SD {'w0': 0.0031876929234004006, 'wa': 0.0013049168008202293}
+rerun DR2_C1_noLRG2 n/tau 74.4513611480834 max Rhat 1.0021337118701024 mean changes in archived SD {'w0': 0.05795784801782923, 'wa': -0.05932100437510005}
+rerun DR2_C2_full n/tau 91.08072304088138 max Rhat 1.0012997673870065 mean changes in archived SD {'w0': -0.014531843857602016, 'wa': 0.010992408199874695}
+rerun DR2_C2_noLRG2 n/tau 91.81375917467848 max Rhat 1.0018527149281038 mean changes in archived SD {'w0': 0.010641342378499332, 'wa': -0.028642576301016145}
+rerun shift_C0 {'dw0': 0.12784086763068647, 'dwa': -0.3071438115224454, 'mahalanobis2': 0.48101995377249274}
+rerun shift_C1 {'dw0': 0.15037967485923587, 'dwa': -0.4091628517592507, 'mahalanobis2': 0.5113473835390527}
+rerun shift_C2 {'dw0': 0.016204979600386582, 'dwa': -0.04022603764571486, 'mahalanobis2': 0.11559867969189683}
+regenerated figures pdf 7 all nonempty True
+regenerated figures png 7 all nonempty True
+
+=== Additional regeneration using submitted routines ===
+mocks._init('DR2', combo, fiducial), mocks._one((20261220, i)), equality to archived dict
+submitted mocks._one C1 HA 893 LRG2 4.1342529618027175 max 4.1342529618027175 complete record matches True
+submitted mocks._one C1 HA 924 LRG2 4.134691422526494 max 4.612859089096972 complete record matches True
+submitted mocks._one C1 HA 170 LRG2 4.133890793675224 max 4.133890793675224 complete record matches True
+submitted mocks._one C1 H0 685 LRG2 -4.900309372500361 max 4.068284882322926 complete record matches True
+submitted mocks._one C1 HArest 207 LRG2 4.124264483888559 max 4.124264483888559 complete record matches True
+submitted mocks._one C2 HA 364 LRG2 3.8065991942878554 max 3.8065991942878554 complete record matches True
+submitted mocks._one C2 HA 128 LRG2 2.138697262739015 max 3.7833151633280977 complete record matches True
+submitted mocks._one C2 HArest 233 LRG2 3.7864642404440474 max 3.7864642404440474 complete record matches True
+submitted mocks._one C2 H0 840 LRG2 1.2137964379473942 max 3.2264535962005993 complete record matches True
+
+=== Independent verifier using the preserved archive and populated data ===
+$ .venv/bin/python -u -B verify_review.py --pinned-dir ../original
+C1 full 8.02701954 S1 4.13437298 excess 2.62718860 baseline fraction 36.4550% swap S1 0.37195192
+C2 full 17.98680900 S1 3.79307955 excess 2.95840837 baseline fraction 22.0051% swap S1 -0.19614811
+DR2 derived DV 16.0506427 +/- 0.1126471, pulls -2.31037 -1.38547
+C1_HA LRG2, any-bin 155/1000 [0.133111,0.178941] 410/1000 [0.379320,0.441212]
+C1_H0 LRG2, any-bin 2/1000 [0.000242,0.007206] 16/1000 [0.009172,0.025853]
+C2_HA LRG2, any-bin 57/1000 [0.043454,0.073223] 218/1000 [0.192770,0.244902]
+C2_H0 LRG2, any-bin 0/1000 [0.000000,0.003682] 1/1000 [0.000025,0.005559]
+C1_HArest LRG2, any-bin 24/500 [0.030993,0.070581] 80/500 [0.128956,0.195128]
+C2_HArest LRG2, any-bin 20/500 [0.024601,0.061103] 83/500 [0.134442,0.201568]
+C1 +1 shift -1.905317, centered slope -2.058661
+C2 +1 shift -1.651981, centered slope -1.690820
+Adjusted 0.4675325 0.4675325 0.0179820 0.0849151 0.2317682 0.4675325 0.0079920 0.0139860
+Reject indices (one-based) [3, 7, 8]
+CP for 134/300 (0.38951633387344753, 0.5048806808456723)
+PASS reported-number checks
+REJECTED reverse-deletion - C1 deletion calculated -4.134372981, target 4.13, tolerance 0.005
+REJECTED drop-correlation - DR2 sigma calculated 0.144025504238, target 0.113, tolerance 0.0005
+REJECTED omit-prediction-error - pull calculated -2.51031404922, target -2.31, tolerance 0.005
+REJECTED single-as-maximum - Holm family calculated 0.311688311688, target 0.467532467532, tolerance 1e-08
+REJECTED raw-Holm - Holm family calculated 0.465, target 0.467532467532, tolerance 1e-08
+NumPy 2.5.5 SciPy 1.18.1
+CAMB validation maxima [1.263532236639442e-05, 1.0659955671954435e-05, 1.995507766028304e-06, 3.4395835835088207e-07] theta max in sigma 0.05111963893521489
+DR2 C0 full=4.6636819, LRG2=2.8010099, noise-free=0.9885296, ratio=2.83351, basis change=-0.20308
+C1 stored +1 change -1.9053173215300898 centered -2.058660675257957
+C1 DV and FAP separate excesses [2.3817085015854147, 0.3574096962494533]
+DR2 C1 full=8.0270195, LRG2=4.1343730, noise-free=1.5071844, ratio=2.74311, basis change=-0.24978
+C2 stored +1 change -1.6519808337168342 centered -1.6908195948302591
+C2 DV and FAP separate excesses [2.994559659408324, -0.05809188725695691]
+DR2 C2 full=17.9868090, LRG2=3.7930795, noise-free=0.8346712, ratio=4.54440, basis change=-0.16213
+DR2 C3 full=7.5762811, LRG2=2.2742003, noise-free=0.3451635, ratio=6.58876, basis change=-0.09231
+DR2 C4 full=13.7962253, LRG2=3.6063132, noise-free=0.7946134, ratio=4.53845, basis change=-0.19273
+DR2 C5 full=10.7922153, LRG2=2.8385263, noise-free=0.5527208, ratio=5.13555, basis change=-0.10934
+DR1 C0 full=3.7565018, LRG2=0.5565153, noise-free=0.1367405, ratio=4.06987, basis change=-0.54729
+DR1 C1 full=5.9345399, LRG2=3.0042588, noise-free=1.1359375, ratio=2.64474, basis change=-0.57083
+DR1 C2 full=15.2847258, LRG2=4.0601299, noise-free=0.9257133, ratio=4.38595, basis change=-0.31823
+DR1 C3 full=6.2616915, LRG2=2.6785598, noise-free=0.4235292, ratio=6.32438, basis change=-0.17233
+DR1 C4 full=11.6908041, LRG2=3.4062253, noise-free=0.7781947, ratio=4.37709, basis change=-0.35524
+DR1 C5 full=9.4574027, LRG2=3.4422988, noise-free=0.6885775, ratio=4.99914, basis change=-0.21944
+DR2 range of ratios 2.743110287804465 6.588762586300592
+C0 lcdm DV pulls DR2/DR1/increment/eBOSS ['-1.82520', '-1.84186', '-1.09846', '0.55712']
+C0 w0wa DV pulls DR2/DR1/increment/eBOSS ['-1.19352', '-1.46503', '-0.60843', '0.85445']
+C0 +2 injection S1 and predictive p -1.4185034276404846 0.25212598780135137
+C1 lcdm DV pulls DR2/DR1/increment/eBOSS ['-2.31037', '-2.12288', '-1.48286', '0.31362']
+C1 w0wa DV pulls DR2/DR1/increment/eBOSS ['-1.38547', '-1.58534', '-0.76455', '0.75081']
+C1 +2 injection S1 and predictive p -2.0849430666943025 0.24327885860032647
+C2 lcdm DV pulls DR2/DR1/increment/eBOSS ['-2.61077', '-2.30087', '-1.72984', '0.14779']
+C2 w0wa DV pulls DR2/DR1/increment/eBOSS ['-1.72515', '-1.77602', '-1.00597', '0.63172']
+C2 +2 injection S1 and predictive p -2.3851975191460184 0.19550066178601205
+DR2_C0_full thinned means [-0.46963892 -1.68294808] n/tau 61.82740 max Rhat 1.0038589
+DR2_C0_noLRG2 thinned means [-0.61151181 -1.3038819 ] n/tau 61.69579 max Rhat 1.0006491
+full minus deleted [ 0.14201744 -0.38009162] D^2 0.4710226799039473
+DR2_C1_full thinned means [-0.44339566 -1.67198047] n/tau 78.54106 max Rhat 1.0027468
+DR2_C1_noLRG2 thinned means [-0.60774766 -1.21928888] n/tau 84.40129 max Rhat 1.0020389
+full minus deleted [ 0.1636501  -0.45064085] D^2 0.5783090548079991
+DR2_C2_full thinned means [-0.76146571 -0.80578671] n/tau 93.77352 max Rhat 1.0029240
+DR2_C2_noLRG2 thinned means [-0.77909736 -0.75614322] n/tau 93.15304 max Rhat 1.0018234
+full minus deleted [ 0.01768442 -0.04997266] D^2 0.11595570669417511
+Fixed-background E share 0.7869087866132286 S1 ratio 0.5223661325741893
+PASS archive consistency
+DR2_C1_HA all 1000 IDs, LRG2/max/DV 155/410/147, mean/sd 1.531457/2.629469, q95 6.192921, share n=981, QSO KS p=0.01951, LRG1/2 top 0.327/0.264, wa at -3 42, max tail among equally strong fits 389/607
+REJECTED alter saved mock S1 - mock 0 LRG2 deletion calculated 0.422712973622, target 0.412712973622, tolerance 1e-08
+REJECTED alter exceedance count - counts 156/1000 vs 155/1000
+DR2_C1_H0 all 1000 IDs, LRG2/max/DV 2/16/2, mean/sd -0.024890/1.027494, q95 1.632020, share n=612, QSO KS p=0.01100, LRG1/2 top 0.189/0.180, wa at -3 0, max tail among equally strong fits 2/12
+DR2_C2_HA all 1000 IDs, LRG2/max/DV 57/218/45, mean/sd 0.825949/1.822725, q95 3.890015, share n=999, QSO KS p=0.00745, LRG1/2 top 0.311/0.257, wa at -3 0, max tail among equally strong fits 184/540
+DR2_C2_H0 all 1000 IDs, LRG2/max/DV 0/1/0, mean/sd -0.023846/0.543233, q95 0.820319, share n=602, QSO KS p=0.01465, LRG1/2 top 0.192/0.164, wa at -3 0, max tail among equally strong fits 0/0
+DR2_C1_HArest all 500 IDs, LRG2/max/DV 24/80/23, mean/sd 0.746971/1.931040, q95 4.114876, share n=464, QSO KS p=0.00212, LRG1/2 top 0.308/0.242, wa at -3 6, max tail among equally strong fits 70/157
+DR2_C2_HArest all 500 IDs, LRG2/max/DV 20/83/15, mean/sd 0.775286/1.692973, q95 3.595193, share n=500, QSO KS p=0.00452, LRG1/2 top 0.296/0.272, wa at -3 0, max tail among equally strong fits 64/200
+PASS independent recount from 5000 archived fits and every bin deletion
+PASS 7 manifests, 23 populated input checksums
+CAMB 2.0.5 independent quadrature, fresh grid, new optimizers
+Nested eig [0.05297965 0.25960078] increment [17.58261999 19.18231766]
+eBOSS vs DR2 0.0 DV pull, joint p -1.4838097630371654 0.19314099282588318
+eBOSS vs DR2 0.57 DV pull, joint p -2.0542930049614037 0.04342649670721436
+z=0.706 DV/FAP [15.90447336  0.83901989] sd [0.19630823 0.03470713]
+z=0.706 DV/FAP [16.05064267  0.8918211 ] sd [0.11264707 0.02077615]
+z=0.706 DV/FAP [16.11725163  0.91660561] sd [0.13769635 0.02584934]
+z=0.698 DV/FAP [16.26383681  0.92406419] sd [0.20532062 0.0350105 ]
+DR1 C1 independent full, LRG2, noise-free 5.934756467015692 3.0045281581157983 1.1360746366816432
+C2 SN length 1829 orthogonal chi2 constant 1621.8580319704652
+DR1 C2 independent full, LRG2, noise-free 15.28328216072299 4.059928928668796 0.9256233150730537
+C3 SN length 1590 orthogonal chi2 constant 1380.6974174933819
+DR1 C3 independent full, LRG2, noise-free 6.260438611368954 2.6784082534311118 0.42347887740888446
+DR2 C3 independent full, LRG2, noise-free 7.57549179219744 2.274493204946843 0.3451918551057327
+C4 SN length 22 orthogonal chi2 constant 3.9760891972650496
+DR1 C4 independent full, LRG2, noise-free 11.690519540650502 3.4062802567791515 0.7782194863418042
+DR2 C4 independent full, LRG2, noise-free 13.79659803322916 3.6068679398420613 0.7947403173952434
+C5 SN length 1820 orthogonal chi2 constant 1617.2722228207342
+DR1 C5 independent full, LRG2, noise-free 9.456456659410513 3.442190474896428 0.6885453797746095
+DR2 C5 independent full, LRG2, noise-free 10.791821817658974 2.838941217863553 0.5527873500786455
+DR2 BAO alone independent Delta and LRG2 drop 4.663653470878322 2.8010084968978024
+independent fixed fit [-0.85576565 -0.4290014 ] Delta, E_LRG2, share 16.894256931853782 56.372184252586024 0.7869265146293463
+C1 new fit [-0.44486478 -1.64587741  0.02224733  0.1418074   0.6371063 ] Delta 8.027736863929182
+direct CAMB max relative BAO, theta errors 5.6334009013170316e-08 3.968741744131421e-07
+direct CAMB max relative BAO, theta errors 6.012146824829756e-08 2.2489710083117842e-07
+C1 BGS observed S1 -0.569135 noise-free 0.384566
+C1 LRG1 observed S1 0.646383 noise-free 1.735506
+C1 LRG2 observed S1 4.134912 noise-free 1.507355
+C1 lcdm predicted DV and SD 16.333434637456854 0.04786435910529676
+C1 w0wa predicted DV and SD 16.236218153854 0.07246567388115695
+C1 LRG3+ELG1 observed S1 0.147713 noise-free 0.878564
+C1 ELG2 observed S1 0.319973 noise-free 0.274178
+C1 QSO observed S1 -0.058507 noise-free 0.076159
+C1 Lya observed S1 -1.424204 noise-free 1.175330
+C1 obs LRG2:DV S1 3.6437494
+C1 obs LRG2:FAP S1 0.6164775
+C1 obs LRG1:DV S1 -1.9904207
+C1 obs LRG1:FAP S1 2.1838436
+C1 obs rotated pair and two-order mean contributions 4.063321052959051 [3.54529646 0.51802459]
+C1 HA LRG2:DV S1 1.2616536
+C1 HA LRG2:FAP S1 0.2590883
+C1 HA rotated pair and two-order mean contributions 1.4944317731924048 [1.24849849 0.24593328]
+C1 rotated excess split DV/FAP [2.29679797 0.27209131] DV fraction 0.8940821195347143
+C1 DR1_LRG2_in_DR2 observed / noise-free 1.5950423070758362 0.33432526359440473
+C1 DR2increment_LRG2_in_DR2 observed / noise-free 2.7354469694538883 0.9569356066310792
+C1 eBOSS070_for_LRG2 observed / noise-free 0.3719077846708245 0.33080333831942266
+C1_HA changed bin classification at i=924, old/new margins +0.000318442 / -0.000194762
+C1_HA new fits n=1000, threshold=4.1349120, bin/max=[154, 410], archived=[155, 410], |Delta error| max=0.002305623 |S1 error| median/p99/max=[8.29931052e-05 7.60845912e-04 1.60727400e-03]
+C1_HA shift +0 above independent HA q95=6.193354: 12/300, median=1.312614
+C1_HA shift -1 above independent HA q95=6.193354: 53/300, median=3.407921
+C1_HA shift -2 above independent HA q95=6.193354: 134/300, median=5.791344
+C1_HA shift -3 above independent HA q95=6.193354: 215/300, median=8.464112
+C1_HA shift +2 above independent HA q95=6.193354: 0/300, median=-1.830694
+C1_HArest new fits n=500, threshold=4.1349120, bin/max=[24, 80], archived=[24, 80], |Delta error| max=0.001666505 |S1 error| median/p99/max=[6.06793520e-05 5.29899431e-04 1.11593859e-03]
+C1_H0 new fits n=1000, threshold=4.1349120, bin/max=[2, 16], archived=[2, 16], |Delta error| max=0.01953098 |S1 error| median/p99/max=[4.30829048e-05 5.19551668e-04 1.14438167e-02]
+C1_H0 shift -2 above independent HA q95=6.193354: 1/300, median=0.255205
+PASS independent simulated fits C1
+C2 SN length 1829 orthogonal chi2 constant 1621.8580319704652
+C2 new fit [-0.76608791 -0.7780194   0.02228952  0.14127374  0.66732195] Delta 17.98584710169463
+direct CAMB max relative BAO, theta errors 4.3390894699513183e-07 4.358699234874308e-08
+direct CAMB max relative BAO, theta errors 1.146315906641604e-06 3.823698624394467e-08
+C2 BGS observed S1 0.018030 noise-free 0.225889
+C2 LRG1 observed S1 -0.456581 noise-free 1.028657
+C2 LRG2 observed S1 3.793460 noise-free 0.834751
+C2 lcdm predicted DV and SD 16.368479010853076 0.04615909513373769
+C2 w0wa predicted DV and SD 16.265939138203958 0.05370941265207444
+C2 LRG3+ELG1 observed S1 1.550364 noise-free 0.675940
+C2 ELG2 observed S1 0.438113 noise-free 0.178979
+C2 QSO observed S1 -0.092594 noise-free 0.035613
+C2 Lya observed S1 -0.566385 noise-free 0.500569
+C2 obs LRG2:DV S1 3.8283287
+C2 obs LRG2:FAP S1 -0.0581198
+C2 obs LRG1:DV S1 -1.1932093
+C2 obs LRG1:FAP S1 0.8106634
+C2 obs rotated pair and two-order mean contributions 3.784858096416528 [ 3.83565327 -0.05079517]
+C2 HA LRG2:DV S1 0.8334527
+C2 HA LRG2:FAP S1 0.0000208
+C2 HA rotated pair and two-order mean contributions 0.834095341064554 [8.33763616e-01 3.31724633e-04]
+C2 rotated excess split DV/FAP [ 3.00188965 -0.0511269 ] DV fraction 1.0173266722877725
+C2 DR1_LRG2_in_DR2 observed / noise-free 2.1719361834527184 0.2964668369398815
+C2 DR2increment_LRG2_in_DR2 observed / noise-free 1.925304331526295 0.5291611632382178
+C2 eBOSS070_for_LRG2 observed / noise-free -0.19616859539506493 0.22894042533329007
+C2_HA new fits n=1000, threshold=3.7934599, bin/max=[57, 218], archived=[57, 218], |Delta error| max=0.003268566 |S1 error| median/p99/max=[7.27158978e-05 6.35895796e-04 1.51335885e-03]
+C2_HArest new fits n=500, threshold=3.7934599, bin/max=[20, 83], archived=[20, 83], |Delta error| max=0.003291705 |S1 error| median/p99/max=[6.70265244e-05 5.43272399e-04 1.15459416e-03]
+C2_H0 new fits n=1000, threshold=3.7934599, bin/max=[0, 1], archived=[0, 1], |Delta error| max=0.001248781 |S1 error| median/p99/max=[3.32537062e-05 3.70189349e-04 1.01848067e-03]
+PASS independent simulated fits C2
+PASS all requested verification checks, all negative controls rejected
+exit=0
+
+=== Standalone run and deliberate mutation runs ===
+$ python3 -B verify_review.py
+C1 full 8.02701954 S1 4.13437298 excess 2.62718860 baseline fraction 36.4550% swap S1 0.37195192
+C2 full 17.98680900 S1 3.79307955 excess 2.95840837 baseline fraction 22.0051% swap S1 -0.19614811
+DR2 derived DV 16.0506427 +/- 0.1126471, pulls -2.31037 -1.38547
+C1_HA LRG2, any-bin 155/1000 [0.133111,0.178941] 410/1000 [0.379320,0.441212]
+C1_H0 LRG2, any-bin 2/1000 [0.000242,0.007206] 16/1000 [0.009172,0.025853]
+C2_HA LRG2, any-bin 57/1000 [0.043454,0.073223] 218/1000 [0.192770,0.244902]
+C2_H0 LRG2, any-bin 0/1000 [0.000000,0.003682] 1/1000 [0.000025,0.005559]
+C1_HArest LRG2, any-bin 24/500 [0.030993,0.070581] 80/500 [0.128956,0.195128]
+C2_HArest LRG2, any-bin 20/500 [0.024601,0.061103] 83/500 [0.134442,0.201568]
+C1 +1 shift -1.905317, centered slope -2.058661
+C2 +1 shift -1.651981, centered slope -1.690820
+Adjusted 0.4675325 0.4675325 0.0179820 0.0849151 0.2317682 0.4675325 0.0079920 0.0139860
+Reject indices (one-based) [3, 7, 8]
+CP for 134/300 (0.38951633387344753, 0.5048806808456723)
+PASS reported-number checks
+REJECTED reverse-deletion - C1 deletion calculated -4.134372981, target 4.13, tolerance 0.005
+REJECTED drop-correlation - DR2 sigma calculated 0.144025504238, target 0.113, tolerance 0.0005
+REJECTED omit-prediction-error - pull calculated -2.51031404922, target -2.31, tolerance 0.005
+REJECTED single-as-maximum - Holm family calculated 0.311688311688, target 0.467532467532, tolerance 1e-08
+REJECTED raw-Holm - Holm family calculated 0.465, target 0.467532467532, tolerance 1e-08
+Standard-library mode only. Supply --pinned-dir for the archive and input checks.
+PASS all requested verification checks, all negative controls rejected
+$ python3 -B verify_review.py --mutate reverse-deletion
+FAIL C1 deletion calculated -4.134372981, target 4.13, tolerance 0.005
+exit=1 (expected 1)
+$ python3 -B verify_review.py --mutate drop-correlation
+FAIL DR2 sigma calculated 0.144025504238, target 0.113, tolerance 0.0005
+exit=1 (expected 1)
+$ python3 -B verify_review.py --mutate omit-prediction-error
+FAIL pull calculated -2.51031404922, target -2.31, tolerance 0.005
+exit=1 (expected 1)
+$ python3 -B verify_review.py --mutate single-as-maximum
+FAIL Holm family calculated 0.311688311688, target 0.467532467532, tolerance 1e-08
+exit=1 (expected 1)
+$ python3 -B verify_review.py --mutate raw-Holm
+FAIL Holm family calculated 0.465, target 0.467532467532, tolerance 1e-08
+exit=1 (expected 1)
+
+=== Deliberate mutation of the combined numerical report in a separate copy ===
+$ python verify_review.py --pinned-dir ../altered  # sign of DR2 C1 S1 in results.json reversed
+C1 full 8.02701954 S1 4.13437298 excess 2.62718860 baseline fraction 36.4550% swap S1 0.37195192
+C2 full 17.98680900 S1 3.79307955 excess 2.95840837 baseline fraction 22.0051% swap S1 -0.19614811
+DR2 derived DV 16.0506427 +/- 0.1126471, pulls -2.31037 -1.38547
+C1_HA LRG2, any-bin 155/1000 [0.133111,0.178941] 410/1000 [0.379320,0.441212]
+C1_H0 LRG2, any-bin 2/1000 [0.000242,0.007206] 16/1000 [0.009172,0.025853]
+C2_HA LRG2, any-bin 57/1000 [0.043454,0.073223] 218/1000 [0.192770,0.244902]
+C2_H0 LRG2, any-bin 0/1000 [0.000000,0.003682] 1/1000 [0.000025,0.005559]
+C1_HArest LRG2, any-bin 24/500 [0.030993,0.070581] 80/500 [0.128956,0.195128]
+C2_HArest LRG2, any-bin 20/500 [0.024601,0.061103] 83/500 [0.134442,0.201568]
+C1 +1 shift -1.905317, centered slope -2.058661
+C2 +1 shift -1.651981, centered slope -1.690820
+Adjusted 0.4675325 0.4675325 0.0179820 0.0849151 0.2317682 0.4675325 0.0079920 0.0139860
+Reject indices (one-based) [3, 7, 8]
+CP for 134/300 (0.38951633387344753, 0.5048806808456723)
+PASS reported-number checks
+REJECTED reverse-deletion - C1 deletion calculated -4.134372981, target 4.13, tolerance 0.005
+REJECTED drop-correlation - DR2 sigma calculated 0.144025504238, target 0.113, tolerance 0.0005
+REJECTED omit-prediction-error - pull calculated -2.51031404922, target -2.31, tolerance 0.005
+REJECTED single-as-maximum - Holm family calculated 0.311688311688, target 0.467532467532, tolerance 1e-08
+REJECTED raw-Holm - Holm family calculated 0.465, target 0.467532467532, tolerance 1e-08
+NumPy 2.5.5 SciPy 1.18.1
+CAMB validation maxima [1.263532236639442e-05, 1.0659955671954435e-05, 1.995507766028304e-06, 3.4395835835088207e-07] theta max in sigma 0.05111963893521489
+DR2 C0 full=4.6636819, LRG2=2.8010099, noise-free=0.9885296, ratio=2.83351, basis change=-0.20308
+C1 stored +1 change -1.9053173215300898 centered -2.058660675257957
+FAIL S1 combined calculated 4.13437298081, target -4.1344, tolerance 5.01e-05
+exit=1 (expected 1)
