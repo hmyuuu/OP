@@ -1,0 +1,146 @@
+Pinned replay cddac4a11b59563d64e727597a0a2a6fe82d8cc2
+Python 3.14.7 64-bit assertions True python-flint 0.9.0 NumPy 2.5.5 SciPy 1.18.1 SymPy 1.14.0
+$ python3 -B submission/enclose.py
+4096 d,H,J [0.82007 +/- 5.06e-6] [0.45764 +/- 6.04e-6] [1.1224 +/- 3.30e-5]
+c1,c2,outer [0.161647 +/- 9.07e-7] [0.14052 +/- 4.10e-6] [0.061402 +/- 4.97e-7]
+65536 d,H,J [0.82007413 +/- 6.31e-9] [0.45764502 +/- 8.12e-9] [1.1223762 +/- 4.00e-8]
+c1,c2,outer [0.16164747 +/- 3.93e-9] [0.14051680 +/- 4.18e-9] [0.06140225 +/- 5.92e-9]
+Two enclosures confirmed. Four wrong pairs rejected.
+exit 0
+byte match check_output.txt
+$ python3 -B audit.py
+outer equation, integral and inverse-branch identities OK
+step 0.002 c1,static,outer,total 0.16164747253037834 0.07911454567290598 0.06140225509372487 0.14051680076663084
+step 0.001 c1,static,outer,total 0.16164747225190645 0.07911454532894355 0.06140225498794654 0.1405168003168901
+step 0.0005 c1,static,outer,total 0.16164747223460874 0.07911454520738898 0.06140225498137595 0.14051680018876492
+exit 0
+differs from audit_output.txt
+$ python3 -B original_scale.py
+0.996 direct x vs transformed -3.596012376760882e-13
+1 direct x vs transformed -2.3159252293680765e-13
+1.004 direct x vs transformed -2.2304380564719395e-13
+exit 0
+differs from scale_output.txt
+
+Two scratch variants of submission/enclose.py
+mutant_integral.py changes -J/4 to +J/4
+mutant_normalization.py changes Y/(2* to Y/(3*
+$ python3 -B mutant_integral.py
+4096 d,H,J [0.82007 +/- 5.06e-6] [0.45764 +/- 6.04e-6] [1.1224 +/- 3.30e-5]
+c1,c2,outer [0.161647 +/- 9.07e-7] [0.19917 +/- 3.25e-6] [0.061402 +/- 4.97e-7]
+65536 d,H,J [0.82007413 +/- 6.31e-9] [0.45764502 +/- 8.12e-9] [1.1223762 +/- 4.00e-8]
+c1,c2,outer [0.16164747 +/- 3.93e-9] [0.19917197 +/- 6.36e-9] [0.06140225 +/- 5.92e-9]
+Traceback (most recent call last):
+  File "<tmp>/ring3471.rRW2JlK5/mutant_integral.py", line 55, in <module>
+    certificates(c1,c2)
+    ~~~~~~~~~~~~^^^^^^^
+  File "<tmp>/ring3471.rRW2JlK5/mutant_integral.py", line 46, in certificates
+    need(R("0.1405167") < c2 < R("0.1405169"), "second")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/ring3471.rRW2JlK5/mutant_integral.py", line 8, in need
+    raise ValueError(message)
+ValueError: second
+exit 1
+$ python3 -B mutant_normalization.py
+4096 d,H,J [0.82007 +/- 5.06e-6] [0.45764 +/- 6.04e-6] [1.1224 +/- 3.30e-5]
+c1,c2,outer [0.107765 +/- 2.81e-7] [0.14052 +/- 4.10e-6] [0.061402 +/- 4.97e-7]
+65536 d,H,J [0.82007413 +/- 6.31e-9] [0.45764502 +/- 8.12e-9] [1.1223762 +/- 4.00e-8]
+c1,c2,outer [0.10776498 +/- 2.62e-9] [0.14051680 +/- 4.18e-9] [0.06140225 +/- 5.92e-9]
+Traceback (most recent call last):
+  File "<tmp>/ring3471.rRW2JlK5/mutant_normalization.py", line 55, in <module>
+    certificates(c1,c2)
+    ~~~~~~~~~~~~^^^^^^^
+  File "<tmp>/ring3471.rRW2JlK5/mutant_normalization.py", line 45, in certificates
+    need(R("0.16164746") < c1 < R("0.16164748"), "leading")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/ring3471.rRW2JlK5/mutant_normalization.py", line 8, in need
+    raise ValueError(message)
+ValueError: leading
+exit 1
+
+Independent verifier and individual failing controls
+$ python3 -IB verify_review.py --pinned-dir "$REPLAY"
+Checking SHA-256 at cddac4a11b59563d64e727597a0a2a6fe82d8cc2
+d9a47e7d5002cd6dfbf33afff661d12174a287b8a256ab501e9c9ea579d9f130 submission/proof.md
+00adc2baf30f82a05df1a5b4e3b6baf3f869b31a71363e14d14acefc7c55b6a3 submission/enclose.py
+c48810152b2391453e84c52f1ff4b81e7d488fd6931001d7c787e0120d013763 check_output.txt
+77487bbe17640a813dbb1f01dcc8496f644216c58b4b45e5540d674d65858809 audit.py
+c484dc3f602bb0a08e6042e1416b30078b43f7032d15aed4e5d33696174d4b9c original_scale.py
+57b929bb256198b14d32a4205229944a4e8b2056e9cfe989fde9acae10882b37 audit_output.txt
+c61d6505352929b77ded13fec2707453155d61559495b71f6e092a6320aa4370 scale_output.txt
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+PASS edge jets, quadratic matching, outer equation, moving work
+d [0.82007412632977, 0.82007412632978]
+H [0.45764501630780, 0.45764501630781]
+J [1.12237620843743, 1.12237620843744]
+c1 [0.16164747223325, 0.16164747223326]
+C [0.14051680030178, 0.14051680030179]
+wave [0.06140225498086, 0.06140225498087]
+static [0.07911454532092, 0.07911454532093]
+Y1 [0.51891999435683, 0.51891999435684]
+S1 [-3.85415867908282, -3.85415867908280]
+S2 [23.33877664154380, 23.33877664154440]
+Both submitted rows contain the independent intervals for all six values.
+REJECT wrong-offset - quadratic trace mismatch
+REJECT wave-sign - similarity forcing sign
+REJECT moving-sign - moving source derivative
+REJECT fixed-trace - moving source derivative
+REJECT flip-first - c1 [-0.16164747223326, -0.16164747223325] outside (.16164746, .16164748)
+REJECT flip-second - C [-0.14051680030179, -0.14051680030178] outside (.1405167, .1405169)
+REJECT no-wave - C [0.07911454532092, 0.07911454532093] outside (.1405167, .1405169)
+REJECT double-wave - C [0.20191905528264, 0.20191905528266] outside (.1405167, .1405169)
+REJECT wrong-integral - J [1.12237720843743, 1.12237720843744] outside (1.1223761, 1.1223763)
+REJECT wrong-factor - direct coefficient vs inverse sensitivities
+PASS independent checks, 10 mutations rejected. PDE reviewed analytically.
+exit 0
+$ python3 -IB verify_review.py --mutate wrong-offset
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL quadratic trace mismatch
+exit 1
+$ python3 -IB verify_review.py --mutate wave-sign
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL similarity forcing sign
+exit 1
+$ python3 -IB verify_review.py --mutate moving-sign
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL moving source derivative
+exit 1
+$ python3 -IB verify_review.py --mutate fixed-trace
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL moving source derivative
+exit 1
+$ python3 -IB verify_review.py --mutate flip-first
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL c1 [-0.16164747223326, -0.16164747223325] outside (.16164746, .16164748)
+exit 1
+$ python3 -IB verify_review.py --mutate flip-second
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL C [-0.14051680030179, -0.14051680030178] outside (.1405167, .1405169)
+exit 1
+$ python3 -IB verify_review.py --mutate no-wave
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL C [0.07911454532092, 0.07911454532093] outside (.1405167, .1405169)
+exit 1
+$ python3 -IB verify_review.py --mutate double-wave
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL C [0.20191905528264, 0.20191905528266] outside (.1405167, .1405169)
+exit 1
+$ python3 -IB verify_review.py --mutate wrong-integral
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL J [1.12237720843743, 1.12237720843744] outside (1.1223761, 1.1223763)
+exit 1
+$ python3 -IB verify_review.py --mutate wrong-factor
+Independent density and two fixed-x sensitivities
+512 steps, Taylor remainder order 11, D >= 5900/10000 throughout
+FAIL direct coefficient vs inverse sensitivities
+exit 1
