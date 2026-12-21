@@ -1,0 +1,153 @@
+Pinned replay of xiaohuang-6/pc-10749-sextic-hilbert-bound @ b5840b310346b28a98f00ab863995e3bfcb75537
+Python 3.14.7 python-flint 0.9.0 __debug__ True
+$ sh verify.sh
+{"N_108": 92642, "N_old_108": 48, "W_check": {"cases": [{"K": 3, "M": 2, "expected": 3, "m": 2, "sign_changes": 3, "strictly_disjoint": true}, {"K": 3, "M": 2, "expected": 7, "m": 3, "sign_changes": 7, "strictly_disjoint": true}]}, "analytic_identities": {"chi_identities_ok": true, "clock_lower_bound_3_4_ok": true, "melnikov_model_derivative_ok": true, "strip_exponent_inequalities_ok": true}, "analytical_opt": {"a_star_floor_10": "0.3222520899", "beta_star_floor_10": "4.2890083597", "c_star_ceil_15": "6.3730128E-8", "c_star_floor_15": "6.3730127E-8", "efficiency_floor_6": "0.999567", "gamma_star_floor_10": "17.8404300950", "mu_star_floor_10": "1.4867025079"}, "degrees": {"c_new_exact": "13/204073344", "c_old_exact": "1/594823321", "deg_U1_hat_le": "102k - 2", "deg_U2_hat_le": "105k - 2", "deg_physical_pre_xn_le": "108k - 3", "ratio_exact": "7732703173/204073344", "terms_phi_b_linear_inv": {"D_B": ["96", "-5/3"], "D_D": ["96", "-7/3"], "D_J": ["90", "-2"], "D_Z_Om": ["81", "-2"], "U2": ["99", "-5/2"]}}, "domination_verified_n": [108, 100000], "effective_base_ceil_8": "15.82366773", "first_n_gt_lundberg": 108, "first_n_gt_n2": 108, "first_n_gt_n4": 3996, "improvement_factor_floor_8": "37.89178449", "liminf_ceil_15": "0.000000063702588", "liminf_exact": "13/204073344", "liminf_floor_15": "0.000000063702587", "prior_liminf_ceil_15": "0.000000001681172", "prior_liminf_exact": "1/594823321", "problem": "PC-010749", "status": "PASS", "theorem": "N(n) = (12k^2 - 1)(8424k^4 - 2), k = floor(n/108), exact degree n for all n >= 108", "trace_check": {"all_higher_diffs_contain_zero": true, "cases": [{"K": 7, "M": 4, "m": 2, "max_diff_radius_ceil": "1E-50", "q": 2}, {"K": 11, "M": 4, "m": 2, "max_diff_radius_ceil": "1E-50", "q": 3}, {"K": 15, "M": 4, "m": 2, "max_diff_radius_ceil": "1E-50", "q": 4}]}, "turn_approx_check": {"C0_decay_factors": [10.447, 10.045], "C0_error_upper": ["1.918e-03", "1.836e-04", "1.828e-05"], "C1_decay_factors": [10.521, 10.052], "C1_error_upper": ["2.728e-02", "2.593e-03", "2.580e-04"], "M": 2, "R_values": [100, 1000, 10000], "cols": [1, 2, 3, 4, 5], "m": 2, "q": 4}}
+[exit 0]
+$ cmp replay.txt check_output.txt
+[exit 0]
+
+In-memory submitted mutation: exact ratio '7732703173, 204073344' -> '7732703174, 204073344'
+Traceback (most recent call last):
+  File "<stdin>", line 608, in <module>
+  File "<stdin>", line 564, in main
+  File "<stdin>", line 162, in check_degrees
+AssertionError
+[exit 1]
+In-memory submitted mutation: higher trace power 'K = M * q - 1\n        assert K' -> 'K = M * q + 1\n        assert K'
+Traceback (most recent call last):
+  File "<stdin>", line 608, in <module>
+  File "<stdin>", line 566, in main
+  File "<stdin>", line 306, in check_trace_degree
+AssertionError: non-zero (q+1) diff for (2, 4, 2): [2.15358577777777777777777777777777777777777777777777777777777777777778 +/- 3.46e-69]
+[exit 1]
+
+Diagnostic only, submitted turn check with print of e0.str(18), e1.str(18) before float conversion
+R 100 grid C0 [0.00191820982044123413 +/- 1.23e-21] grid C1 [0.0272788995985060541 +/- 3.38e-20]
+R 1000 grid C0 [0.000183607832331134129 +/- 4.04e-22] grid C1 [0.00259289025729118274 +/- 3.11e-21]
+R 10000 grid C0 [1.82792665840895844e-5 +/- 3.61e-23] grid C1 [0.000257959945570921785 +/- 7.59e-23]
+{'m': 2, 'M': 2, 'q': 4, 'cols': [1, 2, 3, 4, 5], 'R_values': [100, 1000, 10000], 'C0_error_upper': ['1.918e-03', '1.836e-04', '1.828e-05'], 'C1_error_upper': ['2.728e-02', '2.593e-03', '2.580e-04'], 'C0_decay_factors': [10.447, 10.045], 'C1_decay_factors': [10.521, 10.052]}
+[exit 0]
+
+$ python3 -I -B -S verify_review.py --pinned-dir <disposable copy>
+SHA256 cfbc1ebb0cb2b709896d9009e7ea8d009bbb0ba68803518dfaf386a530d95c61 proof.md
+SHA256 bca2c3dbe091b85c50f4a881ce1418d7069ac2f7a0288f1451fdb905df7c3781 README.md
+SHA256 e33b767d4dfb927fd114d6097d95cdc88d41e5f9a1ac2e8eaa5c253446785c9a log.md
+SHA256 3b281a0fae58ff1bd7d92a4b647b0222cdd10381f8aa277ce91fcddcc9df7f39 candidate.json
+SHA256 82e8a4f8ccef68cf79feb0958c05df64b74740d21aa13d563b4fe6f2b6b42914 check_output.txt
+SHA256 1caef2a4822062e8f1029936c6cbcfd5819f89ca05987641b2386e656d59d1f2 verify.py
+SHA256 db668f213c42fc6ca020031819937f11ca8f7a51ca3be1097f0655403bc5ff85 verify.sh
+Grid R=100: max absolute value error [1918209820441, 1918209820442]e-15, derivative error [27278899598506, 27278899598507]e-15
+Grid R=1000: max absolute value error [183607832331, 183607832332]e-15, derivative error [2592890257291, 2592890257292]e-15
+Grid R=10000: max absolute value error [18279266584, 18279266585]e-15, derivative error [257959945570, 257959945571]e-15
+Reported C0 upper values for R=100,1000 are too small. All four decay factors round correctly.
+Exact constants 13/204073344 1/594823321 7732703173/204073344 base in (15.82366772,15.82366773)
+Envelope optimum in (6.3730127e-8,6.3730128e-8), efficiency in (.999567,.999568)
+Unlocalized arithmetic only: 1/9483264 at 14, same ratios require 15, different grid point gives ~7.064e-8
+n=108 N=92642 old=48 ratio=46321/24
+n=1080 N=101003757602 old=2175102720 ratio=50501878801/1087551360
+All k>=2: N/k^6 >= 3167377/32 > 98980 and old/k^6 < 18075490334784/594823321 < 30780
+count > (n/1)^2: first 108, exceptions [], permanent 108
+count > (n/12)^4: first 108, exceptions [[210, 215]], permanent 216
+count > (n/1)^4: first 3996, exceptions [[4014, 4103], [4177, 4211]], permanent 4212
+old > (n/1)^4: first 24418, exceptions [[24433, 24475], [24520, 24533]], permanent 24534
+n=215: 1921024512 < 2136750625 but 92642 > 83521
+n=4103: 259348363267874 < 283404060182881
+6k Phi(D) <= 576k^2-14 for all k>=1
+6k Phi(ZOmega) <= 486k^2-12 for all k>=1
+6k Phi(J) <= 540k^2-12 for all k>=1
+6k Phi(B) <= 576k^2-10 for all k>=1
+6k Phi(Z) <= 594k^2-15 for all k>=1
+k=1: monomial envelope lift U1,U2,Jac*U1 <= 98,100,103
+k=2: monomial envelope lift U1,U2,Jac*U1 <= 201,206,212
+k=3: monomial envelope lift U1,U2,Jac*U1 <= 303,312,320
+m=2 M=2: 4 real labels per fiber, 4 alternating clusters, degree 3
+m=3 M=2: 6 real labels per fiber, 8 alternating clusters, degree 7
+m=4 M=6: 12 real labels per fiber, 16 alternating clusters, degree 15
+m=12 M=54: 76 real labels per fiber, 96 alternating clusters, degree 95
+m=48 M=216: 310 real labels per fiber, 402 alternating clusters, degree 401
+Four exact opposite-sign brackets, disjoint even after cubing, for every s in [3/4,5/4]
+Trace m=2 M=4 K=7: exact sampled order-3 differences zero, order-2/2! = 48569881/14040
+Trace m=2 M=4 K=11: exact sampled order-4 differences zero, order-3/3! = 3502751/270
+Trace m=2 M=4 K=15: exact sampled order-5 differences zero, order-4/4! = 33950723/1080
+Trace m=2 M=2 K=9: exact sampled order-6 differences zero, order-5/5! = 46
+Odd Laurent jets m=M=2 q=10: ranks 1..14 = 12, 1..11 = 10, 1..9,11,13 = 11
+Valuations [-5, -3, -1, 1, 3, 5, 7, 9, 11, 13, 15] binomial jet rank 11
+chi transport, Omega, clock coefficients and oriented kernels passed
+Positive exponents outer / inner / tails: 1/4 11/4 5/4 3/2 1/2 2 4 7/4 7/2 15/4 1/2 3/4
+Turn tail at h is Theta(d^1/2), integral O(d^3/4). Full inner D term times v^2 has exponent -3/2.
+PASS independent checks, including documented counterexamples. No proof formalization.
+[exit 0]
+
+$ python3 -I -B -S verify_review.py --mutate denominator
+FAIL denominator reduced liminf
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate first-is-forever
+n=108 N=92642 old=48 ratio=46321/24
+n=1080 N=101003757602 old=2175102720 ratio=50501878801/1087551360
+All k>=2: N/k^6 >= 3167377/32 > 98980 and old/k^6 < 18075490334784/594823321 < 30780
+count > (n/1)^2: first 108, exceptions [], permanent 108
+FAIL first-is-forever all-from 108 false, fails at 215
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate uncancel
+6k Phi(D) <= 576k^2-14 for all k>=1
+6k Phi(ZOmega) <= 486k^2-12 for all k>=1
+6k Phi(J) <= 540k^2-12 for all k>=1
+FAIL uncancel B: numerator of weight has maximum (624, -10), expected (576, -10)
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate padding
+6k Phi(D) <= 576k^2-14 for all k>=1
+6k Phi(ZOmega) <= 486k^2-12 for all k>=1
+6k Phi(J) <= 540k^2-12 for all k>=1
+6k Phi(B) <= 576k^2-10 for all k>=1
+6k Phi(Z) <= 594k^2-15 for all k>=1
+k=1: monomial envelope lift U1,U2,Jac*U1 <= 98,100,103
+k=2: monomial envelope lift U1,U2,Jac*U1 <= 201,206,212
+k=3: monomial envelope lift U1,U2,Jac*U1 <= 303,312,320
+FAIL padding degree-n padding no longer tends to zero in pullback
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate sign
+FAIL sign degree 2 cannot realize 3 flips
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate trace
+FAIL trace M=4 K=9 q=2 difference of order q+1 is 1400
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate kernel
+FAIL kernel turn columns [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10] rank 10, need 11
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate turn-sign
+FAIL turn-sign turn orientation
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate clock
+FAIL clock clock derivative
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate turn-tail
+chi transport, Omega, clock coefficients and oriented kernels passed
+Positive exponents outer / inner / tails: 1/4 11/4 5/4 3/2 1/2 2 4 7/4 7/2 15/4 1/2 3/4
+FAIL turn-tail turn tail: kernel / proposed bound = 256/65
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate missing-z2
+6k Phi(D) <= 576k^2-14 for all k>=1
+6k Phi(ZOmega) <= 486k^2-12 for all k>=1
+6k Phi(J) <= 540k^2-12 for all k>=1
+6k Phi(B) <= 576k^2-10 for all k>=1
+6k Phi(Z) <= 594k^2-15 for all k>=1
+k=1: monomial envelope lift U1,U2,Jac*U1 <= 98,100,103
+k=2: monomial envelope lift U1,U2,Jac*U1 <= 201,206,212
+k=3: monomial envelope lift U1,U2,Jac*U1 <= 303,312,320
+FAIL missing-z2 cleared D floor at k=1 was 81, expected 93
+[exit 1]
+
+$ python3 -I -B -S verify_review.py --mutate rounded-upper
+Grid R=100: max absolute value error [1918209820441, 1918209820442]e-15, derivative error [27278899598506, 27278899598507]e-15
+FAIL rounded-upper printed upper bound too small for the grid
+[exit 1]
