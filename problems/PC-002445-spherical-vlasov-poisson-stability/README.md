@@ -15,7 +15,7 @@ Let $`G > 0`$ and let $f_0 \ge 0$ be any bounded, compactly supported spherical 
 Q_s(\psi) \ge \int |\nabla\psi(x)|^2 \left(1 - 4\pi G \int \frac{f_0(x,v)}{s^2 + k(r) + L/r^4}\,dv\right) dx \ge \frac{s^2}{s^2 + \|k\|_\infty}\int |\nabla\psi|^2 dx > 0,
 ```
 
-   passing to a strictly positive coercivity bound for the Guo–Lin form at $s = 0$.
+   passing to a strictly positive coercivity bound for the Guo–Lin form at $s = 0$ under the locally Lipschitz energy profile and bounded almost-everywhere energy derivative on the realized support assumed in [proof.md](proof.md) Section 5.
 3. **Direct refutation of Wang–Guo–Lin–Zhang (`arXiv:1303.2988`):** For Example 1 ($E = 3.2$), the equilibrium equation forces $`|x \times v| < 0.4`$ (contradicting Table 1's reported $\approx 0.453$), and exterior field energy plus the orbit inequality certify $`Q_0(e^{-r}) > 0.18`$ for Example 1 and $`Q_0(\text{test (16)}) > 20`$ for Example 2, contradicting both reported negative signs. Oscillatory modes ($`\mathrm{Im}\,\sigma \ne 0`$), nonspherical modes, and nonlinear instability remain outside scope.
 
 ## Verification
