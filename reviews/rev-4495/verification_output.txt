@@ -1,0 +1,279 @@
+
+=== Pinned submission replay in disposable copy. Shell trace and stdout. Exit 0. ===
++zsh:6> .venv/bin/python -I -V
+Python 3.12.14
++zsh:7> .venv/bin/python -I code/okada_check.py
+median relative max-component error by sign: {1.0: [2.0, 2.0, 2.0, 2.0], -1.0: [9.55e-08, 1.1e-07, 1.06e-07, 1.01e-07]}
+{
+ "cutde_sign": -1.0,
+ "n_points": 8000,
+ "rel_err_median": 1.0477491690190559e-07,
+ "rel_err_p99": 3.3762115944692433e-07,
+ "rel_err_max": 7.358279165812123e-07,
+ "sign_check": {
+  "cfs_beyond_tip_MPa": 1.3822762079208897,
+  "cfs_next_to_centre_MPa": -2.0690634828647,
+  "cfs_offfault_tip_lobe_MPa": -0.31899975957572085,
+  "cfs_offfault_side_MPa": -0.8573121878254844,
+  "thrust_uz_hanging_wall_side_m_per_m": 0.00749580901341453,
+  "thrust_uz_footwall_side_m_per_m": 0.27816020838318134
+ },
+ "note": "relative error = max|cutde-okada| over 6 components / max|okada| component; Okada DC3D via okada_wrapper; 4 patch geometries; mu=30 GPa nu=0.25"
+}
++zsh:8> .venv/bin/python -I code/oop_check.py
+{
+ "angle_mainshock_normal_to_nearest_optimal_normal_deg[strike-slip dextral]": 0.0,
+ "angle_mainshock_normal_to_nearest_optimal_normal_deg[strike-slip sinistral]": 0.0,
+ "angle_mainshock_normal_to_nearest_optimal_normal_deg[thrust 30deg]": 4.0992952568240835,
+ "angle_mainshock_normal_to_nearest_optimal_normal_deg[normal 60deg]": 4.099295256824172,
+ "proportional_change_eps0.01": {
+  "got": 0.03385164807134506,
+  "expected": 0.033851648071345046
+ },
+ "proportional_change_eps0.1": {
+  "got": 0.33851648071345053,
+  "expected": 0.3385164807134504
+ },
+ "rotation_invariance_abs_diff": 2.220446049250313e-16,
+ "brute_force_3d_vs_oop_cfs(one of two conjugates; oop takes max)": [
+  [
+   -0.13307775137324487,
+   -0.13303271645220932
+  ],
+  [
+   0.13731524847413978,
+   0.13642010115546482
+  ],
+  [
+   0.2032691212098791,
+   0.20167010803473984
+  ],
+  [
+   -0.062174573881691425,
+   -0.06097149728004975
+  ]
+ ]
+}
++zsh:9> .venv/bin/python -I code/stress_approx_check.py us1000778i usp0004qpg ak002e435qpj
+us1000778i {"npatch": 796, "t_approx_s": 7.368007183074951, "t_exact_s": 18.230870962142944, "method": "stress_tiled", "fac_d": 1.5, "max_shear_0-20km_relerr_median": 0.001285058072080908, "max_shear_0-20km_relerr_p95": 0.010184120006843248, "max_shear_0-20km_relerr_max": 0.03265715686470205, "von_mises_0-20km_relerr_median": 0.0012765479598400914, "von_mises_0-20km_relerr_p95": 0.010187122961318521, "von_mises_0-20km_relerr_max": 0.0361142458320429, "cfs_mas_0-20km_relerr_median": 0.005471240667092182, "cfs_mas_0-20km_relerr_p95": 0.09203322900647548, "cfs_mas_0-20km_relerr_max": 0.6419248305365902, "cfs_sign_agreement_0-20km": 1.0, "max_shear_20-50km_relerr_median": 0.010911671730425674, "max_shear_20-50km_relerr_p95": 0.03405211422569089, "max_shear_20-50km_relerr_max": 0.06969215682025764, "von_mises_20-50km_relerr_median": 0.011312393554512074, "von_mises_20-50km_relerr_p95": 0.034258665826038884, "von_mises_20-50km_relerr_max": 0.06910928256326888, "cfs_mas_20-50km_relerr_median": 0.020793995204773347, "cfs_mas_20-50km_relerr_p95": 0.31796562213092316, "cfs_mas_20-50km_relerr_max": 5.337603376241112, "cfs_sign_agreement_20-50km": 0.9916666666666667, "max_shear_50-100km_relerr_median": 0.022247092238442505, "max_shear_50-100km_relerr_p95": 0.06909579726472435, "max_shear_50-100km_relerr_max": 0.1390831857645744, "von_mises_50-100km_relerr_median": 0.02423498516265269, "von_mises_50-100km_relerr_p95": 0.06935963303851164, "von_mises_50-100km_relerr_max": 0.14351050164896648, "cfs_mas_50-100km_relerr_median": 0.0363476310800655, "cfs_mas_50-100km_relerr_p95": 0.47780286988951914, "cfs_mas_50-100km_relerr_max": 3.7472162493443575, "cfs_sign_agreement_50-100km": 0.9866666666666667}
+usp0004qpg {"npatch": 555, "t_approx_s": 4.111620903015137, "t_exact_s": 13.101822853088379, "method": "stress_tiled", "fac_d": 1.5, "max_shear_0-20km_relerr_median": 0.0031242956130558986, "max_shear_0-20km_relerr_p95": 0.034995357795046034, "max_shear_0-20km_relerr_max": 0.127746537272515, "von_mises_0-20km_relerr_median": 0.003048302639632812, "von_mises_0-20km_relerr_p95": 0.036987872529702634, "von_mises_0-20km_relerr_max": 0.12113760404287817, "cfs_mas_0-20km_relerr_median": 0.00502106765375696, "cfs_mas_0-20km_relerr_p95": 0.07579730492810252, "cfs_mas_0-20km_relerr_max": 7.201571462190503, "cfs_sign_agreement_0-20km": 0.995, "max_shear_20-50km_relerr_median": 0.013195549452855376, "max_shear_20-50km_relerr_p95": 0.057689679753580386, "max_shear_20-50km_relerr_max": 0.12005009729152351, "von_mises_20-50km_relerr_median": 0.013378051685927593, "von_mises_20-50km_relerr_p95": 0.056967846185771366, "von_mises_20-50km_relerr_max": 0.11846156403455074, "cfs_mas_20-50km_relerr_median": 0.02268152811536593, "cfs_mas_20-50km_relerr_p95": 0.2646295555640952, "cfs_mas_20-50km_relerr_max": 3.2182673109272435, "cfs_sign_agreement_20-50km": 0.9933333333333333, "max_shear_50-100km_relerr_median": 0.024680325031285505, "max_shear_50-100km_relerr_p95": 0.07905077056699403, "max_shear_50-100km_relerr_max": 0.12399260562823695, "von_mises_50-100km_relerr_median": 0.025034514425911925, "von_mises_50-100km_relerr_p95": 0.07819179538584003, "von_mises_50-100km_relerr_max": 0.12125755290706261, "cfs_mas_50-100km_relerr_median": 0.03476656926060428, "cfs_mas_50-100km_relerr_p95": 0.48190952731431724, "cfs_mas_50-100km_relerr_max": 5.422424096776964, "cfs_sign_agreement_50-100km": 0.9916666666666667}
+ak002e435qpj {"npatch": 672, "t_approx_s": 3.949323892593384, "t_exact_s": 13.39282512664795, "method": "stress_tiled", "fac_d": 1.5, "max_shear_0-20km_relerr_median": 0.0010071939291818586, "max_shear_0-20km_relerr_p95": 0.008738617883253494, "max_shear_0-20km_relerr_max": 0.04687958242882884, "von_mises_0-20km_relerr_median": 0.0009949910665427518, "von_mises_0-20km_relerr_p95": 0.008510645220299031, "von_mises_0-20km_relerr_max": 0.045406746275227026, "cfs_mas_0-20km_relerr_median": 0.003336859625079962, "cfs_mas_0-20km_relerr_p95": 0.05536397378365631, "cfs_mas_0-20km_relerr_max": 1.3818998046973998, "cfs_sign_agreement_0-20km": 0.9983333333333333, "max_shear_20-50km_relerr_median": 0.008964521497831581, "max_shear_20-50km_relerr_p95": 0.036485922954321265, "max_shear_20-50km_relerr_max": 0.13711858098214455, "von_mises_20-50km_relerr_median": 0.009077075824540547, "von_mises_20-50km_relerr_p95": 0.036252628561746526, "von_mises_20-50km_relerr_max": 0.13707118567177953, "cfs_mas_20-50km_relerr_median": 0.02304112946653518, "cfs_mas_20-50km_relerr_p95": 0.2731152497427656, "cfs_mas_20-50km_relerr_max": 3.2928378474256843, "cfs_sign_agreement_20-50km": 0.995, "max_shear_50-100km_relerr_median": 0.021979640825818228, "max_shear_50-100km_relerr_p95": 0.08892845302935388, "max_shear_50-100km_relerr_max": 0.6334013272440889, "von_mises_50-100km_relerr_median": 0.02277160474204676, "von_mises_50-100km_relerr_p95": 0.0889181401072769, "von_mises_50-100km_relerr_max": 0.7249249260431302, "cfs_mas_50-100km_relerr_median": 0.04487855347484643, "cfs_mas_50-100km_relerr_p95": 0.5568003513249548, "cfs_mas_50-100km_relerr_max": 6.577647311657419, "cfs_sign_agreement_50-100km": 0.995}
++zsh:10> .venv/bin/python -I code/make_claims.py
+11 claims written
++zsh:11> cmp notes/claims.json ../oldclaims.json
+
+=== Archive tree and JSON comparison. Exit 0. ===
+Git tree 0dea91f84a7c184090a46b8aca0e810fd1d32afc
+MATCH okada_check.json (ignoring elapsed times)
+MATCH oop_check.json (ignoring elapsed times)
+MATCH stress_approx_check.json (ignoring elapsed times)
+claims.json byte match True
+
+=== Submitted aggregation on existing summaries. Exit 0. ===
+Use only n_after from the pinned 5-km build log to supply the missing work column for collect_results.py.
+results.json written
+MATCH results.json except six wall times
+{'comcat_events_M6_with_finite_fault_1990_2025': 273, 'hypocentre_depth_gt_50km': 48, 'with_fsp_and_both_catalogues': 223, 'with_at_least_10_aftershocks_above_Mc': 204, 'excluded_volcanic_kilauea_2018': 1, 'excluded_followed_by_larger_event_within_365d': 8, 'analysed_primary': 195}
+
+=== Second reconstruction using submitted geometry, read_cat and maxc. Exit 0. ===
+official20010623203314130_33 N 266 Mc 4.4 fold 0 cells 92841
+usp000aj40 N 60 Mc 4.5 fold 6 cells 45803
+overlap 59 first usp000aj41
+{'time': '2001-07-07T09:53:54.220Z', 'latitude': -17.653, 'longitude': -72.385, 'depth': 33.0, 'mag': 4.6, 'i': 71, 'j': 44, 'l': 6, 'rkm': 9.870816683937223}
+{'time': '2001-07-07T09:53:54.220Z', 'latitude': -17.653, 'longitude': -72.385, 'depth': 33.0, 'mag': 4.6, 'i': 38, 'j': 40, 'l': 6, 'rkm': 11.356519041452978}
+official20070912111026830_34 N 226 Mc 4.8 fold 2 cells 100823
+usp000fn2b N 163 Mc 4.8 fold 5 cells 51728
+overlap 160 first usp000fn2d
+{'time': '2007-09-13T00:09:02.990Z', 'latitude': -1.893, 'longitude': 99.572, 'depth': 35.0, 'mag': 5.0, 'i': 31, 'j': 101, 'l': 7, 'rkm': 70.136469645129}
+{'time': '2007-09-13T00:09:02.990Z', 'latitude': -1.893, 'longitude': 99.572, 'depth': 35.0, 'mag': 5.0, 'i': 26, 'j': 53, 'l': 7, 'rkm': 22.168158937292738}
+
+=== Independent simulation sample counts and Mc perturbation. Exit 0. ===
+us1000778i actual simulation samples per band [600, 600, 600]
+usp0004qpg actual simulation samples per band [600, 600, 600]
+ak002e435qpj actual simulation samples per band [600, 600, 600]
+cutoff example from observed aftershocks
+us20002926 in-volume all magnitudes 312 Mc 4.2 background 64 omitting us20002bf6 M 4.0 Mc 4.5 background 37
+
+=== Independent tensor identities tested against submitted stresslib. Exit 0. ===
+8192 random tensors cfs_mas max absolute discrepancy 4.440892098500626e-16
+8192 random tensors max_shear max absolute discrepancy 0.0
+8192 random tensors von_mises max absolute discrepancy 4.440892098500626e-15
+8192 random tensors OOP mu 0.1 vs analytic diagonal form max absolute discrepancy 8.881784197001252e-16
+8192 random tensors OOP mu 0.4 vs analytic diagonal form max absolute discrepancy 1.3322676295501878e-15
+8192 random tensors OOP mu 0.8 vs analytic diagonal form max absolute discrepancy 1.3322676295501878e-15
+
+=== In-memory mutations of submitted stresslib. Exit 0 when both rejected. ===
+Live control with the submitted stresslib, no on-disk source edits
+Production tip and side MPa [1.3822762079208897, -2.0690634828647]
+Mutate stresslib.CUTDE_SIGN to +1
+okada_check.py returned normally, identical JSON: True
+Production tip and side MPa [-1.3822762079208897, 2.0690634828647]
+REJECTED wrong CFS lobe signs
+Mutate scalar_metrics to double maximum shear
+REJECTED principal stress invariant
+
+=== python3 -IB verify_review.py  (exit 0) ===
+PC-6130 independent audit for 072e1839bb9df56c3c6ddcbf8eff7df677a4125d
+PASS algebra, threshold, Holm/BH, shared-ID positive controls
+REJECTED reverse Coulomb normal sign -> normal stress sign
+REJECTED omit shear factor 1/2 -> principal half range
+REJECTED drop empty cell -> normalization
+REJECTED split a shared ID -> shared test/train aftershock IDs
+Arithmetic on reported witnesses. Full membership tests require --pinned-dir.
+  218.815 km > 200 km, shared fraction of smaller sequence 98.333%
+  209.878 km > 200 km, shared fraction of smaller sequence 98.160%
+  592/600 = 0.986666666667 < 0.987
+Standalone controls complete. Supply --pinned-dir to test the empirical claims.
+
+=== replay/.venv/bin/python -IBu verify_review.py --pinned-dir replay  (exit 1 as expected for failed claims) ===
+PC-6130 independent audit for 072e1839bb9df56c3c6ddcbf8eff7df677a4125d
+PASS algebra, threshold, Holm/BH, shared-ID positive controls
+REJECTED reverse Coulomb normal sign -> normal stress sign
+REJECTED omit shear factor 1/2 -> principal half range
+REJECTED drop empty cell -> normalization
+REJECTED split a shared ID -> shared test/train aftershock IDs
+Arithmetic on reported witnesses. Full membership tests require --pinned-dir.
+  218.815 km > 200 km, shared fraction of smaller sequence 98.333%
+  209.878 km > 200 km, shared fraction of smaller sequence 98.160%
+  592/600 = 0.986666666667 < 0.987
+Python 3.12.14 NumPy 1.26.4 SciPy 1.17.1 pyproj 3.8.0
+REJECTED change one model score -> mean
+REJECTED change just one dIG -> score difference
+REJECTED alter ci95 -> bootstrap interval
+REJECTED alter p_holm -> Holm
+REJECTED alter est -> mean
+REJECTED switch group -> CV group membership
+Mc counterfactual us20002926 omit us20002bf6 4.2 -> 4.5 BG 64 -> 37
+FSP hashes match all 223 preferred products. Checked 5 and 10 km grids and Mc cuts. N>=10 {10: 205, 5: 204} before exclusions.
+Selected depths <0 km 73 in 6 sequences. Negative-depth BG rows 749 box rows at 50 km above Mc 9
+Patch tops clipped 554 sequences without background 2 selected <=1 s after truncated epoch 0
+Assignments 36134 distinct 33827 multiplicities {1: 31751, 2: 1845, 3: 231} shared across folds 219 groups after shared-ID merge 166
+  official20010623203314130_33 (group 33, fold 0) / usp000aj40 (group 34, fold 6) 218.815 km, 59 shared, example usp000aj41
+  official20070912111026830_34 (group 59, fold 2) / usp000fn2b (group 60, fold 5) 209.878 km, 160 shared, example usp000fn2d
+FAIL train/test outcome isolation 219 distinct IDs cross folds
+Raw pooled AUC r 0.807846714
+Raw pooled AUC K 0.798534647
+Band counts [10438, 11120, 7540, 4677, 2359] and 10 distance/kernel AUC means checked
+Refit D mean IG 0.413516222, max |IG-CSV| 1.59e-12, max |AUC-CSV| 2.22e-16
+Refit R mean IG 1.175280027, max |IG-CSV| 3.2e-11, max |AUC-CSV| 1.11e-16
+Refit B mean IG 1.482666564, max |IG-CSV| 3.55e-10, max |AUC-CSV| 2.22e-16
+Refit B calibration slope 0.93050188 and five conditional B vs R gains checked
+OOP grid discrepancy 0.0015990131751392744 max MS p95 0.08892845302935388 lowest CFS sign agreement 0.9866666666666667
+FAIL strict sign agreement >= 0.987 False
+FAIL 'positive only beyond 30 km' MS at 5-15 km 0.0015993939210868758 [-0.0041384953174003255, 0.00780018446301564]
+MS AUC 60-100 km 0.4713532850618425 [0.43433912453806095, 0.5091203716102038]
+Three permutation checks B+CFS [-0.0008555567675366163, 2.3649757412132318e-05, 0.00037765701680819583]
+Three permutation checks B+MS [-0.0007593254906000897, -0.002177189356936702, -0.0012508084425686512]
+Three permutation checks B+VM [-0.0006712268184758907, -0.0021044229701933596, -0.0012083159976822042]
+Three permutation checks B+OOP [0.00025119612365003414, 0.0011032552269086057, -0.0003961468519812322]
+MS mech=strike-slip 55 -0.01925792 [-0.03438079, -0.00393851] q 1.0
+MS mech=thrust 119 0.02049669 [0.00992708, 0.03199284] q 0.00549725
+MS mech=normal 21 -0.01822075 [-0.05333291, 0.00650221] q 1.0
+MS Mw<7.5 97 0.00676469 [-0.00931723, 0.02370106] q 0.60744628
+MS Mw>=7.5 98 0.00348071 [-0.00467047, 0.01138395] q 0.57571214
+MS well_recorded(Mc<=3.5) 15 -0.0144441 [-0.05041541, 0.01456355] q 1.0
+MS global(Mc>3.5) 180 0.00674415 [-0.00340217, 0.0156548] q 0.31334333
+MS N>=100 80 -0.00371387 [-0.01603204, 0.00685275] q 1.0
+MS N<100 115 0.0112556 [-0.00150031, 0.02497783] q 0.26111944
+MS hypo_depth<20km 76 -0.01241574 [-0.02814513, 0.00351227] q 1.0
+MS hypo_depth>=20km 119 0.01630993 [0.00616055, 0.0272059] q 0.00549725
+PASS primary sequences=195 events=36134 cells=7302483 models=16 paired contrasts=19 subgroups=44
+  R vs D             +0.76176381 [+0.64922650, +0.86878625] p+=0.000500
+  B vs R             +0.30738654 [+0.25809496, +0.36159033] p+=0.000500
+  B+CFS vs B         -0.00321434 [-0.00584637, -0.00050847] p+=0.990505 Holm=0.990505
+  B+MS vs B          +0.00511428 [-0.00409594, +0.01435744] p+=0.137431 Holm=0.368816
+  B+VM vs B          +0.00555056 [-0.00345822, +0.01538758] p+=0.122939 Holm=0.368816
+  B+ALL vs B         +0.00195294 [-0.00844753, +0.01149399] p+=0.336832
+  R+CFS vs R         +0.05837708 [+0.03711678, +0.07875058] p+=0.000500
+  R+MS vs R          +0.11654806 [+0.08851591, +0.14389686] p+=0.000500
+  R+VM vs R          +0.11620098 [+0.08683298, +0.14334558] p+=0.000500
+  D+CFS vs D         +0.64109538 [+0.56262455, +0.72530953] p+=0.000500
+  D+MS vs D          +0.85187591 [+0.74401974, +0.96462639] p+=0.000500
+  D+VM vs D          +0.84677741 [+0.73146636, +0.95816248] p+=0.000500
+  R vs D+MS          -0.09011211 [-0.14595057, -0.03649132] p+=0.999500
+  R vs D+VM          -0.08501361 [-0.14495379, -0.03168353] p+=0.998501
+  R vs D+CFS         +0.12066843 [+0.05225616, +0.17979296] p+=0.000500
+  B+OOP vs B         -0.00215954 [-0.00388093, -0.00048760] p+=0.995002 Holm=1.000000
+  R+OOP vs R         +0.05522602 [+0.03716870, +0.07380098] p+=0.000500
+  D+OOP vs D         +0.63375701 [+0.55871458, +0.70440449] p+=0.000500
+  R vs D+OOP         +0.12800679 [+0.06247011, +0.18909720] p+=0.001000
+Descriptive component bootstrap on fixed scores only. Remove scores of rows [37, 38, 65, 66] separately.
+  R+MS vs R      cluster interval [+0.0882582, +0.1459632], omit affected mean +0.1180055
+  B+MS vs B      cluster interval [-0.0040924, +0.0144876], omit affected mean +0.0050153
+  B+VM vs B      cluster interval [-0.0037534, +0.0150574], omit affected mean +0.0054604
+  B+CFS vs B     cluster interval [-0.0057995, -0.0008143], omit affected mean -0.0033800
+  B+OOP vs B     cluster interval [-0.0039647, -0.0005081], omit affected mean -0.0022598
+Thrust and depth>=20 intersection 96
+PASS cell10 sequences=196 events=35904 cells=916070 models=7 paired contrasts=6 subgroups=33
+  R vs D             +0.74546729 [+0.63337219, +0.84939823] p+=0.000500
+  B vs R             +0.31186303 [+0.26269134, +0.36547442] p+=0.000500
+  B+CFS vs B         -0.00426412 [-0.00887703, +0.00087337] p+=0.952024 Holm=0.952024
+  B+MS vs B          +0.00210603 [-0.00826344, +0.01151056] p+=0.335832 Holm=0.944528
+  B+VM vs B          +0.00255328 [-0.00734439, +0.01251424] p+=0.314843 Holm=0.944528
+  B+ALL vs B         -0.00170277 [-0.01268270, +0.00961931] p+=0.641679
+PASS rmax50 sequences=193 events=32846 cells=3328008 models=7 paired contrasts=6 subgroups=33
+  R vs D             +0.37962134 [+0.29655137, +0.46791721] p+=0.000500
+  B vs R             +0.25753774 [+0.20230295, +0.31169999] p+=0.000500
+  B+CFS vs B         -0.00237366 [-0.00474375, +0.00002118] p+=0.974013 Holm=1.000000
+  B+MS vs B          -0.00399655 [-0.00882787, +0.00053570] p+=0.953523 Holm=1.000000
+  B+VM vs B          -0.00376488 [-0.00835349, +0.00076036] p+=0.948526 Holm=1.000000
+  B+ALL vs B         -0.00547926 [-0.01046079, -0.00050445] p+=0.986007
+PASS day1 sequences=179 events=25556 cells=6903245 models=7 paired contrasts=6 subgroups=33
+  R vs D             +0.59530062 [+0.49284978, +0.69768441] p+=0.000500
+  B vs R             +0.29324117 [+0.24329853, +0.34494784] p+=0.000500
+  B+CFS vs B         -0.00163476 [-0.00344648, +0.00011070] p+=0.963018 Holm=1.000000
+  B+MS vs B          -0.00017307 [-0.01213671, +0.01170145] p+=0.498251 Holm=1.000000
+  B+VM vs B          +0.00031653 [-0.01151419, +0.01257913] p+=0.475262 Holm=1.000000
+  B+ALL vs B         -0.00193475 [-0.01396407, +0.01003208] p+=0.612194
+PASS wellrec sequences=15 events=12307 cells=447199 models=10 paired contrasts=9 subgroups=24
+  R vs D             +1.39632793 [+0.79828169, +2.00198428] p+=0.000500
+  B vs R             +0.37366070 [+0.15668267, +0.60577351] p+=0.001000
+  B+CFS vs B         -0.00416170 [-0.02138261, +0.01311739] p+=0.678661 Holm=1.000000
+  B+MS vs B          -0.18184623 [-0.52211192, +0.01409399] p+=0.911044 Holm=1.000000
+  B+VM vs B          -0.13997363 [-0.41040429, +0.01585275] p+=0.896052 Holm=1.000000
+  B+ALL vs B         -0.28789457 [-0.85307603, +0.01393023] p+=0.915542
+  R+CFS vs R         +0.14088520 [+0.01231627, +0.26235249] p+=0.015992
+  R+MS vs R          +0.13678042 [-0.08354818, +0.35763507] p+=0.115942
+  R+VM vs R          +0.16573974 [-0.04327390, +0.37735348] p+=0.056472
+PASS mu0 sequences=195 events=36134 cells=7302483 models=4 paired contrasts=3 subgroups=11
+  R vs D             +0.76176381 [+0.65136546, +0.87381573] p+=0.000500
+  B vs R             +0.30738654 [+0.25655161, +0.36148107] p+=0.000500
+  B+CFS vs B         -0.00366481 [-0.00690319, -0.00077729] p+=0.993003 Holm=0.993003
+PASS mu08 sequences=195 events=36134 cells=7302483 models=4 paired contrasts=3 subgroups=11
+  R vs D             +0.76176381 [+0.65136546, +0.87381573] p+=0.000500
+  B vs R             +0.30738654 [+0.25655161, +0.36148107] p+=0.000500
+  B+CFS vs B         -0.00272983 [-0.00520377, -0.00042371] p+=0.990505 Holm=0.990505
+PASS decomp sequences=195 events=36134 cells=7302483 models=11 paired contrasts=12 subgroups=0
+  R vs D             +0.76176381 [+0.65487313, +0.87372472] p+=0.000500
+  B vs R             +0.30738654 [+0.25476546, +0.35958796] p+=0.000500
+  RK vs R            +0.16316158 [+0.12321046, +0.20623330] p+=0.000500
+  RG vs R            +0.16753415 [+0.12676403, +0.21243106] p+=0.000500
+  B vs RK            +0.14422495 [+0.10326461, +0.18646499] p+=0.000500
+  B vs RG            +0.13985239 [+0.10504550, +0.17817748] p+=0.000500
+  RK+CFS vs RK       -0.00365550 [-0.00607679, -0.00099865] p+=0.996502
+  RK+MS vs RK        +0.00477059 [-0.00688549, +0.01561053] p+=0.198401
+  RK+VM vs RK        +0.00531495 [-0.00632149, +0.01764779] p+=0.187406
+  RG+CFS vs RG       +0.04993538 [+0.03019636, +0.06841588] p+=0.000500
+  RG+MS vs RG        +0.10343546 [+0.07644463, +0.12870370] p+=0.000500
+  RG+VM vs RG        +0.10317821 [+0.07675165, +0.12802599] p+=0.000500
+PASS mech sequences=195 events=36134 cells=7302483 models=6 paired contrasts=4 subgroups=0
+  B|M vs B           -0.04547088 [-0.10348672, +0.00664705] p+=0.953023
+  B+CFS|M vs B|M     -0.00605100 [-0.01101020, -0.00140971] p+=0.996502
+  B+MS|M vs B|M      -0.00349739 [-0.01085025, +0.00398184] p+=0.841079
+  B+VM|M vs B|M      -0.00378115 [-0.01079958, +0.00318704] p+=0.853073
+PASS mech2 sequences=195 events=36134 cells=7302483 models=5 paired contrasts=3 subgroups=0
+  B+CFS:M vs B       -0.00735647 [-0.02200603, +0.00673096] p+=0.851574
+  B+MS:M vs B        +0.00612791 [-0.01714665, +0.03241671] p+=0.323338
+  B+VM:M vs B        +0.00655599 [-0.02121341, +0.03257082] p+=0.319340
+PASS oop1 sequences=195 events=36134 cells=7302483 models=5 paired contrasts=4 subgroups=11
+  R vs D             +0.76176381 [+0.64384758, +0.87103417] p+=0.000500
+  B vs R             +0.30738654 [+0.25936422, +0.35889465] p+=0.000500
+  B+OOP vs B         -0.00255509 [-0.00635929, +0.00118743] p+=0.912544 Holm=0.912544
+  R+OOP vs R         +0.07715268 [+0.05486115, +0.09876149] p+=0.000500
+PASS oop100 sequences=195 events=36134 cells=7302483 models=5 paired contrasts=4 subgroups=11
+  R vs D             +0.76176381 [+0.64384758, +0.87103417] p+=0.000500
+  B vs R             +0.30738654 [+0.25936422, +0.35889465] p+=0.000500
+  B+OOP vs B         -0.00316480 [-0.00558354, -0.00083882] p+=0.997001 Holm=0.997001
+  R+OOP vs R         +0.05678850 [+0.03765840, +0.07542268] p+=0.000500
+All recomputable table intervals checked. No full stress refit.
+Rejected three specific submission assertions
