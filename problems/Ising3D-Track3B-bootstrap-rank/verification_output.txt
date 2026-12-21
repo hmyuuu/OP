@@ -1,0 +1,18 @@
+Block 7 | exact finite checks | exp(beta) = 2 | one thread
+REJECTED switching disconnected endpoints
+REJECTED reading support before the parity change
+PASS support switching equalities 4672 full toggle laws 128
+REJECTED premature replacement of k by two
+REJECTED dropping within-component multiplicities
+PASS exact marked covariances 49 maximum k 4 spin states 256 current states 59049
+REJECTED one unwired boundary site bounds the union
+PASS wired comparison on every ladder deletion 128
+REJECTED dropping inspected zero edges from prefix
+PASS trail prefix identities 212 pairing bounds 54
+REJECTED allowing a shared zero-type bridge
+PASS contracted endpoint gluings 15696 local parity switches 1024
+PASS zero-type cluster removal identities 68
+REJECTED extending the first path into the second component
+PASS local reduction to adjacent bonds 104648 with added edges 13260
+PASS all finite checks; 8 negative controls rejected
+Scope: finite identities only. No extrapolation or critical data.
