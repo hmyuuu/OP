@@ -1,0 +1,24 @@
+Shadow dual verified, K <= 38/5.
+Rank-4 graph code passed 4983 nonidentity Pauli tests.
+Proposal passes ordinary LP, A6 = 1134, S1 = 21/8.
+192 moments, 390 equations per rank, 42 Gram blocks per certificate.
+K=5  five-uniform equations rank 57/69, enumerator image dimension 1
+K=5  a1 < 1.05152  (LP feasible 11/9)
+K=5  a2 < 2.91836  (LP feasible 13/4)
+K=5  a6 < 53.84962  (LP feasible 54)
+K=5  s0 < 0.40836  (LP feasible 13/28)
+K=5  s1 < 1.57728  (LP feasible 13/8)
+K=6  five-uniform equations rank 56/69, enumerator image dimension 2
+K=6  a1 < 0.66314  (LP feasible 2/3)
+K=6  s0 < 0.25246  (LP feasible 2/7)
+K=7  five-uniform equations rank 57/69, enumerator image dimension 1
+K=7  a1 < 0.17383  (LP feasible 3/17)
+K=7  a6 < 23.13508  (LP feasible 162/7)
+K=7  s0 < 0.09612  (LP feasible 3/28)
+K=7  s1 < 0.37427  (LP feasible 3/8)
+Rank-7 relaxation witness passed 42 Gram blocks, sum of block ranks 124.
+Rank-7 relaxation witness passed 42 complement blocks, sum of block ranks 183.
+Rank-7 stabilizer separation constants passed at total leakage 1/12.
+Rank-6 containment inequalities verified for odd lengths 3, 5, 7, 9.
+Negative control rejected a corrupted rank-7 dual block.
+All exact checks passed.
