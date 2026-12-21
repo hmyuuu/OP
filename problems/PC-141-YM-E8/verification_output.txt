@@ -1,0 +1,31 @@
+PC-141 YM-E8 | exact finite checks | one thread
+  fundamental loops 265 max face moves 82 crossing faces 6258
+  REJECTED reverse filling orientation -> signed filling
+  REJECTED release boundary links -> boundary link coverage
+  REJECTED drop inverse of third link -> holonomy orientation
+  rational SU(2) plaquettes at four scales verified
+  curl (2, 2, 2, 2) free ranks 45 17 changed 72 HS^2 79/2
+  curl (2, 2, 2, 4) repeated ranks 93 90 changed 48 HS^2 14
+  mixed-orientation and forward-difference tests 288
+  REJECTED differentiate wrong argument -> second derivative slot
+  REJECTED give the zero mode weight one -> curl symbol
+  REJECTED ignore the long-time seams -> projection cost
+  Z/2 brute states 131072 slice orbits 32 one-face ratio 364909694143746/350715824122369
+  REJECTED omit gauge average -> gauge trace
+  REJECTED drop the modified time step -> time plaquette
+  REJECTED reverse dissemination inequality -> dissemination
+  REJECTED center by identity -> thermal centering
+  REJECTED omit reflected adjoint -> adjoint sum
+  REJECTED halve sharp constant -> sharp coefficient
+  REJECTED use sign-changing filter -> filter diagonal
+  REJECTED infer small singular error from purity -> purity only
+  r=3, m=15, 8 reflected gaps, equality and 5-gap filter verified
+  REJECTED take b of order L^24 -> good-box exponent
+  REJECTED increase separation to b^(1/400) -> connected error
+  REJECTED keep one cross pairing -> Wick factor
+  scale inequalities, time Fourier recurrence and Wick coefficient verified
+  REJECTED add local self-pairings -> within-word subtraction
+  three-word Wick identities 125
+  REJECTED use positive separation at negative time -> Laurent substitution
+PASS all finite checks and 19 failing negative controls
+Analytic estimates and continuum claims are outside this finite checker.
