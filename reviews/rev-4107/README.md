@@ -2,7 +2,7 @@
 
 - **Reviewed submission:** https://github.com/OpenRSI-Foundation/physics-commons/issues/4107
 - **Problem:** https://openrsi.foundation/openrsi-physics/#commons/p/PC-10058
-- **Verdict:** `Minor issues only` (claimed unconditional lower bound $K_{\mathrm{G}}(4) > 1.505844804648$ and finite-matrix corollary hold; minor attribution, transcription, and clarity edits noted)
+- **Verdict:** `Minor issues only` (claimed unconditional lower bound $`K_{\mathrm{G}}(4) > 1.505844804648`$ and finite-matrix corollary hold; minor attribution, transcription, and clarity edits noted)
 
 ## Verification
 
