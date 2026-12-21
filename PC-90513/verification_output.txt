@@ -1,0 +1,16 @@
+PASS Walsh decoder - 276 blocks, point masses and degree 2
+REJECTED negative control - omit the square - invalid probability vector
+PASS exact filter identities and Chebyshev recurrence through degree 30
+PASS count example - 4096 letter inputs, max K = 7, K=0/2 counts = 480/1344
+PASS off-code range - 15625 distribution tuples cover 16777216 binary inputs
+PASS restricted characters - k = 3 matchings = 4 query cases = 1536
+PASS restricted characters - k = 5 matchings = 16 query cases = 163840
+REJECTED negative control - allow two positions per triple - restricted characters collide
+PASS score example - 4096 binary inputs, Fourier degrees 3 7 promise counts 24 24
+PASS tilted coordinates - 11 product laws, Gram matrices, derivatives and query matrices
+PASS label erasure - clipped two-label expansion with nonzero diagonal, cross and tail terms
+PASS conditional centering - commuting projections, orthogonal components and letter queries
+PASS balance correction - 12866 subsets across all 8-sign inputs and targets
+PASS rational power comparisons - clipping exponent 2886601/52020000 and total query error power -1/400
+REJECTED negative control - increase query exponent to 1/70 - accumulated error need not decay
+All finite checks passed. Asymptotic claims require the proof.
