@@ -1,0 +1,22 @@
+Exact stochastic sandpile checks | arXiv:2612.07571v1
+Time starts at 0. Each sink addition consumes one step.
+m=2 | stable=2 unstable=1 | d(0)=1/2 | T(1/4)=1 T(3/4)=0 | ratio=undefined (zero denominator)
+m=3 | stable=4 unstable=6 | d(0)=41/48 | T(1/4)=2 T(3/4)=1 | ratio=2
+m=4 | stable=8 unstable=27 | d(0)=379/392 | T(1/4)=4 T(3/4)=1 | ratio=4
+m=5 | stable=16 unstable=110 | d(0)=1468965974213/1477631133440 | T(1/4)=5 T(3/4)=2 | ratio=5/2
+PASS | all legal topplings, stationarity, empty start, mass tails, finite upper bound
+REJECT as expected | omit both sinks | wrong one-site kernel
+REJECT as expected | force one jump each way | wrong two-site toppling
+REJECT as expected | supply a noninteger time | time outside profile
+REJECT as expected | swap crossing times | wrong first crossing
+REJECT as expected | use asymptotic claim as a finite identity | wrong first crossing
+PASS | 12 issue headings, model tokens, cutoff ratio, published bound, source, consent
+REJECT as expected | drop field | issue headings
+REJECT as expected | change drive | model or quantifier
+REJECT as expected | repeat same threshold | cutoff formula
+REJECT as expected | alter upper bound | Theorem 1.2 formula
+REJECT as expected | wrong normalization | Theorem 1.2 formula
+REJECT as expected | wrong identifier | source ID
+REJECT as expected | precheck consent | consent not reserved
+PASS | all requested checks and rejection controls
+Scope: finite baselines only. Conjecture 5.4 requires an asymptotic proof or disproof.

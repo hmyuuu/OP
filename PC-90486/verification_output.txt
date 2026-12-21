@@ -1,0 +1,37 @@
+Lower bound: all 252 five-coordinate projections invertible.
+Negative control rejected: 14 singular projections, first (0, 1, 3, 8, 9)
+Alternative classification input: Lam-Kolesova-Thiel, at most four planes.
+H marked-line orbit sizes: 40 5 3240 810
+D marked-line orbit sizes: 405 3240 90 360
+U marked-line orbit sizes: 78 312 78 117 702 2808
+Direct classification input: Egan-Wanless Table 6, at most 15 classes.
+slice     I   J  outside  initial_triples
+F         0  10     1296              648
+H0/01     0   3        0                0
+H0/09     0   6        0                0
+H1/01  1968   0      384              304
+H1/09  1536   0      408              272
+D0/01  1920   0      192              120
+D0/02  1776   0      384              312
+D81/01 3456   0     1080              504
+D81/12 2160   5      432               72
+U0/01  1512   0      324              252
+U0/03  1188   0      270              252
+U0/34  1080   1        0                0
+U0/36  1152   1        0                0
+U4/01  1152   0       84               75
+U4/12  1224   0      192              165
+F prefix counts: 1 9 81 648 3888 13608 18144 5832 1296
+Triple graph: 648 + 648 vertices, 36288 edges, reached 1296
+Length 8, dimension 3: 91 normals, 28 root directions, survivors [(1, 0, 0), (0, 0, 1)]
+Finite quadratics prefix counts: 1 9 81 729 5832 29160 23328 29160 11664 5832
+Length 9, dimension 4: 820 normals, 84 root directions, survivors [(0, 0, 0, 1)]
+Extended cubics prefix counts: 1 9 81 729 6561 52488 209952 157464 104976 52488 0
+Interpolation check (n=8, k=2): 2 normalized, 1296 total.
+Interpolation check (n=9, k=3): 1 normalized, 5832 total.
+Interpolation check (n=9, k=4): 1 normalized, 52488 total.
+Additional normals for the fixed-strength consequence:
+Length 9, dimension 3: 91 normals, 36 root directions, survivors [(0, 0, 1)]
+Length 10, dimension 3: 91 normals, 45 root directions, survivors []
+Length 10, dimension 4: 820 normals, 120 root directions, survivors []
+All finite checks passed. With either cited classification, N(9) = 10.
