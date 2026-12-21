@@ -1,0 +1,405 @@
+Read-only pin integrity and disposable replay for PC-90398 #3545
+Git tree 8ded2e23eabeefb48565122b41b801cf137d1891
+MATCH 87a930db5d6907fc382284c2df8fd7ea5d93a6f3 README.md
+MATCH 865a056fc7e1786d4daad71b0bbdd28f61568154 check_output.txt
+MATCH 444b51df0aebc5f241dbfab8315773fb69a22b2c log.md
+MATCH e263156d1abfff45a2362f2c9e2813cfc6aa65bd proof.pdf
+MATCH 8c6705f0350923c38848dd7e19f48e263024f4d4 style.tex
+MATCH 5c14f07106b9c9df2c9df50f662d5afdd241bcca submission/crosscheck.py
+MATCH 3720a23e229ff77498d036bf08df4d9343c97917 submission/profiles.py
+MATCH 923efe75502983fb11957e448d79a7a3298e7408 submission/proof.md
+MATCH dd69a3695337c41bc939f7a9fe4ce5b458eac6a1 submission/witness.py
+MATCH 8b963826722cdd83890b0793b61248f4c746429a trace/actions.jsonl
+SHA256 a07fbab71ad964475949f6acb8fe11bcad2ef31ea8e217a01866958390d54455 pin/check.py
+SHA256 025e22c7c840f2534e93c1a3721c1291f558992ee2bcbe888cc4a2eb4741733e qy.md
+SHA256 159a23dd3192c69e80b17b9908d403193e2588ba78c582379f030e4afd7e8e10 earlier.py
+SHA256 f326e85ca24cf0dd51a8b6291aa030f3e932f1bcb792df4043d3a49893ac1d74 earlier.md
+SHA256 5878ddb8092eb86a5f360c4c99e38706e2420ad0ac3495bae926b0b4fe61bc3a rad.pdf
+Python 3.14.7 sympy 1.14.0 mpmath 1.3.0 python-flint 0.9.0
+Reconstructed transcript follows. First line is the reference heading. Dollar signs mark actual commands.
+No problem checking program. Exact checks on local examples; displayed decimal ratios are rounded.
+
+$ python3 -I -B submission/witness.py
+zeros, multiplicity (0, 1) pair 1 fixed 1
+zeros, multiplicity (0, 2) pair 2 fixed 2
+zeros, multiplicity (0, 3) pair 3 fixed 2
+zeros, multiplicity (1, 1) pair 1 fixed 1
+zeros, multiplicity (1, 2) pair 2 fixed 2
+zeros, multiplicity (2, 1) pair 2 fixed 2
+zeros, multiplicity (2, 2) pair 3 fixed 2
+zeros, multiplicity (3, 1) pair 3 fixed 2
+zeros, multiplicity (3, 2) pair 4 fixed 2
+origin fixed test, equivalent directions and unequal length controls passed
+3125 rational coordinate checks
+
+$ python3 -I -B submission/profiles.py
+(1, 1, 1) coefficient -1.0422792215240084
+h 1/1000 ratio -1.0422958099887427 relative error 1.5915566953445928e-05
+h 1/100000 ratio -1.0422792231828764 relative error 1.5915772720680723e-09
+h 1/10000000 ratio -1.0422792215241743 relative error 1.5915772741257586e-13
+(1, 3, 6) coefficient 0.20250303228192126
+h 1/1000 ratio 0.20250448380597985 relative error 7.16791270831514e-06
+h 1/100000 ratio 0.20250303242707504 relative error 7.167979507154077e-10
+h 1/10000000 ratio 0.20250303228193578 relative error 7.167979513833995e-14
+
+$ python3 -I -B submission/crosscheck.py check.py
+2002 unisolvent evaluation points, 8 center power sums
+degrees 2 2 rational determinant nonzero True mod 1009,1013,10007: 313 106 9411
+degrees 1 1 rational determinant nonzero True mod 1009,1013,10007: 0 777 9125
+second determinant -337581488887029856458341860147200/3079273
+degrees 5 4 rational determinant nonzero True mod 1009,1013,10007: 295 113 1291
+MATCH check_output.txt (byte comparison)
+
+Cited dependency replays. check.py is #3528. earlier.py is the pinned verify.py of #3438.
+$ python3 -I -B -O check.py
+SymPy 1.14.0
+Two scans, invariant identities and moment formulas OK
+degrees 2 2 gcd 1
+degrees 1 1 gcd 1
+degrees 5 4 gcd 1
+Divided differences and all projective exclusions OK
+$ python3 -I -B ../earlier.py
+second-direction and symmetry controls passed
+Independent five-row subsets through the first row, by flat size: [(5, 6590), (6, 1670), (8, 595)]
+Taylor bounds, size / radius and Lipschitz majorant: 2.4369978867210816e-08 1.3631547306652199e-10 (rounded)
+m3=m5=m7=0 at the certified root; -0.001221 < m9 < -0.001219
+MATCH #3528 check.txt excluding UTC header and #3438 check_output.txt in full
+
+Deliberately broken disposable siblings of the submitted scripts
+wrong power 'equal + Z, 4, Z +' -> 'equal + Z, 3, Z +'
+$ python3 -I -B broken_witness.py
+zeros, multiplicity (0, 1) pair 1 fixed 1
+zeros, multiplicity (0, 2) pair 2 fixed 2
+zeros, multiplicity (0, 3) pair 3 fixed 2
+zeros, multiplicity (1, 1) pair 1 fixed 1
+zeros, multiplicity (1, 2) pair 2 fixed 2
+zeros, multiplicity (2, 1) pair 2 fixed 2
+zeros, multiplicity (2, 2) pair 3 fixed 2
+zeros, multiplicity (3, 1) pair 3 fixed 2
+Traceback (most recent call last):
+  File "<tmp>/review3545.LjSOy057/pin/broken_witness.py", line 81, in <module>
+    assert powers(P, A, B) == k
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+unequal lengths 'B = signature(axis, 3, 4)' -> 'B = signature(axis, 3, 3)'
+$ python3 -I -B broken_profiles.py
+Traceback (most recent call last):
+  File "<tmp>/review3545.LjSOy057/pin/broken_profiles.py", line 51, in <module>
+    assert JA[:4] == JB[:4] and JA[4] != JB[4] and JA[5] == JB[5]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+wrong scan '(1, 3, 6)[idx[i]]' -> '(1, 3, 5)[idx[i]]'
+$ python3 -I -B broken_crosscheck.py check.py
+Traceback (most recent call last):
+  File "<tmp>/review3545.LjSOy057/pin/broken_crosscheck.py", line 93, in <module>
+    assert sum(t**n for t in h) == val(n, [A, c, C, U, V, L, D, W])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+wrong sign in b2 'L * L - k * d * T' -> 'L * L + k * d * T'
+$ python3 -I -B broken_crosscheck.py check.py
+2002 unisolvent evaluation points, 8 center power sums
+degrees 2 2 rational determinant nonzero True mod 1009,1013,10007: 313 106 9411
+degrees 1 1 rational determinant nonzero True mod 1009,1013,10007: 0 777 9125
+second determinant -337581488887029856458341860147200/3079273
+degrees 5 4 rational determinant nonzero True mod 1009,1013,10007: 695 242 9026
+exit 0
+
+Independent standard-library verifier
+$ python3 -I -B verify_review.py
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+Generated both center lists and solved for M2..M9. Invariant ranks [2, 3, 5, 7, 14, 16, 27, 36]
+Elimination using the published monomial basis
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (295, 113, 1291)
+Elimination using a second basis chosen by pivot order
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (128, 862, 9353)
+det J 9.128235201636876e-05 size/r 2.4369978867210816e-08 lip 1.3631547306652199e-10 B(m9+0.00122) 4.907160252510309e-07
+Exact box inequalities and -0.001221 < m9 < -0.001219 OK
+Diagnostic m9 -0.0012204907087133522 h=1e-6 profile quotient at 1/8 0.0021390252726506735
+Even signs on 2 coordinates, 625 ordered pairs OK
+Even signs on 3 coordinates, 15625 ordered pairs OK
+r=0,m=1  u=1/4  h=u^2  lower bound for (d/E)^2 8192/81
+r=0,m=1  u=1/16  h=u^2  lower bound for (d/E)^2 2097152/1089
+r=0,m=1  u=1/64  h=u^2  lower bound for (d/E)^2 536870912/16641
+r=0,m=1  u=1/256  h=u^2  lower bound for (d/E)^2 137438953472/263169
+Historical [136] flat sizes [(5, 6590), (6, 1670), (8, 595)] of 8855
+PASS independent checks
+exit 0
+
+$ python3 -I -B verify_review.py --pinned-dir /tmp/review3545.LjSOy057/pin
+All 11 pinned file digests match (read only).
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+Generated both center lists and solved for M2..M9. Invariant ranks [2, 3, 5, 7, 14, 16, 27, 36]
+All 110 regenerated coefficients match #3528
+Elimination using the published monomial basis
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (295, 113, 1291)
+Elimination using a second basis chosen by pivot order
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (128, 862, 9353)
+det J 9.128235201636876e-05 size/r 2.4369978867210816e-08 lip 1.3631547306652199e-10 B(m9+0.00122) 4.907160252510309e-07
+Exact box inequalities and -0.001221 < m9 < -0.001219 OK
+Diagnostic m9 -0.0012204907087133522 h=1e-6 profile quotient at 1/8 0.0021390252726506735
+Even signs on 2 coordinates, 625 ordered pairs OK
+Even signs on 3 coordinates, 15625 ordered pairs OK
+r=0,m=1  u=1/4  h=u^2  lower bound for (d/E)^2 8192/81
+r=0,m=1  u=1/16  h=u^2  lower bound for (d/E)^2 2097152/1089
+r=0,m=1  u=1/64  h=u^2  lower bound for (d/E)^2 536870912/16641
+r=0,m=1  u=1/256  h=u^2  lower bound for (d/E)^2 137438953472/263169
+Historical [136] flat sizes [(5, 6590), (6, 1670), (8, 595)] of 8855
+PASS independent checks
+exit 0
+
+Unpinned and pinned mathematical outputs identical
+Independent negative controls, expected exit 1 each
+$ python3 -I -B verify_review.py --mutate swap
+Negative control swap
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+FAIL equivalent tangent directions
+exit 1
+
+$ python3 -I -B verify_review.py --mutate power
+Negative control power
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+FAIL stabilizer degree
+exit 1
+
+$ python3 -I -B verify_review.py --mutate length
+Negative control length
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+FAIL quartic jet
+exit 1
+
+$ python3 -I -B verify_review.py --mutate cubic
+Negative control cubic
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+FAIL complex product
+exit 1
+
+$ python3 -I -B verify_review.py --mutate axis
+Negative control axis
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+FAIL 136 second moment
+exit 1
+
+$ python3 -I -B verify_review.py --mutate average
+Negative control average
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+Generated both center lists and solved for M2..M9. Invariant ranks [2, 3, 5, 7, 14, 16, 27, 36]
+Elimination using the published monomial basis
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+FAIL average 2
+exit 1
+
+$ python3 -I -B verify_review.py --mutate common
+Negative control common
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+Generated both center lists and solved for M2..M9. Invariant ranks [2, 3, 5, 7, 14, 16, 27, 36]
+Elimination using the published monomial basis
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+FAIL projective common root
+exit 1
+
+$ python3 -I -B verify_review.py --mutate box
+Negative control box
+24 proper frames, all induced permutations and even signs, metric OK
+r,m (0, 1) stabilizer 1 pair 1 fixed 1
+r,m (0, 2) stabilizer 2 pair 2 fixed 2
+r,m (0, 3) stabilizer 6 pair 3 fixed 2
+r,m (1, 1) stabilizer 1 pair 1 fixed 1
+r,m (1, 2) stabilizer 2 pair 2 fixed 2
+r,m (2, 1) stabilizer 2 pair 2 fixed 2
+r,m (2, 2) stabilizer 4 pair 3 fixed 2
+r,m (3, 1) stabilizer 4 pair 3 fixed 2
+r,m (3, 2) stabilizer 8 pair 4 fixed 2
+r,m (3, 3) stabilizer 24 pair box below fixed 2
+scan (1, 1, 1) fourth coefficient -1.0422792215240084
+ h 1/1000 quotient -1.0422958099887427 relative error 1.5915566953445928e-05
+ h 1/100000 quotient -1.0422792231828764 relative error 1.5915772720680723e-09
+ h 1/10000000 quotient -1.0422792215241743 relative error 1.5915772741257586e-13
+scan (1, 3, 6) fourth coefficient 0.20250303228192126
+ h 1/1000 quotient 0.20250448380597985 relative error 7.16791270831514e-06
+ h 1/100000 quotient 0.20250303242707504 relative error 7.167979507154077e-10
+ h 1/10000000 quotient 0.20250303228193578 relative error 7.167979513833995e-14
+Exact coefficient identities: complex cubic, double cluster, four relations OK
+Generated both center lists and solved for M2..M9. Invariant ranks [2, 3, 5, 7, 14, 16, 27, 36]
+Elimination using the published monomial basis
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (295, 113, 1291)
+Elimination using a second basis chosen by pivot order
+Pivots 48432 607848 -7054128 -36634680
+W pivot 13117800960 C pivot 2355533759264965759872/641456929
+Sylvester (2, 2) nonzero, residues (313, 106, 9411)
+Sylvester (1, 1) nonzero, residues (0, 777, 9125)
+Exact middle determinant -337581488887029856458341860147200/3079273
+Sylvester (5, 4) nonzero, residues (128, 862, 9353)
+det J 9.128235201942119e-05 size/r 1.9999999873276728 lip 1.3631547308998292e-10 B(m9+0.00122) 4.907251923281658e-07
+FAIL box contraction
+exit 1
+
+PASS all eight mutations rejected at the expected checks
