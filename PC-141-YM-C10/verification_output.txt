@@ -1,0 +1,37 @@
+PC-141 / YM-C10 | exact arithmetic | one process, one thread
+Finite checks only. The analytic argument requires expert review.
+  interval 191/200 53/50 P lower > 29/100000 loss <= 0
+  interval 53/50 107/100 P lower > 79/100000 loss <= 0
+  interval 107/100 109/100 P lower > 141/100000 loss <= 7/12500
+  interval 109/100 28/25 P lower > 69/20000 loss <= 81/50000
+  interval 28/25 6/5 P lower > 431/50000 loss <= 417/100000
+  interval 6/5 2 P lower > 919/25000 loss <= 1679/100000
+PASS lower certificate, smallest exact margin = 36761256769418780391/125000000000000000000000
+PASS score slope = 12567/6250 intercept = 1043/25000
+PASS cubic margin = 7306916444881427417397425851893/62723919200763844000000000000000000 > 1/10000
+PASS L = 5 incident faces = 145 pairs = [('CC', 6), ('CD', 12), ('CF', 16), ('DD', 16), ('FF', 24)]
+PASS L = 6 incident faces = 145 pairs = [('CC', 6), ('CD', 12), ('CF', 16), ('DD', 16), ('FF', 24)]
+PASS L = 7 incident faces = 145 pairs = [('CC', 6), ('CD', 12), ('CF', 16), ('DD', 16), ('FF', 24)]
+PASS L = 9 incident faces = 145 pairs = [('CC', 6), ('CD', 12), ('CF', 16), ('DD', 16), ('FF', 24)]
+PASS matrix identities, basis sizes = [1, 4, 9, 16]
+PASS simplex series coefficients = 45
+PASS six-link pairs, parallel and perpendicular counts = [(6, 8), (8, 16)]
+PASS Hermitian and skew projections and cross terms = 92
+PASS normal ordering coefficients = 729
+PASS derivative signs = distinct left and right terms
+PASS mean certificate, reflection and final margins = ('20311/3906250', '207561/3906250')
+Negative controls (expected failures)
+  REJECTED smaller cap cutoff - cap exponent
+  REJECTED stronger lower endpoint - twist interval gap
+  REJECTED stronger upper endpoint - cubic exclusion
+  REJECTED missing frame prefix - frame endpoint
+  REJECTED own-link frame - own-link frame
+  REJECTED detour reversal and bypass - central transport contraction
+  REJECTED missing middle derivative - cubic contraction
+  REJECTED changed exponent scale - simplex normalization
+  REJECTED cancelling opposite derivatives - opposite cut signs
+  REJECTED omitting one ordered pair - commutator budget
+  REJECTED stronger mean endpoint - mean Q bound
+  REJECTED wrong projection factor - Hermitian norm
+PASS all finite checks and 12 negative controls
+Limiting mean interval [0.9662, 0.9757], width 0.0095

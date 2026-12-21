@@ -1,0 +1,296 @@
+# Review of PC-12809 / issue 4494
+# https://github.com/chenyangsu/openrsi-pc-12809/tree/4d1949a5ab8912c5a00584810223881616575645
+# Verbatim program output below each heading. Program logs preserve completion order.
+# The primary launcher only caps the pool size. Auxiliary summaries use the cached records.
+
+== Submitted code on cached runs ==
+3.12.14 (main, Sep  1 2026, 14:09:38) [Clang 22.1.3 ]
+2.5.5 1.18.1 3.1.6
+$ python -IB code/summarize.py
+primary: {'n': 38, 'n_below': 2, 'expected': 1.9000000000000001, 'binom_p_upper': 0.5728127759608739} BH 0 mix k1 0.1295 0.2325
+$ python -IB code/write_notes.py
+12 claims written
+byte match results/results.json
+byte match results/claims_table.csv
+byte match notes/claims.json
+byte match notes/novelty.json
+== Plan generators in replay (separate from original plans) ==
+43 claims; 38 primary
+274
+match except written_utc notes/prereg.json
+match except written_utc notes/prereg_population.json
+== Single seeded source, unchanged run_claims.one ==
+A15_PG1553 primary z0=1.90 p0=0.028 p1=0.345
+elapsed seconds 28.64786708401516 peak RSS bytes (macOS) 371179520
+p0 pinned 0.028436756926508325 replay 0.028436756926508325
+p_T2win pinned 0.017665194567119406 replay 0.017665194567119406
+beta_hat pinned 0.4826480650517705 replay 0.4826480650517705
+se_map pinned 0.2646428234284345 replay 0.2646428234284345
+f0 pinned 0.22012049011524976 replay 0.22012049011524976
+H1 pinned {'k1': {'p1': 0.34462406078819335, 'f1': 0.6844750528135629, 'power05': 0.7033829108835129, 'E_beta': 0.6047694430661876}, 'k0.5': {'p1': 0.7117150061793293, 'f1': 1.1567026177771176, 'power05': 0.3785149290269358, 'E_beta': 0.2940077681839704}} replay {'k1': {'p1': 0.34462406078819335, 'f1': 0.6844750528135629, 'power05': 0.7033829108835129, 'E_beta': 0.6047694430661876}, 'k0.5': {'p1': 0.7117150061793293, 'f1': 1.1567026177771176, 'power05': 0.3785149290269358, 'E_beta': 0.2940077681839704}}
+
+== Submitted seeded primary run ==
+$ python -IB ../launch.py code/run_claims.py primary
+Pool requested 4 memory/CPU limit 4 using 4
+P20_TXS_0518+211 primary z0=-0.18 p0=0.570 p1=0.039
+P20_GB6_J0043+3426 primary z0=1.78 p0=0.038 p1=0.707
+P20_PKS_0208-512 primary z0=-1.02 p0=0.846 p1=0.045
+P20_MG1_J021114+1051 primary z0=0.11 p0=0.458 p1=0.336
+P20_OJ_014 primary z0=1.40 p0=0.080 p1=0.170
+P20_PG_1246+586 primary z0=1.15 p0=0.125 p1=0.363
+P20_S4_1144+40 primary z0=0.88 p0=0.190 p1=0.117
+P20_TXS_1452+516 primary z0=-0.13 p0=0.553 p1=0.221
+P20_PG_1553+113 primary z0=0.80 p0=0.212 p1=0.263
+P20_PKS_2155-304 primary z0=0.42 p0=0.339 p1=0.466
+P20_PKS_2255-282 primary z0=-0.12 p0=0.546 p1=0.452
+P20_TXS_0059+581 primary z0=-0.42 p0=0.662 p1=0.191
+P20_PKS_0250-225 primary z0=0.32 p0=0.376 p1=0.604
+P20_PKS_0301-243 primary z0=-0.83 p0=0.797 p1=0.125
+P20_PKS_0426-380 primary z0=0.35 p0=0.364 p1=0.061
+P20_PKS_0447-439 primary z0=-0.02 p0=0.507 p1=0.081
+P20_PKS_0454-234 primary z0=-0.48 p0=0.686 p1=0.375
+P20_S3_0458-02 primary z0=-0.56 p0=0.711 p1=0.230
+P20_S5_0716+714 primary z0=-0.24 p0=0.596 p1=0.042
+P20_S4_0814+42 primary z0=0.34 p0=0.367 p1=0.294
+P20_87GB_164812.2+524023 primary z0=-0.19 p0=0.574 p1=0.077
+P20_MG2_J130304+2434 primary z0=0.42 p0=0.338 p1=0.468
+P20_TXS_1902+556 primary z0=-1.61 p0=0.947 p1=0.001
+P20_PKS_2052-47 primary z0=-1.14 p0=0.874 p1=0.129
+A15_PG1553 primary z0=1.90 p0=0.028 p1=0.345
+S14_PKS2155 primary z0=0.58 p0=0.280 p1=0.658
+Z17_PKS0426 primary z0=0.21 p0=0.416 p1=0.570
+Z17_PKS0301 primary z0=0.19 p0=0.424 p1=0.514
+PM17_PKS2052 primary z0=0.40 p0=0.345 p1=0.577
+PM17_4C0128 primary z0=0.29 p0=0.386 p1=0.574
+PM17_S50716 primary z0=-0.39 p0=0.653 p1=0.431
+PM17_PKS0805 primary z0=0.77 p0=0.221 p1=0.642
+PM17_BLLac primary z0=1.08 p0=0.140 p1=0.701
+S16_OJ287 primary z0=-0.58 p0=0.719 p1=0.317
+K20_OJ287 primary z0=0.03 p0=0.486 p1=0.520
+B19_Mrk501 primary z0=-0.03 p0=0.514 p1=0.469
+B20_Mrk421 primary z0=-0.67 p0=0.750 p1=0.317
+B20_PKS1424 primary z0=0.34 p0=0.366 p1=0.550
+B20_B21215 primary z0=0.43 p0=0.332 p1=0.320
+Z20_PKS0601 primary z0=0.95 p0=0.171 p1=0.615
+Z21_PKS0521 primary z0=1.11 p0=0.133 p1=0.801
+G22_PKS0405 primary z0=-0.47 p0=0.679 p1=0.355
+R23_S51044 primary z0=1.28 p0=0.100 p1=0.735
+exact records 43 / 43
+p0 max absolute difference 0.0
+p_T2win max absolute difference 0.0
+beta_hat max absolute difference 0.0
+se_map max absolute difference 0.0
+f0 max absolute difference 0.0
+
+== Rebuild after all 43 primary fits ==
+$ python -IB code/summarize.py
+primary: {'n': 38, 'n_below': 2, 'expected': 1.9000000000000001, 'binom_p_upper': 0.5728127759608739} BH 0 mix k1 0.1295 0.2325
+$ python -IB code/write_notes.py
+12 claims written
+byte match results/claims_primary.json
+byte match results/results.json
+byte match results/claims_table.csv
+byte match notes/claims.json
+byte match notes/novelty.json
+
+# Standalone check
+$ python3 -IB verify_review.py
+
+== Derived rank and density checks, rounded inputs ==
+claims T1 n=38 local=2 BH=0 min_q=0.71669596 Fisher=0.28149032 expected=1.9 binom_tail=0.57281278
+claims T2win n=38 local=1 BH=0 min_q=0.67127739 Fisher=0.91912468 expected=1.9 binom_tail=0.85760426
+claims full  mle=0.00000000  LR=0.12956649  U95=0.23630172  grid LR/U=0.1295/0.2325  true CDF(grid U)=0.94715529
+mass through printed 0.233 = 0.94753776, iid latent count 95th percentile 7/38
+EXPECTED FAIL claims advertised uniform-prior limit - CDF at submitted endpoint: 0.9471552898687594 vs 0.95
+claims half  mle=0.08058439  LR=0.53913238  U95=0.61784079  grid LR/U=0.5390/0.6165  true CDF(grid U)=0.94947672
+bright T1 n=80 local=3 BH=0 min_q=0.40661227 Fisher=0.19282884 expected=4.0 binom_tail=0.76937950
+bright T2win n=80 local=7 BH=0 min_q=0.21331556 Fisher=0.45353677 expected=4.0 binom_tail=0.10528525
+bright full  mle=0.00000000  LR=0.17946436  U95=0.26976389  grid LR/U=0.1790/0.2670  true CDF(grid U)=0.94803917
+mass through printed 0.267 = 0.94803917, iid latent count 95th percentile 20/80
+EXPECTED FAIL bright advertised uniform-prior limit - CDF at submitted endpoint: 0.9480391695514877 vs 0.95
+bright half  mle=0.17523635  LR=0.85932415  U95=0.84477014  grid LR/U=0.8590/0.8440  true CDF(grid U)=0.94967700
+== Analytical and mutation controls ==
+EXPECTED FAIL stop BH at first failure - must reject two
+EXPECTED FAIL shift first p - spurious BH discovery
+EXPECTED FAIL drop one claim - family size
+EXPECTED FAIL invert likelihood ratios - MLE: 1.0 vs 0
+EXPECTED FAIL full endpoint weights in CDF - flat density quantile: 0.9495 vs 0.95
+EXPECTED FAIL split on bin midpoint - straddler
+EXPECTED FAIL shift error time - flux/error/TS alignment
+EXPECTED FAIL keep subthreshold detection - flux/error/TS alignment
+PASS: numerical audit reproduced discrepancies and rejected all tested mutations.
+
+# Extended check. PIN denotes the unmodified extracted commit root.
+$ python3 -IBu verify_review.py --pinned-dir "$PIN"
+
+== Derived rank and density checks, rounded inputs ==
+claims T1 n=38 local=2 BH=0 min_q=0.71669596 Fisher=0.28149032 expected=1.9 binom_tail=0.57281278
+claims T2win n=38 local=1 BH=0 min_q=0.67127739 Fisher=0.91912468 expected=1.9 binom_tail=0.85760426
+claims full  mle=0.00000000  LR=0.12956649  U95=0.23630172  grid LR/U=0.1295/0.2325  true CDF(grid U)=0.94715529
+mass through printed 0.233 = 0.94753776, iid latent count 95th percentile 7/38
+EXPECTED FAIL claims advertised uniform-prior limit - CDF at submitted endpoint: 0.9471552898687594 vs 0.95
+claims half  mle=0.08058439  LR=0.53913238  U95=0.61784079  grid LR/U=0.5390/0.6165  true CDF(grid U)=0.94947672
+bright T1 n=80 local=3 BH=0 min_q=0.40661227 Fisher=0.19282884 expected=4.0 binom_tail=0.76937950
+bright T2win n=80 local=7 BH=0 min_q=0.21331556 Fisher=0.45353677 expected=4.0 binom_tail=0.10528525
+bright full  mle=0.00000000  LR=0.17946436  U95=0.26976389  grid LR/U=0.1790/0.2670  true CDF(grid U)=0.94803917
+mass through printed 0.267 = 0.94803917, iid latent count 95th percentile 20/80
+EXPECTED FAIL bright advertised uniform-prior limit - CDF at submitted endpoint: 0.9480391695514877 vs 0.95
+bright half  mle=0.17523635  LR=0.85932415  U95=0.84477014  grid LR/U=0.8590/0.8440  true CDF(grid U)=0.94967700
+== Analytical and mutation controls ==
+EXPECTED FAIL stop BH at first failure - must reject two
+EXPECTED FAIL shift first p - spurious BH discovery
+EXPECTED FAIL drop one claim - family size
+EXPECTED FAIL invert likelihood ratios - MLE: 1.0 vs 0
+EXPECTED FAIL full endpoint weights in CDF - flat density quantile: 0.9495 vs 0.95
+EXPECTED FAIL split on bin midpoint - straddler
+EXPECTED FAIL shift error time - flux/error/TS alignment
+EXPECTED FAIL keep subthreshold detection - flux/error/TS alignment
+== Independent check on extracted snapshot ==
+digest match notes/prereg.json 4a137a85b4fc41484fad38b31a7cc1c1217568ff74d203976452de0828b4cdeb
+digest match code/prereg_claims.py 1d1ad2f2e854735cce4326900fadcecad16ecbe4f44a135fcb5a70d461861d8f
+digest match notes/prereg_population.json 2fef12c66582a1b12a34ad3a5fa69b5cd17e8c57e63bd694c54653e27ad03c64
+digest match data/pylcr_sourcelist/Sources.py.txt 6f2944b3bfa61aac1a4998a221a08264bff1872a9a3a1c19eb084fae577b50b2
+primary claims per repeated source [('S5 0716+714', 2), ('OJ 287', 2)]
+alpha=2, A=1, fb=.25  lag0=0.752680563 analytic=0.752683223
+catalog associations checked 36 PKS 0521-36 class AGN
+fixed files 36 nonconverged fluxes 1 last MJD [(61328, 32), (61358, 4)]
+free files 36 nonconverged fluxes 16 last MJD [(61328, 32), (61358, 4)]
+fixed_population files 274 nonconverged fluxes 13 last MJD [(61298, 1), (61328, 220), (61358, 53)]
+raw/OLS/whitened T1/T2 checks passed primary 43
+primary T1 n=38 local=2 BH=0 min_q=0.71669597 Fisher=0.28149031
+primary T2 n=38 local=1 BH=0 min_q=0.68394300 Fisher=0.93360141
+primary T2win n=38 local=1 BH=0 min_q=0.67127739 Fisher=0.91912468
+primary T1 k1  mle=0.00000000  LR=0.12956649  U95=0.23630172  grid LR/U=0.1295/0.2325  true CDF(grid U)=0.94715529
+  lower-tail local=4 BH=0 min_q=0.05402868 mean_power=0.332515
+primary T1 k0.5  mle=0.08058439  LR=0.53913238  U95=0.61784078  grid LR/U=0.5390/0.6165  true CDF(grid U)=0.94947672
+primary T2win k1  mle=0.00000000  LR=0.12449786  U95=0.20607921  grid LR/U=0.1240/0.2030  true CDF(grid U)=0.94724483
+  lower-tail local=12 BH=2 min_q=0.04591284 mean_power=0.396127
+primary T2win k0.5  mle=0.03840969  LR=0.53507811  U95=0.63999194  grid LR/U=0.5350/0.6385  true CDF(grid U)=0.94945827
+raw/OLS/whitened T1/T2 checks passed free 43
+free T1 n=38 local=1 BH=0 min_q=0.76922141 Fisher=0.34433119
+free T2 n=38 local=1 BH=0 min_q=0.91423462 Fisher=0.81222831
+free T2win n=38 local=2 BH=0 min_q=0.77260228 Fisher=0.68754741
+free T1 k1  mle=0.00000000  LR=0.10328792  U95=0.19650132  grid LR/U=0.1030/0.1925  true CDF(grid U)=0.94649557
+  lower-tail local=5 BH=0 min_q=0.05061017 mean_power=0.350658
+free T1 k0.5  mle=0.01639717  LR=0.41382386  U95=0.52182663  grid LR/U=0.4135/0.5200  true CDF(grid U)=0.94923873
+free T2win k1  mle=0.00000000  LR=0.10223160  U95=0.19188937  grid LR/U=0.1020/0.1880  true CDF(grid U)=0.94645556
+  lower-tail local=13 BH=0 min_q=0.14178448 mean_power=0.437450
+free T2win k0.5  mle=0.27508859  LR=0.89386806  U95=0.85092060  grid LR/U=0.8935/0.8505  true CDF(grid U)=0.94981043
+raw/OLS/whitened T1/T2 checks passed ulhalf 43
+ulhalf T1 n=38 local=2 BH=0 min_q=0.52078121 Fisher=0.19511902
+ulhalf T2 n=38 local=1 BH=0 min_q=0.55412049 Fisher=0.92876952
+ulhalf T2win n=38 local=1 BH=0 min_q=0.63961337 Fisher=0.95049362
+ulhalf T1 k1  mle=0.00000000  LR=0.15005602  U95=0.25377229  grid LR/U=0.1500/0.2505  true CDF(grid U)=0.94764212
+  lower-tail local=4 BH=0 min_q=0.07111274 mean_power=0.329904
+ulhalf T1 k0.5  mle=0.11982686  LR=0.57726657  U95=0.64043633  grid LR/U=0.5770/0.6390  true CDF(grid U)=0.94943397
+ulhalf T2win k1  mle=0.00000000  LR=0.11018125  U95=0.19031242  grid LR/U=0.1100/0.1870  true CDF(grid U)=0.94686141
+  lower-tail local=13 BH=2 min_q=0.04907924 mean_power=0.394724
+ulhalf T2win k0.5  mle=0.00000000  LR=0.44736246  U95=0.58109775  grid LR/U=0.4470/0.5790  true CDF(grid U)=0.94922429
+raw/OLS/whitened T1/T2 checks passed fullfit 43
+fullfit T1 n=38 local=3 BH=0 min_q=0.53681891 Fisher=0.22736648
+fullfit T2 n=38 local=1 BH=0 min_q=0.64911257 Fisher=0.90013177
+fullfit T2win n=38 local=1 BH=0 min_q=0.60794934 Fisher=0.92072825
+fullfit T1 k1  mle=0.00000000  LR=0.12862657  U95=0.23323813  grid LR/U=0.1285/0.2295  true CDF(grid U)=0.94715450
+  lower-tail local=3 BH=1 min_q=0.02888392 mean_power=0.345125
+fullfit T1 k0.5  mle=0.10525618  LR=0.55563773  U95=0.62559108  grid LR/U=0.5555/0.6245  true CDF(grid U)=0.94957085
+fullfit T2win k1  mle=0.00000000  LR=0.10028008  U95=0.17700561  grid LR/U=0.1000/0.1735  true CDF(grid U)=0.94646059
+  lower-tail local=15 BH=0 min_q=0.05541205 mean_power=0.457022
+fullfit T2win k0.5  mle=0.00000000  LR=0.39205846  U95=0.53630263  grid LR/U=0.3920/0.5340  true CDF(grid U)=0.94911822
+raw/OLS/whitened T1/T2 checks passed supplementary 7
+supplementary [('Ab24_PG1553', 0.123203, 1.38), ('T18_PG1553', 0.203272, 4.1), ('P22v1_PKS_0454-234', 0.539957, 1.62), ('P22v1_S5_0716+714', 0.693283, 2.16), ('P22v1_OJ_014', 0.311516, 1.43), ('P22v1_PG_1553+113', 0.200857, 2.66), ('P22v1_PKS_2155-304', 0.670452, 3.49)]
+training contains a straddling detection 33 of 38, center at/after cut 26
+claims frozen MAP only as coded local, BH, min q (2, 0, 0.7672222535863957)
+claims frozen MAP only drop straddlers local, BH, min q (2, 0, 0.7443749662104437)
+max abs change in MAP z 0.217266347174367
+per claim: id / period / cut / last train end / first test start / nA / nB / p0 / window p
+P20_GB6_J0043+3426 1.8 58057 58073.00001 58073.00001 101 91 0.0377208 0.27956
+P20_PKS_0208-512 2.6 58057 58073.00001 58073.00001 112 104 0.8457533 0.1712357
+P20_MG1_J021114+1051 1.7 58057 58043.00001 58073.00001 111 106 0.4580966 0.932589
+P20_TXS_0518+211 2.8 58057 58073.00001 58073.00001 113 108 0.5696367 0.9197567
+P20_OJ_014 4.3 58057 58073.00001 58073.00001 103 99 0.0801072 0.3582201
+P20_S4_1144+40 3.3 58057 58073.00001 58073.00001 101 107 0.1899935 0.3835514
+P20_PG_1246+586 2.2 58057 58073.00001 58073.00001 113 108 0.1251994 0.163653
+P20_TXS_1452+516 2.1 58057 58073.00001 58073.00001 110 108 0.5528228 0.8600117
+P20_PKS_2255-282 1.3 58057 58073.00001 58073.00001 77 101 0.5463152 0.5368719
+P20_TXS_0059+581 2.1 58057 58073.00001 58073.00001 102 101 0.6615522 0.6392801
+P20_PKS_0250-225 1.2 58057 58073.00001 58073.00001 109 75 0.3757541 0.7048579
+P20_PKS_0447-439 2.5 58057 58073.00001 58073.00001 113 109 0.5065387 0.9404216
+P20_PKS_0454-234 2.6 58057 58073.00001 58073.00001 113 109 0.686012 0.7899342
+P20_S3_0458-02 1.7 58057 58073.00001 58073.00001 100 95 0.7107798 0.5183735
+P20_S5_0716+714 2.8 58057 58073.00001 58073.00001 113 108 0.5960481 0.9437547
+P20_S4_0814+42 2.2 58057 58073.00001 58073.00001 113 108 0.3665762 0.8374302
+P20_MG2_J130304+2434 2.0 58057 58073.00001 58103.00001 69 67 0.3375886 0.6768603
+P20_87GB_164812.2+524023 2.7 58057 58043.00001 58073.00001 70 54 0.5741468 0.6378635
+P20_TXS_1902+556 3.8 58057 58073.00001 58073.00001 112 108 0.9466822 0.1819015
+A15_PG1553 2.18 57222.65 57233.00001 57233.00001 84 137 0.0284368 0.0176652
+S14_PKS2155 1.7796 56817 56843.00001 56843.00001 72 151 0.2800702 0.2873094
+Z17_PKS0426 3.35 57737.66 57743.00001 57743.00001 102 119 0.4157893 0.4942088
+Z17_PKS0301 2.1 57892.66 57893.00001 57893.00001 104 110 0.4244777 0.8398467
+PM17_PKS2052 1.744 57534 57563.00001 57563.00001 96 82 0.3452023 0.2158987
+PM17_4C0128 1.2183 57534 57563.00001 57563.00001 95 117 0.3861797 0.7070244
+PM17_S50716 0.9473 57534 57563.00001 57563.00001 96 125 0.6528661 0.8967586
+PM17_PKS0805 1.8015 57534 57563.00001 57563.00001 85 111 0.2205333 0.6426964
+PM17_BLLac 1.911 57534 57563.00001 57563.00001 96 127 0.1400361 0.2069828
+S16_OJ287 1.128 57370 57383.00001 57383.00001 90 120 0.7189044 0.9744188
+K20_OJ287 0.8597 58154 58163.00001 58163.00001 116 94 0.4861736 0.7860178
+B19_Mrk501 0.909 58270 58283.00001 58283.00001 120 102 0.5137075 0.8115157
+B20_Mrk421 0.7803 58291 58313.00001 58313.00001 120 101 0.7499605 0.9519207
+B20_PKS1424 0.9665 58291 58313.00001 58313.00001 119 101 0.3663764 0.5366219
+B20_B21215 2.9733 58291 58313.00001 58313.00001 120 101 0.3323081 0.1088243
+Z20_PKS0601 1.232 58177 57743.00001 58523.00001 68 75 0.1710982 0.0723273
+Z21_PKS0521 1.1253 59302 59303.00001 59303.00001 152 68 0.1332174 0.7557704
+G22_PKS0405 2.8 59520 59513.00001 59543.00001 128 59 0.679408 0.8608449
+R23_S51044 3.1047 59308 59303.00001 59333.00001 146 63 0.0996434 0.4300475
+PG T1 p, beta, se, E[beta|H1], n_post 0.028436756926508325 0.4826480650517705 0.2646428234284345 0.6047694430661876 137
+GB6 fixed/free 0.03772084054571412 0.4251
+low quality / short 1 0
+lower-tail T2 BH [('P20_TXS_0518+211', 0.0019165069577535205, 0.04591284059661695), ('P20_PKS_0447-439', 0.0024164652945587867, 0.04591284059661695)]
+EXPECTED FAIL perturb PG beta - beta_hat: 0.4926480650517705 vs 0.48264806505174646
+P20 T1 n=24 local=1 BH=0 min_q=0.84147968 Fisher=0.61601921
+P20 T2 n=24 local=1 BH=0 min_q=0.35397050 Fisher=0.80654356
+P20 T2win n=24 local=1 BH=0 min_q=0.43596367 Fisher=0.87846842
+P20 T1 k1  mle=0.00000000  LR=0.13737087  U95=0.25245608  grid LR/U=0.1370/0.2490  true CDF(grid U)=0.94758817
+  lower-tail local=4 BH=1 min_q=0.03412337 mean_power=0.452915
+P20 T1 k0.5  mle=0.00000000  LR=0.38634596  U95=0.54891119  grid LR/U=0.3860/0.5465  true CDF(grid U)=0.94908013
+P20 T2win k1  mle=0.00000000  LR=0.15355961  U95=0.23984693  grid LR/U=0.1535/0.2370  true CDF(grid U)=0.94776017
+  lower-tail local=9 BH=5 min_q=0.02899758 mean_power=0.464722
+P20 T2win k0.5  mle=0.00000000  LR=0.46725073  U95=0.62207281  grid LR/U=0.4670/0.6200  true CDF(grid U)=0.94927188
+wider k1  mle=0.00000000  LR=0.15606565  U95=0.30773319  grid LR/U=0.1560/0.3035  true CDF(grid U)=0.94769683
+wider k0.5  mle=0.00000000  LR=0.68019049  U95=0.82879832  grid LR/U=0.6800/0.8275  true CDF(grid U)=0.94951412
+one/source, earliest cut  mle=0.00000000  LR=0.14551198  U95=0.25936888  grid LR/U=0.1455/0.2560  true CDF(grid U)=0.94768024
+one/source, latest cut  mle=0.00000000  LR=0.13503887  U95=0.24376193  grid LR/U=0.1350/0.2400  true CDF(grid U)=0.94725449
+inflated errors T1 (0, 0, 0.7646115999090453, 0.44471333166497956)
+unseeded comparison max/median dz 0.08078013631937142 0.007721262940074941
+MAP slope >3.49 17 of 43
+slope median range 1.2894798102250453 2.863192155004316
+chi2/n 38 1.0812029447799498 0.5975224640879322 1.837146883738561
+chi2/n 43 1.0883435365733904 0.5824401314140398 1.837146883738561
+NC 0.75-4.5 37/860 nominal CI 0.0304702..0.0588168
+nominal KS 0.27506390853337503 submitted 0.27506387224377593
+NC 0.75-1.0 7/140 nominal CI 0.0203361..0.1003049
+NC 1.0-1.3 9/137 nominal CI 0.0304768..0.1210430
+NC 1.3-2 6/187 nominal CI 0.0118641..0.0685255
+NC 2-3 7/170 nominal CI 0.0167129..0.0829965
+NC 3-4.5 8/226 nominal CI 0.0154041..0.0685546
+null_gauss n 200 T1 / T2win / p1 10 15 13 T1 CI (0.02423416547210855, 0.09002753770135052)
+null_qmap n 200 T1 / T2win / p1 10 9 12 T1 CI (0.02423416547210855, 0.09002753770135052)
+h1 n 150 T1 / T2win / p1 35 65 11 T1 CI (0.16822525096306457, 0.3092774317482899)
+selection changes 4FGL J0730.3-1141 [1.0, 0.9] [1.0, 0.8990825688073395]
+selection changes 4FGL J0909.7-0230 [0.9375, 0.9] [0.9381443298969072, 0.8990825688073395]
+verified all 300-point searches 80 train with straddler 77 overlap with claims 23
+bright frozen MAP only as coded local, BH, min q (3, 0, 0.28203345756103326)
+bright frozen MAP only drop straddlers local, BH, min q (4, 0, 0.21735406957597037)
+max abs change in MAP z 2.2536960740525633
+drop straddlers frozen MAP changes grid index 43 period changes >20% 6
+grid lower edge 5 rounded to 1.0 9 MAP slope >3.49 15
+bright T1 n=80 local=3 BH=0 min_q=0.40661222 Fisher=0.19282884
+bright T2 n=80 local=6 BH=0 min_q=0.28664278 Fisher=0.46620957
+bright T2win n=80 local=7 BH=0 min_q=0.21331556 Fisher=0.45353677
+bright T1 k1  mle=0.00000000  LR=0.17946436  U95=0.26976389  grid LR/U=0.1790/0.2670  true CDF(grid U)=0.94803917
+  lower-tail local=2 BH=0 min_q=0.26747244 mean_power=0.202942
+bright T1 k0.5  mle=0.17523635  LR=0.85932416  U95=0.84477014  grid LR/U=0.8590/0.8440  true CDF(grid U)=0.94967699
+eligibility by start T1 (3, 0, 0.39644691594762743, 0.2776111111006057)
+eligibility by start k1  mle=0.00000000  LR=0.17162943  U95=0.26220091  grid LR/U=0.1715/0.2595  true CDF(grid U)=0.94804675
+EXPECTED FAIL claim identical populations - found 78 using fit cut
+EXPECTED FAIL tamper with bright period - best pre period: 1.2290539494471664 vs 2.45
+PASS: numerical audit reproduced discrepancies and rejected all tested mutations.
