@@ -1,0 +1,12 @@
+PC-7697 | theta=1 | exact integer support enumeration
+Physical dimension = 16777216. Boundary dimension = 729.
+Nonzero rows = 12672. Disjoint nonzero columns = 365.
+Off-range dimension >= 16776487 by rank-nullity alone.
+Off-range dimension = 16776851 by enumeration.
+For any compatible tiling with K >= 1 disjoint stars:
+  +Q: dimer energy K, off-range products 0, ground multiplicity >= 16776851^K > 4.
+  +(I-Q): dimer energy 0, off-range products K.
+Expected rejection [complement]: off-range product incurs a positive penalty
+Expected rejection [omit-penalty]: dimer no longer lies above the witness
+Expected rejection [supported-word]: witness has squared projection 1/64
+PASS: incompatible endpoint penalties. No uniform-gap claim.
