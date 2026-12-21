@@ -1,0 +1,35 @@
+PC-141 YM-E1 | exact rational and integer checks | one thread
+  move 1 A = 151/100 margin = 1/60 > 1/100
+  move 2 A = 8909/3600 margin = 6263/450000 > 1/100
+  move 3 A = 1497467/360000 margin = 26533/360000 > 7/100
+  REJECTED understate the second root -> root enclosure
+  REJECTED use a dilation cap of 1.54 -> move margin
+  REJECTED retain the first cost twice -> move margin
+  REJECTED relax closure to 1/124 -> iteration closure
+  P >= 19/20 h/n >= 599/450 lower certificate [0.00961198, 0.00961199] > 1/128
+  P >= 19/20 h/n >= 4/3 lower certificate [0.01565745, 0.01565746] > 1/64
+  P >= 97/100 h/n >= 98/75 lower certificate [0.47386853, 0.47386854] > 9/20
+  P >= 9/16 h/n >= 10 lower certificate [0.25616656, 0.25616657] > 1/4
+  REJECTED apply 0.95 rate at n=25 -> cutoff rounding
+  REJECTED round 0.95 coefficient up to 1/63 -> certified rate
+  REJECTED round the purity radical upward -> purity root
+  target triples 6561 max enlargement steps 7
+  REJECTED round growth down at odd length -> time-scale ratio
+  REJECTED apply the large-side initialization below L -> target clipping
+  REJECTED omit the odd-length allowance -> dilation cap
+  finite spectral comparisons 836
+  REJECTED drop the multiplicity of an excited level -> power comparison
+  REJECTED use purity itself as the vacuum weight at equality -> vacuum weight
+  example directional P = 65537/66049 total Q = 65537/43046721
+  REJECTED identify total with directional purity -> different scalar inputs
+  REJECTED erase binomial multiplicity -> binomial trace
+  exact permutation-symmetric traces 48
+  nested positive realization and near-half enclosures checked
+  shifted Taylor face count 777600000000 first degree 102
+  M*rho_101 [0.0001444333, 0.0001444334] M*rho_102 [0.0000557502, 0.0000557503]
+  REJECTED stop one degree early -> first degree
+  REJECTED allow a nonconvergent geometric bound -> tail domain
+  REJECTED use radius squared two -> sphere constraint
+  quaternion moments: 256 sphere identities and 24 character moments
+PASS finite checks and 17 failing negative controls
+The physical Wilson purity input has not been evaluated.

@@ -1,0 +1,14 @@
+PASS | static ODE, mass 4/3, Darboux factors, eigenvalues 0, 3, 4 (resonance)
+EXPECTED FAIL | threshold profile with 4/3 replacing 3/2
+PASS | tilted energy flux and both null flux identities
+EXPECTED FAIL | wrong sign of localized potential
+PASS | Jost ODE and Wronskian, four transfer identities, det T=(1-d)(4-d)/4
+PASS | uniform quadratic determinant, derivative and free equation (11)
+PASS | pairings divided by I_1: shape +12 at k^2=8, threshold -64 at k^2=12
+EXPECTED FAIL | zero threshold radiation coefficient
+EXPECTED FAIL | setting the second harmonic vacuum tail to zero
+PASS | both vacua, mean -3, second 1/2 (positive vacuum), cubic -24, stress +12
+PASS | sech profile, first integral, rest energy per pulse / sqrt(d) = 4/3
+PASS | sign kernel on V, Y, R, commutator, quadratic force and cubic correction
+All exact algebra checks passed. Four invalid controls failed as required.
+Analytic estimates and the general asymptotic stability question are outside this check.
