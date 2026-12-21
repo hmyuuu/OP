@@ -1,0 +1,413 @@
+Review #4125 | pinned 8e1ee52d5c10a5d35fd20d472654628f88de80c9
+Python 3.14.7 | python-flint 0.9.0 | native macOS 64-bit wheel | asserts enabled
+Unmodified disposable archive, working directory pin
+$ sh verify.sh
+{
+  "status": "VERIFIED",
+  "problem": "PC-001039",
+  "elapsed_sec": 239.34,
+  "identity_checks": {
+    "bar_w0_closed_vs_2D_max_err": 1.9783242004506753e-41,
+    "T_box_sum_rule_rel_err": 2.1341082613777798e-20,
+    "froissart_gribov_max_rel_err": 6.115340587765907e-36,
+    "mandelstam_unitarity_max_rel_err": 1.5556137698947447e-17
+  },
+  "theorem1": {
+    "lambda_cert_hi": "2.747521",
+    "beats_lopez_mennessier_2p75": true,
+    "positivity": {
+      "label": "w0^(1)",
+      "C0J_exact": "293270912/16890615",
+      "C1_exact": "377834528/16890615",
+      "C2_exact": "11368336/2412945",
+      "C1_over_C2_hi": "4.747957",
+      "case1a_lb_lo": "12.743633",
+      "case1b_lb_lo": "4.587287",
+      "case1c_min_lb_lo": "4.369254",
+      "case2_max_J_checked": 150,
+      "case2_boxes_verified": 2485,
+      "case3_max_J3": 36,
+      "case3_boxes_verified": 770,
+      "asymptotic_c_lin_lo": "4.056424",
+      "all_v_all_J_positive": true
+    }
+  },
+  "theorem2": {
+    "gamma": "1/5",
+    "interval": [
+      "4",
+      "11/2"
+    ],
+    "D2_cert_hi": "0.969885",
+    "int_imf0_at_lam2p66_lo": "8.450578",
+    "positivity": {
+      "label": "w0^(2)",
+      "C0J_exact": "5426624/299655",
+      "C1_exact": "6989936/299655",
+      "C2_exact": "162816/33295",
+      "C1_over_C2_hi": "4.770168",
+      "case1a_lb_lo": "13.266038",
+      "case1b_lb_lo": "4.652220",
+      "case1c_min_lb_lo": "9.430375",
+      "case2_max_J_checked": 130,
+      "case2_boxes_verified": 1702,
+      "case3_max_J3": 36,
+      "case3_boxes_verified": 651,
+      "asymptotic_c_lin_lo": "4.222711",
+      "all_v_all_J_positive": true
+    }
+  },
+  "theorem3": {
+    "s": 64,
+    "s_interval": [
+      "4",
+      "11/2"
+    ],
+    "t_obj_interval": [
+      "289/42",
+      "16"
+    ],
+    "smax_at_16": "676/9",
+    "s_el_at_64": "256/15",
+    "sm_16_64_hi": "17.676823",
+    "aks_bases": {
+      "48": {
+        "t_el": "6.000000",
+        "R_lo": "1.522133",
+        "R_hi": "1.522134",
+        "B_all_lo": "3.827250",
+        "B_all_hi": "3.827251",
+        "B_even_lo": "2.669692",
+        "B_even_hi": "2.669693",
+        "B_even_sq_lo": "7.127255",
+        "B_even_sq_hi": "7.127256"
+      },
+      "64": {
+        "t_el": "5.333333",
+        "R_lo": "1.497614",
+        "R_hi": "1.497615",
+        "B_all_lo": "3.721769",
+        "B_all_hi": "3.721770",
+        "B_even_lo": "2.612446",
+        "B_even_hi": "2.612447",
+        "B_even_sq_lo": "6.824875",
+        "B_even_sq_hi": "6.824876"
+      }
+    },
+    "int_imf0_at_lam266_lo": "8.450578",
+    "int_imf0_sq_at_lam266_lo": "71.412268",
+    "kernels": [
+      {
+        "K": 1,
+        "Jmax": 2,
+        "el_boxes_verified": 64,
+        "min_HK_el_lo": "1.610e-5",
+        "N_inf_lo": "0.99269616",
+        "N_inf_hi": "1.00000001",
+        "N_L2_lo": "0.00119558",
+        "N_L2_hi": "0.00120424",
+        "mu_M3_lo": "2.187233e-5",
+        "mu_L2_lo": "1.816288e-2",
+        "kappa_M3_hi": "3.422761e-1",
+        "kappa_L2_hi": "2.841926e+2",
+        "lam_ub_at_M1_eps0": "43.734287",
+        "lam_ub_at_M10_eps0": "136.202800",
+        "M3_lb_at_lam266_eps0": "1.561953e-3",
+        "L2_lb_at_lam266_eps0": "1.297052e+0",
+        "M_crit_for_2p661336_lo": "1.56442e-3",
+        "max_abs_alpha_hi": "2.7778e-4"
+      },
+      {
+        "K": 2,
+        "Jmax": 4,
+        "el_boxes_verified": 64,
+        "min_HK_el_lo": "2.082e-4",
+        "N_inf_lo": "1.00000048",
+        "N_inf_hi": "1.00040988",
+        "N_L2_lo": "0.00833902",
+        "N_L2_hi": "0.00836030",
+        "mu_M3_lo": "4.520140e-4",
+        "mu_L2_lo": "5.408892e-2",
+        "kappa_M3_hi": "4.501761e+1",
+        "kappa_L2_hi": "5.398426e+3",
+        "lam_ub_at_M1_eps0": "10.376948",
+        "lam_ub_at_M10_eps0": "30.717629",
+        "M3_lb_at_lam266_eps0": "3.227934e-2",
+        "L2_lb_at_lam266_eps0": "3.862612e+0",
+        "M_crit_for_2p661336_lo": "3.23304e-2",
+        "max_abs_alpha_hi": "3.6804e-2"
+      },
+      {
+        "K": 3,
+        "Jmax": 6,
+        "el_boxes_verified": 64,
+        "min_HK_el_lo": "2.327e-4",
+        "N_inf_lo": "1.00002282",
+        "N_inf_hi": "1.00098251",
+        "N_L2_lo": "0.00593868",
+        "N_L2_hi": "0.00597588",
+        "mu_M3_lo": "1.340922e-3",
+        "mu_L2_lo": "2.246096e-1",
+        "kappa_M3_hi": "1.175707e+3",
+        "kappa_L2_hi": "1.979789e+5",
+        "lam_ub_at_M1_eps0": "6.431589",
+        "lam_ub_at_M10_eps0": "18.241310",
+        "M3_lb_at_lam266_eps0": "9.575830e-2",
+        "L2_lb_at_lam266_eps0": "1.603988e+1",
+        "M_crit_for_2p661336_lo": "9.59097e-2",
+        "max_abs_alpha_hi": "9.6093e-1"
+      },
+      {
+        "K": 4,
+        "Jmax": 8,
+        "el_boxes_verified": 64,
+        "min_HK_el_lo": "1.314e-4",
+        "N_inf_lo": "1.00000091",
+        "N_inf_hi": "1.00182655",
+        "N_L2_lo": "0.00587662",
+        "N_L2_hi": "0.00593601",
+        "mu_M3_lo": "5.308304e-3",
+        "mu_L2_lo": "8.958884e-1",
+        "kappa_M3_hi": "3.832148e+4",
+        "kappa_L2_hi": "6.521002e+6",
+        "lam_ub_at_M1_eps0": "3.714946",
+        "lam_ub_at_M10_eps0": "9.650532",
+        "M3_lb_at_lam266_eps0": "3.790780e-1",
+        "L2_lb_at_lam266_eps0": "6.397742e+1",
+        "M_crit_for_2p661336_lo": "3.79677e-1",
+        "max_abs_alpha_hi": "3.1201e+1"
+      },
+      {
+        "K": 5,
+        "Jmax": 10,
+        "el_boxes_verified": 87,
+        "min_HK_el_lo": "9.517e-6",
+        "N_inf_lo": "1.00013053",
+        "N_inf_hi": "1.00286003",
+        "N_L2_lo": "0.00615923",
+        "N_L2_hi": "0.00623688",
+        "mu_M3_lo": "2.252850e-2",
+        "mu_L2_lo": "3.622474e+0",
+        "kappa_M3_hi": "1.247669e+6",
+        "kappa_L2_hi": "2.025953e+8",
+        "lam_ub_at_M1_eps0": "2.302375",
+        "lam_ub_at_M10_eps0": "5.183587",
+        "M3_lb_at_lam266_eps0": "1.608811e+0",
+        "L2_lb_at_lam266_eps0": "2.586891e+2",
+        "M_crit_for_2p661336_lo": "1.61135e+0",
+        "max_abs_alpha_hi": "1.0076e+3"
+      },
+      {
+        "K": 6,
+        "Jmax": 12,
+        "el_boxes_verified": 264,
+        "min_HK_el_lo": "7.075e-7",
+        "N_inf_lo": "1.00037125",
+        "N_inf_hi": "1.00407573",
+        "N_L2_lo": "0.00624199",
+        "N_L2_hi": "0.00633920",
+        "mu_M3_lo": "8.920186e-2",
+        "mu_L2_lo": "1.412882e+1",
+        "kappa_M3_hi": "4.006265e+7",
+        "kappa_L2_hi": "6.420624e+9",
+        "lam_ub_at_M1_eps0": "1.639527",
+        "lam_ub_at_M10_eps0": "3.087481",
+        "M3_lb_at_lam266_eps0": "6.370107e+0",
+        "L2_lb_at_lam266_eps0": "1.008971e+3",
+        "M_crit_for_2p661336_lo": "6.38018e+0",
+        "max_abs_alpha_hi": "3.1951e+4"
+      },
+      {
+        "K": 7,
+        "Jmax": 14,
+        "el_boxes_verified": 1074,
+        "min_HK_el_lo": "3.372e-7",
+        "N_inf_lo": "1.00037556",
+        "N_inf_hi": "1.00547065",
+        "N_L2_lo": "0.00626660",
+        "N_L2_hi": "0.00638426",
+        "mu_M3_lo": "2.722896e-1",
+        "mu_L2_lo": "4.288351e+1",
+        "kappa_M3_hi": "1.275404e+9",
+        "kappa_L2_hi": "2.036005e+11",
+        "lam_ub_at_M1_eps0": "1.353163",
+        "lam_ub_at_M10_eps0": "2.181918",
+        "M3_lb_at_lam266_eps0": "1.944482e+1",
+        "L2_lb_at_lam266_eps0": "3.062408e+3",
+        "M_crit_for_2p661336_lo": "1.94755e+1",
+        "max_abs_alpha_hi": "9.9999e+5"
+      },
+      {
+        "K": 8,
+        "Jmax": 16,
+        "el_boxes_verified": 4613,
+        "min_HK_el_lo": "2.611e-7",
+        "N_inf_lo": "1.00005437",
+        "N_inf_hi": "1.00704438",
+        "N_L2_lo": "0.00627150",
+        "N_L2_hi": "0.00641269",
+        "mu_M3_lo": "7.010550e-1",
+        "mu_L2_lo": "1.100932e+2",
+        "kappa_M3_hi": "4.039167e+10",
+        "kappa_L2_hi": "6.440854e+12",
+        "lam_ub_at_M1_eps0": "1.208751",
+        "lam_ub_at_M10_eps0": "1.725245",
+        "M3_lb_at_lam266_eps0": "5.006392e+1",
+        "L2_lb_at_lam266_eps0": "7.862007e+3",
+        "M_crit_for_2p661336_lo": "5.01431e+1",
+        "max_abs_alpha_hi": "3.0995e+7"
+      }
+    ]
+  }
+}
+SUMMARY status=VERIFIED problem=PC-001039 lambda_cert_hi=2.747521 D2_cert_hi=0.969885 int_Imf0_4_5p5_at_2p66_lo=8.450578 K8_mu_M3_lo=7.010550e-1 K8_lam_ub_M1_eps0=1.208751 K8_M_crit_lo=5.01431e+1 B_even_64_lo=2.612446 elapsed_sec=239.34
+exit=0
+
+Comparison with check_output.txt
+byte match after masking both elapsed_sec fields
+
+Second run with reviewer wrapper. Only numeric formatting calls and D upper bounds monitored.
+$ python3 -B guard.py
+arb_lo_dec at 1-2^-160 -> 1.00000000 invalid outward endpoint
+arb_hi_dec at 1+2^-160 -> 1.00000000 invalid outward endpoint
+arb_lo_sci at 1-2^-160 -> 1.000000e+0 invalid outward endpoint
+arb_hi_sci at 1+2^-160 -> 1.000000e+0 invalid outward endpoint
+unrounded Darboux upper [2.747520774926788134109044411 +/- 3.52e-28]
+unrounded Darboux upper [0.9698843948074493822680367098 +/- 9.23e-30]
+Guarded rerun agrees with replay except timing. Exact dyadic formatting checks passed: 154
+exit=0
+
+Disposable mutation of certificate only, theorem1.bernstein_int[1] changed from 0 to -1
+$ sh verify.sh
+Traceback (most recent call last):
+  File "<tmp>/review-4125.R2c3iNU9/mutation/verify.py", line 2334, in <module>
+    main()
+    ~~~~^^
+  File "<tmp>/review-4125.R2c3iNU9/mutation/verify.py", line 2270, in main
+    assert all(c >= 0 for c in t1["bernstein_int"]) and a1_frac[0] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1
+
+Independent standard-library checks (pin denotes the unpacked commit directory)
+$ python3 -IB verify_review.py --pinned-dir pin
+D witness (12,64;400,5): K=44281, root midpoint=6864, b below both roots, a>64
+D as written accepts it, theta_a + theta_b <= theta_t rejects it.
+physical s_m(16,64) <= 17.676822537799  t_min=289/42  s_max(16)=676/9
+s=48 tel=6 R=1.5221335704 B_all=3.8272500748 B_even=2.6696921119 B_even^2=7.1272559723
+s=64 tel=16/3 R=1.4976146583 B_all=3.7217692165 B_even=2.6124463338 B_even^2=6.8248758471
+effective squared Chebyshev factor at 289/42 = 5.5064059564
+Q2((u+1/u)/2) = (16/15)u^3 + (16/35)u^5 + ...  (infinite series)
+threshold ceiling=10.3798040883  fraction=81.41365606%
+using rounded D2 alone: 8.450575
+60 exact Roy checks, zero PV residues through J=150, floating spin cut checked on integer grid
+W1: moments=293270912/16890615,377834528/16890615,11368336/2412945  C1/C2=4.747956178
+    1a=12.7436336270, linear=4.0564245694, 1b=4.5872879263, independent 1c >= 19.973305
+D1 independent bounds (4096 cells): 2.728883261682 .. 2.733956102618 [display rounded]
+    GL144 principal-value subtraction diagnostic: 2.7314183038
+W2: moments=5426624/299655,6989936/299655,162816/33295  C1/C2=4.770167278
+    1a=13.2660386557, linear=4.2227112546, 1b=4.6522207274, independent 1c >= 21.218766
+D2 independent bounds (4096 cells): 0.957744084311 .. 0.961585895884 [display rounded]
+    GL144 principal-value subtraction diagnostic: 0.9595664359
+Finite-spin diagnostic only: 664 values of Phi/P(x0), minimum 7.384422e-11, max relative GL36/56 difference 2.36e-09
+All 8 radical enclosures verified by integer square roots.
+K=1 H>=0.0000161089412 Ninf~1.0000000000 N2~0.0011998996 raw in (0.000022176, 0.000022243)
+K=2 H>=0.0002085504987 Ninf~1.0000087673 N2~0.0083496561 raw in (0.000460329, 0.000462122)
+K=3 H>=0.0002441406250 Ninf~1.0001049382 N2~0.0059572627 raw in (0.001388170, 0.001395568)
+K=4 H>=0.0002441406250 Ninf~1.0000743749 N2~0.0059062749 raw in (0.005711225, 0.005750246)
+K=5 H>=0.0002441406250 Ninf~1.0002517669 N2~0.0061979454 raw in (0.026307164, 0.026522499)
+K=6 H>=0.0002441406249 Ninf~1.0006186949 N2~0.0062903772 raw in (0.125245489, 0.126434078)
+K=7 H>=0.0002441406250 Ninf~1.0007482022 N2~0.0063250493 raw in (0.608222701, 0.614777094)
+K=8 H>=0.0002441406257 Ninf~1.0007172595 N2~0.0063414969 raw in (2.997387223, 3.033510685)
+Table: 8 x 14 non-index cells match numerically (136 entries including K and interval endpoints)
+Independent checks passed for all H, both norms, both mu and kappa, conditional limits and remainder bounds.
+Actual mu8/mu7 bracket, rounded out: 4.875 .. 4.988
+runtime fields: candidate 452.2 log 448.03
+Six core source hashes match the reviewed archive.
+All 8 negative controls failed as expected. Numerical audit complete. Proof gaps remain.
+exit=0
+$ python3 -IB verify_review.py
+D witness (12,64;400,5): K=44281, root midpoint=6864, b below both roots, a>64
+D as written accepts it, theta_a + theta_b <= theta_t rejects it.
+physical s_m(16,64) <= 17.676822537799  t_min=289/42  s_max(16)=676/9
+s=48 tel=6 R=1.5221335704 B_all=3.8272500748 B_even=2.6696921119 B_even^2=7.1272559723
+s=64 tel=16/3 R=1.4976146583 B_all=3.7217692165 B_even=2.6124463338 B_even^2=6.8248758471
+effective squared Chebyshev factor at 289/42 = 5.5064059564
+Q2((u+1/u)/2) = (16/15)u^3 + (16/35)u^5 + ...  (infinite series)
+threshold ceiling=10.3798040883  fraction=81.41365606%
+using rounded D2 alone: 8.450575
+60 exact Roy checks, zero PV residues through J=150, floating spin cut checked on integer grid
+W1: moments=293270912/16890615,377834528/16890615,11368336/2412945  C1/C2=4.747956178
+    1a=12.7436336270, linear=4.0564245694, 1b=4.5872879263, independent 1c >= 19.973305
+D1 independent bounds (4096 cells): 2.728883261682 .. 2.733956102618 [display rounded]
+    GL144 principal-value subtraction diagnostic: 2.7314183038
+W2: moments=5426624/299655,6989936/299655,162816/33295  C1/C2=4.770167278
+    1a=13.2660386557, linear=4.2227112546, 1b=4.6522207274, independent 1c >= 21.218766
+D2 independent bounds (4096 cells): 0.957744084311 .. 0.961585895884 [display rounded]
+    GL144 principal-value subtraction diagnostic: 0.9595664359
+Finite-spin diagnostic only: 664 values of Phi/P(x0), minimum 7.384422e-11, max relative GL36/56 difference 2.36e-09
+No pinned directory. Checking the analytic alpha_1=1/3600 example only.
+K=1 H>=0.0000161089412 Ninf~1.0000000000 N2~0.0011998996 raw in (0.000022176, 0.000022243)
+All 8 negative controls failed as expected. Numerical audit complete. Proof gaps remain.
+exit=0
+$ python3 -IB verify_review.py --mutate weight
+REJECTED weight: moment mismatch
+exit=1
+$ python3 -IB verify_review.py --mutate kernel
+REJECTED kernel: Roy kernel identity
+exit=1
+$ python3 -IB verify_review.py --mutate domain
+REJECTED domain: spurious branch passed the uncorrected cut
+exit=1
+$ python3 -IB verify_review.py --mutate corner
+REJECTED corner: earlier square corner outside support
+exit=1
+$ python3 -IB verify_review.py --mutate even
+REJECTED even: odd spin leaves PV residue
+exit=1
+$ python3 -IB verify_review.py --mutate threshold
+REJECTED threshold: printed D2 alone is insufficient
+exit=1
+$ python3 -IB verify_review.py --mutate norm
+REJECTED norm: norm interval excludes independent result
+exit=1
+$ python3 -IB verify_review.py --mutate kappa
+REJECTED kappa: kappa upper bound fails
+exit=1
+
+Appendix. Reviewer wrapper for reproducing the guarded replay. Run it beside pin/ and replay.txt.
+import sys,io,json,contextlib
+from fractions import Fraction as F
+sys.path.insert(0,'pin')
+import verify as v
+checks=0
+def install(name):
+    fn=getattr(v,name)
+    lower='_lo_' in name
+    def checked(x,*args,**kwargs):
+        global checks
+        y=fn(x,*args,**kwargs)
+        m,e=(x.lower() if lower else x.upper()).man_exp()
+        q=F(int(m))*F(2)**int(e)
+        if not (F(y)<=q if lower else F(y)>=q):
+            print('Bad endpoint',name,y,q,file=sys.stderr)
+            raise ArithmeticError(name)
+        checks+=1
+        return y
+    u=1+v.arb(-1 if lower else 1)/2**160
+    print(name,'at 1'+('-' if lower else '+')+'2^-160 ->',fn(u),'invalid outward endpoint')
+    setattr(v,name,checked)
+for name in ['arb_lo_dec','arb_hi_dec','arb_lo_sci','arb_hi_sci']: install(name)
+old=v.certify_D0
+def watch(*args,**kwargs):
+    x=old(*args,**kwargs)
+    print('unrounded Darboux upper',x.upper().str(28), file=sys.stderr)
+    return x
+v.certify_D0=watch
+with contextlib.redirect_stdout(io.StringIO()) as buf: v.main()
+def parse(s):
+    d=json.JSONDecoder().raw_decode(s)[0]
+    del d['elapsed_sec']
+    return d
+assert parse(buf.getvalue())==parse(open('replay.txt').read())
+print('Guarded rerun agrees with replay except timing. Exact dyadic formatting checks passed:',checks)
