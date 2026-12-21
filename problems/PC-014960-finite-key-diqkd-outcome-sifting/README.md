@@ -12,7 +12,7 @@
    - **$2 \times 10^{13}$ secret bits** from $10^{19}$ trials at a target within $2 \times 10^{-11}$ of Liu et al. Table VII (20 m) with $p = 0.998, q = 0.25$;
    - **$10^{17}$ secret bits** from $10^{24}$ trials for the 80 m target with $p = 0.99995, q = 0.39$;
    - **3,600,000 secret bits** from $1.44 \times 10^9$ trials under schedule B (`pair`).
-3. **Quantified gap vs. outcome-independent sifting (Section 8):** Derives the exact limiting rate difference $`R_{\mathrm{ind}} - R_{\mathrm{sift}}`$ (the mutual information between the raw pair and its two discard flags), giving certified gaps $0.00002729$ (20 m), $0.00000054$ (80 m), and $0.00040860$ (`weak`, 87.5% loss) bits per key-setting trial.
+3. **Quantified gap vs. outcome-independent sifting (Section 8):** Derives the exact difference of the two limiting lower bounds from Section 8, $`R_{\mathrm{ind}} - R_{\mathrm{sift}} = I(\text{raw pair}; \text{flags}) + (T - p^2)(1 - h(q))G + D_p - T D_1`$, giving certified gaps $0.00002729$ (20 m), $0.00000054$ (80 m), and $0.00040860$ (`weak`, 87.5% loss) bits per key-setting trial under that interpretation.
 
 ## Files
 
