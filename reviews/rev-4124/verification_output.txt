@@ -1,0 +1,120 @@
+Issue 4124, commit c95f7a0ea7e0878c48f4d4fc2ec44a9d83389d41
+Darwin arm64, single-thread BLAS settings. Columns below are Python, NumPy and python-flint.
+
+=== README-version replay, sh verify.sh, exact combined stdout/stderr ===
+3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)] 2.5.4 0.9.0
+=== Certified Real Grothendieck Constant Upper Bound Verifier ===
+[1/5] Exact rational check PASS: N=1001, k=4, wB=3/4, wU=37/20, 2 graph + 30 linear comps, sum(w)==1 exactly in Q.
+[2/5] Graded linear (30 comps) certified in arb: c1_lin=0.000247491477, tail_lin<=0.000000553906230, min_R=1.0014443367861534
+[3a/5] Head analytic errors (arb): delta_ph<=0.000000000000001, alpha_N<=0.000000000000001, varrho_N<=0.000000000149682, ex_N<=0.000000000000001, tx_N<=0.000000000000001
+[3b/5] Profiles certified: max_V_spot=0.000000000000000007, err_V_l2<=0.0000000002008831, max_p_spot=0.000000000000000556, err_p_entry<=0.0000000000552524
+[3c/5] H_G head (283742 active / 11554 pruned pairs, 96.7s): C10=0.9748862287, C03=-0.0239085950, C30=0.1555977083
+       E_head<=0.000000057530438 (E_analytic<=0.000000053258186, e_fft<=0.000000004266000, pruned<=0.000000000000038, max_R_spot=0.000000000000000006 < e_R_inf=0.0000000000011022)
+[4/5] Mixed-energy tail (25 local, 109 scalar, 2048 panels, 1.5s): C4<=443755.528542, tail_G<=0.000003737321745
+       S(0.81): S40<=276.21, S31<=23.46, S22<=46.61, S13<=986.23, S04<=54974.30
+[5/5] Mixture combined:
+       c_1(mu)               >= 0.88265293563334
+       sum_{3<=n<=1001} |c_n| <= 0.00000501932268
+       w_G * E_head          <= 0.00000005750582
+       tail_lin              <= 0.00000055390623
+       tail_G (sum w_g C4_g) <= 0.00000373732175
+       Gamma_lower           >= 0.88264356757687
+       pi / (2 * Gamma)      <= 1.77964966210224
+       EXACT RATIONAL CHECK:    K_G(R) < 35593/20000 = 1.77965000 (margin=5.965e-07 > 0)
+SUMMARY_JSON: {"C4_upper": "443755.5286", "F": 768, "M_ph": 49, "N": 1001, "bound_decimal_upper": "1.779649662103", "bound_rational": "35593/20000", "c1_lower": "0.882652935633", "gamma_lower": "0.882643567576", "head_err_upper": "0.000000057506", "n_circle_panels": 2048, "n_graph": 2, "n_linear": 30, "status": "PASS", "sum_odd_head_upper": "0.000005019323", "tail_G_upper": "0.000003737322", "tail_lin_upper": "0.000000553907"}
+Exit 0
+SUMMARY_JSON exactly matches pinned check_output.txt
+
+=== Preliminary replay, sh verify.sh, exact combined stdout/stderr ===
+3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)] 2.5.5 0.9.0
+=== Certified Real Grothendieck Constant Upper Bound Verifier ===
+[1/5] Exact rational check PASS: N=1001, k=4, wB=3/4, wU=37/20, 2 graph + 30 linear comps, sum(w)==1 exactly in Q.
+[2/5] Graded linear (30 comps) certified in arb: c1_lin=0.000247491477, tail_lin<=0.000000553906230, min_R=1.0014443367861534
+[3a/5] Head analytic errors (arb): delta_ph<=0.000000000000001, alpha_N<=0.000000000000001, varrho_N<=0.000000000149682, ex_N<=0.000000000000001, tx_N<=0.000000000000001
+[3b/5] Profiles certified: max_V_spot=0.000000000000000007, err_V_l2<=0.0000000002008831, max_p_spot=0.000000000000000556, err_p_entry<=0.0000000000552524
+[3c/5] H_G head (283742 active / 11554 pruned pairs, 94.0s): C10=0.9748862287, C03=-0.0239085950, C30=0.1555977083
+       E_head<=0.000000057530438 (E_analytic<=0.000000053258186, e_fft<=0.000000004266000, pruned<=0.000000000000038, max_R_spot=0.000000000000000006 < e_R_inf=0.0000000000011022)
+[4/5] Mixed-energy tail (25 local, 109 scalar, 2048 panels, 1.5s): C4<=443755.528542, tail_G<=0.000003737321745
+       S(0.81): S40<=276.21, S31<=23.46, S22<=46.61, S13<=986.23, S04<=54974.30
+[5/5] Mixture combined:
+       c_1(mu)               >= 0.88265293563334
+       sum_{3<=n<=1001} |c_n| <= 0.00000501932268
+       w_G * E_head          <= 0.00000005750582
+       tail_lin              <= 0.00000055390623
+       tail_G (sum w_g C4_g) <= 0.00000373732175
+       Gamma_lower           >= 0.88264356757687
+       pi / (2 * Gamma)      <= 1.77964966210224
+       EXACT RATIONAL CHECK:    K_G(R) < 35593/20000 = 1.77965000 (margin=5.965e-07 > 0)
+SUMMARY_JSON: {"C4_upper": "443755.5286", "F": 768, "M_ph": 49, "N": 1001, "bound_decimal_upper": "1.779649662103", "bound_rational": "35593/20000", "c1_lower": "0.882652935633", "gamma_lower": "0.882643567576", "head_err_upper": "0.000000057506", "n_circle_panels": 2048, "n_graph": 2, "n_linear": 30, "status": "PASS", "sum_odd_head_upper": "0.000005019323", "tail_G_upper": "0.000003737322", "tail_lin_upper": "0.000000553907"}
+Preliminary wrapper hit a read-only zsh status variable after the output above. Child exit status unrecorded.
+
+=== Independent audit and controls, verbatim ===
+python3 -B -u verify_review.py --pinned-dir <disposable-copy> --full --probe
+3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)] 2.5.4 0.9.0
+A*, D, sigma^2 144901/500000 2463951/250000 745747963489/250000000000
+CONTROL REJECTED add one weight unit - invalid probability measure
+CONTROL REJECTED even power - odd contraction required
+CONTROL REJECTED excess norm - odd contraction required
+CONTROL REJECTED submitted B parity - reflection law violated
+CONTROL REJECTED submitted U parity - reflection law violated
+Multinomial counts [[1], [4], [4, 12], [4, 36, 24], [4, 48, 36, 144, 24]]
+Independent Bell terms [[1], [1], [3, 2], [12, 7, 5], [60, 32, 27, 20, 15]]
+Conditional displayed budget Gamma 0.88264356757686 margin 5.964865245595373e-07 quotient 1.779649662102265
+Allowed increase in total loss 1.6758534671411157e-07
+Using the rounded Gamma row alone gives 1.7796496621022448
+CONTROL REJECTED increase tail by 0.00000017 - rational comparison failed
+Henry reciprocal 1.7796991921228207 Correia ratio 1.774575322437058
+1.779893 minus claimed fine and rational ceilings 0.00024333789777 0.000243
+1.77987164 minus claimed fine and rational ceilings 0.00022197789777 0.00022164
+1.779706143292 minus claimed fine and rational ceilings 5.648118977e-05 5.6143292e-05
+1.77966027 minus claimed fine and rational ceilings 1.060789777e-05 1.027e-05
+1.779699192122820700 minus claimed fine and rational ceilings 4.95300205907e-05 4.91921228207e-05
+1.779666475 minus claimed fine and rational ceilings 1.681289777e-05 1.6475e-05
+Pinned hashes match 6 files
+Mixture 2 + 30, linear weight 4279327/10000000000 linear c1 123745739/500000000000 0.000247491478
+Linear sizes {2: 3, 3: 24, 1: 3} largest trinomial degree 65 monomials [(17, '19/20'), (65, '9/10'), (73, '-9/10')]
+Independent linear c1, tail allowance, min radius diagnostic [0.00024749147800000000 +/- 3e-25] [3.018063913851361e-7 +/- 4.70e-23] 1.0014443367861534
+Fourier signatures local/scalar 25 109 wrong flags 9 41
+r 81/100 S01=[0.089211388243 +/- 5.36e-14] S02=[0.67070143319 +/- 3.31e-12] S03=[108.74681350 +/- 3.95e-9] S04=[52276.835514 +/- 1.74e-7] S10=[1.0706749671 +/- 1.39e-11] S11=[0.21865368155 +/- 4.61e-12] S12=[3.8386096839 +/- 2.48e-12] S13=[1003.1924820 +/- 2.75e-8] S20=[2.5286642491 +/- 4.39e-12] S21=[1.7799506972 +/- 7.46e-12] S22=[46.270254288 +/- 4.46e-10] S30=[20.957909764 +/- 3.20e-10] S31=[23.457257766 +/- 2.31e-10] S40=[276.21072845 +/- 1.68e-9]
+r 83/100 S01=[0.093974917313 +/- 4.05e-13] S02=[0.75796460610 +/- 4.38e-12] S03=[132.48954131 +/- 3.40e-10] S04=[67737.654659 +/- 3.53e-8] S10=[1.1258457014 +/- 3.74e-11] S11=[0.25959870913 +/- 3.56e-12] S12=[4.9576254607 +/- 1.15e-11] S13=[1401.4691863 +/- 4.68e-8] S20=[3.0107796159 +/- 1.08e-11] S21=[2.3516529162 +/- 4.25e-11] S22=[67.349166968 +/- 1.09e-10] S30=[27.690940694 +/- 4.78e-10] S31=[34.644455316 +/- 3.19e-10] S40=[408.07648909 +/- 3.90e-9]
+r 17/20 S01=[0.099688743291 +/- 1.89e-13] S02=[0.87263857612 +/- 2.02e-12] S03=[166.46260190 +/- 2.10e-9] S04=[91481.254569 +/- 4.87e-7] S10=[1.1922064019 +/- 2.72e-11] S11=[0.31465810604 +/- 1.70e-12] S12=[6.6275744459 +/- 5.93e-12] S13=[2052.0947887 +/- 3.31e-9] S20=[3.6591515110 +/- 2.65e-11] S21=[3.2174764057 +/- 4.72e-11] S22=[102.91183772 +/- 4.20e-9] S30=[37.891229711 +/- 1.33e-10] S31=[53.724168789 +/- 4.26e-10] S40=[633.01969932 +/- 8.92e-10]
+r 87/100 S01=[0.10670654691 +/- 4.60e-13] S02=[1.0294118049 +/- 1.65e-11] S03=[217.77943660 +/- 1.55e-9] S04=[130470.08309 +/- 3.71e-6] S10=[1.2739238868 +/- 3.86e-11] S11=[0.39172053905 +/- 1.07e-12] S12=[9.2629839947 +/- 2.68e-11] S13=[3193.2047667 +/- 1.47e-8] S20=[4.5667864706 +/- 1.14e-11] S21=[4.6044032488 +/- 6.99e-12] S22=[167.40943267 +/- 3.83e-9] S30=[54.235861640 +/- 4.44e-10] S31=[88.708958734 +/- 7.80e-11] S40=[1045.5657079 +/- 3.60e-8]
+r 89/100 S01=[0.11559863036 +/- 3.79e-12] S02=[1.2551994824 +/- 3.77e-12] S03=[301.05496022 +/- 4.75e-9] S04=[200467.55517 +/- 3.37e-6] S10=[1.3777192201 +/- 3.38e-11] S11=[0.50540291706 +/- 2.28e-12] S12=[13.739924428 +/- 2.84e-10] S13=[5391.6880189 +/- 2.17e-8] S20=[5.9060533996 +/- 4.21e-11] S21=[6.9963989278 +/- 2.82e-11] S22=[296.08616533 +/- 3.90e-9] S30=[82.433842834 +/- 3.14e-10] S31=[159.28413295 +/- 2.65e-9] S40=[1877.9784945 +/- 2.35e-8]
+r 91/100 S01=[0.12735881745 +/- 3.61e-12] S02=[1.6045771656 +/- 2.80e-11] S03=[450.30298564 +/- 2.33e-9] S04=[342803.91974 +/- 4.78e-6] S10=[1.5153084291 +/- 4.45e-11] S11=[0.68568108534 +/- 6.47e-14] S12=[22.158304068 +/- 3.51e-10] S13=[10215.883217 +/- 3.49e-8] S20=[8.0305182505 +/- 4.37e-11] S21=[11.563978842 +/- 1.74e-10] S22=[588.93425329 +/- 2.47e-9] S30=[136.29537346 +/- 4.44e-9] S31=[321.71760022 +/- 3.31e-9] S40=[3794.2520030 +/- 1.12e-8]
+r 93/100 S01=[0.14391866242 +/- 2.53e-12] S02=[2.2052586382 +/- 1.60e-11] S03=[760.08808661 +/- 3.89e-9] S04=[691316.39289 +/- 2.10e-6] S10=[1.7094695186 +/- 3.65e-11] S11=[1.0035187111 +/- 3.22e-11] S12=[40.539966370 +/- 2.29e-10] S13=[23048.446076 +/- 4.57e-7] S20=[11.777388444 +/- 3.53e-10] S21=[21.694776127 +/- 4.69e-10] S22=[1398.3182396 +/- 2.67e-8] S30=[255.79628834 +/- 1.39e-10] S31=[775.81347654 +/- 2.71e-9] S40=[9152.5443208 +/- 4.70e-8]
+r 19/20 S01=[0.16971150746 +/- 2.60e-12] S02=[3.4300132435 +/- 4.90e-12] S03=[1577.4236100 +/- 3.44e-8] S04=[1851290.1776 +/- 1.99e-5] S10=[2.0124998506 +/- 4.42e-11] S11=[1.6685338458 +/- 4.70e-11] S12=[91.724699372 +/- 1.86e-10] S13=[69846.404828 +/- 2.23e-7] S20=[19.620250297 +/- 8.07e-11] S21=[50.360304121 +/- 4.96e-10] S22=[4471.9443908 +/- 3.01e-8] S30=[594.03575162 +/- 3.70e-9] S31=[2520.4811280 +/- 6.84e-9] S40=[29744.167820 +/- 3.21e-7]
+r 97/100 S01=[0.21836338178 +/- 1.10e-12] S02=[6.8982070843 +/- 1.22e-11] S03=[5027.0956443 +/- 2.19e-8] S04=[8970115.4887 +/- 1.68e-5] S10=[2.5851910866 +/- 3.64e-11] S11=[3.6029627639 +/- 4.14e-11] S12=[320.75646285 +/- 3.81e-9] S13=[388327.38183 +/- 1.32e-6] S20=[42.444599836 +/- 5.00e-10] S21=[180.77853167 +/- 3.07e-9] S22=[26321.829829 +/- 3.21e-7] S30=[2133.4080274 +/- 7.56e-9] S31=[15074.192055 +/- 3.63e-7] S40=[177945.73548 +/- 1.84e-6]
+CONTROL REJECTED S03 <= 105.05 - false S03 ceiling
+CONTROL REJECTED S13 <= 986.23 - false S13 ceiling
+Independent C4 component 1811/2000 [437112.3191091563 +/- 1.45e-11]
+Independent C4 component 1813/2000 [442764.0232464672 +/- 2.11e-11]
+Independent weighted C4 and graph tail allowances [437088.992939557366 +/- 4.80e-13] [3.68117599160951894e-6 +/- 3.09e-24]
+Conditional quotient using independent tails and printed head [1.779649040595463033 +/- 1.46e-19]
+All 2566122 weighted Hermite entries, largest absolute error <= [5.17083261e-18 +/- 3.97e-27]
+Diagnostic direct s grid, all pairs C10 C30 signed C03 0.9748862287416895 0.15559770830145125 -0.02390859496449997
+Diagnostic independent head c1, absolute odd sum 0.8826529356333443 5.019322675479393e-06
+All 12 patterns including s=0 agree symbolically
+All linear coefficients overlap. Submitted tail expression [5.53906229703383119787951e-7 +/- 2.48e-31]
+Step 4 as submitted C4, tail [443755.5285412254935 +/- 1.78e-14] [3.737321744992662192e-6 +/- 2.52e-25]
+First interpolation interval uses {('1811/2000', 0, 3): 396, ('1811/2000', 1, 3): 396, ('1813/2000', 0, 3): 376, ('1813/2000', 1, 3): 376}
+Disproved entries out of 126 17 [('81/100', 0, 3), ('81/100', 1, 3), ('83/100', 0, 3), ('83/100', 1, 3), ('17/20', 0, 3), ('17/20', 1, 3), ('87/100', 0, 3), ('87/100', 1, 3), ('89/100', 0, 3), ('89/100', 1, 3), ('91/100', 0, 3), ('91/100', 1, 3), ('93/100', 0, 3), ('93/100', 1, 3), ('19/20', 0, 3), ('19/20', 1, 3), ('97/100', 0, 3)]
+At 0.81 (0, 3) upper [105.0483025121905 +/- 2.15e-14] actual [108.7468134960503 +/- 4.37e-14]
+At 0.81 (1, 3) upper [986.2259546106732 +/- 2.57e-14] actual [1003.192481972511 +/- 2.18e-13]
+At 0.81 (0, 4) upper [54974.30199335391 +/- 3.67e-12] actual [52276.83551382661 +/- 8.94e-12]
+CONTROL REJECTED original S13 ceiling - independent lower endpoint exceeds upper
+Step 4 parity changed only C4, tail [448248.1906886924953 +/- 4.52e-14] [3.775159074009902804e-6 +/- 2.14e-25]
+First interpolation interval uses {('1811/2000', 0, 3): 396, ('1811/2000', 1, 3): 396, ('1813/2000', 0, 3): 376, ('1813/2000', 1, 3): 376}
+Disproved entries out of 126 0 []
+At 0.81 (0, 3) upper [109.9418919190603 +/- 2.57e-14] actual [108.7468134960503 +/- 4.37e-14]
+At 0.81 (1, 3) upper [1012.439046362021 +/- 4.78e-13] actual [1003.192481972511 +/- 2.18e-13]
+At 0.81 (0, 4) upper [57236.93298195110 +/- 1.19e-12] actual [52276.83551382661 +/- 8.94e-12]
+Conditional quotient using only corrected Step 4 and printed head [1.77964973839261171 +/- 7.73e-19]
+Submitted analytic phase, alias N, cutoff N, lattice, x-tail [1.42905656e-18 +/- 4.73e-27] [3.26016707e-19 +/- 1.87e-28] [1.49681607e-10 +/- 4.01e-19] [2.98243056e-18 +/- 4.31e-27] [7.24125721e-43 +/- 3.30e-52]
+Chunk count 4752 vs gamma index 770
+CONTROL REJECTED under-counted accumulation - too few additions
+All p entries vs independent finite ball grid, maximum error <= [4.586195865e-15 +/- 3.99e-25]
+All V entries, omitted per-entry allowance [1.93926e-121 +/- 6.44e-128] Frobenius <= [2.55158337e-15 +/- 2.20e-24] max <= [3.72376003e-16 +/- 2.25e-25] unresolved radii 0 max ratio bound [0.02379057 +/- 6.30e-10]
+Scaled pair mass, origin norm, derivative l1 [7.7248047532 +/- 1.58e-11] [0.066399913004 +/- 4.58e-13] [0.0080685348331 +/- 4.99e-14]
+Alternative allowances conditional on operation model, analytic, R, active, prune, zero, eval, total [1.65516275e-9 +/- 1.48e-18] [1.10222942e-12 +/- 1.14e-21] [4.27022769e-9 +/- 2.80e-18] [2.28069099e-13 +/- 1.69e-22] [2.22044605e-11 +/- 7.50e-21] [2.22044605e-10 +/- 7.45e-20] [6.16986757e-9 +/- 3.21e-18]
+Audit controls passed. The submitted parity tests fail. This is not a certificate for K_G.
+Exit 0
