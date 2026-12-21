@@ -1,0 +1,20 @@
+Finite certificate: 8 intervals, 16 labels, 3/56 > 1/24
+Negative control rejected: one label moved from bin 1 to bin 7 - insufficient weight in bin 1
+All n=3 inputs: 128/128 successes in 2 cubic strata
+All n=4 inputs: 16384/16384 successes in 16 cubic strata
+Fixed n=5 cubic masks [7, 11, 19], rank 3: 32768/32768 successes
+Fixed n=5 cubic masks [7, 25], rank 5: 3462/32768 successes
+Negative control rejected: fixed positive answer on the zero target - nonzero error at X=0
+Weighted fourth moments: 625 exact identities
+Covariance: 9 fiber identities, matching and subcube examples passed
+Pair-center bound: 32768 labeled graphs on 6 vertices
+Matching constructions: 110 dimension and fiber checks
+Adaptive residual covariance: 3 disjoint-remainder examples passed
+Cube inequality: all 128 linear signs on n=3 coefficients
+Worst-case refinement: widths 1..100, three error bounds
+Optimal scale at a=1/4 in (0.95779804, 0.95779805)
+B(1/4) in (0.12293760, 0.12293761)
+Unit-scale limiting success in (0.12288029, 0.12288030)
+Sampler transfer at l1=1/192 in (0.66280824, 0.66280826)
+Negative control rejected: overstated unit-scale success - strictly below 1/8
+PASS: all exact checks and all 3 negative controls

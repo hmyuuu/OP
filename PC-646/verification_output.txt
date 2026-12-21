@@ -1,0 +1,20 @@
+PC-646 | exact local checks for a sufficient condition for broken translations
+range 3011/1250 to 1207111/500000 mark 167/200
+side types including forced 9 partition shapes 21
+closed cells 128 ordered side pairs per cell 81
+min delta >= 0.002664228818 cell 127
+min connected R >= 2.414223994655 cell 0
+min separated R >= 2.414530968547 cell 0
+first cell M <= 185240061/250000
+NEGATIVE CONTROL rejected erase thinning - connected comparison
+NEGATIVE CONTROL rejected lower the proposed start - connected comparison
+0.4395643490 < beta0 < 0.4395643491
+R0 < 1+sqrt(2) < target, beta0/K(target) > 99/100
+planar m^8 >= 0.0000197703352 (99/100)^8 m^8 > (1/4)^8
+NEGATIVE CONTROL rejected subcritical target - not supercritical in two dimensions
+star colour averages at R0 incl. forced cases 2013
+2x2x3: 4096 spin weights, 256 observed configurations, 1024 odds checks
+small-box min effective interior R >= 2.414645833120
+small-box m >= 0.923051549746 projected connection >= 0.923009631405
+NEGATIVE CONTROL rejected excess target on exact box - small-box conditional odds
+PASS | local certificate and diagnostics. No verdict on the full conjecture.
