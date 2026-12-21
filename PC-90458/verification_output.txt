@@ -1,0 +1,11 @@
+PASS | Ising | <sigma_1^2,sigma_2^2> order 16 | vacuum values 0 and all 8th roots
+PASS | Fibonacci | pure word A B^-1 | det 1 | trace 2-sqrt(5) | conjugate 2+sqrt(5)
+EXPECTED REJECTION | finite Fibonacci pure image | a conjugate trace exceeds 2
+PASS | D(A5) | 636 tuples | block dimension 13 | neutral projector rank 4 | orbit 45
+PASS | D(A5) | vacuum values and counts | 1/6 (28), 7/12 (16), 1 (1)
+EXPECTED REJECTION | altered overlap count | wrong vacuum overlaps
+PASS | 64 loss profiles checked by signs | A5 fusion | all 25 common clean sets generate
+PASS | augmented span search | shortest changing kernel word length 3 | constant control passes
+PASS | h=1 | first index outside Dong test 1800 | row threshold 1799/3600
+PASS | h=2 | first index outside Dong test 900 | row threshold 899/1800
+PASS | all finite checks completed | no claim of general finiteness
