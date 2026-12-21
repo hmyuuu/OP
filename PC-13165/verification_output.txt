@@ -1,0 +1,16 @@
+PASS | exact constants, tail recurrences, growth and density bounds
+EXPECTED REJECTION | larger growth step | cube-root increment too large
+EXPECTED REJECTION | larger density threshold | density threshold exceeds certificate
+PASS | connected sets with connected exterior, dual cuts, anchors and area | 1944
+PASS | all 255 cuts x 256 spin states, favorable pairs | 7137
+EXPECTED REJECTION | wrong energy sign | flip sign reversed
+PASS | configurations, changed fillings, multiple hulls, joint events | 4096 2451 552 126
+PASS | segment push, exact weighted inequalities, nontrivial pushes | 6785
+PASS | disjoint prescriptions conditioned on previous failures | 6
+PASS | growth and removal cases (area, same-label exits, gain in sites) | [(54, 54, 98), (150, 1, 1)]
+EXPECTED REJECTION | all outward edges count as growth | one new site versus 150 outward edges
+EXPECTED REJECTION | use an isolated plus as a separator | plus label detached
+EXPECTED REJECTION | count inner hull twice | overlapping volumes
+PASS | hidden minus island, isolated plus and nested hulls
+PASS | all finite checks and 6 expected rejections
+Scope: exact finite tests only. Typical one-point scale remains open.
