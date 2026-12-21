@@ -1,0 +1,20 @@
+PASS  First harmonics and Hermiticity of W (exact Taylor coefficients)
+PASS  Normalized zero-mode expansion through degree 6, Eq. (4.12)
+PASS  Entire imaginary part through degree 7, Eq. (4.13)
+PASS  Order 5 cancels iff b=(6*t-1)/48
+PASS  Order 7 then has coefficient 3/256 * (72*(t-1/12)^2 + 1/2) >= 3/512
+PASS  Draft title, 12 headings, selected formulas, links and unchecked consent
+REJECT harmonic - U harmonics
+REJECT reflection - zero-mode recurrence (4.12)
+REJECT conjugation - obstruction coefficients (4.13)
+REJECT coefficient - obstruction coefficients (4.13)
+REJECT minimum - positive completed square
+REJECT title - issue title
+REJECT heading - issue headings
+REJECT threshold - one-mode threshold
+REJECT momentum - all momenta
+REJECT adjoint - Bloch blocks
+REJECT citation - source locators
+REJECT consent - unconfirmed consent
+PASS  12 negative controls rejected for the expected reasons
+Scope: local polynomial identities and requested checks only. Global flatness is unresolved.

@@ -1,0 +1,24 @@
+PC-90432 | exact finite arithmetic checks
+PASS weighted scalar | maps 8 | profiles 3 | primal = dual = 1/15
+PASS class squared discrepancy | maps 8 | profiles 3 | primal = dual = 1/16
+PASS balanced uniform | maps 16 | profiles 3 | primal = dual = 0
+PASS uneven split | maps 81 | profiles 4 | primal = dual = 2/35
+PASS pure overlap 1/2 | maps 16 | profiles 6 | primal = dual = 3386/7315
+PASS mixed qubits | maps 16 | profiles 6 | primal = dual = 371666642/10210176795
+PASS fixed rate 1 | independent bijections n=1,2 | 2**(2 e_U) = 4/3
+PASS pure pair R=.01 | .090 < e_I < .101 < .120 < e_U
+PASS binary residue separation | enumerated maps 6927
+PASS uniform classes | balanced formula, gcd and collision inequalities
+PASS binary endpoint | 0.140 < alpha < 0.141 | 1.718 < e_I < 1.720
+PASS multiplicities (14,1) | strict interval inequalities for R=3
+PASS binary rates | .671 < R1 < .672 | .721 < R2 < .722 | .784 < R3 < .785
+PASS R=.7 | .877 < x_R < .878 | .178 < e_I < .179
+PASS row construction | n 1 | M bits 3 | adjusted rows 1 | perfect True
+PASS row construction | n 1 | M bits 4 | adjusted rows 1 | perfect True
+PASS row construction | n 512 | M bits 1505 | adjusted rows 384 | perfect True
+PASS row construction | n 1000 | M bits 555 | adjusted rows 140 | perfect False
+PASS row construction | n 12 | M bits 13 | adjusted rows 0 | perfect True
+REJECTED negative control | two copies of the same balanced row | cross collision bound
+REJECTED negative control | excessive adjustment at M=16 | negative count possible
+REJECTED negative control | coordinate products at n=2 | 1/3 exceeds 1/4
+ALL CHECKS PASSED

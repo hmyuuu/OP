@@ -1,0 +1,12 @@
+PASS decision sectors 2500 and 625 controlled erasure identities
+PASS negative control rejected unsound decision proof - false or inconsistent phase passed
+PASS negative control rejected leaked endpoint - endpoint-dependent erasure changed edge energy
+PASS 80 query gap budgets and 40 original-protocol budgets
+PASS 18 rational drift attacks including conditional outputs and final projections
+PASS negative control rejected ignoring last projection loss - missing positive variance
+PASS 113 Haar net, design accuracy and short-word selection budgets
+PASS four exact feedback and adjoint identities for rational 4x4 blocks
+PASS both encoders through length 5, repeated frequencies, erasure, Gram and amplification
+PASS 16 interval partitions with zero coordinates
+PASS 27 dephasing scalings and 80 postselected probe perturbations
+All finite checks passed. No claim of a constant soundness gap.
