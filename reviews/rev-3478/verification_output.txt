@@ -1,0 +1,171 @@
+=== Replay of #3478 and imported inputs, exit 0 ===
+3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)] 0.9.0 1.14.0 True
+python3 -B ../attainment/certify.py trial.json 23 2912
+lower [1.02037267018399506700076430997673 +/- 4.57e-33] upper [1.02037267018399506700076434218254 +/- 7.94e-34]
+window form error [3.41091577535e-13 +/- 2.21e-25]
+m, r^2, eta, tau, tail: [1.02037267018 +/- 4.00e-12] [3.04510848622e-26 +/- 2.92e-38] [5.90545078373e-15 +/- 1.76e-27] [5.03499585223e-14 +/- 1.38e-27] [2.69274898886e-141 +/- 9.42e-154]
+
+python3 -B second.py
+eta, second defect: [5.905450783732e-15 +/- 2.43e-28] [3.1092936941862e-13 +/- 3.01e-27]
+potential norm [0.472348664297957720426134 +/- 1.79e-25]
+gradient / pi energy [2.84747777886016720 +/- 3.19e-18]
+independent bounds [1.02037267018399506700076431143983881694 +/- 2.48e-39] [1.02037267018399506700076433156017291805 +/- 2.17e-40]
+variance [3.04510848622291e-26 +/- 4.97e-41] weighted defect [5.03499585223e-14 +/- 1.38e-27]
+form distance [2.88930865894e-13 +/- 4.72e-25] two false endpoints rejected
+
+python3 -B stability.py
+recurrence minimum of 22 margins [6.5588127811562e-6 +/- 2.90e-20]
+gaussian minimum of 22 margins [6.5588127811562e-6 +/- 2.90e-20]
+exact rational stability comparisons passed
+
+python3 -B submission/constants.py
+Fourier norms [0.47234866429795772042613 +/- 4.18e-24] [2.8474777788601672032 +/- 1.61e-20]
+normal bootstrap ratio [0.896224999601343 +/- 4.50e-16]
+window perturbation, before normalization [0.00029651803763300 +/- 2.49e-18]
+distance ratio 3 [42.95342845129 +/- 3.72e-12]
+distance ratio 4.9 [17.17048821898 +/- 8.86e-13]
+all constants verified
+
+python3 -B complex_check.py
+full-sector constants, 11 mesh spans and 2550 parity limits checked
+two cancelling harmonics, zero total centroids, derivative energy and arbitrary recentering checked
+
+python3 -B submission/reject.py
+Two projections [-2.82306133e-17 +/- 7.60e-26] [-3.1235871247e-16 +/- 3.02e-27]
+11 incorrect projections or potentials and 6 invalid inputs or tests rejected
+
+Additional imported inputs (attainment)
+python3 -B direct.py
+direct balanced [1.020372670183587587833 +/- 4.66e-22] [1.020372670186450817562 +/- 2.24e-22] second weight [2.59186478470e-6 +/- 3.10e-18]
+direct scale [-0.310508716777947 +/- 3.67e-16] [0.00408773682712951 +/- 2.00e-18]
+12 outer nodes; least scaled margin [1.0650796880654e-5 +/- 1.37e-19]
+python3 -B verify.py
+central mean [1.020372670183917107 +/- 1.50e-19] variance [9.1594007e-13 +/- 1.98e-21] lower [1.020372670183587588 +/- 1.68e-19]
+lower PASS: 35 nodes and both outer rays
+lattice defects [1.79567168e-7 +/- 2.67e-16] [8.14119306e-7 +/- 4.00e-16] distance [8.97835962e-8 +/- 2.49e-17] energy norm [1.53368284e-6 +/- 7.09e-16]
+corrected upper [1.020372670186450818 +/- 4.39e-19]
+upper PASS
+PASS: 1.0203726701 < inf J < 1.0203726703
+
+=== Additional replay and precision control, exit 0 ===
+Earlier solution #2516 at 5204bd7
+python3 -B constants.py
+central lower [1.0203726701835875878 +/- 3.26e-20] upper [1.0203726701864508176 +/- 3.83e-20]
+energy excess [2.533710711e-12 +/- 2.79e-22] density sums [1.7956717e-7 +/- 1.74e-15] [8.1411931e-7 +/- 3.61e-15] [2.5918648e-6 +/- 1.54e-14]
+scale vHv [0.341605510 +/- 3e-14] quadratic [-0.3105087168 +/- 2.21e-11] residual^2 [0.004087736827 +/- 1.30e-13]
+outer |s| >= .008092 above 1.020373; 12 nodes, least margin [1.065134178e-5 +/- 1.16e-15]
+python3 -B certify.py candidate.json 18 1536
+lower [1.02037267018399506699693058985331 +/- 3.53e-33] upper [1.02037267018399506703228145377207 +/- 7.24e-34]
+window form error [3.79177084180e-10 +/- 4.22e-22]
+m, r^2, eta, tau, tail: [1.02037267018 +/- 4.00e-12] [7.47118830058e-21 +/- 6.75e-34] [9.63587878474e-12 +/- 2.26e-24] [6.40783446567e-11 +/- 2.60e-23] [5.52894858452e-69 +/- 4.92e-81]
+python3 -B bargmann.py
+independent bounds [1.02037267018399506699728957 +/- 4.58e-27] [1.02037267018399506701477115 +/- 2.65e-27]
+variance [7.47118830058067e-21 +/- 3.52e-36] weighted defect [6.40783446567e-11 +/- 2.60e-23]
+python3 -B controls.py
+14 invalid or inadequate trials rejected; Gaussian gives only a broad interval
+rational bootstrap, gap, response and scale margins OK
+Low precision diagnostic for #3478
+python3 -B ../attainment/certify.py trial.json 23 2200
+lower [1.02037266972347737521349333285080 +/- 3.34e-33] upper [1.02037267018399506720232440459599 +/- 1.38e-33]
+window form error [2.97601111083e-5 +/- 8.88e-18]
+m, r^2, eta, tau, tail: [1.02037267018 +/- 4.00e-12] [+/- 1.17e-9] [5.90545078373e-15 +/- 1.76e-27] [5.03499585223e-14 +/- 1.38e-27] [2.69274898886e-141 +/- 9.42e-154]
+
+=== python3 -IB verify_review.py ===
+Independent review #3478. Arithmetic comparisons use outward bounds. Display values rounded.
+Summary hypotheses only
+shell 13 degree 118 2F upper ~ 2.796342852E-56 Cauchy tail upper ~ 2.076183343E-53
+shell 23 degree 412 2F upper ~ 2.692748989E-141 Cauchy tail upper ~ 6.973465254E-138
+shell 24 degree 412 2F upper ~ 6.033006350E-192 Cauchy tail upper ~ 1.562379573E-188
+beta 3.55 bound endpoints ~ 1.02037267018399506700076430997666939 1.02037267018399506700076434218841262 form error < 3.4112859586780E-13
+beta 3.9 bound endpoints ~ 1.02037267018399506700076431143978831 1.02037267018399506700076433156278989 form error < 2.8895802068445E-13
+bootstrap at 0.002 ratio ~ 0.501420512106557
+bootstrap at 2E-11 ratio ~ 0.896224999601343
+slope within [0.472348664276, 0.47234866432]
+response with 0.00032 ~ 0.134384143197785 0.342292883159354
+m 3 distance multiplier ~ 42.9534284512863 < 44
+m 4.9 distance multiplier ~ 17.1704882189791 < 18
+REJECT shifted central lower bound -> claimed endpoints
+REJECT shifted central upper bound -> claimed endpoints
+REJECT cutoff 10 -> shell too early
+REJECT budget 2e-8 with unchanged radius -> dual radius
+REJECT response error .004 -> response transfer
+REJECT replace 44 by 42 in comparison -> distance comparison
+REJECT replace 18 by 17 in comparison -> distance comparison
+PASS conditional propagation only. Supply --pinned-dir to recompute the finite data.
+
+=== python3 -IB -u verify_review.py --pinned-dir /tmp/rev3478.8Foxhzj3/pin ===
+Independent review #3478. Arithmetic comparisons use outward bounds. Display values rounded.
+Full run from pinned JSON, no submitted modules
+shell 13 degree 118 2F upper ~ 2.796342852E-56 Cauchy tail upper ~ 2.076183343E-53
+shell 23 degree 412 2F upper ~ 2.692748989E-141 Cauchy tail upper ~ 6.973465254E-138
+shell 24 degree 412 2F upper ~ 6.033006350E-192 Cauchy tail upper ~ 1.562379573E-188
+beta 3.55 bound endpoints ~ 1.02037267018399506700076430997666939 1.02037267018399506700076434218841262 form error < 3.4112859586780E-13
+beta 3.9 bound endpoints ~ 1.02037267018399506700076431143978831 1.02037267018399506700076433156278989 form error < 2.8895802068445E-13
+bootstrap at 0.002 ratio ~ 0.501420512106557
+bootstrap at 2E-11 ratio ~ 0.896224999601343
+slope within [0.472348664276, 0.47234866432]
+response with 0.00032 ~ 0.134384143197785 0.342292883159354
+m 3 distance multiplier ~ 42.9534284512863 < 44
+m 4.9 distance multiplier ~ 17.1704882189791 < 18
+REJECT shifted central lower bound -> claimed endpoints
+REJECT shifted central upper bound -> claimed endpoints
+REJECT cutoff 10 -> shell too early
+REJECT budget 2e-8 with unchanged radius -> dual radius
+REJECT response error .004 -> response transfer
+REJECT replace 44 by 42 in comparison -> distance comparison
+REJECT replace 18 by 17 in comparison -> distance comparison
+SHA256 submission/trial.json cfa8635a0cb69b98239e67fc98b2e73ea48d89edea7f4415d692df77ab2b9476
+SHA256 attainment/witness.json 20dd5259b25786e4d54defd151a1d2180f9e6cc7d56bf7d278814ba7dc37f676
+inherited mu [1.0203726701839171069, 1.0203726701839171069] variance [9.159400680267E-13, 9.159400680267E-13] density ~ 1.79567168266405E-7 8.14119306399190E-7 0.00000259186478469691
+inherited bounds ~ 1.02037267018358758783 1.02037267018645081756
+response H, residual^2, quadratic ~ 0.341605510000000 0.00408773682712951 -0.310508716777947
+span 0.008092 0.012138 at 0.008092 slack ~ 0.00000655881278115623
+span 0.008092 0.012138 at 0.012138 slack ~ 0.0000177806511066348
+span 0.012138 0.018207 at 0.012138 slack ~ 0.0000151696580557879
+span 0.012138 0.018207 at 0.018207 slack ~ 0.0000404219916851657
+span 0.018207 0.02731 at 0.018207 slack ~ 0.0000345454593492270
+span 0.018207 0.02731 at 0.02731 slack ~ 0.0000913756539335961
+span 0.02731 0.040965 at 0.02731 slack ~ 0.0000781355502737930
+span 0.02731 0.040965 at 0.040965 slack ~ 0.000206089229577637
+span 0.040965 0.061447 at 0.040965 slack ~ 0.000176227214786383
+span 0.040965 0.061447 at 0.061447 slack ~ 0.000464530100107622
+span 0.061447 0.09217 at 0.061447 slack ~ 0.000396950166162337
+span 0.061447 0.09217 at 0.09217 slack ~ 0.00104773618121482
+span 0.09217 0.138255 at 0.09217 slack ~ 0.000893685400754821
+span 0.09217 0.138255 at 0.138255 slack ~ 0.00236870063584428
+span 0.138255 0.207382 at 0.138255 slack ~ 0.00201171247704128
+span 0.138255 0.207382 at 0.207382 slack ~ 0.00538547232844029
+span 0.207382 0.311073 at 0.207382 slack ~ 0.00452578486297040
+span 0.207382 0.311073 at 0.311073 slack ~ 0.0124027350623269
+span 0.311073 0.466609 at 0.311073 slack ~ 0.0101309812228401
+span 0.311073 0.466609 at 0.466609 slack ~ 0.0293819017215275
+span 0.466609 0.6 at 0.466609 slack ~ 0.0299039520173190
+span 0.466609 0.6 at 0.6 slack ~ 0.0559241997115638
+least slack ~ 0.000006558812781156228954
+REJECT drop an interior node -> mesh coverage
+REJECT raise minimum slack to 6.56e-6 -> endpoint slack
+P support 168 l1 1.07735682479544208 L2 [0.472348664297957720426, 0.472348664297957720426] gradient/pi [2.84747777886016720, 2.84747777886016720] distance to V [0.00000388823101436, 0.00000388823101436] H 1.02037267018399513
+Laguerre mean [1.020372670183995067000764322014500526440, 1.020372670183995067000764322014500526440] variance [3.045108486222914965654397E-26, 3.045108486222914965654397E-26]
+all three density sums bounded above by 5.905450783731757E-15 5.034995852230138E-14 3.109293694186230E-13
+beta 3.55 bound endpoints ~ 1.02037267018399506700076430997672543 1.02037267018399506700076434218254079 form error < 3.4109157754478E-13
+beta 3.9 bound endpoints ~ 1.02037267018399506700076431143983882 1.02037267018399506700076433156017292 form error < 2.8893086590447E-13
+REJECT add 1e-5 on orbit (2,2) -> full residual
+REJECT negate h4 -> first harmonic
+PASS pinned finite estimates, scalar comparisons and 11 expected rejections
+
+=== Explicit failure controls ===
+python3 -B -c 'import verify_review as v
+try:
+    v.response(v.Q(".004"))
+except v.Failure as err:
+    raise SystemExit(str(err))'
+response transfer
+exit 1
+python3 -B -c 'import verify_review as v
+try:
+    v.shells(412,10,"1")
+except v.Failure as err:
+    raise SystemExit(str(err))'
+shell too early
+exit 1
+

@@ -1,0 +1,170 @@
+PC-90385 / #3464    c6ca8022e5cd588a53388b73a3bb35b867a832a8
+The command labels and exit markers below are review annotations.
+All script output and assertion tracebacks are verbatim.
+
+[1] Disposable replay in /tmp/rev3464.w8tym4X0
+$ export HOME="$PWD" TMPDIR="$PWD" PYTHONPATH="$PWD/deps" PYTHONNOUSERSITE=1
+python3 -B -c 'import sys,flint,mpmath; print(sys.version); print("python-flint",flint.__version__,"mpmath",mpmath.__version__,"__debug__",__debug__)' &&
+python3 -B submission/check.py > replay1.txt && cat replay1.txt && cmp replay1.txt check_output.txt && printf 'cmp check_output.txt PASS\n' &&
+python3 -B audit.py > replay2.txt && cat replay2.txt && cmp replay2.txt audit_output.txt && printf 'cmp audit_output.txt PASS\n'
+3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]
+python-flint 0.9.0 mpmath 1.3.0 __debug__ True
+c = 19/20 theta [0.325008460299865 +/- 3.67e-17] n [1.77956892385387 +/- 1.44e-15]
+p* [5.57053296037880 +/- 3.56e-15] log-log gap [3.49676992827383 +/- 1.39e-15]
+c = 99/100 theta [0.357457993354929 +/- 1.79e-16] n [1.74194042229812 +/- 3.57e-15]
+p* [5.69583425139365 +/- 2.18e-15] log-log gap [3.32798663194172 +/- 1.97e-15]
+c = 9999/10000 theta [0.365938810573710 +/- 2.45e-16] n [1.73215079623220 +/- 3.84e-15]
+p* [5.73167771575943 +/- 3.49e-15] log-log gap [3.28407509443821 +/- 2.59e-15]
+c = 1 theta [0.366025403784439 +/- 3.54e-16] n [1.73205080756888 +/- 2.71e-15]
+p* [5.73205080756888 +/- 2.71e-15] log-log gap [3.28362659355475 +/- 3.42e-15]
+4 cold laws; 12 incorrect balances rejected. No profile sampled.
+cmp check_output.txt PASS
+0.95 0.32500846029986496336 5.5705329603788035516 difference -1.4555e-29
+0.99 0.35745799335492917896 5.6958342513936521787 difference -1.7776e-29
+0.9999 0.36593881057370975552 5.7316777157594334827 difference -1.8748e-29
+1.0 0.36602540378443864676 5.7320508075688772935 difference -1.8759e-29
+cmp audit_output.txt PASS
+exit 0
+
+[2] Separate mutant copies of the pinned scripts, same replay directory
+$ export HOME="$PWD" TMPDIR="$PWD" PYTHONPATH="$PWD/deps" PYTHONNOUSERSITE=1
+python3 -B -u - <<'PY'
+import subprocess, sys
+from pathlib import Path
+for filename, name, old, new in [
+    ("submission/check.py","mutant_jacobian.py","power = beta - 1","power = beta - 3"),
+    ("submission/check.py","mutant_cost.py","assert valid(power)","assert valid(power, 1)"),
+    ("submission/check.py","mutant_count.py","(theta / c) ** 2","theta ** 2"),
+    ("audit.py","mutant_audit.py","log_mass - 2 * mp.log(R)","log_mass - 3 * mp.log(R)")]:
+    src = Path(filename).read_text()
+    if src.count(old)!=1: raise RuntimeError(name)
+    Path(name).write_text(src.replace(old,new))
+    print(filename, "=>",name,repr(old),"->",repr(new))
+    r = subprocess.run([sys.executable, "-B",name], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    print(r.stdout,end="")
+    print("exit", r.returncode)
+    if r.returncode!=1 or not r.stdout.endswith("AssertionError\n"): raise RuntimeError(name)
+PY
+submission/check.py => mutant_jacobian.py 'power = beta - 1' -> 'power = beta - 3'
+Traceback (most recent call last):
+  File "<tmp>/rev3464.w8tym4X0/mutant_jacobian.py", line 81, in <module>
+    check(ratio)
+    ~~~~~^^^^^^^
+  File "<tmp>/rev3464.w8tym4X0/mutant_jacobian.py", line 60, in check
+    assert valid(power)
+           ~~~~~^^^^^^^
+AssertionError
+exit 1
+submission/check.py => mutant_cost.py 'assert valid(power)' -> 'assert valid(power, 1)'
+Traceback (most recent call last):
+  File "<tmp>/rev3464.w8tym4X0/mutant_cost.py", line 81, in <module>
+    check(ratio)
+    ~~~~~^^^^^^^
+  File "<tmp>/rev3464.w8tym4X0/mutant_cost.py", line 60, in check
+    assert valid(power, 1)
+           ~~~~~^^^^^^^^^^
+AssertionError
+exit 1
+submission/check.py => mutant_count.py '(theta / c) ** 2' -> 'theta ** 2'
+Traceback (most recent call last):
+  File "<tmp>/rev3464.w8tym4X0/mutant_count.py", line 81, in <module>
+    check(ratio)
+    ~~~~~^^^^^^^
+  File "<tmp>/rev3464.w8tym4X0/mutant_count.py", line 60, in check
+    assert valid(power)
+           ~~~~~^^^^^^^
+AssertionError
+exit 1
+audit.py => mutant_audit.py 'log_mass - 2 * mp.log(R)' -> 'log_mass - 3 * mp.log(R)'
+Traceback (most recent call last):
+  File "<tmp>/rev3464.w8tym4X0/mutant_audit.py", line 44, in <module>
+    audit(mp.mpf(item))
+    ~~~~~^^^^^^^^^^^^^^
+  File "<tmp>/rev3464.w8tym4X0/mutant_audit.py", line 38, in audit
+    assert abs(root - predicted) < mp.mpf("1e-24")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+driver exit 0
+
+[3] Independent verification with the five pinned files
+$ python3 -IB verify_review.py --pinned-dir /tmp/rev3464.w8tym4X0
+c=19/20 theta=0.3250084602998650 n=1.779568923853869 p*=5.570532960378804
+  |gap| <= 4.4761e-35  slope error <= 1.0377e-35  finite shift -1.455488713E-29  width < 2e-41
+c=99/100 theta=0.3574579933549292 n=1.741940422298124 p*=5.695834251393652
+  |gap| <= 5.2029e-35  slope error <= 1.2039e-35  finite shift -1.777625992E-29  width < 2e-41
+c=9999/10000 theta=0.3659388105737098 n=1.732150796232196 p*=5.731677715759433
+  |gap| <= 5.4150e-35  slope error <= 1.2524e-35  finite shift -1.874841385E-29  width < 2e-41
+c=1 theta=0.3660254037844386 n=1.732050807568877 p*=5.732050807568877
+  |gap| <= 5.4172e-35  slope error <= 1.2529e-35  finite shift -1.875865934E-29  width < 2e-41
+PASS geometry, normalization, constraints, angular and moving balances
+PASS 12 wrong balances have signed distance > 1 from zero
+SHA256 f8464046b41f4f7ec81786f49d4458efd2bf787630f9c0ea270a6a8c5df9a923 submission/proof.md
+SHA256 e03409b15b62b988eda77d5a97a89d7793db565a144ad81c84955d438fd836fa submission/check.py
+SHA256 432200f499f21b98d7f1f7143413e6685b981a5be607a4a9830435091f4af554 audit.py
+SHA256 7d50c47a9432c6bab6033c1cceecbda8bd26ab8e2744cf987059a6cb075041f8 check_output.txt
+SHA256 017e44e698d8a0a0c9547d9241dd4f213df67a3305b852289f733043e1eb7923 audit_output.txt
+PASS all 16 printed Arb balls and 12 rounded quadrature results
+REJECT energy - thermal coefficient
+REJECT support - projection identity
+REJECT jacobian - stationary power vs speed Jacobian
+REJECT active-count - count vs ramp derivative
+REJECT floor - finite shell balance
+REJECT input-shift - finite shell balance
+REJECT moving-scale - transition Taylor identity
+REJECT frequency - transition Taylor identity
+REJECT offset-sign - transition Taylor identity
+PASS all 9 independent mutations rejected at c=19/20
+Scope: finite identities and numerical bounds only. No profile sampled.
+exit 0
+
+[4] Standalone verification followed by expected individual failures
+$ python3 -IB verify_review.py
+c=19/20 theta=0.3250084602998650 n=1.779568923853869 p*=5.570532960378804
+  |gap| <= 4.4761e-35  slope error <= 1.0377e-35  finite shift -1.455488713E-29  width < 2e-41
+c=99/100 theta=0.3574579933549292 n=1.741940422298124 p*=5.695834251393652
+  |gap| <= 5.2029e-35  slope error <= 1.2039e-35  finite shift -1.777625992E-29  width < 2e-41
+c=9999/10000 theta=0.3659388105737098 n=1.732150796232196 p*=5.731677715759433
+  |gap| <= 5.4150e-35  slope error <= 1.2524e-35  finite shift -1.874841385E-29  width < 2e-41
+c=1 theta=0.3660254037844386 n=1.732050807568877 p*=5.732050807568877
+  |gap| <= 5.4172e-35  slope error <= 1.2529e-35  finite shift -1.875865934E-29  width < 2e-41
+PASS geometry, normalization, constraints, angular and moving balances
+PASS 12 wrong balances have signed distance > 1 from zero
+REJECT energy - thermal coefficient
+REJECT support - projection identity
+REJECT jacobian - stationary power vs speed Jacobian
+REJECT active-count - count vs ramp derivative
+REJECT floor - finite shell balance
+REJECT input-shift - finite shell balance
+REJECT moving-scale - transition Taylor identity
+REJECT frequency - transition Taylor identity
+REJECT offset-sign - transition Taylor identity
+PASS all 9 independent mutations rejected at c=19/20
+Scope: finite identities and numerical bounds only. No profile sampled.
+$ python3 -IB verify_review.py --mutate energy
+FAIL thermal coefficient
+exit 1
+$ python3 -IB verify_review.py --mutate support
+FAIL projection identity
+exit 1
+$ python3 -IB verify_review.py --mutate jacobian
+FAIL stationary power vs speed Jacobian
+exit 1
+$ python3 -IB verify_review.py --mutate active-count
+FAIL count vs ramp derivative
+exit 1
+$ python3 -IB verify_review.py --mutate floor
+FAIL finite shell balance
+exit 1
+$ python3 -IB verify_review.py --mutate input-shift
+FAIL finite shell balance
+exit 1
+$ python3 -IB verify_review.py --mutate moving-scale
+FAIL transition Taylor identity
+exit 1
+$ python3 -IB verify_review.py --mutate frequency
+FAIL transition Taylor identity
+exit 1
+$ python3 -IB verify_review.py --mutate offset-sign
+FAIL transition Taylor identity
+exit 1
