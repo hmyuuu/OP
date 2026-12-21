@@ -1,0 +1,14 @@
+exact branch volumes: 6 levels, binomial domination and gap stops verified
+integer cutoff inequalities: 7 dimensions m=2^e, e from 32 through 256
+Toom-3 and reversed-quotient reduction: 2296 fixed-multiplier basis tests
+additive FFT: every degree-ordered basis element over GF(2^s), s=1..5
+evaluation d=10 k=4: 386 columns, 3 direct groups, 2 splits, 1 with shared bits
+evaluation d=13 k=4: 1093 columns, 16 direct groups, 15 splits, 1 with shared bits
+group law: order 32, all 32768 triples, inverse pairs, noncommutativity, generation
+order-32 semidirect pivot [253, 166]: inverse weight 448, high residual ranks [16, 0, 20, 12]
+order-32 semidirect pivot [253, 186]: inverse weight 448, high residual ranks [16, 0, 20, 12]
+negative control (broken CSS check) rejected: noncommuting checks
+negative control (dropped second pass) rejected: shear or dirty bank incorrect
+finite Tanner instance: n=2048, k=512, ranks=(768,768), max check weight=21, max combined degree=20
+symbolic H+CNOT encoder: 59904 gates, scheduled depth 1565, 2048 wires, both stabilizer spans and all Pauli pairings verified
+PASS: finite algebra and parameter checks only

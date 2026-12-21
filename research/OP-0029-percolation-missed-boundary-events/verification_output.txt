@@ -1,0 +1,26 @@
+Exact rational finite checks | Flammant 2609.03492v2, Conjecture 2.2
+PASS star(5) eps=1/16 hit=31/32 success=13/16 failure=5/31 planar_cap=1/2
+PASS stars with 2 through 10 leaves, exact counts and planar bound
+PASS parallel hit=5/9 success=1/2 failure=1/10
+PASS shared uniform hit=3/4 success=11/16 failure=1/12
+PASS zero-length path hit=1 success=15/16 failure=1/16
+PASS K3,3 p=1/2 o=0, 512 configurations, 378 common-target comparisons
+PASS Prop. 2.5 relaxation n=1,2 direct enumeration agrees with binomial tails
+PASS relaxation n=5 eps=1941/32768 conditional_success=1779879/7425919
+EXPECTED FAIL assume independent auxiliaries | incorrect failure
+EXPECTED FAIL float | expected integer or unsigned rational string
+EXPECTED FAIL degenerate p | p and eps must be in (0,1)
+EXPECTED FAIL loop | invalid edge
+EXPECTED FAIL repeated boundary | invalid boundary
+EXPECTED FAIL unreachable boundary | zero conditioning probability
+EXPECTED FAIL short row | wrong table size
+EXPECTED FAIL out of range | event probability outside [0,1]
+EXPECTED FAIL single downward step | decreasing event
+EXPECTED FAIL rare event | marginal below threshold
+EXPECTED FAIL arbitrary connection table | wrong fields
+EXPECTED FAIL duplicate key | duplicate JSON key
+EXPECTED FAIL apply planar cap to relaxed events | planar bound exceeded
+EXPECTED FAIL linear cap for general events | failure exceeds epsilon
+EXPECTED FAIL above planar cap | planar bound exceeded
+PASS all finite checks and expected rejections
+The uniform limit requires a proof or a counterexample sequence.
