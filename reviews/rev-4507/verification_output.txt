@@ -1,0 +1,143 @@
+$ shasum -a 256 -c SHA256SUMS
+README.md: OK
+check.py: OK
+checks.txt: OK
+log.md: OK
+proof.md: OK
+review.md: OK
+trace.jsonl: OK
+$ python3 --version
+Python 3.14.7
+$ python3 -B check.py
+rank-2-only control -1 full coefficient 1
+cyclic component control 10
+size 1 skeletons 1 representatives 2 distinct cumulative vectors including direct edges 11
+size 2 skeletons 1 representatives 7 distinct cumulative vectors including direct edges 56
+size 3 skeletons 2 representatives 94 distinct cumulative vectors including direct edges 527
+size 4 skeletons 6 representatives 1166 distinct cumulative vectors including direct edges 5628
+strictly positive ordered pairs 28879379
+ordered truncated pairs 31674384 max mass 560
+rank two with two direct edges 118188
+direct edges 3 tests 56 range 0 1
+direct edges 4 tests 126 range 0 4
+$ cmp checks.txt replay.txt
+cmp exit 0
+
+Auxiliary measurement of check.library() in the replay directory
+size 1 skeletons 1 representatives 2 distinct cumulative vectors including direct edges 11
+size 2 skeletons 1 representatives 7 distinct cumulative vectors including direct edges 56
+size 3 skeletons 2 representatives 94 distinct cumulative vectors including direct edges 527
+size 4 skeletons 6 representatives 1166 distinct cumulative vectors including direct edges 5628
+canonical vectors SHA256 1b3de1154896088add0820e0f9879a154ed08960b3b19bac5573ce6f825f8afe
+
+Replay control: give check.packed only the rank-two parts of the two three-spoke stars
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/tmp/rev4507.lyeIf5Mf/check.py", line 127, in packed
+    positive=sum(test(action(v)) for v in vectors)
+  File "/tmp/rev4507.lyeIf5Mf/check.py", line 127, in <genexpr>
+    positive=sum(test(action(v)) for v in vectors)
+                 ~~~~^^^^^^^^^^^
+  File "/tmp/rev4507.lyeIf5Mf/check.py", line 125, in test
+    assert z&mask==mask
+           ^^^^^^^^^^^^
+AssertionError
+exit 1 (expected 1)
+
+Source PDF integrity check against trace.jsonl
+https://arxiv.org/pdf/2610.00549 642710 d386422984fd71f416a0aedffce6ba04d251a84eaa96d7c1078572031ceef60c OK
+https://hexagonmath.org/pdf/2612.02026v1 274516 dd5d320869c2e7417541622efbdf81c8302b10fb907096ac066ac9bfc9eb3c14 OK
+https://zenodo.org/api/records/25313022/files/Three_Terminal_Forest_Correlation_ed15.pdf/content 280599 0f705ecc881b99113ac127f6832b7d6e3164fd718adeb18ca7b418f2051a8570 OK
+https://zenodo.org/api/records/25029196/files/Closure_correlations_ed5.pdf/content 266649 a2c6514a495a99e1c46013e1da820a8ba575bd5911c166b595b464c94782fec0 OK
+PC-090514, #3807 card title and statement match trace
+
+$ python3 -IBS -u verify_review.py --pinned-dir "$REPLAY"
+pinned manifest and files OK 7 final snapshots 5 final recorded runs 2
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+two stars 1
+K4 interior with direct path, inactive and active terms 24 12
+constant expansion 36
+exterior contraction 2
+parallel multiplicity 2
+leaf and degree-two suppression passed on 64 core supports
+four-core partitions 15 ordered states by total rank [(0, 1), (1, 12), (2, 50), (3, 86), (4, 61), (5, 14), (6, 1)]
+s 1 skeletons / terminal orbits / cumulative vectors (1, 2, 11) after interior symmetry 2 additional dense shapes 0
+s 2 skeletons / terminal orbits / cumulative vectors (1, 7, 56) after interior symmetry 5 additional dense shapes 4
+s 3 skeletons / terminal orbits / cumulative vectors (2, 94, 527) after interior symmetry 39 additional dense shapes 65
+s 4 skeletons / terminal orbits / cumulative vectors (6, 1166, 5628) after interior symmetry 396 additional dense shapes 1313
+single piece and dense checks (including relabelings) {'single': 43776, 'dense + edge': 83952}
+canonical vectors SHA256 1b3de1154896088add0820e0f9879a154ed08960b3b19bac5573ce6f825f8afe
+pair basis 77 max mass 560 zero vectors 1
+ordered pairs 31674384 positive 28879379 zero 2795005 max 10584 max doubled 21168
+rank two + two edges 118188 range 0 136 zero 42689
+direct 3 tests 56 range 0 1
+direct 4 tests 126 range 0 4
+five-core partitions 52 cover multisets by cost [1, 20, 215, 1641, 9940, 50719, 226201] total 288737 min 0 max 3276
+PASS
+exit 0
+
+$ python3 -IBS verify_review.py --mutate rank2-only
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+FAIL two stars got -1, direct enumeration gives 1
+exit 1 (expected 1)
+
+$ python3 -IBS verify_review.py --mutate allow-cycles
+FAIL triangle with star got 29, direct enumeration gives 10
+exit 1 (expected 1)
+
+$ python3 -IBS verify_review.py --mutate drop-constant
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+two stars 1
+K4 interior with direct path, inactive and active terms 24 12
+FAIL constant expansion got 12, direct enumeration gives 36
+exit 1 (expected 1)
+
+$ python3 -IBS verify_review.py --mutate omit-parallel-factor
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+two stars 1
+K4 interior with direct path, inactive and active terms 24 12
+constant expansion 36
+exterior contraction 2
+FAIL parallel multiplicity got 1, direct enumeration gives 2
+exit 1 (expected 1)
+
+$ python3 -IBS verify_review.py --mutate drop-forced-edge
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+two stars 1
+K4 interior with direct path, inactive and active terms 24 12
+constant expansion 36
+FAIL exterior contraction got 1, direct enumeration gives 2
+exit 1 (expected 1)
+
+Auxiliary library count with all then only terminal-3-incident direct edges seeded
+5628 5625 omitted direct edges [(0, 1), (0, 2), (1, 2)]
+
+$ python3 -IBS verify_review.py
+triangle with star 10
+star rank contributions {(1, 2): 1, (2, 1): 1, (2, 2): -1}
+two stars 1
+K4 interior with direct path, inactive and active terms 24 12
+constant expansion 36
+exterior contraction 2
+parallel multiplicity 2
+leaf and degree-two suppression passed on 64 core supports
+four-core partitions 15 ordered states by total rank [(0, 1), (1, 12), (2, 50), (3, 86), (4, 61), (5, 14), (6, 1)]
+s 1 skeletons / terminal orbits / cumulative vectors (1, 2, 11) after interior symmetry 2 additional dense shapes 0
+s 2 skeletons / terminal orbits / cumulative vectors (1, 7, 56) after interior symmetry 5 additional dense shapes 4
+s 3 skeletons / terminal orbits / cumulative vectors (2, 94, 527) after interior symmetry 39 additional dense shapes 65
+s 4 skeletons / terminal orbits / cumulative vectors (6, 1166, 5628) after interior symmetry 396 additional dense shapes 1313
+single piece and dense checks (including relabelings) {'single': 43776, 'dense + edge': 83952}
+canonical vectors SHA256 1b3de1154896088add0820e0f9879a154ed08960b3b19bac5573ce6f825f8afe
+pair basis 77 max mass 560 zero vectors 1
+ordered pairs 31674384 positive 28879379 zero 2795005 max 10584 max doubled 21168
+rank two + two edges 118188 range 0 136 zero 42689
+direct 3 tests 56 range 0 1
+direct 4 tests 126 range 0 4
+five-core partitions 52 cover multisets by cost [1, 20, 215, 1641, 9940, 50719, 226201] total 288737 min 0 max 3276
+PASS
+exit 0
