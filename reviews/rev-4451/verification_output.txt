@@ -1,0 +1,81 @@
+Submitted replay in disposable copy at 7fe27073566128435b2c2639b14a22a48ad48ec2
+$ python3 -B check.py
+two-end identity: 20 tests, max absolute error < 1e-12
+RP2 degrees 1..8 passed
+RP3 degrees 1..8 passed
+CP3 degrees 1..8 passed
+HP2 degrees 1..8 passed
+OP2 degrees 1..8 passed
+RP7 degrees 1..8 passed
+negative control RP14, s=0.4, degree 2 is negative
+60 gamma comparison checks passed
+exit 0, empty stderr, 284 bytes, byte-identical to checks.txt
+stdout SHA-256 732ce5696f1f886309d3251c67b4318ee629f854fd14fe00cbc8edcc487f60ab
+
+$ python3 -I -S -B verify_review.py --pinned-dir /tmp/rev-4451.laNMEPae
+Python 3.14.7
+pin 7fe27073566128435b2c2639b14a22a48ad48ec2 manifest SHA-256 f00e5ce73265d570ca8219d8766bf593ea78c38b4a476f4af4177a172e3181ea
+PASS authenticated manifest and 7 files
+PASS trace records=17 snapshot hashes=7 final snapshots=5 recorded runs=2
+--- isolated replay (-I -S -B check.py), stdout verbatim ---
+two-end identity: 20 tests, max absolute error < 1e-12
+RP2 degrees 1..8 passed
+RP3 degrees 1..8 passed
+CP3 degrees 1..8 passed
+HP2 degrees 1..8 passed
+OP2 degrees 1..8 passed
+RP7 degrees 1..8 passed
+negative control RP14, s=0.4, degree 2 is negative
+60 gamma comparison checks passed
+--- exit 0, empty stderr, byte-identical ---
+PASS 147 raw midpoint estimates, max distance outside intervals 6.127870979e-09 (tolerance 1e-7)
+--- submitted checker with doubled a (exit 1), stdout and stderr verbatim ---
+two-end identity: 20 tests, max absolute error < 1e-12
+Traceback (most recent call last):
+  File "<tmp>/review4451-replay-1572ix58/mutated.py", line 64, in <module>
+    stress()
+    ~~~~~~^^
+  File "<tmp>/review4451-replay-1572ix58/mutated.py", line 50, in stress
+    assert min(x,y,w)>0 and (y-a*x)/w>c
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+--- disposable directory removed ---
+--- independent finite checks ---
+PASS exact Jacobi monomial identities incl. zeros: 1640
+PASS 48 exact cosh coefficients, truncation alone < 1e-15 on the 20 cases
+PASS order-one (1,1/15), exact even-exponent triples for (5): 240 and squared (7): 96
+PASS parity boundary and q_1(1) Gaussian check
+PASS log-gamma diagnostics: 60, min ratio 1.197439703
+PASS RP14 degree 2, s=2/5: -0.00086223715295219 (rounded, enclosure width < 1e-24)
+PASS RP2       s=1/4 t=3/5 j=1..8  min lower endpoint 0.007558270723 at j=8
+PASS RP3       s=2/5 t=6/5 j=1..8  min lower endpoint 0.01910858339 at j=8
+PASS CP3       s=1 t=2 j=1..8  min lower endpoint 0.004989507459 at j=8
+PASS HP2       s=1 t=5/2 j=1..8  min lower endpoint 0.002041365014 at j=8
+PASS OP2       s=3 t=4 j=1..8  min lower endpoint 5.349623949e-05 at j=8
+PASS RP7       s=2 t=41/20 j=1..8  min lower endpoint 0.0003614089871 at j=8
+PASS S1        s=1/5 t=99/100 j=1..8  min lower endpoint 16.90378244 at j=8
+PASS S4        s=1/100 t=7/2 j=1..8  min lower endpoint 2.384436019 at j=1
+PASS CP2       s=1/8 t=1/4 j=1..8  min lower endpoint 4.477255455e-05 at j=8
+PASS RP7-close s=2 t=2001/1000 j=1..4  min lower endpoint 2.292033351e-05 at j=4
+PASS rational angular enclosures: 76 positive comparisons (48 submitted + 28 extra), displayed values rounded
+--- failing controls, child stdout verbatim ---
+--mutant reflection (exit 1)
+REJECT Rodrigues D=2, j=1, n=1: wrong endpoint sign or weight
+--mutant diameter (exit 1)
+REJECT order-one v=2 normalization
+--mutant odd-lower (exit 1)
+REJECT reflected bounds n=1, s=2, t=4
+--mutant no-tilt (exit 1)
+REJECT parity step cannot retain gain 1/4 with B=A
+--mutant gaussian (exit 1)
+REJECT product q_1(1) <= 9/25 < 4/11 < exp(-1)
+--mutant all-positive (exit 1)
+REJECT RP14 degree 2 upper bound -0.000862237152952 < 0
+--mutant double-a (exit 1)
+REJECT gap RP2 j=1 upper bound -0.02682203333 < 0
+--mutant large-remainder (exit 1)
+REJECT gap RP2 j=1 upper bound -0.6293881366 < 0
+PASS all 8 mutants failed for the intended reasons
+exit 0
+$ python3 -I -S -B verify_review.py
+exit 0, independent section and all child outputs identical to the preceding run
