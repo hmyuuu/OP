@@ -1,0 +1,149 @@
+PC-90386 / #3456  commit 6fae2f0f2737e7dabfae34cde3652929f4ee8cfb
+Replay environment (assertions enabled, one thread, packages in disposable tree)
+3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]
+python-flint 0.9.0 numpy 2.5.5 scipy 1.18.1 __debug__ True
+
+Submitted commands and verbatim output (all six exit 0)
+$ python3 -B submission/compare.py
+derivative hulls pass
+direction 1 nodal margin 0.0104727265625
+direction -1 nodal margin 0.009081656171875
+
+$ python3 -B submission/windows.py
+derivative hulls pass
+objective difference, middle cap, end cap, end floor margins 5.306e-05 0.15246633 0.0020862 3.87749991
+160 1.1072590202093124
+
+$ python3 -B submission/dual.py
+upper endpoints: unrestricted, increasing, decreasing
+2 0.6781059535625426
+2 0.6760937217622995
+97 0.6761756731152915
+
+$ python3 -B submission/reject.py
+overstated objective rejected in first window
+narrow layer fails density despite favorable objective
+
+$ python3 -B submission/gaps.py
+window scores 0.6762098253672825 0.6802806848023806
+16 0.001 0.00016682957815550626 0.0012844818235676772
+16 0.025 0.003907576777538778 0.030456209329371018
+16 0.09 0.011813688429547359 0.09540500151470728
+16 -0.001 -0.031415844098264596 -0.00860022620785916
+32 0.001 0.00016821109777903393 0.001284215957691521
+32 0.025 0.003940494147757782 0.03045001282416975
+32 0.09 0.011917746005133595 0.095386172985778
+32 -0.001 -0.02581568129250584 -0.008879864507184563
+
+$ python3 -B submission/residual.py
+97 alternative decreasing-density scores, maximum 0.6761756317022737
+
+Replay comparison with check_output.txt
+compare exact match True
+windows exact match True
+dual exact match True
+reject exact match True
+gaps exact match False
+max absolute difference 7.313594174718219e-15
+residual exact match True
+
+$ python3 -I -B -u verify_review.py --pinned-dir /tmp/pc3456.8m6j3VeU
+pin submission/design.py dacde8a9e3f009c4f2555dbaee775386e2edd133
+pin submission/compare.py a46aad133045e25254e0874c47482acc04504d2c
+pin submission/windows.py 39ac9d48bd07ededee2cfaa20d6e21a5361fdce8
+pin submission/dual.py f5fe0ea11b9c7d4b47ad725de4fd324fddbf9334
+pin submission/reject.py 773f4cb27a50c7db0b89060f3475461242dadbeb
+pin submission/gaps.py a4865fc6c65f708d284ef2a657a9aed34531fb27
+pin submission/residual.py 22846b9f890f9038c7c618f2ed303bc463b56af0
+pin submission/proof.md cc32faf0b5f8afa1ae594cfc2c1ac2aab84fed55
+pin check_output.txt fd49d0c09f4dcd41d09b9a361cb98926318afdbe
+V derivative 0 hull 0.666481957767 1.139949604997
+V derivative 1 hull -0.981373484464 3.134188197494
+V derivative 2 hull -24.114388342579 83.653403684612
+V derivative 3 hull -1583.435188149195 170.506381278710
+curvatures <= 1087.940768996013 18.980028348838 inverse slopes <= 1.112264289500 1.698113419084
+windows 1600 strip subdivisions 32 J-kU >= 0.000051593287 middle slack >= 0.154224920079 strip slack >= 0.003285782101 strip floor >= 4.962818131725
+REJECT k=0.69 at c=0 J-kU <= -0.075153870014
+REJECT L(0)/2, objective still passes limiting cap ratio >= 1.356077111431
+core 192 by 192 floor >= 1.103153672137
+transport 1 rows 66049 nodal >= 0.010477101198 after interpolation >= 0.008331333986
+REJECT price every rank at the minimum, sign 1 minimum lower sample -0.071510531119
+transport -1 rows 66049 nodal >= 0.009084393098 after interpolation >= 0.006938625886
+REJECT price every rank at the minimum, sign -1 minimum lower sample -0.237331709965
+physical t intervals 5.369311953264 5.369311953265 9.898979485566 9.898979485567
+general 2 max <= 0.678105953563 first two <= 0.678105712144 0.678105953563
+increasing 2 max <= 0.676093207132 first two <= 0.676093207132 0.676086266527
+decreasing 97 max <= 0.676175632145 first two <= 0.676175632145 0.676174208085
+decreasing peak >=  0.676175631259 min prefix slack >= 0.375209709254
+REJECT drop Green gain from increasing scores uncorrected max >= 0.676137156436
+historical split without gain >= 0.676312899289 with gain <= 0.676268947096
+historical split without gain >= 0.676273219847 with gain <= 0.676266057041
+extreme half only, H >= 5.430783088845 objective >= 0.678042253016
+extreme half only, H >= 6.353474789560 objective >= 0.678042351786
+#3445 windows 4000 objective slack >= 0.000021047786 squared cap <= 0.994616118930
+#3379 power-law cells 1024 envelope <= -0.011308531324 split and clean bounds pass
+PASS independent enclosures and five rejected mutations
+exit 0
+
+$ python3 -I -B -u verify_review.py --mutation overclaim
+windows 1600 strip subdivisions 32 J-kU >= 0.000051593287 middle slack >= 0.154224920079 strip slack >= 0.003285782101 strip floor >= 4.962818131725
+FAIL k=0.69 at c=0 | J-kU <= -0.075153870014
+exit 1 (expected 1)
+
+$ python3 -I -B -u verify_review.py --mutation half-layer
+windows 1600 strip subdivisions 32 J-kU >= 0.000051593287 middle slack >= 0.154224920079 strip slack >= 0.003285782101 strip floor >= 4.962818131725
+REJECT k=0.69 at c=0 J-kU <= -0.075153870014
+FAIL L(0)/2, objective still passes | limiting cap ratio >= 1.356077111431
+exit 1 (expected 1)
+
+$ python3 -I -B -u verify_review.py --mutation no-average-plus
+transport 1 rows 66049 nodal >= 0.010477101198 after interpolation >= 0.008331333986
+FAIL price every rank at the minimum, sign 1 | minimum lower sample -0.071510531119
+exit 1 (expected 1)
+
+$ python3 -I -B -u verify_review.py --mutation no-average-minus
+transport 1 rows 66049 nodal >= 0.010477101198 after interpolation >= 0.008331333986
+REJECT price every rank at the minimum, sign 1 minimum lower sample -0.071510531119
+transport -1 rows 66049 nodal >= 0.009084393098 after interpolation >= 0.006938625886
+FAIL price every rank at the minimum, sign -1 | minimum lower sample -0.237331709965
+exit 1 (expected 1)
+
+$ python3 -I -B -u verify_review.py --mutation no-gain
+physical t intervals 5.369311953264 5.369311953265 9.898979485566 9.898979485567
+general 2 max <= 0.678105953563 first two <= 0.678105712144 0.678105953563
+increasing 2 max <= 0.676093207132 first two <= 0.676093207132 0.676086266527
+decreasing 97 max <= 0.676175632145 first two <= 0.676175632145 0.676174208085
+decreasing peak >=  0.676175631259 min prefix slack >= 0.375209709254
+FAIL drop Green gain from increasing scores | uncorrected max >= 0.676137156436
+exit 1 (expected 1)
+
+Disposable replay tree removed before the standalone run.
+
+$ python3 -I -B -u verify_review.py
+V derivative 0 hull 0.666481957767 1.139949604997
+V derivative 1 hull -0.981373484464 3.134188197494
+V derivative 2 hull -24.114388342579 83.653403684612
+V derivative 3 hull -1583.435188149195 170.506381278710
+curvatures <= 1087.940768996013 18.980028348838 inverse slopes <= 1.112264289500 1.698113419084
+windows 1600 strip subdivisions 32 J-kU >= 0.000051593287 middle slack >= 0.154224920079 strip slack >= 0.003285782101 strip floor >= 4.962818131725
+REJECT k=0.69 at c=0 J-kU <= -0.075153870014
+REJECT L(0)/2, objective still passes limiting cap ratio >= 1.356077111431
+core 192 by 192 floor >= 1.103153672137
+transport 1 rows 66049 nodal >= 0.010477101198 after interpolation >= 0.008331333986
+REJECT price every rank at the minimum, sign 1 minimum lower sample -0.071510531119
+transport -1 rows 66049 nodal >= 0.009084393098 after interpolation >= 0.006938625886
+REJECT price every rank at the minimum, sign -1 minimum lower sample -0.237331709965
+physical t intervals 5.369311953264 5.369311953265 9.898979485566 9.898979485567
+general 2 max <= 0.678105953563 first two <= 0.678105712144 0.678105953563
+increasing 2 max <= 0.676093207132 first two <= 0.676093207132 0.676086266527
+decreasing 97 max <= 0.676175632145 first two <= 0.676175632145 0.676174208085
+decreasing peak >=  0.676175631259 min prefix slack >= 0.375209709254
+REJECT drop Green gain from increasing scores uncorrected max >= 0.676137156436
+historical split without gain >= 0.676312899289 with gain <= 0.676268947096
+historical split without gain >= 0.676273219847 with gain <= 0.676266057041
+extreme half only, H >= 5.430783088845 objective >= 0.678042253016
+extreme half only, H >= 6.353474789560 objective >= 0.678042351786
+#3445 windows 4000 objective slack >= 0.000021047786 squared cap <= 0.994616118930
+#3379 power-law cells 1024 envelope <= -0.011308531324 split and clean bounds pass
+PASS independent enclosures and five rejected mutations
+exit 0
