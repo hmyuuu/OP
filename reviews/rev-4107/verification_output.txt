@@ -1,0 +1,114 @@
+Pinned 4f6743d5f451fc03701b88293f6e1cf0bd96f4b2 | Python 3.14.7
+Disposable replay | sh verify.sh | stdout follows
+Verified K_G(4) >= (9563625/62681888) * pi^2 > 1.505844804648
+Prior bound:       (9624375/63093368) * pi^2 < 1.505527076281
+Strict gain:       > +0.0003177283
+Finite rank<=20:   N=124999999 => Q_4/Q_1 > 1.5058327579; N=999999999 => Q_4/Q_1 > 1.5058417929
+{"H_bernstein_rect_mins": ["0", "16704642897967735731/2308424662515712", "129180322259596731505099609375/9959470912372081755684864", "1898286334609109306085215625/190665546745861925502976"], "c": "35000/26001", "coarse_mins": {"c1_high": 0.01653441629627515, "c1_low": 0.0003095716809106947, "c2_high": 0.009981512167142107, "c2_low": 0.0003252906223553516, "c3_high": 0.0021676264328485927, "c3_low": 0.002363397241367574}, "deg6_inv_det": "-33554432/15650083589765625", "delta": "317/250000", "fine_min_P_plus_delta": 2.001239223790484e-06, "finite_N_125e6m1_rank20_floor_10dp": "1.5058327579", "finite_N_1e9m1_rank20_floor_10dp": "1.5058417929", "gain_over_prior_floor_10dp": "0.0003177283", "lb_ceil_12dp": "1.505844804649", "lb_floor_10dp": "1.5058448046", "lb_floor_12dp": "1.505844804648", "max_k": "4401/1000", "min_cov_gap": 0.000201123419107429, "n_chi_cells": 67, "n_discriminant_checks": 22110, "n_intervals": 60, "prior_pi2_coeff": "9624375/63093368", "prior_upper_12dp_ceil": "1.505527076281", "rational_pi2_coeff": "9563625/62681888", "spec_X_plus_delta": 0.0030436045781893004, "spec_Y_plus_delta": 0.0006580732715129654, "status": "PASS", "tamper_c0_rejected": true, "tamper_delta_rejected": true, "tau": "37/1000"}
+exit 0 stderr bytes 0 stdout bytes 1488 byte-identical True sha256 fdce1c34baef2e2ebbbc0b361863cef46f2371264f1aa988c19c11eccb73f29f
+
+GitHub source archive PAX comment 4f6743d5f451fc03701b88293f6e1cf0bd96f4b2
+README.md 2895 5c491928c5571a9b51063f31c943668b6c51a5bb18683f803e193c15c4c81bef
+candidate.json 2257 b5ab2f5c2567b1f2b57b297adc3134238c6e2e7ae75c768be79a4d04039a7f37
+certificate.json 125993 74f4fb1dc73fc8aa5bbbb47e1b51908605ab677b1fcba278562d5ffc09e1d0c4
+check_output.txt 1488 fdce1c34baef2e2ebbbc0b361863cef46f2371264f1aa988c19c11eccb73f29f
+log.md 6414 610746604cd67b6d6a45d1ec72d50f69f9d05ae7d950a291be0c381c157f5a4b
+proof.md 34780 2fc58091ca9a49a0711787a68a2a0d97642280fd380fc2c571cf1c70946416d6
+trace/events.jsonl 1334460 4d845edc022f7710d26d0ae04d2b76ca31d927933e3375f13077634700bc13c3
+verify.py 38874 87ac314f0ce19dbc53fe08d29668160778d4891d73cd8584f81fbf96cbcd6474
+verify.sh 126 db668f213c42fc6ca020031819937f11ca8f7a51ca3be1097f0655403bc5ff85
+trace rows 235 possible truncations 40 final stdout matches after strip True
+
+Extra submitted verifier controls | runpy, in-memory certificate edits, run_identities=False
+REJECTED remove row 1 | AssertionError at verify.py line 715 
+REJECTED omit cell (5,0) | AssertionError at verify.py line 796 
+REJECTED reduce c1 by 0.1 at (5,0) | AssertionError at verify.py line 789 Bernstein check failed at idx=5, [1533601741201233/280760576000000,6000000/1096721]
+REJECTED increase c0 by 0.001 at (28,22) | AssertionError at verify.py line 806 Nonpositive gap at idx=28, cm=227303/200000: -401774336775370122806185097/502924164238829744156250000000
+REJECTED reduce delta by 0.000003 | AssertionError at verify.py line 730 Fine P_{K,C1} check failed at idx=5, sub=15: -1353443203625002183/1373840386962890625000000
+
+Subdivision diagnostic | count Bernstein calls on the original certificate, run_identities=False
+status PASS
+calling line 820 (subdivision level, count) [(1, 58960)]
+calling line 827 (subdivision level, count) [(1, 7370)]
+calling line 836 (subdivision level, count) [(1, 58960), (2, 8)]
+
+$ python3 -B verify_review.py --pinned-dir /tmp/rev4107-copy
+new 9563625/62681888 * pi^2 strictly in ('1.505844804648', '1.505844804649')
+prior 9624375/63093368 * pi^2 strictly in ('1.505527076280', '1.505527076281')
+gain 15914464875/494351428314848 * pi^2 strictly in ('0.0003177283', '0.0003177284')
+threshold 855/5632 * pi^2 strictly in ('1.4983152988', '1.4983152989')
+N=124999999 4781774245576509/31340944000000000 * pi^2 strictly in ('1.5058327579', '1.5058327580')
+N=999999999 76508846982076509/501455104000000000 * pi^2 strictly in ('1.5058417929', '1.5058417930')
+MTM upper table implies final division below 1.5189856861370
+spectral margins 0.003043604578189 0.000658073271513 vertex 0.1773025462631 discarded coefficient 0.1169717078189
+gain at X 0.003661811985597 phi(xf) 0.002976095703704 phi(X) 308/15625
+REJECTED raise claimed decimal | outside pi bracket
+H four minima 0 16704642897967735731/2308424662515712 129180322259596731505099609375/9959470912372081755684864 1898286334609109306085215625/190665546745861925502976
+REJECTED K0=3 at two full intervals | interval surplus
+S2 identities, all 28/210/924 degree 2/4/6 coefficients, weights 58-55, determinant -33554432/15650083589765625
+Example only, chi^2 1.28000754973 Gamma 1.77128500195 g0 2.74992034324
+REJECTED a1 increased by 1/46189 | sextic coefficients
+square completions C0 C1 Dv 171680/33003 119014/15003 240352/45009
+coarse 0 47/500 low/high 0.0003095716809107 0.01653441629628
+coarse 47/500 7/50 low/high 0.0003252906223554 0.009981512167142
+coarse 7/50 6/25 low/high 0.002363397241368 0.002167626432849
+large j, entire [0,0.094], margin 0.0007249280205904
+REJECTED omit j credit | coarse deficit at x=0.035
+chi^2 cover 72 active 67 excluded from 71/48 to 3/2
+REJECTED cubic with positive endpoints but negative interior | interior minimum
+REJECTED reflected cubic | interior minimum
+pinned rows 60 zero k 5 max k 4401/1000 determinants 22110
+pinned fine minimum 2.00123922379e-06 row 22 interval 73/2000 37/1000 k 439/100
+pinned minimum gap 0.0002011234191074 row/cell 28 22 (zero-based)
+pinned certificate sha256 74f4fb1dc73fc8aa5bbbb47e1b51908605ab677b1fcba278562d5ffc09e1d0c4
+REJECTED delete x row 1 | noncontiguous x partition
+REJECTED delete first chi witness | wrong cell count
+REJECTED tightest gap c0 + 0.001 | covariance gap (28, 22)
+REJECTED c0 = -1 | determinant 1 (5,0)
+REJECTED c1 - 0.1 | determinant 2b (5,0)
+REJECTED lambda = 0 | lambda threshold (5,0)
+REJECTED delta - 0.000003 | fine endpoint row 22
+Pinned data PASS
+REJECTED erase regenerated majorant | determinant 1 x=[9/100,23/250], chi=66
+Offline regeneration PASS | x intervals 73 new witnesses 4690 determinants 28140 min P+delta coefficient ~ 1.000029926045e-07 gap min 0.001510117187324
+Independent exact checks PASS
+Exploratory O_h, c=1.343312224, ratios n=16/24: 1.506810180 1.506810180
+Exploratory O_h, c=1.360000000, ratios n=16/24: 1.507774458 1.507774458
+Exploratory O_h, c=1.365000000, ratios n=16/24: 1.507828526 1.507828526
+Exploratory O_h, c=1.370000000, ratios n=16/24: 1.507769588 1.507769588
+exit 0
+
+After disposable files were removed
+$ python3 -B -O verify_review.py
+new 9563625/62681888 * pi^2 strictly in ('1.505844804648', '1.505844804649')
+prior 9624375/63093368 * pi^2 strictly in ('1.505527076280', '1.505527076281')
+gain 15914464875/494351428314848 * pi^2 strictly in ('0.0003177283', '0.0003177284')
+threshold 855/5632 * pi^2 strictly in ('1.4983152988', '1.4983152989')
+N=124999999 4781774245576509/31340944000000000 * pi^2 strictly in ('1.5058327579', '1.5058327580')
+N=999999999 76508846982076509/501455104000000000 * pi^2 strictly in ('1.5058417929', '1.5058417930')
+MTM upper table implies final division below 1.5189856861370
+spectral margins 0.003043604578189 0.000658073271513 vertex 0.1773025462631 discarded coefficient 0.1169717078189
+gain at X 0.003661811985597 phi(xf) 0.002976095703704 phi(X) 308/15625
+REJECTED raise claimed decimal | outside pi bracket
+H four minima 0 16704642897967735731/2308424662515712 129180322259596731505099609375/9959470912372081755684864 1898286334609109306085215625/190665546745861925502976
+REJECTED K0=3 at two full intervals | interval surplus
+S2 identities, all 28/210/924 degree 2/4/6 coefficients, weights 58-55, determinant -33554432/15650083589765625
+Example only, chi^2 1.28000754973 Gamma 1.77128500195 g0 2.74992034324
+REJECTED a1 increased by 1/46189 | sextic coefficients
+square completions C0 C1 Dv 171680/33003 119014/15003 240352/45009
+coarse 0 47/500 low/high 0.0003095716809107 0.01653441629628
+coarse 47/500 7/50 low/high 0.0003252906223554 0.009981512167142
+coarse 7/50 6/25 low/high 0.002363397241368 0.002167626432849
+large j, entire [0,0.094], margin 0.0007249280205904
+REJECTED omit j credit | coarse deficit at x=0.035
+chi^2 cover 72 active 67 excluded from 71/48 to 3/2
+REJECTED cubic with positive endpoints but negative interior | interior minimum
+REJECTED reflected cubic | interior minimum
+REJECTED erase regenerated majorant | determinant 1 x=[9/100,23/250], chi=66
+Offline regeneration PASS | x intervals 73 new witnesses 4690 determinants 28140 min P+delta coefficient ~ 1.000029926045e-07 gap min 0.001510117187324
+Independent exact checks PASS
+Exploratory O_h, c=1.343312224, ratios n=16/24: 1.506810180 1.506810180
+Exploratory O_h, c=1.360000000, ratios n=16/24: 1.507774458 1.507774458
+Exploratory O_h, c=1.365000000, ratios n=16/24: 1.507828526 1.507828526
+Exploratory O_h, c=1.370000000, ratios n=16/24: 1.507769588 1.507769588
+exit 0
