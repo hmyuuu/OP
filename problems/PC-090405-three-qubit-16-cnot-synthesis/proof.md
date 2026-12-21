@@ -14,8 +14,12 @@ single-copy model of [PC-90405](https://github.com/OpenRSI-Foundation/physics-co
 
 The upper bound allows one fixed ordered list of 16 CNOTs with variable
 one-qubit gates. It uses only the three data qubits. No diagonal, permutation,
-or change of basis remains to be performed. The exact integer is still open
-in this argument.
+or change of basis remains to be performed. Concurrent work by Dong and Fan
+([V1, Theorem 1.1](https://doi.org/10.5281/zenodo.25332391)) establishes the
+exact unrestricted count $`k_3^* = 14`$ in the same model; accordingly, this
+manuscript contributes an independent fixed 16-CNOT universal template
+construction together with the sharp 8-CNOT worst-case theorem for $4+4$
+block-diagonal unitaries.
 
 The construction starts with a cosine-sine decomposition. The key step is
 to choose the **input and output bases of the first qubit jointly**. Two
@@ -35,6 +39,12 @@ when intermediate gates may mix the branches.
 
 ### Comparison
 
+* Concurrent work by [Dong and Fan, V1, Theorem 1.1](https://doi.org/10.5281/zenodo.25332391)
+  establishes the exact unrestricted count $`k_3^* = 14`$ in the same
+  three-qubit model. Our fixed 16-CNOT template is therefore presented as an
+  independent universal construction (not a current unrestricted record
+  improvement), alongside the sharp 8-CNOT block-diagonal worst-case theorem
+  in Section 8.
 * [Shende, Bullock and Markov, Table 1 and Appendix A](https://arxiv.org/abs/quant-ph/0406176v5)
   give the optimized quantum Shannon count 20 and describe the migration of
   two-qubit diagonal factors used below.
@@ -919,5 +929,9 @@ the corresponding tangent vectors.
 These are arithmetic certificates and consistency checks. Global
 coverage relies on the geometric arguments in the proof. Rejecting
 a circuit with a deleted gate tests equality up to phase and gives
-no lower bound against other gate lists. The unrestricted cases
-$`k_3^*=14,15,16`$ remain to be distinguished.
+no lower bound against other gate lists. As noted above, concurrent work by
+[Dong and Fan, V1, Theorem 1.1](https://doi.org/10.5281/zenodo.25332391)
+establishes the exact unrestricted count $`k_3^* = 14`$; the contributions of
+this manuscript are the independent fixed 16-CNOT universal template
+construction and the sharp 8-CNOT worst-case theorem for $4+4$ block-diagonal
+three-qubit unitaries.
