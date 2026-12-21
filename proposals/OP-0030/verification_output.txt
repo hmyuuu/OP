@@ -1,0 +1,29 @@
+Local identities: 3 exact projector tests, 16 fan commutation checks
+Serial hub swaps only: exact BFS diameter and constructive route checks
+leaves   permutations   diameter   basis columns checked
+     1              2          1                       8
+     2              6          3                      48
+     3             24          4                     384
+     4            120          6                    3840
+     5            720          7                   46080
+     6           5040          9                       0
+     7          40320         10                       0
+For 6 and 7 leaves only site permutations were replayed.
+Simultaneous two-edge pulses: exchange leaf pairs, preserve the unknown hub
+leaves= 2 pairs=1 columns=   8 time= 8*(pi/2) exact
+leaves= 4 pairs=2 columns=  32 time=16*(pi/2) exact
+leaves= 6 pairs=3 columns= 128 time=24*(pi/2) exact
+leaves= 8 pairs=4 columns= 512 time=32*(pi/2) exact
+leaves=10 pairs=5 columns=2048 time=40*(pi/2) exact
+REJECT leaf-link: unsupported edge or pulse
+REJECT ancilla: invalid leaf or extra site
+REJECT norm: edge norm exceeded
+REJECT duplicate: repeated edge
+REJECT budget: time exceeded
+REJECT orientation: wrong permutation
+REJECT hub: wrong permutation
+REJECT phase: nonzero phase
+REJECT scalar: nonzero phase
+REJECT many-leaves: wrong permutation
+PASS: exact finite checks and 10 negative controls.
+No asymptotic claim or optimum over general Hamiltonians is certified.
