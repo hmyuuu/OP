@@ -1,0 +1,51 @@
+Conservative cusp: R/nm in [5.46178338, 5.46178339] bias/uT in [119.67641, 119.67644]
+Approximate intersection R/nm [4.58803, 4.58804] cusp increase (%) [19.0440, 19.0441]
+R/nm, lower and upper conservative edges in uT
+2 [147.5220, 147.5221] [792.6990, 792.6991]
+2.5 [145.6238, 145.6239] [507.9155, 507.9156]
+3 [143.2285, 143.2286] [353.4860, 353.4861]
+3.5 [140.2755, 140.2756] [260.8957, 260.8958]
+4 [136.6712, 136.6713] [201.5910, 201.5911]
+4.5 [132.2578, 132.2579] [162.0589, 162.0590]
+5 [126.7195, 126.7196] [135.4296, 135.4297]
+5.4 [120.8561, 120.8562] [121.2451, 121.2452]
+5.45 [119.9192, 119.9193] [119.9513, 119.9514]
+Exact degree-ten identity verified for nominal zero and unequal gas drags.
+Damped R/nm, b/uT, vacuum rate /s, rotational and translational coefficients
+2.5 150 [0.00008864, 0.00008865] [0.17024118, 0.17024128] [0.70704251, 0.70704301]
+2.5 200 [0.00062083, 0.00062084] [0.15142445, 0.15142447] [0.07987004, 0.07987007]
+2.5 250 [0.00277667, 0.00277668] [0.20608236, 0.20608238] [0.03307498, 0.03307499]
+Equal-drag crossover /s [0.01161024, 0.01161025]
+He scale /(s Pa) [589.922, 589.926] crossover in units of 1e-7 mbar [1.9680, 1.9681]
+2.5 300 [0.00998184, 0.00998185] [0.28400663, 0.28400665] [0.01747255, 0.01747257]
+2.5 400 [0.10747456, 0.10747459] [0.58525792, 0.58525796] [0.00688951, 0.00688952]
+2.5 500 [4.52746994, 4.52747065] [3.49946386, 3.49946423] [0.00584280, 0.00584281]
+3 250 [0.01285120, 0.01285121] [0.42989273, 0.42989277] [0.03109405, 0.03109406]
+3.5 250 [0.21805007, 0.21805014] [1.95185235, 1.95185264] [0.03776757, 0.03776758]
+5 130 [0.01616180, 0.01616183] [2.61806697, 2.61806910] [0.91705551, 0.91705639]
+Whole parameter box, rate coefficients
+[0.0000296932, 3.0762311984] [0.0892927207, 0.6932261372] [0.0086886897, 0.2173356525]
+Kustura Fig. 3 geometry, g=0, gas=0, rate /s
+[0.227767, 0.227770]
+Rapid mode, R/nm 2.5 b/uT 120 growth /s in [7486890.0, 7488890.0]
+Rapid mode, R/nm 2.5 b/uT 550 growth /s in [51404140.0, 51406140.0]
+Rapid mode, R/nm 4 b/uT 250 growth /s in [35084380.0, 35086380.0]
+Quadratic form, all 8 relative norms and 4 block norms verified.
+Nonlinear H, T, axial cap at release, upper and lower at exit / H^2, |ell_z| max in units of 1e-9
+.002 3200 None [0.964143, 0.964144] [0.999988, 0.999989] [733.84980, 733.84981]
+.001 8000 None [0.998821, 0.998822] [0.999994, 0.999995] [213.13753, 213.13754]
+.000005 1600000 None [0.888533, 0.888534] [0.999999, 1.000000] [0.03185, 0.03186]
+.000075 1600000 .000001 [0.936405, 0.936406] [0.999999, 1.000000] [7.16751, 7.16752]
+Reference period counts (transverse, axial)
+2500 [315.615, 315.617] [0.499, 0.500]
+3200 [403.987, 403.989] [0.638, 0.639]
+8000 [1009.968, 1009.972] [1.596, 1.597]
+1600000 [201993.706, 201994.350] [319.380, 319.382]
+Without spin gyroscopic term: positive rate > 1.2e8/s.
+Classical top unstable up to 0.69 S, corresponding to MHz [39.2602, 39.2605]
+Nonzero release and SI excursion conversions verified.
+Linear gas noise: drag <= .06 T 2500 H .15 log-probability bound [-10.31209, -10.31208]
+Linear gas noise: drag <= .00006 T 1600000 H .125 log-probability bound [-10.07111, -10.07110]
+Negative control PASS: energy alone fails positive definiteness.
+Negative control PASS: 550 uT fails the nominal slow-mode bracket.
+All checks passed.
