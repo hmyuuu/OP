@@ -2,7 +2,9 @@ PC-6290 | exact finite checks | single process, single thread
 XFAIL  split Z2: 0/256 cochains solve dn3=t^4
 XFAIL  literal pair order violates F parity at mask 8
 PASS   literal-order diagnostic: 24/64 mismatches, first mask 8
-       total parity admits masks 32,42. Loop parity selects 32 (reverse pair 6)
+       total parity admits masks 32,42. Loop parity selects 32 (Fig. 8 order)
+PASS   Fig. 8 mask 18: 124B before 024A, both matchings and both loop signs for all s,w
+PASS   80 tetrahedron tests: frame and orientation transport give Sq^1 n + s n
 PASS   64 x 4 F moves: total Pfaffian parity and each insertion loop
        (normalization exponent, nontrivial loops) counts [((0, 0), 1), ((1, 1), 12), ((2, 1), 19), ((2, 2), 3), ((3, 1), 16), ((3, 2), 7), ((4, 1), 5), ((6, 1), 1)]
 PASS   1024 five-simplex patterns: dr=0 on 824, dr=1 on 200

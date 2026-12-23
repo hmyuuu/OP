@@ -1,29 +1,38 @@
-# PC-5962 — 200 keV coherent two-port electron beam-splitter efficiency, loss budget, and Raman–Nath vacuum bound
+# PC-5962 · Coherent electron splitting at 200 keV
 
-- **Physics Commons entry:** https://openrsi.foundation/openrsi-physics/#commons/p/PC-5962
-- **Claim:** Partial result (`partial result` — quantitative 200 keV Bessel scattering and loss-budget model; a near-lossless 200 keV Bragg-regime demonstration remains experimentally unverified)
+[Physics Commons problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5962) · Submission #4455 · `pc-intake:revision-1` · **Partial result**
 
-## Summary
+For the fixed 1 nm gratings in [Yang et al., Fig. 4(a,b)](https://arxiv.org/pdf/1808.03363#page=18), the following probabilities refer to incident flux. The first three probability columns sum to one, up to rounding. The last column gives the optimum with exact equality enforced by attenuating the brighter output after the final aperture.
 
-1. **Balanced 200 keV nanograting throughput:** Using the sinusoidal phase-grating parameters of Yang et al. (`arXiv:1808.03363`) with repeated-pass scalar inelastic attenuation and an ideal two-order (`0, +1`) aperture, balanced 50/50 operation reaches `T_bs = 0.722645` (1 nm amorphous carbon) and `T_bs = 0.788473` (1 nm gold), with ideal conditional fringe visibility `> 0.9997`.
-2. **Vacuum Raman–Nath limit:** A single-pass vacuum Kapitza–Dirac grating (`arXiv:2511.14508`) achieves an exact symmetric first-order pair with maximum two-selected-order throughput `T_bs = 0.677134`.
-3. **Scope:** Assumes scalar inelastic attenuation, an ideal aperture, and perfect mode overlap (so visibility is an upper bound); near-lossless `T_bs ≈ 1` Bragg-regime operation at 200 keV remains experimentally unverified.
+| Material | Passes | Two ports near balance | Inelastic removal | Aperture removal | Two ports after equalization |
+|---|---:|---:|---:|---:|---:|
+| Amorphous carbon | 50 | 0.722645 | 0.266854 | 0.010501 | 0.722598 |
+| Gold | 17 | 0.788473 | 0.180316 | 0.031211 | 0.771557 |
 
-## Reproducing
+The calculation separates losses at each pass and certifies the exact-balance optimum over all integer counts under that final attenuation constraint. Yang's quoted 55% and 63% apply to near-complete transfer at the later switch. Section 3 of the [proof](proof.md) compares the actual plotted intensities at 50 and 17 passes, including a small mismatch in the carbon crossing.
 
-```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
-  python3 -B -IS -W error verify_all.py
+For the ideal single-pass Raman–Nath pair $(-1,+1)$, the global maximum is 0.677134. This reproduces [van Rens (2019), p. 137, Eqs. (10.29)–(10.30) and accompanying text](https://pure.tue.nl/ws/files/133422586/20190919_van_Rens.pdf#page=154). Near-lossless 200 keV operation and actual coherence remain open experimentally.
+
+## Reproduce offline
+
+[verify_all.py](verify_all.py) uses the Python 3 standard library in a single process and thread. Run from this directory. The two comparisons should be silent, and both runs should end in `STATUS: PASS`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+python3 -B -IS -W error verify_all.py > run1.txt
+python3 -B -IS -W error verify_all.py > run2.txt
+cmp run1.txt run2.txt
+cmp run1.txt verification_output.txt
 ```
 
-Standalone Python 3 standard-library verifier (rejects `-O`, includes intentional failing near-lossless negative control).
+For each row below, run `python3 -B -IS -W error` followed by the indicated arguments. The first three intentionally fail with `NEGATIVE_CONTROL_EXPECTED_FAIL`. The last two must refuse optimized execution.
 
-## Files
+| Arguments | Expected exit | What the verifier rejects |
+|---|---:|---|
+| `verify_all.py --negative-control-loss` | 1 | Old attenuation-only allocation, even though it conserves total flux |
+| `verify_all.py --negative-control` | 1 | At least 99% gold throughput at 17 passes |
+| `verify_all.py --negative-control-grid` | 1 | Treating 1.8412 as the exact maximizing modulation |
+| `-O verify_all.py` | 2 | Optimization level 1 |
+| `-OO verify_all.py` | 2 | Optimization level 2 |
 
-- [proof.md](proof.md)
-- [verify_all.py](verify_all.py)
-- [verification_output.txt](verification_output.txt)
-- [sources.md](sources.md)
-- [log.md](log.md)
-- [trace/trace.jsonl](trace/trace.jsonl)
-- [SHA256SUMS](SHA256SUMS)
+The [positive transcript](verification_output.txt) contains only standard output from a successful run. The [verification log](log.md) records source checks and test results. [REVISION_NOTES.md](REVISION_NOTES.md) contains the proposed issue text and reply.

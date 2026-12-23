@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PC-6290. Exact finite checks, stdlib only. Run python3 -B verify_all.py."""
+"""PC-6290 revision 1. Exact finite checks. Run python3 -B -IS -W error verify_all.py."""
 import os
 import sys
 from itertools import combinations, product
@@ -40,6 +40,7 @@ def insertions(n,s,w):
 # Eqs. (37),(38): local face number = index of omitted vertex.
 PRINTED = ((2,3),(3,1),(0,3),(2,0),(2,1),(1,0))
 
+# Fig. 8 example, left tetrahedron 0124: 124B precedes 024A.
 ARROWS = PRINTED[:-1]+((0,1),)
 
 def tetra(v,n,s=0,w=0,arrows=ARROWS):
@@ -62,9 +63,11 @@ def matchings(n,s,w,arrows=ARROWS):
         pairs.extend(((f,'A'),(f,'B')) for f in faces if n[f])
     return right,left
 
-def pf_bit(pairs):
-    seq = [u for pair in pairs for u in pair]
+def permutation_bit(seq):
     return sum(a>b for a,b in combinations(seq,2)) % 2
+
+def pf_bit(pairs):
+    return permutation_bit([u for pair in pairs for u in pair])
 
 def loops(right,left):
     def other(pairs):
@@ -125,6 +128,8 @@ def spacetime(g,n):
     # Right-hand vertex of the superhexagon, then two routes to the left.
     start = {tuple(map(int,t)) for t in ('0123','0134','0145','1234','1245','2345')}
     ports = [(f,t) for f in n if n[f] for t in 'AB']
+    require(len(ports)<=16, "unexpected number of Majorana ports")
+    closures = set()
     def pairs(s):
         p = []
         for v in sorted(s):
@@ -136,7 +141,9 @@ def spacetime(g,n):
         aa = [u for u in missing if u[1]=='A']
         bb = [u for u in missing if u[1]=='B']
         require(len(aa)==len(bb),"bad outside closure")
-        p.extend(zip(aa,bb))
+        closure = tuple(zip(aa,bb))
+        closures.add(closure)
+        p.extend(closure)
         require(len(p)*2==len(ports),"incomplete")
         return p
     def path(route):
@@ -148,8 +155,10 @@ def spacetime(g,n):
                 s.remove(omit(v,j))
             s.update(omit(v,j) for j in (1,3))
             ret.append(pairs(s))
+        require(s=={(0,1,2,5),(0,2,3,5),(0,3,4,5)}, "wrong final tetrahedra")
         return ret
     first,second = path((5,3,1)),path((0,2,4))
+    require(len(closures)==1,"exterior pairs changed during move")
     require(first[-1]==second[-1],"hexagon did not close")
     return first,second,ports
 
@@ -185,11 +194,12 @@ def t_test(bits):
     def advance(seq):
         x = state
         b = 0
+        norm = sum(y*y for y in state.values())
         for r,l in zip(seq,seq[1:]):
             x = projector(l,ports,x)
             b += 2*len(l)-sum(len(loop)//2-1 for loop in loops(r,l))
-        require(x and sum(y*y for y in x.values())==sum(y*y for y in state.values())<<b,
-                "projected norm incorrect")
+            require(x and sum(y*y for y in x.values())==norm<<b,
+                    "projected norm incorrect")
         return x,b
     x,b = advance(P)
     y,c = advance(Q)
@@ -228,7 +238,71 @@ def check_arrows():
             per_loop.append(k)
     require(per_loop==[32],"unexpected set of loop solutions")
     print("PASS   literal-order diagnostic: 24/64 mismatches, first mask 8")
-    print("       total parity admits masks 32,42. Loop parity selects 32 (reverse pair 6)")
+    print("       total parity admits masks 32,42. Loop parity selects 32 (Fig. 8 order)")
+
+def check_figure_eight():
+    # Independent transcription of the directed dimers listed with Fig. 8.
+    # A minus sign on a bilinear exchanges its two ports in this basis.
+    def port(label):
+        return tuple(map(int,label[:3])),label[3]
+    def pairs(words):
+        return [(port(a),port(b)) for a,b in words]
+    n = cocycle(5,18)
+    marked = {tuple(map(int,f)) for f in ("013","024","123","124","134","234")}
+    require({f for f in n if n[f]}==marked,"Fig. 8 decoration")
+    after = pairs([("124B","024A"),("024B","234B"),("013A","013B"),
+                   ("123A","123B"),("134A","134B")])
+    upper = frozenset(map(port,("124B","234B","024B","024A")))
+    lower = frozenset(map(port,("013A","013B","123A","123B","134A","134B")))
+    for s,w in product(range(2),repeat=2):
+        before = pairs([("013B","123B"),("134B","013A"),("024A","024B"),
+                        ("123A","134A"),("124B","234B")])
+        if s:
+            before[3] = before[3][::-1]
+        if w^s:
+            before[4] = before[4][::-1]
+        r,l = matchings(n,s,w)
+        require(Counter(r)==Counter(before) and Counter(l)==Counter(after),
+                "Fig. 8 directed pairs")
+        bits = {}
+        for cc in loops(r,l):
+            bits[frozenset(cc)] = (pf_bit([p for p in r if p[0] in cc]) ^
+                                   pf_bit([p for p in l if p[0] in cc]))
+        require(bits=={upper:w^s,lower:s} and insertions(n,s,w)==(w^s,s),
+                "Fig. 8 loop signs")
+        _,literal = matchings(n,s,w,PRINTED)
+        require(Counter(literal)-Counter(after)==Counter(pairs([("024A","124B")])) and
+                Counter(after)-Counter(literal)==Counter(pairs([("124B","024A")])),
+                "Fig. 8 last-pair comparison")
+    print("PASS   Fig. 8 mask 18: 124B before 024A, both matchings and both loop signs for all s,w")
+
+def check_face_frames():
+    # Orient each face by increasing vertices. Along an arc the first tangent
+    # points in and the last points out. Compare the two full frame signs.
+    v = (0,1,2,3)
+    faces = [omit(v,j) for j in v]
+    count = 0
+    for mask in range(8):
+        n = cocycle(4,mask)
+        ends = [j for j in v if n[faces[j]]]
+        if len(ends)==4:
+            resolutions = [[(0,j),tuple(k for k in (1,2,3) if k!=j)] for j in (1,2,3)]
+        else:
+            resolutions = [[tuple(ends)]] if ends else [[]]
+        for arcs in resolutions:
+            for bits in product(range(2),repeat=3):
+                potential = (0,)+bits
+                sign = 0
+                for i,j in arcs:
+                    inward = 1 ^ permutation_bit((i,)+faces[i])
+                    outward = permutation_bit((j,)+faces[j])
+                    transport = potential[faces[i][0]] ^ potential[faces[j][0]]
+                    sign ^= inward ^ outward ^ transport
+                target = cup_one(n,v) ^ ((potential[0]^potential[1])*n[1,2,3])
+                require(sign==target,"normal frame plus orientation transport")
+                count += 1
+    require(count==80,"tetrahedron coverage")
+    print("PASS   80 tetrahedron tests: frame and orientation transport give Sq^1 n + s n")
 
 def literal_control():
     n=cocycle(5,8)
@@ -280,6 +354,11 @@ def split_control():
 
 def check_t():
     signs=Counter()
+    for word in product(range(2),repeat=4):
+        _,n=tword(word)
+        require(n[0,1,2]==word[0]*word[1] and not cup_one(n,(1,2,3,4)),
+                "Pin+ primary equation")
+        require(sum(int(all(f)) for f in standard_bar_faces(word))%2==0, "dc nonzero")
     for word in product(range(2),repeat=5):
         # t^3 cup_1 t^3 and omega cup t^3, with omega=t^2
         g,n=tword(word)
@@ -287,7 +366,9 @@ def check_t():
             return int(all(g[i]!=g[j] for i,j in zip(v,v[1:])))
         v=tuple(range(6))
         cu=sum(cubic(v[:i+1]+v[i+3:])*cubic(v[i:i+4]) for i in range(3))%2
-        require(cu==n[0,1,2]*cubic(v[2:]),"complex and symmetry terms differ")
+        require(cu==n[0,1,2]*cubic(v[2:])==int(all(word)),"complex and symmetry terms differ")
+        # Conjugation and inverse fix both possible sign values.
+        require(sum(int(all(f)) for f in standard_bar_faces(word))%2==0, "d_s nu4 nontrivial")
         signs[t_test(word)]+=1
     require(signs=={1:32},"Pin+ Majorana superhexagon failed")
     print("PASS   Pin+ extension: both normalized n3 choices, all 32 bar words")
@@ -337,6 +418,11 @@ def check_arf():
     # On RP4 the two lifts are opposites. Exponents in Z/8 for an ABK generator.
     allowed=[k for k in range(8) if 4*k%8==4]
     require(allowed==[1,3,5,7],"Pin+ fourth-power test")
+    for k in allowed:
+        phases = (k,(-k)%8)
+        for x,y in product(range(2),repeat=2):
+            require((phases[x^y]+phases[0]-phases[x]-phases[y])%8==4*x*y,
+                    "RP4 polarization")
     require({(k+2*j+4*b)%8 for k in [1] for j,b in product(range(2),repeat=2)}
             ==set(allowed),"relative shifts fail")
     print("PASS   RP4: exponents 1,3,5,7 have fourth power -1 and the required polarization")
@@ -393,6 +479,8 @@ def main():
     negative(split_control,"split Z2: 0/256 cochains solve dn3=t^4")
     negative(literal_control,"literal pair order violates F parity at mask 8")
     check_arrows()
+    check_figure_eight()
+    check_face_frames()
     check_r(local_table())
     check_t()
     check_ring()

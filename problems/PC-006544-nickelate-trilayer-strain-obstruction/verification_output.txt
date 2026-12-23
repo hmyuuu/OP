@@ -1,42 +1,53 @@
-Room-temperature geometric comparison
-  nominal 3.787 A: -1.508453 %
-  nominal 3.756 A: -2.314694 %
-  nominal 3.720 A: -3.250975 %
-  p~ 16.700 GPa, normalized area 0.939437 sensitivity 0.937994 0.940873
-  p~ 18.500 GPa, normalized area 0.935913 sensitivity 0.934755 0.937076
-  p~ 20.600 GPa, normalized area 0.931898 sensitivity 0.930157 0.933640
-  17.2 GPa: relative change (%) -3.317281 -3.001367
-     table reference (A) 3.717451 3.729597
-     monoclinic reference (A) 3.710815 3.722940
-  18.9 GPa: relative change (%) -3.555360 -3.197297
-     table reference (A) 3.708296 3.722064
-     monoclinic reference (A) 3.701677 3.715420
+Room-temperature geometry | nonincreasing area assumed between rows
+  LAO nominal 3.787 A vs 3.845 A: -1.508453 %
+  SLAO nominal 3.756 A vs 3.845 A: -2.314694 %
+  YAO nominal 3.720 A vs 3.845 A: -3.250975 %
+  p (GPa) [16.684600, 16.715790] A/A0 ~ 0.939437 with bars [0.937993, 0.940874]
+  p (GPa) [18.484678, 18.515868] A/A0 ~ 0.935913 with bars [0.934754, 0.937077]
+  p (GPa) [20.584028, 20.616153] A/A0 ~ 0.931898 with bars [0.930156, 0.933640]
+  17.2 GPa: A/A0 [0.934754, 0.940874] linear strain (%) [-3.317282, -3.001366]
+     3.845 A reference, a_eq (A) [3.717450, 3.729598]
+     monoclinic reference, a_eq (A) [3.710814, 3.722941]
+  18.9 GPa: A/A0 [0.930156, 0.937077] linear strain (%) [-3.555361, -3.197297]
+     3.845 A reference, a_eq (A) [3.708296, 3.722064]
+     monoclinic reference, a_eq (A) [3.701677, 3.715421]
+  Nominal YAO in 17.2 GPa bracket for 3.845 A. Coherence not inferred.
 Negative control rejected: SLAO matches first pressure bracket - exceeds upper endpoint
-S19A apical angle (deg) from -3 to +3 percent
+S19A central apical angles (deg), -3 to +3 percent
   174.478 169.436 166.487 163.439 160.796 158.405 155.881
-S19B meV/source cell: B-P R-P H-P H-B H-R H+P-B-R
+  180-angle (deg) at -2%, 0%: [10.555351, 10.572516] [16.552735, 16.569900]
+S19B central meV on common plot basis: B-P R-P H-P H-B H-R H+P-B-R
   -2 106.669 39.564 175.749 69.081 136.185 29.517
   0 50.586 71.613 139.639 89.053 68.026 17.439
   2 31.944 134.571 180.026 148.082 45.455 13.511
-  effective quartic ratio > 3.10 with state/angle allowances 0 meV 0.1 deg
-  effective quartic ratio > 1.17 with state/angle allowances 5 meV 1.0 deg
+  R-P at -2%, 0%: [39.462273, 39.665675] [71.496378, 71.730162]
+  H-R at -2%, 0%: [136.037912, 136.332908] [67.910512, 68.140894]
+  K(-2%)/K(0) > 3.10 lower estimate [3.107173, 3.107174] allowances 0 meV/state, 0.1 deg/bend
+  K(-2%)/K(0) > 1.17 lower estimate [1.175979, 1.175980] allowances 5 meV/state, 1.0 deg/bend
 Negative control rejected: constant effective quartic in wider test - required ratio exceeds one
-M-point model, central readings, d = 0 (eV)
-  -3% L U N -0.231405 1.669421 0.528926 t 0.658466 mean 0.655647
-  central thresholds (mean eV, fractional cut) 0.222307 0.253210
-  box mean 0.617486 0.694444 t enclosure 0.554524 0.701214
-  30 GPa L U N 0.016529 2.305785 1.016529 t 0.802887 mean 1.112948
-  box mean 1.071038 1.155556 t enclosure 0.721862 0.839689
-  +3% L U N 0.090909 2.082645 1.024793 t 0.702820 mean 1.066116
-  box mean 1.024590 1.108333 t enclosure 0.632510 0.733623
-  pressure minus compressed mean lower endpoint 0.376594
-  40 GPa hopping transfer: required mean 1.162000 minimum increment 0.467556
-Robust frontier: |d| cap, infimum mean lift (eV), infimum fractional cut
-  0 0.18393945 0.21555670
-  .12 0.11291284 0.13219863
-  .20 0.03177494 0.03845400
+I4/mmm M point | eV relative to each panel EF
+  -3% central d=0 L U N -0.231405 1.669421 0.528926 t 0.658466 mean 0.655647
+  central PSD costs (mean eV, fractional cut) 0.222307 0.253210
+  mean [0.617486, 0.694445] t at |d| <= 0.12 [0.554523, 0.701215]
+  30 GPa central d=0 L U N 0.016529 2.305785 1.016529 t 0.802887 mean 1.112948
+  mean [1.071038, 1.155556] t at |d| <= 0.12 [0.721861, 0.839690]
+  +3% central d=0 L U N 0.090909 2.082645 1.024793 t 0.702820 mean 1.066116
+  mean [1.024590, 1.108334] t at |d| <= 0.12 [0.632509, 0.733624]
+  minimum 30 GPa minus -3% mean 827/2196 eV (~0.3765938069), independent of d
+  30 GPa minus -3% hopping > 0.02064 eV at |d| <= 0.12 eV
+Reviewer check | independent d in [-0.20, 0.20] eV
+  -3% (x,y,z,s,d) -32 206 60 120 0.20 t^2 343/720 t [0.690209308, 0.690209309] mean ~ 0.650000000
+  30 GPa (x,y,z,s,d) 6 275 119 122 -0.20 t^2 41088/93025 t [0.664595906, 0.664595907] mean ~ 1.092896175
+Negative control rejected: pressure hopping always higher at |d| <= 0.20 eV - 30 GPa hopping is not larger
+Compressed panel alone | PSD costs with freely adjustable diagonals
+  |d| cap (eV), minimum mean lift (eV), minimum fractional hopping cut
+  0.00 [0.183939450, 0.183939451] [0.215556699, 0.215556700]
+  0.12 [0.112912837, 0.112912838] [0.132198631, 0.132198632]
+  0.20 [0.031774940, 0.031774941] [0.038453997, 0.038453998]
 Negative control rejected: uniform 0.113 eV bound - overstated mean-shift bound
 Negative control rejected: uniform 13.3% cut - overstated hopping bound
-  critical symmetric |d| cap (eV) 0.225378308
-Negative control rejected: witness past the PSD limit - non-PSD witness
+  critical fixed-trace PSD cap [0.2253783083487, 0.2253783083488] eV (~0.225378308), positive d at -24 198 68 122
+  PSD witness at d = 0.225378309 eV verified
+Negative control rejected: PSD witness at d = 0.225378308 eV - non-PSD witness
+Negative control rejected: strict obstruction through 0.225378309 eV - overstated mean-shift bound
 PASS: numerical bounds conditional on stated data and models. No film transition was tested.
