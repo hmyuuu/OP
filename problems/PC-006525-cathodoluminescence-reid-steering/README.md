@@ -1,30 +1,33 @@
-# PC-6525 — Loss-aware Reid steering design certificate for free-electron–cathodoluminescence pairs
+# PC-6525 — Electron steering by resolved cathodoluminescence photons
 
-- **Physics Commons entry:** https://openrsi.foundation/openrsi-physics/#commons/p/PC-6525
-- **Claim:** Partial result (`partial result` — rigorous loss-aware experimental design certificate and preregistered statistical plan; no experimental Reid steering violation is claimed)
+[Physics Commons problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6525) · Submission #4454 · `pc-intake:revision-1`
 
-## Summary
+**Partial theoretical result.** This package gives a prospective TEM coincidence experiment and an analytic certificate. No experimental steering observation or hardware validation is claimed.
 
-1. **Source audit:** Confirms that `arXiv:2509.14950v3` demonstrates electron–CL ghost imaging (`sigma_x = 0.87 ± 0.03` µm, `±25` ns window, 2–3 eV filter) without momentum conditional-variance or Reid steering measurements, while `arXiv:2605.23335v2` and `arXiv:2608.10831v1` provide theoretical EPR/Reid criteria (`V_X V_K < 1/4`).
-2. **Concrete resolution budget:** Under the modeled pupil half-width `B = 9/4` with `d_x = 0.27`, `d_k = 0.16`, `p = 0.46`, exact arithmetic certifies `V_X V_K = 0.171436418... < 0.24 < 1/4` with pupil threshold `B_min in (1.8718, 1.8719)`.
-3. **Loss & selection-bias controls:** Certifies convex-envelope loss floors at efficiency ratio `r = 2/3` and a preregistered coincidence/accidental-subtraction protocol preventing post-selection loopholes.
-4. **Scope:** All design numbers are explicitly labeled as hypothetical model inputs rather than measured experimental values.
+| Quantity | Meaning |
+|---|---|
+| 0.171436418 | Nominal unclipped residual product for one hypothetical collected pair state |
+| 0.24 | LHS floor with a common trusted electron sample and pointwise conclusive-probability ratio at least 2/3 |
+| 0.229962 | Conservative upper product limit for a passing run using the specified predictor and confidence rule |
+| 0.0092 | Upper bound on false-claim probability for one planned campaign under the restricted iid null, including calibration |
 
-## Reproducing
+The fixed timing gate and balanced singles cannot establish the loss premise. A constructed LHS example has equal 50% reporting and product $1/24$ before readout. The proposed test uses raw prompt matches. Side-window subtraction is a diagnostic. The confidence argument requires the two common calibrated Gaussian transmission masks and complete trusted electron accounting after transmission.
 
-```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
-  python3 -B -IS -W error verify_all.py
+## Reproduce
+
+Use Python 3.9+ with its standard library. From this directory run
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+python3 -B -IS -W error verify_all.py > replay.txt
+cmp verification_output.txt replay.txt
 ```
 
-Standalone Python 3 standard-library verifier (rejects `-O`, includes 2 failing negative controls).
+The single-threaded verifier reads no data. It checks exact rational bounds, the analytic design's numerical constants, synthetic matching cases and two spectral certificates. Each of five deliberately invalid claims must fail for the expected reason. Optimized modes `-O` and `-OO` must exit nonzero. The fixed $10^{11}$-slot plan enters only as arithmetic. No slots are simulated.
 
 ## Files
 
-- [proof.md](proof.md)
-- [verify_all.py](verify_all.py)
-- [verification_output.txt](verification_output.txt)
-- [sources.md](sources.md)
-- [log.md](log.md)
-- [trace/trace.jsonl](trace/trace.jsonl)
-- [SHA256SUMS](SHA256SUMS)
+- [proof.md](proof.md) gives the null, joint state, calibrated measurements, confidence proof and ancillary population bounds.
+- [verify_all.py](verify_all.py) and [verification_output.txt](verification_output.txt) give the reproducible checks and captured stdout.
+- [log.md](log.md) records revision and replay details.
+- [REVISION_NOTES.md](REVISION_NOTES.md) contains draft issue text and a reply to the maintainer.

@@ -1,22 +1,23 @@
-PC-6525 | theory and hypothetical designs only | no experimental data
-Negative control rejected: claim on selected product 0.01 at 50% efficiency - does not beat the unrestricted LHS floor
-Published fit inputs squared product: 0.3213393294
-Cross-run planning value only: 0.1795132161 Reid x cutoff at 0.487: 1.026694045 um
-Rate scales (illustrative): 7/300000 masked, 7/150000 open
-Unrestricted equal-efficiency crossover at planning value: 0.867588624
+PC-6525 | revision 1 | conditional design only | no experimental data
+Pointwise r = 2/3 | selected LHS floor = 6/25
+Fixed +/-25 ns LHS | (a,b) = [[1, 0], [0, 1]] | A = D = 1/2 | ideal 1/24 | with electron noise 0.050956143
+Negative control rejected: gate and equal marginals imply valid restricted analysis - pointwise restriction fails
+Negative control rejected: claim steering from the selected sample alone - does not beat unrestricted overlap bound
+Synthetic matching audit | raw W mean 3 | diagnostic 4 | zero and signed cases OK
+Pupil Var(U), Var(q) (rounded): 0.649850496 0.405153770
+Nominal MSEs and product: 0.722750496 0.237200000 0.171436418 | critical B in (1.8718,1.8719)
+Relay alpha 1.353609626 | incident rms in (.3093,.3094) | pair-branch filter pass > .10
+Independent gains | sup E[R^2] (rounded): 0.412875557 0.432085214
+Clean E[R^4] corner bounds (rounded): 0.511398677 0.560092897
+Negative control rejected: multiply nominal X MSE by electron gain squared - differential gain changes the residual
+Trusted tail per input < 3e-13 | per match <= 3e-7 on rate event
+N = 100000000000 | minimum raw matches per arm 250000 | mean T cut 0.45
+UCB per normalized mean <= 0.469200300 | product < .47^2/.99^4 ~ 0.229961397 | total false claim probability <= 0.0092
+Negative control rejected: universal unit moment cap - Gaussian LHS fourth moment exceeds one
+Clean design only | sum of conditional miss bounds 0.02050323 (rounded) | power > .979 including count gate
+Ancillary population checks only | c endpoints 0.694926484 0.717205813
 Certified entire c interval [0.690,0.724]: w = 2/5 upper = 0.83171 degrees = (14, 15) max depths = (0, 2)
 Certified entire c interval [0.690,0.724]: w = 1/2 upper = 0.82760 degrees = (13, 14) max depths = (0, 4)
 Limiting packet scores: 0.831689918 (ratio), 0.827444095 (equal)
-Negative control rejected: ratio cap 0.83168 - packet score exceeds cap
-Gain box implies c between 0.694926484 and 0.717205813 (rounded)
-Design residual MSEs and product (rounded): 0.722750496 0.237200000 0.171436418
-Reid forecast E[Y] at max gain: 0.412875557 0.432085214 E[Y^2]: 0.511398677 0.560092897
-If both means <= 0.45: product UCB 0.229961397 error < 5e-9 under moment cap, clean model power > 0.978
-Clean score lower bounds > 0.84846, 0.84496; with 0.1% contamination > 0.844
-Restricted click score: type I then type II
-  Cut 0.840 vs mean 0.83171 N*D >= 22.635 => tail < 10^(-9)
-  Cut 0.840 vs mean 0.84400 N*D >= 5.519 => tail < 10^(-2)
-All-trial score at stated alternative: type I then type II
-  Cut 0.836 vs mean 0.82760 N*D >= 22.732 => tail < 10^(-9)
-  Cut 0.836 vs mean 0.84020 N*D >= 5.951 => tail < 10^(-2)
-PASS: all certificate checks and both negative controls
+Negative control rejected: extended interval, ratio cap 0.83168 - packet score exceeds cap
+PASS: all certificate checks and five negative controls

@@ -1,22 +1,23 @@
-200 keV coherent electron splitter verification
-stdlib-only, single-threaded numerical checks
-kinematics gamma=1.391390237 beta=0.695314471 p_c_keV=494.367858988
-de_broglie_m=2.507934044375e-12 kd_order_spacing_rad=4.869774843447e-06
-bessel_norm_at_0.2=1.000000000
-amorphous carbon: passes=50 phase_A_over_pi=0.020000 MFP_nm=160.0
-  eta0=0.361299224 eta1=0.361345907 T_bs=0.722645131 imbalance=0.000064600 V_ideal=0.999999998
-  inelastic_loss=0.268384371 aperture_loss=0.008970498 total_loss=0.277354869
-  no_aperture_useful_with_inelastic=0.398053551
-  no_loss_unblocked_high_order=0.455925305
-  no_loss_aperture_survival=0.987738783
-gold: passes=17 phase_A_over_pi=0.058000 MFP_nm=84.0
-  eta0=0.402694197 eta1=0.385778593 T_bs=0.788472790 imbalance=0.021453630 V_ideal=0.999769844
-  inelastic_loss=0.183216287 aperture_loss=0.028310923 total_loss=0.211527210
-  no_aperture_useful_with_inelastic=0.451758347
-  no_loss_unblocked_high_order=0.446905784
-  no_loss_aperture_survival=0.965338532
-KD_Raman_Nath beta_opt=1.841200000 eta_minus1=0.338567139 eta_plus1=0.338567139
-  T_two_selected=0.677134278 other_orders_loss=0.322865722 V_ideal=1.000000000
-amorphous carbon recombination Imax=0.722645130 Imin=0.000000001
-gold recombination Imax=0.788382054 Imin=0.000090736
+PC-5962 | 200 keV | single-threaded Python standard library
+gamma=1.391390237 v/c=0.695314471 pc_keV=494.367858988 wavelength_pm=2.507934044 spacing_urad=4.869774843
+carbon N=50 A/pi=0.020 MFP_nm=160 first_crossing=49.997944
+  passive balance best_N=50 T_equal=0.722598449 other_N<=51 upper=0.704555 tail_N>=52 upper=0.713317
+  eta0=0.361299224327 eta1=0.361345906912 T_bs=0.722645131239
+  inelastic_loss=0.266854075203 aperture_loss=0.010500793557 total_loss=0.277354868761 conserved=yes
+  certified_6dp inelastic=0.266854 aperture=0.010501
+  delta=0.000064600 V_ideal=0.999999998 trim_loss=0.000046683
+  Imax=0.722645130 Imin=0.000000001 sigma90_rad=0.459044 sigma99_rad=0.141777
+  no_aperture_outside_without_attenuation=0.455925305 no_aperture_useful_with_attenuation=0.398053551 aperture_only_survival=0.987738783
+  nominal_switch_N=100 eta1=0.522215984
+gold N=17 A/pi=0.058 MFP_nm=84 first_crossing=17.235416
+  passive balance best_N=17 T_equal=0.771557187 other_N<=18 upper=0.723391 tail_N>=19 upper=0.766733
+  eta0=0.402694196755 eta1=0.385778593282 T_bs=0.788472790036
+  inelastic_loss=0.180315971098 aperture_loss=0.031211238865 total_loss=0.211527209964 conserved=yes
+  certified_6dp inelastic=0.180316 aperture=0.031211
+  delta=0.021453630 V_ideal=0.999769844 trim_loss=0.016915603
+  Imax=0.788382054 Imin=0.000090736 sigma90_rad=0.458542 sigma99_rad=0.140144
+  no_aperture_outside_without_attenuation=0.446905784 no_aperture_useful_with_attenuation=0.451758347 aperture_only_survival=0.965338532
+  nominal_switch_N=34 eta1=0.621403203
+Raman-Nath J1' signs (+,-) at 1.84118378134065930 and 1.84118378134065931
+  each=0.338567139228272 T_pair=0.677134278456545 other_orders=0.322865721543455
 STATUS: PASS

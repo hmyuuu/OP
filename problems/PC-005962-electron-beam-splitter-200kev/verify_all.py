@@ -1,213 +1,303 @@
 #!/usr/bin/env python3
-"""Reproduce the 200 keV grating-splitter calculation with the Python stdlib only.
-
-The script deliberately does not use optimization-sensitive checks because those
-disappear under python -O.  Optimized execution is rejected explicitly.  ``--negative-control``
-checks a false near-lossless claim and must exit nonzero.
-"""
-from __future__ import annotations
-
+"""PC-5962. Single-threaded standard-library checks. See proof.md for the bounds."""
 import math
 import sys
+from fractions import Fraction as Q
+from typing import NamedTuple
 
 
-TOL = 2.0e-9
+class Case(NamedTuple):
+    name: str
+    phase_over_pi: str
+    mfp: int                    # nm, for a 1 nm grating
+    passes: int
+    expected: tuple             # eta0, eta1, T, inelastic, aperture, exactly rounded
+    losses: tuple               # six-place inelastic and aperture losses
+    outside: str                # neither aperture nor attenuation
+    equal: str                  # exact balance by final passive attenuation
+    switch: tuple               # nominal (N, +1 flux) nearest to full rotation
 
 
-def bessel_first_kind(order: int, x: float) -> float:
-    """J_order(x), by its convergent power series for the small orders used here."""
-    if order < 0:
-        return (-1.0) ** (-order) * bessel_first_kind(-order, x)
-    term = (x / 2.0) ** order / math.factorial(order)
-    total = 0.0
-    for k in range(120):
-        total += term
-        denominator = (k + 1.0) * (k + order + 1.0)
-        term *= -x * x / (4.0 * denominator)
-        if abs(term) < 1.0e-18:
-            break
-    return total
+CASES = (
+    Case("carbon", "0.020", 160, 50,
+         ("0.361299224327", "0.361345906912", "0.722645131239",
+          "0.266854075203", "0.010500793557"), ("0.266854", "0.010501"),
+         "0.455925305", "0.722598449", (100, "0.522216")),
+    Case("gold", "0.058", 84, 17,
+         ("0.402694196755", "0.385778593282", "0.788472790036",
+          "0.180315971098", "0.031211238865"), ("0.180316", "0.031211"),
+         "0.446905784", "0.771557187", (34, "0.621403")),
+)
+FIELDS = ("eta0", "eta1", "T_bs", "inelastic", "aperture")
+TOL = 2e-13                 # only for comparison with floating-point calculations
+ZERO, ONE = (Q(0), Q(0)), (Q(1), Q(1))
 
 
-def matrix_vector(matrix: list[list[complex]], vector: list[complex]) -> list[complex]:
-    return [sum(a * b for a, b in zip(row, vector)) for row in matrix]
-
-
-def phase_grating_matrix(phase_amplitude: float, orders: list[int]) -> list[list[complex]]:
-    """Fourier scattering matrix for exp(i A/2 sin(2 pi x/P))."""
-    argument = phase_amplitude / 2.0
-    return [
-        [complex(bessel_first_kind(orders[col] - orders[row], argument), 0.0)
-         for col in range(len(orders))]
-        for row in range(len(orders))
-    ]
-
-
-def material_run(phase_amplitude: float, mean_free_path_nm: float, passes: int,
-                 with_aperture: bool, order_cutoff: int = 20) -> tuple[float, float, float]:
-    """Return useful 0th/+1st intensities and total surviving norm.
-
-    Each pass applies the grating, a scalar inelastic amplitude factor, then (when
-    requested) an ideal aperture retaining orders 0 and +1.  The scalar factor is
-    exp[-t/(2 lambda)] for t=1 nm, so the intensity survival after N passes is
-    exp[-N/lambda].
-    """
-    orders = list(range(-order_cutoff, order_cutoff + 1))
-    index = {order: i for i, order in enumerate(orders)}
-    scattering = phase_grating_matrix(phase_amplitude, orders)
-    amplitude_survival = math.exp(-1.0 / (2.0 * mean_free_path_nm))
-    keep = [order in (0, 1) for order in orders]
-    state = [0j] * len(orders)
-    state[index[0]] = 1.0 + 0.0j
-    for _ in range(passes):
-        state = matrix_vector(scattering, state)
-        state = [value * amplitude_survival for value in state]
-        if with_aperture:
-            state = [value if keep[i] else 0.0j for i, value in enumerate(state)]
-    eta0 = abs(state[index[0]]) ** 2
-    eta1 = abs(state[index[1]]) ** 2
-    norm = sum(abs(value) ** 2 for value in state)
-    return eta0, eta1, norm
-
-
-def visibility(eta0: float, eta1: float) -> float:
-    total = eta0 + eta1
-    return 2.0 * math.sqrt(eta0 * eta1) / total if total else 0.0
-
-
-def check(condition: bool, label: str, failures: list[str]) -> None:
+def require(condition, message):
     if not condition:
-        failures.append(label)
+        print("FAIL " + message)
+        sys.exit(1)
 
 
-def fmt(value: float) -> str:
-    return f"{value:.9f}"
+# Exact closed intervals with rational endpoints.
+def add(x, y):
+    return x[0] + y[0], x[1] + y[1]
 
 
-def run_positive() -> int:
-    failures: list[str] = []
-    print("200 keV coherent electron splitter verification")
-    print("stdlib-only, single-threaded numerical checks")
+def sub(x, y):
+    return x[0] - y[1], x[1] - y[0]
 
-    # Relativistic kinematics for 200 keV electrons.
-    rest_energy_keV = 510.99895
-    kinetic_keV = 200.0
-    gamma = 1.0 + kinetic_keV / rest_energy_keV
-    beta = math.sqrt(1.0 - 1.0 / (gamma * gamma))
-    momentum_keV_c = math.sqrt(kinetic_keV * (kinetic_keV + 2.0 * rest_energy_keV))
-    electron_wavelength_m = 1.239841984e-9 / momentum_keV_c
-    optical_wavelength_m = 1030.0e-9
-    diffraction_angle = 2.0 * electron_wavelength_m / optical_wavelength_m
-    print(f"kinematics gamma={fmt(gamma)} beta={fmt(beta)} p_c_keV={fmt(momentum_keV_c)}")
-    print(f"de_broglie_m={electron_wavelength_m:.12e} kd_order_spacing_rad={diffraction_angle:.12e}")
-    check(abs(gamma - 1.3913902367) < 1e-9, "relativistic gamma", failures)
-    check(abs(beta - 0.6953144713) < 1e-9, "relativistic beta", failures)
-    check(abs(diffraction_angle - 4.8697748434e-6) < 2e-15, "KD angle", failures)
 
-    # The Bessel scattering matrix is unitary when no aperture or inelastic loss is used.
-    for n in range(-20, 21):
-        pass
-    bessel_norm = sum(bessel_first_kind(n, 0.2) ** 2 for n in range(-20, 21))
-    print(f"bessel_norm_at_0.2={fmt(bessel_norm)}")
-    check(abs(bessel_norm - 1.0) < 1e-15, "Bessel norm", failures)
+def mul(x, y):
+    products = [a*b for a in x for b in y]
+    return min(products), max(products)
 
-    cases = [
-        ("amorphous carbon", 0.02 * math.pi, 160.0, 50),
-        ("gold", 0.058 * math.pi, 84.0, 17),
-    ]
-    case_results: dict[str, tuple[float, float, float]] = {}
-    for name, phase, mean_free_path, passes in cases:
-        ideal0, ideal1, ideal_norm = material_run(phase, mean_free_path, passes, False)
-        no_loss_full0, no_loss_full1, no_loss_full_norm = material_run(
-            phase, 1.0e30, passes, False
-        )
-        aperture0, aperture1, aperture_norm = material_run(phase, mean_free_path, passes, True)
-        # Remove scalar inelastic attenuation by rerunning with an effectively infinite MFP.
-        ap0, ap1, ap_norm = material_run(phase, 1.0e30, passes, True)
-        eta0, eta1, useful_norm = aperture0, aperture1, aperture_norm
-        survival = math.exp(-passes / mean_free_path)
-        inelastic_loss = 1.0 - survival
-        aperture_loss = survival - useful_norm
-        total_loss = 1.0 - useful_norm
-        high_order_unblocked = no_loss_full_norm - no_loss_full0 - no_loss_full1
-        imbalance = abs(eta0 - eta1) / (eta0 + eta1)
-        vis = visibility(eta0, eta1)
-        case_results[name] = (eta0, eta1, useful_norm)
-        print(f"{name}: passes={passes} phase_A_over_pi={phase / math.pi:.6f} MFP_nm={mean_free_path:.1f}")
-        print(f"  eta0={fmt(eta0)} eta1={fmt(eta1)} T_bs={fmt(useful_norm)} imbalance={fmt(imbalance)} V_ideal={fmt(vis)}")
-        print(f"  inelastic_loss={fmt(inelastic_loss)} aperture_loss={fmt(aperture_loss)} total_loss={fmt(total_loss)}")
-        print(f"  no_aperture_useful_with_inelastic={fmt(ideal0 + ideal1)}")
-        print(f"  no_loss_unblocked_high_order={fmt(high_order_unblocked)}")
-        print(f"  no_loss_aperture_survival={fmt(ap_norm)}")
-        check(abs(ideal_norm - survival) < 2e-12, name + " scalar survival", failures)
-        check(abs(ap0 - (eta0 / survival)) < 2e-10, name + " attenuation scaling eta0", failures)
-        check(abs(ap1 - (eta1 / survival)) < 2e-10, name + " attenuation scaling eta1", failures)
-        check(abs((inelastic_loss + aperture_loss) - total_loss) < 2e-12,
-              name + " loss budget", failures)
-        check(useful_norm > 0.5, name + " useful throughput", failures)
-        check(imbalance < 0.05, name + " approximate balance", failures)
-        check(vis > 0.999, name + " ideal coherence visibility", failures)
-        check(ap_norm <= 1.0 + 1e-12, name + " aperture norm", failures)
-        check(no_loss_full_norm <= 1.0 + 1e-12, name + " no-loss full norm", failures)
 
-    # Raman-Nath optical standing wave.  The two symmetric first orders are selected
-    # as useful outputs.  This is lossless in vacuum but not a near-lossless two-port
-    # device because the 0th and higher orders carry the remaining population.
-    best_beta = 0.0
-    best_two_port = -1.0
-    for step in range(20001):
-        candidate = 4.0 * step / 20000.0
-        two_port = 2.0 * bessel_first_kind(1, candidate) ** 2
-        if two_port > best_two_port:
-            best_beta = candidate
-            best_two_port = two_port
-    kd_eta = bessel_first_kind(1, best_beta) ** 2
-    kd_loss = 1.0 - best_two_port
-    print(f"KD_Raman_Nath beta_opt={fmt(best_beta)} eta_minus1={fmt(kd_eta)} eta_plus1={fmt(kd_eta)}")
-    print(f"  T_two_selected={fmt(best_two_port)} other_orders_loss={fmt(kd_loss)} V_ideal=1.000000000")
-    check(abs(best_beta - 1.8412) < 5e-4, "KD optimum beta", failures)
-    check(abs(best_two_port - 0.6771342785) < 2e-7, "KD two-order throughput", failures)
-    check(abs(kd_loss - 0.3228657215) < 2e-7, "KD other-order loss", failures)
+def square(x):
+    lo, hi = mul(x, x)
+    return max(0, lo), hi
 
-    # Recombination formula is checked explicitly for the two material cases.
-    for name, (eta0, eta1, total) in case_results.items():
-        v = visibility(eta0, eta1)
-        max_count = 0.5 * (total + 2.0 * math.sqrt(eta0 * eta1))
-        min_count = 0.5 * (total - 2.0 * math.sqrt(eta0 * eta1))
-        print(f"{name} recombination Imax={fmt(max_count)} Imin={fmt(min_count)}")
-        check(abs((max_count - min_count) / (max_count + min_count) - v) < 2e-12,
-              name + " fringe formula", failures)
 
+def power(x, n):
+    require(0 <= x[0] <= x[1], "nonnegative base for powers")
+    return x[0]**n, x[1]**n
+
+
+def compact(x):
+    # Round outwards once before repeated powering, keeping integers small.
+    unit = 10**20
+    return Q(math.floor(x[0]*unit), unit), Q(math.ceil(x[1]*unit), unit)
+
+
+def alternating(term):
+    """Bound S_15 <= sum <= S_14, enclosing each unsigned term separately."""
+    s = ZERO
+    for k in range(15):
+        s = (sub if k % 2 else add)(s, term(k))
+    return sub(s, term(15))[0], s[1]
+
+
+def atan_inverse(d):
+    def term(k):
+        t = Q(1, (2*k+1)*d**(2*k+1))
+        return t, t
+    return alternating(term)
+
+
+def pi_bounds():
+    return sub(mul((16, 16), atan_inverse(5)), mul((4, 4), atan_inverse(239)))
+
+
+def survival_bounds(mfp):
+    def term(k):
+        t = Q(1, mfp**k * math.factorial(k))
+        return t, t
+    return compact(alternating(term))
+
+
+def bessel_bounds(order, x, derivative=False):
+    """Power series for J0, J1 or J1' on [0, 2]."""
+    require(0 <= x[0] <= x[1] <= 2 and order in (0, 1)
+            and (not derivative or order == 1), "series domain")
+
+    def term(k):
+        m = 2*k + order
+        c = Q(m if derivative else 1, 2**m * math.factorial(k) * math.factorial(k+order))
+        return mul((c, c), power(x, m - int(derivative)))
+    return alternating(term)
+
+
+def certify_rounding(interval, digits, label):
+    half = Q(1, 2*10**len(digits.split(".")[1]))
+    require(Q(digits)-half < interval[0] <= interval[1] < Q(digits)+half,
+            label + " exact rounding to " + digits)
+
+
+def material_bounds(case):
+    """Enclose the analytic solution using (a+ib)^n, u^n and a geometric sum."""
+    n = case.passes
+    c = Q(case.phase_over_pi)/2
+    x = mul((c, c), pi_bounds())
+    a, b = (compact(bessel_bounds(i, x)) for i in (0, 1))
+    u = survival_bounds(case.mfp)
+    d = add(square(a), square(b))
+    r = mul(u, d)
+    require(0 < r[0] <= r[1] < 1 and d[1] < 1, "contractive pass")
+    geometric = tuple((1-z**n)/(1-z) for z in r)  # increasing in z >= 0
+    inel = mul(sub(ONE, u), geometric)
+    aperture = mul(mul(u, sub(ONE, d)), geometric)
+    total = power(r, n)
+
+    # Passive trimming at each candidate N. Bound every later N by r^(n+2).
+    re, im = ONE, ZERO
+    trimmed = []
+    selected = None
+    for k in range(n+2):
+        e0, e1 = mul(power(u, k), square(re)), mul(power(u, k), square(im))
+        if k == n:
+            selected = (e0, e1, total, inel, aperture)
+        trimmed.append((2*min(e0[0], e1[0]), 2*min(e0[1], e1[1])))
+        re, im = sub(mul(a, re), mul(b, im)), add(mul(b, re), mul(a, im))
+    runner = max((k for k in range(n+2) if k != n), key=lambda k: trimmed[k][1])
+    tail = power(r, n+2)[1]
+    require(trimmed[n][0] > max(trimmed[runner][1], tail), "global trim optimum")
+    certify_rounding(trimmed[n], case.equal, case.name + " equal throughput")
+    for label, bounds, expected in zip(FIELDS, selected, case.expected):
+        certify_rounding(bounds, expected, case.name + " " + label)
+    for label, bounds, expected in zip(FIELDS[3:], selected[3:], case.losses):
+        certify_rounding(bounds, expected, case.name + " " + label)
+    print(f"  passive balance best_N={n} T_equal={case.equal} "
+          f"other_N<={n+1} upper={math.ceil(trimmed[runner][1]*10**6)/1e6:.6f} "
+          f"tail_N>={n+2} upper={math.ceil(tail*10**6)/1e6:.6f}")
+    return selected
+
+
+def j(order, x):
+    """Independent floating-point evaluation at small arguments."""
+    terms = [(x/2)**order / math.factorial(order)]
+    for k in range(1, 24):
+        terms.append(-terms[-1] * x*x / (4*k*(k+order)))
+    return math.fsum(terms)
+
+
+def propagate(a, b, u, n):
+    """Scatter, attenuate, then project. Include the last pass's aperture."""
+    q = math.sqrt(u)
+    z, w = 1.0, 0.0
+    inel, aperture = [], []
+    for k in range(n):
+        entering = z*z + w*w
+        # The full phase grating is unitary. All orders survive attenuation with u.
+        after_material = entering * u
+        z, w = q*(a*z - b*w), q*(b*z + a*w)
+        retained = z*z + w*w
+        inel.append(entering - after_material)
+        aperture.append(after_material - retained)
+        require(0 <= retained <= after_material <= entering, f"pass {k+1} flux")
+        require(abs(retained + math.fsum(inel) + math.fsum(aperture) - 1) < TOL,
+                f"pass {k+1} conservation")
+    return z*z, w*w, z*z+w*w, math.fsum(inel), math.fsum(aperture)
+
+
+def material(case, old_budget=False):
+    n = case.passes
+    x = float(case.phase_over_pi)*math.pi/2
+    a, b = j(0, x), j(1, x)
+    u = math.exp(-1/case.mfp)
+    theta = math.atan2(b, a)
+    crossing = math.pi/(4*theta)
+    print(f"{case.name} N={n} A/pi={case.phase_over_pi} MFP_nm={case.mfp} "
+          f"first_crossing={crossing:.6f}")
+    require(abs(n - crossing) < 0.5, "nearest integer to first crossing")
+    bounds = material_bounds(case)
+    e0, e1, t, li, la = propagate(a, b, u, n)
+    if old_budget:
+        li, la = 1-u**n, u**n-t
+    require(abs(t+li+la-1) < TOL, "final conservation")
+    print(f"  eta0={e0:.12f} eta1={e1:.12f} T_bs={t:.12f}")
+    print(f"  inelastic_loss={li:.12f} aperture_loss={la:.12f} "
+          f"total_loss={1-t:.12f} conserved=yes")
+    # The same tests see both the physical candidate and the injected old split.
+    bad = []
+    for label, observed, (lo, hi) in zip(FIELDS, (e0, e1, t, li, la), bounds):
+        if not float(lo)-TOL <= observed <= float(hi)+TOL:
+            bad.append(case.name + " " + label)
+    if bad:
+        return bad
+
+    print(f"  certified_6dp inelastic={case.losses[0]} aperture={case.losses[1]}")
+    d = a*a + b*b
+    delta = abs(e0-e1)/t
+    v = 2*math.sqrt(e0*e1)/t
+    equal = 2*min(e0, e1)
+    require(abs(e0 - t*math.cos(n*theta)**2) < TOL and
+            abs(e1 - t*math.sin(n*theta)**2) < TOL, "rotation solution")
+    require(delta < 0.022 and v > 0.9997 and abs(v*v + delta*delta-1) < TOL,
+            "balance and ideal visibility")
+    require(abs(equal-float(case.equal)) < 5e-10, "trimmed flux")
+    outside = 1 - j(0, n*x)**2 - j(1, n*x)**2
+    require(abs(outside-float(case.outside)) < 5e-10, "unfiltered outside flux")
+    require(abs(t-u**n*d**n) < TOL, "scalar survival times aperture retention")
+    require(1-u**n > li and u**n-t < la, "direction of old attribution error")
+    high = (math.sqrt(e0)+math.sqrt(e1))**2/2
+    low = (math.sqrt(e0)-math.sqrt(e1))**2/2
+    require(abs((high-low)/(high+low)-v) < TOL, "fringe extrema")
+    sigma90, sigma99 = [math.sqrt(2*math.log(v/target)) for target in (0.9, 0.99)]
+    print(f"  delta={delta:.9f} V_ideal={v:.9f} trim_loss={abs(e0-e1):.9f}")
+    print(f"  Imax={high:.9f} Imin={low:.9f} sigma90_rad={sigma90:.6f} "
+          f"sigma99_rad={sigma99:.6f}")
+    print(f"  no_aperture_outside_without_attenuation={outside:.9f} "
+          f"no_aperture_useful_with_attenuation={u**n*(1-outside):.9f} "
+          f"aperture_only_survival={d**n:.9f}")
+    switch_n = round(2*crossing)
+    transfer = propagate(a, b, u, switch_n)[1]
+    require(switch_n == case.switch[0] and abs(transfer-float(case.switch[1])) < 5e-7,
+            "nominal first switch")
+    print(f"  nominal_switch_N={switch_n} eta1={transfer:.9f}")
+    return []
+
+
+def optical_bounds():
+    left = Q("1.84118378134065930")
+    right = Q("1.84118378134065931")
+    require(bessel_bounds(1, (left, left), True)[0] > 0 and
+            bessel_bounds(1, (right, right), True)[1] < 0, "J1' bracket")
+    per_order = square(bessel_bounds(1, (left, right)))
+    pair = mul((2, 2), per_order)
+    certify_rounding(per_order, "0.338567139228272", "one first order")
+    certify_rounding(pair, "0.677134278456545", "both first orders")
+    certify_rounding(sub(ONE, pair), "0.322865721543455", "remainder")
+    require(2*square(bessel_bounds(1, (Q("1.8412"),)*2))[1] < pair[0],
+            "grid value strictly suboptimal")
+    print("Raman-Nath J1' signs (+,-) at 1.84118378134065930 and 1.84118378134065931")
+    print("  each=0.338567139228272 T_pair=0.677134278456545 other_orders=0.322865721543455")
+    return left, right
+
+
+def kinematics():
+    rest, energy = 510.99895, 200.0
+    gamma = 1+energy/rest
+    speed = math.sqrt(1-1/gamma**2)
+    pc = math.sqrt(energy*(energy+2*rest))
+    wavelength = 1.239841984e-9/pc
+    spacing = 2*wavelength/1030e-9
+    require(abs(gamma-1.391390237) < 5e-10 and abs(speed-0.695314471) < 5e-10
+            and abs(pc-494.367859) < 5e-7 and abs(spacing-4.8697748434e-6) < 2e-15,
+            "200 keV kinematics")
+    print(f"gamma={gamma:.9f} v/c={speed:.9f} pc_keV={pc:.9f} "
+          f"wavelength_pm={wavelength*1e12:.9f} spacing_urad={spacing*1e6:.9f}")
+
+
+def main(args):
+    if sys.flags.optimize:
+        print("Refusing optimized execution (-O or -OO).")
+        return 2
+    modes = ("--negative-control", "--negative-control-loss", "--negative-control-grid")
+    if args and (len(args) != 1 or args[0] not in modes):
+        print("usage: verify_all.py [" + " | ".join(modes) + "]")
+        return 2
+    mode = args[0] if args else ""
+    print("PC-5962 | 200 keV | single-threaded Python standard library")
+    kinematics()
+    failures = []
+    for case in CASES:
+        failures.extend(material(case, mode == "--negative-control-loss"))
+    left, right = optical_bounds()
+    if mode == "--negative-control":
+        case = CASES[1]
+        x = float(case.phase_over_pi)*math.pi/2
+        t = propagate(j(0, x), j(1, x), math.exp(-1/case.mfp), case.passes)[2]
+        if t < 0.99:
+            failures.append("gold T_bs >= 0.99")
+    if mode == "--negative-control-grid" and not left < Q("1.8412") < right:
+        failures.append("grid point 1.8412 is the exact maximizer")
     if failures:
-        print("STATUS: FAIL")
-        for item in failures:
-            print("  " + item)
+        print("Rejected: " + ", ".join(failures))
+        print("NEGATIVE_CONTROL_EXPECTED_FAIL" if mode else "STATUS: FAIL")
         return 1
-    print("STATUS: PASS")
+    print("NEGATIVE_CONTROL_UNEXPECTED_PASS" if mode else "STATUS: PASS")
     return 0
 
 
-def run_negative_control() -> int:
-    # This is intentionally false.  The cited material-grating model does not give
-    # 99% useful throughput at the balanced operating point.
-    eta0, eta1, total = material_run(0.058 * math.pi, 84.0, 17, True)
-    print("negative control: testing gold T_bs >= 0.99")
-    print(f"observed T_bs={fmt(total)}")
-    if total >= 0.99:
-        print("NEGATIVE_CONTROL_UNEXPECTED_PASS")
-        return 0
-    print("NEGATIVE_CONTROL_EXPECTED_FAIL")
-    return 1
-
-
-def main() -> int:
-    if sys.flags.optimize:
-        print("Refusing optimized execution (-O). Run with plain python3.")
-        return 2
-    if "--negative-control" in sys.argv[1:]:
-        return run_negative_control()
-    return run_positive()
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

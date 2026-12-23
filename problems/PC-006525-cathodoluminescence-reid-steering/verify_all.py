@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Exact arithmetic checks for PC-6525. No data are read and no counts simulated."""
-import sys
 from fractions import Fraction as F
 from math import comb, factorial
 
@@ -20,10 +19,11 @@ def show(value, places=9):
                                   abs(k) % 10**places, places)
 
 
-def negative(label, test):
+def negative(label, test, expected):
     try:
         test()
     except ValueError as err:
+        check(str(err) == expected, "wrong reason for negative control")
         print("Negative control rejected:", label, "-", err)
     else:
         raise RuntimeError("Negative control passed unexpectedly: " + label)
@@ -130,7 +130,9 @@ def spectral_checks():
     eq = rayleigh(F(1,2), [1000000,654888,219255,49595,9763,2151,744,527,391])
     check(F(".831689") < lo < BR and F(".827444") < eq < BE, "Rayleigh check")
     print("Limiting packet scores:", show(lo), "(ratio),", show(eq), "(equal)")
-    negative("ratio cap 0.83168", lambda: check(lo <= F(".83168"), "packet score exceeds cap"))
+    reason = "packet score exceeds cap"
+    negative("extended interval, ratio cap 0.83168",
+             lambda: check(lo <= F(".83168"), reason), reason)
 
 
 # Every transcendental comparison uses enclosures, not binary floating point.
@@ -149,136 +151,268 @@ def pi_check():
 PI0, PI1 = F("3.14159265358979"), F("3.14159265358980")
 
 
-def trig(x, odd=False):
-    check(0 <= x <= 1, "trig argument")
-    j0 = int(odd)
-    s = sum((-1)**j*x**(2*j+j0)/factorial(2*j+j0) for j in range(10))
-    return s, s+x**(20+j0)/factorial(20+j0)
+def cos_bounds(x):
+    check(0 <= x <= 1, "cosine argument")
+    s = sum((-1)**j*x**(2*j)/factorial(2*j) for j in range(10))
+    return s, s+x**20/factorial(20)
 
 
-def exp_neg_lower(x):
-    check(0 <= x < 1, "exponential argument")
-    return sum((-x)**i/factorial(i) for i in range(12))
+def exp_lower(x):
+    # Positive Taylor terms through degree 100.
+    check(x >= 0, "exponential argument")
+    return sum(F(x)**j/factorial(j) for j in range(101))
 
 
-def log_bounds(x):
-    check(x > 0, "log argument")
-    r = (x-1)/(x+1)
-    v = 2*sum(r**(2*j+1)/(2*j+1) for j in range(32))
-    e = 2*abs(r)**65/(65*(1-r*r))
-    return v-e, v+e
+def exp_upper(x):
+    check(0 <= x < 102, "exponential remainder")
+    return exp_lower(x)+x**101/factorial(101)/(1-x/102)
 
 
-def tail_check(x, b, decimal_power):
-    # Binomial KL tail for a variable in [-1,1]. x>b for type I, x<b for type II.
-    p, q = (1+x)/2, (1+b)/2
-    dl = p*log_bounds(p/q)[0]+(1-p)*log_bounds((1-p)/(1-q))[0]
-    log10_hi = log_bounds(F(10))[1]
-    check(200000*dl > decimal_power*log10_hi, "insufficient KL exponent")
-    print("  Cut", show(x,3), "vs mean", show(b,5), "N*D >=", 
-          str(int(200000*dl*1000)/1000), "=> tail < 10^(-%s)" % decimal_power)
+B, DX, DK, P = F("2.25"), F(".27"), F(".16"), F(".46")
+U, V = F("1.5"), F(".9")
+GAIN = (F(".99"), F("1.01"))
+C2 = F(".56")
+R = F(2, 3)
+FLOOR = R/(1+R)**2
+N, MIN_MATCH = 10**11, 250000
+ETA = F(1, 10**6)
+L, T = 10, F(1, 800)
+TAIL = F(3, 10**13)
+CUT = F(".45")
+
+
+def unique_mark(row, center):
+    # Keep multiplicity, even for hits sharing a timestamp. None is unreadable.
+    hits = [mark for time, mark in row if abs(time-center) <= 25]
+    return hits[0] if len(hits) == 1 else None
+
+
+def diagnostic(rows):
+    # One setting. Each row has one H electron. Mark is the clipped cost W.
+    counts, moments = [], []
+    for center in (0, -200, 200):
+        marks = [mark for row in rows if (mark := unique_mark(row, center)) is not None]
+        counts.append(len(marks))
+        moments.append(sum(marks))
+    den = counts[0]-F(sum(counts[1:]), 2)
+    num = moments[0]-F(sum(moments[1:]), 2)
+    return (counts, moments, den, num/den if den > 0 else None)
+
+
+def protocol_checks():
+    # Exact-edge, double, empty, out-of-window and two different side gates.
+    rows = [[(-25, 2), (-200, 1)], [(25, 4), (200, 3)], [(0, 8), (1, 9)],
+            [(0, 8), (0, 9)], [], [(26, 5)], [(0, None)], [(0, 1), (1, None)]]
+    counts, sums, den, estimate = diagnostic(rows)
+    check(counts == [2, 1, 1] and sums == [6, 1, 3], "matching rule")
+    check(den == 1 and estimate == 4 and F(sums[0], counts[0]) == 3,
+          "side-window arithmetic")
+    check(diagnostic([[(0, 1), (-200, 2), (200, 3)]])[-1] is None, "zero denominator")
+    check(diagnostic([[(0, 1), (-200, 4)]])[-1] == -2, "signed estimate")
+    print("Synthetic matching audit | raw W mean 3 | diagnostic 4 | zero and signed cases OK")
+
+
+def require_ratio(a, b):
+    check(0 <= min(a, b) <= max(a, b) <= 1, "probability")
+    check(min(a, b) >= R*max(a, b), "pointwise restriction fails")
 
 
 def loss_checks():
-    # Convex envelope at r=2/3. The code uses Q(sqrt(6)) via pairs.
-    # sqrt(r)=sqrt(6)/3. Verify supporting faces on the four vertices.
-    r = F(2,3)
-    def nonnegative(a,b):
-        if b == 0:
-            return a >= 0
-        if b > 0:
-            return a >= 0 or 6*b*b >= a*a
-        return a >= 0 and a*a >= 6*b*b
-    for x,y,s,t in [(0,0,0,0),(1,r,0,F(1,3)),(r,1,0,F(1,3)),(1,1,1,0)]:
-        check(nonnegative(s, t-F(x+y,5)), "first supporting plane")
-        # 1/(1+sqrt(r))=3-sqrt(6).
-        check(nonnegative(s-1+3*(2-x-y), t-(2-x-y)), "second supporting plane")
-    check(r/(1+r)**2 == F(".24"), "restricted variance floor")
-    # Two equiprobable squeezed packets: X and K variances (1/10,5/2)
-    # and the reverse, reporting only the well-predicted setting.
-    small, large = F(1,10), F(5,2)
-    check(small*large == F(1,4) and small**2 == F(1,100), "selective LHS")
-    def reject_lhs(product, px, pk):
-        lower = max(0,px+pk-1)**2/(4*px*pk)
-        check(product < lower, "does not beat the unrestricted LHS floor")
-    negative("claim on selected product 0.01 at 50% efficiency",
-             lambda: reject_lhs(small**2,F(1,2),F(1,2)))
-    # The naive cross-paper product and the published two-plane central fit.
-    x, k = F("1.164"), F(".487")
-    check((x*k)**2 > F(1,4) > (F(".87")*k)**2, "paper arithmetic")
-    print("Published fit inputs squared product:", show((x*k)**2,10))
-    print("Cross-run planning value only:", show((F('.87')*k)**2,10),
-          "Reid x cutoff at 0.487:", show(1/(2*k)), "um")
-    print("Rate scales (illustrative):", F(7,300000), "masked,", F(14,300000), "open")
-    cross_eta = 1/(2-2*F(".87")*k)
-    check(F(".86758") < cross_eta < F(".86759"), "efficiency crossover")
-    print("Unrestricted equal-efficiency crossover at planning value:", show(cross_eta))
+    # ab - r(a+b)^2/(1+r)^2 = (a-rb)(b-ra)/(1+r)^2.
+    check(FLOOR == F(".24"), "restricted floor")
+    for a, b in [(0, 0), (1, R), (R, 1), (1, 1)]:
+        require_ratio(a, b)
+        check(a*b-FLOOR*(a+b)**2 == (a-R*b)*(b-R*a)/(1+R)**2 >= 0,
+              "ratio identity")
+    # Endpoint mixture. Divide both selected variances by sqrt(r) first.
+    scaled_x, scaled_k = (1+R/R)/(2*(1+R)), (R/R+1)/(2*(1+R))
+    check(R*scaled_x*scaled_k == FLOOR, "endpoint product")
+    print("Pointwise r =", R, "| selected LHS floor =", FLOOR)
+    # Two minimum-uncertainty Gaussian states after the same filter.
+    # Each is achievable with positive incident variance before that filter.
+    kvars = [F(3, 4), F(1, 8)]
+    pulses = [(0, 50), (50, 0)]
+    probs = [[int(unique_mark([(time, 0)], 0) is not None) for time in pair]
+             for pair in pulses]
+    A, D = [F(sum(z), 2) for z in zip(*probs)]
+    for y in kvars:
+        check(y < V**2 and y*V**2/(V**2-y)-1/(4*U**2) > 0,
+              "unreachable counterexample")
+    require_ratio(A, D)  # exactly equal aggregate efficiencies
+    x = sum(F(a, 4)/y for (a, b), y in zip(probs, kvars))/(2*A)
+    k = sum(b*y for (a, b), y in zip(probs, kvars))/(2*D)
+    product = (x+DX**2/2)*(k+DK**2/2)  # report photon prediction zero
+    check(A == D == F(1, 2) and x*k == F(1, 24) and product < FLOOR, "false violation")
+    print("Fixed +/-25 ns LHS | (a,b) =", probs, "| A = D = 1/2 | ideal", x*k,
+          "| with electron noise", show(product))
+    negative("gate and equal marginals imply valid restricted analysis",
+             lambda: require_ratio(*probs[0]), "pointwise restriction fails")
+    unrestricted = max(0, A+D-1)**2/(4*A*D)
+    check(unrestricted == 0, "overlap bound")
+    reason = "does not beat unrestricted overlap bound"
+    negative("claim steering from the selected sample alone",
+             lambda: check(product < unrestricted, reason), reason)
 
 
-def design_checks():
-    B, dx, dk, p = F(9,4), F(".27"), F(".16"), F(".46")
-    gmin, gmax, a = F(".99"), F("1.01"), F(".56")
-    tx, tk = F(2,3), F("1.18")
-    # cos is decreasing here. All calibration products must fit the certificate.
-    cl = trig(tx*tk*gmax**2)[0]
-    ch = trig(tx*tk*gmin**2)[1]
-    check(F(".690") < cl < ch < F(".724"), "gain box outside certificate")
-    print("Gain box implies c between", show(cl), "and", show(ch), "(rounded)")
-    vx0, vx1 = (pi**2/(3*B**2) for pi in (PI0, PI1))
-    vx, vk = vx1+dx**2, p**2+dk**2
-    check(F(".72275") < vx0+dx**2 < vx < F(".722751"), "position MSE")
-    check(vk == F(".2372") and F(".171436") < (vx0+dx**2)*vk
-          < vx*vk < F(".171437"), "forecast product")
-    check(F("1.4451") < p*PI0 < p*PI1 < F("1.4452"), "minimax cutoff")
-    print("Design residual MSEs and product (rounded):", show(vx), show(vk), show(vx*vk))
-    check(F("63.86") < dk*F("2507.9")/(2*PI1) < dk*F("2507.9")/(2*PI0)
-          < F("63.87"), "angle conversion")
-    check(F(".661")**2 < 6*dx**2 < F(".662")**2 and
-          F(".391")**2 < 6*dk**2 < F(".392")**2, "pitch budget")
-    threshold = F(".24")/vk-dx**2
+def pupil_checks():
+    # Integrals on [-1,1]. For j >= 1, integral t^2 cos(j*pi*t)
+    # is 4*(-1)^j/(j*pi)^2. f is proportional to 1 + cos(pi*t).
+    norm = 2+1
+    check(F(1, norm) == F(1, 3) and (2*(-4)+F(1, 2))/norm == -F(5, 2),
+          "pupil moments")
+    d0, d1 = [pi**2/(3*B**2) for pi in (PI0, PI1)]
+    h0, h1 = [B**2*(F(1, 3)-F(5, 2)/pi**2) for pi in (PI0, PI1)]
+    check(F(".40515") < h0 < h1 < F(".40516"), "photon momentum variance")
+    vx0, vx1, vk = d0+DX**2, d1+DX**2, P**2+DK**2
+    check(F(".72275") < vx0 < vx1 < F(".722751") and vk == F(".2372"),
+          "nominal MSE")
+    check(F(".171436") < vx0*vk < vx1*vk < F(".171437") < FLOOR, "product")
+    threshold = FLOOR/vk-DX**2
     check(3*F("1.8718")**2*threshold < PI0**2 < PI1**2
-          < 3*F("1.8719")**2*threshold, "pupil half width cutoff")
-    # Exact two moment tests. Noise in the physical units precedes the gains.
-    mx, mk = a*gmax**2*vx, gmax**2*vk/a
-    mxx = a*a*gmax**4*(PI1**4/(3*B**4)+6*vx1*dx**2+3*dx**4)
-    mkk = 3*mk**2
-    check(mx < F(".413") and mk < F(".433") and mxx < F(".512")
-          and mkk < F(".561"), "moment forecasts")
-    limit = F(".47")**2/gmin**4
-    check(limit < F(".23") < F(".24"), "Reid upper bound")
-    check(100000*F(".02")**2/2 == 20 and
-          2*10**9 < 5*sum(F(20**j,factorial(j)) for j in range(60)), "Reid error")
-    # Upper bound on failure by Chebyshev under the clean design.
-    fail = (mxx/(F(".45")-mx)**2+mkk/(F(".45")-mk)**2)/100000
-    check(fail < F(".022"), "variance test power")
-    print("Reid forecast E[Y] at max gain:", show(mx), show(mk),
-          "E[Y^2]:", show(mxx), show(mkk))
-    print("If both means <= 0.45: product UCB", show(limit),
-          "error < 5e-9 under moment cap, clean model power > 0.978")
-    # Worst clean score for gains in the box. The apodized pupil's
-    # autocorrelation is decreasing on positive shifts.
-    z = tx*gmax/B
-    ac = ((2-z)*(1+trig(PI1*z)[0]/2)+F(3,2)*trig(PI0*z,True)[0]/PI1)/3
-    cx = ac*exp_neg_lower((tx*gmax*dx)**2/2)
-    ck = exp_neg_lower((tk*gmax)**2*vk/2)
-    check(cx > F(".84846") and ck > F(".84496"), "clean score")
-    bad = F(".001")
-    mean = (1-bad)*min((2*cx+3*ck)/5,(3*cx+2*ck)/5)-bad
-    check(mean > F(".844"), "contaminated score")
-    print("Clean score lower bounds > 0.84846, 0.84496; with 0.1% contamination > 0.844")
-    print("Restricted click score: type I then type II")
-    tail_check(F(".840"), BR, 9)
-    tail_check(F(".840"), F(".844"), 2)
-    check(F(".98")*F(".844")+F(".02")*(2*BE-1) > F(".8402"), "all-trial score")
-    print("All-trial score at stated alternative: type I then type II")
-    tail_check(F(".836"), BE, 9)
-    tail_check(F(".836"), F(".8402"), 2)
+          < 3*F("1.8719")**2*threshold, "pupil cutoff")
+    print("Pupil Var(U), Var(q) (rounded):", show(d1), show(h1))
+    print("Nominal MSEs and product:", show(vx1), show(vk), show(vx1*vk),
+          "| critical B in (1.8718,1.8719)")
+    # Preparation by a relay and two common Gaussian amplitude masks.
+    alpha = V**2/(V**2-P**2)
+    p1sq = alpha*P**2
+    p0sq = p1sq-1/(4*U**2)
+    check(1/p1sq+1/V**2 == 1/P**2 and alpha/p1sq == 1/P**2,
+          "filtered Gaussian width or shift")
+    check(alpha**2/p1sq-1/P**2 == 1/(V**2-P**2), "pupil compensation")
+    check(F(".3093")**2 < p0sq/alpha**2 < F(".3094")**2, "incident width")
+    # Squared norm of the compensated input pupil, bounded by a secant.
+    check(exp_upper(B**2/(2*(V**2-P**2))) < 70, "edge compensation")
+    zhi = 1+69*h1/B**2
+    check(P**2*p0sq/(p1sq*zhi)**2 > F(".10")**2,
+          "filter transmission")
+    ke0, ke1 = [2*pi/F(".0000025079") for pi in (PI0, PI1)]
+    kg0, kg1 = [2*pi/F(".5") for pi in (PI0, PI1)]
+    check(F("250.53") < ke0/10000 < ke1/10000 < F("250.54"), "electron length m")
+    check(F("12.566") < kg0 < kg1 < F("12.567") and
+          B**2+4**2 < (kg0*F(".37"))**2, "photon relay and acceptance")
+    check(F("4.51")**2 < DK**2/2*(10**8/ke1)**2
+          < DK**2/2*(10**8/ke0)**2 < F("4.52")**2, "electron angular rms")
+    for d, scale, lo, hi in [(DX, 100, "19.09", "19.10"), (DX, 20, "3.81", "3.82"),
+                             (DK, 100, "11.31", "11.32"), (DK, 1000, "113.13", "113.14")]:
+        check(F(lo)**2 < d**2*scale**2/2 < F(hi)**2, "detector-plane rms")
+    print("Relay alpha", show(alpha), "| incident rms in (.3093,.3094) | pair-branch filter pass > .10")
+    return d1, h1
+
+
+def gain_checks(d, hq):
+    # Work with upper endpoints for independent, nonnegative moment terms.
+    # The covariance identity is algebraic and holds at either endpoint.
+    a = 1/(4*P**2)
+    mx, mk, fx, fk = [], [], [], []
+    for g in GAIN:
+        for h in GAIN:
+            for name, c2, var_e, var_q, cov, var_g, coef, var_z, fourth, means, fourths in [
+                ("X", C2, a+DX**2/2, a+d+DX**2/2, a,
+                 (g-h)**2*a+(g*g+h*h)*DX**2/2, h, d, PI1**4/(3*B**4), mx, fx),
+                ("K", 1/C2, P**2+hq+DK**2/2, hq+DK**2/2, hq,
+                 g*g*P**2+(g*g+h*h)*DK**2/2, g-h, hq, B**2*hq, mk, fk),
+            ]:
+                # Q_K includes the minus sign. Residual at unit gain is E-Q.
+                direct = g*g*var_e+h*h*var_q-2*g*h*cov
+                expanded = (g*g*(var_e+var_q-2*cov)+(g-h)**2*var_q
+                            +2*g*(g-h)*(cov-var_q))
+                check(direct == expanded == var_g+coef**2*var_z, name+" covariance")
+                means.append(c2*direct)
+                fourths.append(c2**2*(3*var_g**2+6*var_g*coef**2*var_z+coef**4*fourth))
+    check(max(mx) < F(".412876") and max(mk) < F(".432086"), "gain box means")
+    check(max(fx) < F(".512") and max(fk) < F(".561"), "gain box fourths")
+    print("Independent gains | sup E[R^2] (rounded):", show(max(mx)), show(max(mk)))
+    print("Clean E[R^4] corner bounds (rounded):", show(max(fx)), show(max(fk)))
+    g = GAIN[0]
+    # Separate the bounds even after allowing for the pi enclosure.
+    x_lower = mx[1]-C2*GAIN[1]**2*(PI1**2-PI0**2)/(3*B**2)
+    naive_upper = C2*g*g*(d+DX**2)
+    check(x_lower > naive_upper, "differential-gain interval separation")
+    reason = "differential gain changes the residual"
+    negative("multiply nominal X MSE by electron gain squared",
+             lambda: check(x_lower <= naive_upper, reason), reason)
+
+
+def raw_cost(z, y):
+    def clip(x):
+        return max(-L, min(L, x))
+    target = (z-clip(y))**2
+    w = (clip(z)-clip(y))**2
+    check(0 <= target-w <= 2*max(0, z*z-L*L), "sample tail correction")
+    check(w <= (z-y)**2 and w <= 4*L**2, "projection contraction and range")
+    return target, w, w+T*w*w
+
+
+def confidence_checks():
+    # Covers arbitrary transverse input states. No null fourth moment is used.
+    check(2/exp_lower(F(25, 2)) < F(".0005") and 8*F(".0005") == F(".004"),
+          "simultaneous reference calibration")
+    u_hi, v_lo, v_hi = F("1.51"), F(".89"), F(".91")
+    s = F("1.25")
+    sx2 = GAIN[1]**2*C2*(u_hi**2+1/(4*v_lo**2)+F(".20")**2)
+    sk2 = GAIN[1]**2*(v_hi**2+F(".12")**2)/C2
+    check(max(sx2, sk2) < s*s and u_hi*v_hi < F("1.4"), "trusted envelope")
+    offset = F(".01")
+    tail_upper = (8*F("1.4")*s**2*L/(L-offset)
+                  /exp_lower((L-offset)**2/(2*s*s)))
+    check(tail_upper < TAIL and TAIL/ETA == F(".0000003"), "clipping remainder")
+    # Range and elementary polynomial used in the exponential test.
+    check(T*4*L**2 == F(1, 2), "test range")
+    check(raw_cost(11, -15) == (441, 400, 600) and raw_cost(-11, -11) == (1, 0, 0)
+          and raw_cost(1, 0) == (1, 1, 1+T), "target, clipped and penalized costs")
+    check(exp_lower(6) > 400, "mean error per arm")
+    # log(2) >= 1/2 by integration. Even N (all pulses) trials suffice.
+    check(F(MIN_MATCH, 2)-N*ETA >= 25000, "small-rate count exponent")
+    risk = F(".004")+F(2, 400)+F(2, 10000)
+    check(1+25000 > 10000 and risk == F(".0092") < F(".01"), "joint coverage")
+    mean_ucb = CUT+6/(T*MIN_MATCH)+TAIL/ETA
+    limit = F(".47")**2/GAIN[0]**4
+    check(mean_ucb == F(".4692003") < F(".47") and limit < F(".229962") < FLOOR,
+          "decision rule")
+    print("Trusted tail per input < 3e-13 | per match <= 3e-7 on rate event")
+    print("N =", N, "| minimum raw matches per arm", MIN_MATCH, "| mean T cut", show(CUT, 2))
+    print("UCB per normalized mean <=", show(mean_ucb), "| product < .47^2/.99^4 ~",
+          show(limit), "| total false claim probability <=", show(risk, 4))
+    # An admissible centered, broad squeezed Gaussian refutes a universal
+    # E[Y^2] <= 1 premise even with the filters. Use zero photon prediction.
+    k = F(1, 8)
+    lower = 3*(C2/(4*k))**2
+    reason = "Gaussian LHS fourth moment exceeds one"
+    negative("universal unit moment cap", lambda: check(lower <= 1, reason), reason)
+    # Chebyshev for T <= 1.5 R^2 under the clean alternative only.
+    failure = F(0)
+    for mean, fourth in [(F(".412876"), F(".512")), (F(".432086"), F(".561"))]:
+        gap = CUT-mean-T*fourth
+        check(gap > 0, "no forecast margin")
+        failure += F(9, 4)*fourth/(MIN_MATCH*gap**2)
+    mu = N*F(".00001")/2
+    check(exp_lower(F(3, 4)) > 2 and MIN_MATCH == mu/2 and mu/8 >= 62500
+          and exp_lower(20) > 10**6,
+          "clean count tail")
+    check(failure < F(".020504") and failure+F(2, 10**6) < F(".021"), "clean power")
+    print("Clean design only | sum of conditional miss bounds", show(failure, 8),
+          "(rounded) | power > .979 including count gate")
+
+
+def ancillary_checks():
+    tx, tk = F(2, 3), F("1.18")
+    cl = cos_bounds(tx*tk*GAIN[1]**2)[0]
+    ch = cos_bounds(tx*tk*GAIN[0]**2)[1]
+    check(F(".690") < cl < ch < F(".724"), "spectral calibration")
+    check(R/(1+R) == F(2, 5), "click endpoint")
+    v0 = 2*BE-1
+    check(v0 <= (1+v0)/2 == BE, "no-report vertices")
+    print("Ancillary population checks only | c endpoints", show(cl), show(ch))
+    spectral_checks()
 
 
 if __name__ == "__main__":
-    print("PC-6525 | theory and hypothetical designs only | no experimental data")
+    print("PC-6525 | revision 1 | conditional design only | no experimental data")
     pi_check()
     loss_checks()
-    spectral_checks()
-    design_checks()
-    print("PASS: all certificate checks and both negative controls")
+    protocol_checks()
+    gain_checks(*pupil_checks())
+    confidence_checks()
+    ancillary_checks()
+    print("PASS: all certificate checks and five negative controls")
