@@ -1,0 +1,9 @@
+PASS  four 4x3 isometries and six skew-Hermitian cross blocks
+PASS  3 x 6 exact grid for polynomial identities and local responses
+PASS  limiting lower bound 3+s = (5+sqrt(5))/2 for s^2+s=1, s>0
+s=3/5, t=1: NH >= 494/75, H <= 152/75, NH/H >= 13/4
+s=3/5, t=1/10: NH >= 44549/255000, H <= 12329/255000, NH/H >= 44549/12329
+s=55/89, t=1/100: NH >= 1432865129/792258420000, H <= 396039077/792258420000, NH/H >= 1432865129/396039077
+Negative control flipped sign rejected as expected (off-diagonal Gram block is not skew-Hermitian)
+Negative control duplicated tangent rejected as expected (local response)
+PASS  benchmark only. The sharp supremum is not certified.

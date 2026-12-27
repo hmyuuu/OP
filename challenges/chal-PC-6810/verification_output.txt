@@ -1,0 +1,11 @@
+PC-6810 | local phase difference | equal transmission 9/10
+Budget per pixel = 794108867905351/2000000000000000 = 0.3970544339526755
+Tail k >= 19: 351/3610 < 1/10. R decreases strictly.
+Unique maximum over k = 1,...,19: k = 15
+All paths through specimen, optimum FI = 1853020188851841/40000000000000 = 46.325504721296
+One bypass mode, achieved FI = 5675480046773263831628649898809/100000000000000000000000000000 = 56.754800467733
+Relative gain over restricted optimum = 22.51307527%
+Local MSE: restricted optimum 0.021586381109, bypass example 0.017619654932
+Fixed-control simulation, uniform: FI 46.3255047, damage (0.397054434, 0.397054434)
+Fixed-control simulation, bypass: FI 56.7548005, damage (0.397054434, 0.397054434)
+PASS | exact separation, equal pixel budgets and numerical replay

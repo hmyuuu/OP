@@ -1,0 +1,11 @@
+PC-90449 | b=1, exp(i theta)=(119+120i)/169, epsilon=1/144
+Birank (ordinary, partial transpose)
+  Eq. (1) sigma       (5, 8)
+  Eq. (2) sigma^T_A   (8, 5)
+After subtraction | inertia = (positive, negative, zero)
+  source  trace=1  state=(5, 0, 4)  partial transpose=(8, 1, 0)
+  card    trace=1  state=(8, 0, 1)  partial transpose=(5, 1, 3)
+Source PT expectation on normalized Omega (Schmidt rank 3) = -25/72501
+Source PT lower bound on all Schmidt ranks <= 2 = 7/2574
+Card PT expectation on normalized w (Schmidt rank 2) = -25/48334
+PASS | the literal starting birank fails both required properties

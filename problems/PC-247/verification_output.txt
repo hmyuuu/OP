@@ -1,0 +1,15 @@
+PC-247 | exact finite checks | no numerical entropy evaluation
+PASS projection - D=2 L=2, 96 labeled signed partitions, both Gram identities and PSD bounds
+PASS projection - D=2 L=3, 1280 labeled signed partitions, both Gram identities and PSD bounds
+PASS negative control - unsigned projection rejected (first moment differs from identity)
+PASS distance code - 8 cosets, 28 off-diagonal characters per coset
+PASS negative control - distance-one row rejected (low-weight character survives)
+PASS tables - 5 disjoint supports, equal pair-flag laws, 120 permutation charge identities
+PASS repeated matches - 10000 assignment and flag cases, exact mask expectations
+PASS prediction derivative - 64 atoms, 64 mask pairs, 3 rational density pairs
+PASS embedding - 12288 orthogonal conjugations, exact forward/adjoint blocks
+PASS mixed Choi - 64 by 64, positive definite, TP, unital, self-adjoint, kappa=24725270493/1600000000
+PASS negative control - altered Choi diagonal rejected (trace preservation)
+PASS gap - strict separation already at G=128, both margins increase with G
+PASS negative control - gap too small rejected (no guaranteed separation)
+PASS all finite checks. No verification of the infinite reduction or Lean proof is implied.
