@@ -1,0 +1,14 @@
+Scope: fixed qutrit measurements, exact achievable score and finite controls.
+No optimization over all POVMs and no certification of numerical SDP output.
+PASS 12 rank-one projectors, 4 resolutions of identity, 54 unbiased pairs
+PASS all 4 triples | 9 words: t^3-3t^2+2t | 18 words: t^3-3t^2+2t-1/3
+PASS 3*r^3-3*r-1 = 0, r > 1 | score = (4+2*r)/9
+PASS 0.697146231689612 < score < 0.697146231689613
+PASS all 6 basis pairs | 0.78867513 < two-trit score < 0.78867514
+PASS 0.71823351 < Corollary 1 upper bound < 0.71823352
+PASS repeated basis and best of 3654 classical decoder multisets | 17/27
+PASS negative control | duplicated outcome rejected
+PASS negative control | duplicated setting rejected
+PASS negative control | swapped multiplicities rejected
+PASS negative control | shifted interval rejected
+PASS all checks

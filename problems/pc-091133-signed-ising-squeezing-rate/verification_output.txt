@@ -1,0 +1,22 @@
+PASS scalar derivative, convexity and Taylor tail certificates
+     u_* in [0.56935870218617, 0.56935870218618]
+     C_1 in [3.81303968544634, 3.81303968544635]
+PASS symbolic identities for (3)-(19) and positive-square certificates
+PASS uniform rational bounds (5)-(17), lower bound and stability for all m >= 2
+PASS all-size moment and upper-bound certificates (18)-(19) for m >= 1000
+PASS independent computational-basis vs label covariance (64 sign patterns, 6 eight-spin cases and reversals)
+PASS rational row, contraction, rank, diagonal and projector tests, including near-endpoint tangents
+     signed K_{2,3}: V3=0, diagonal=729/62500, unrestricted tensor norm squared=172773/31250
+PASS m=2: all 3 fixed-degree circulants, 49 conditional means, moments and exact variance
+PASS m=3: all 715 fixed-degree circulants, 28418 conditional means, moments and exact variance
+PASS eight-spin circulant with t=12/35: det(B - M^2 I/2)=-4618284523873840054734911/49350047656868665449096964 < 0
+REJECTED put u_* below 0.56
+REJECTED put C_1 above 3.82
+REJECTED signed triple norm dominates its positive diagonal
+REJECTED absolute tangents preserve V3
+REJECTED include repeated leaves in 6 N V3
+REJECTED mistaken covariance sign
+REJECTED omit the imaginary adjacency contribution
+REJECTED m^2 xi^2 >= C_1 at every finite size (would require det >= 0)
+PASS all certificates, finite identities and 8 negative controls
+Scope: exact arithmetic and algebraic checks. See proof.md for dimension-independent deductions.
