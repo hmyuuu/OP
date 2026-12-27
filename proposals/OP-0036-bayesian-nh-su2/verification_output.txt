@@ -1,0 +1,11 @@
+PASS  4 rational corners, 16x16 moments, partial traces and symmetries
+PASS  shared parameter: swap expectation 7/16 at each corner
+PASS  12 exact SLD equations and 16 projective outcomes
+PASS  9 Schur block identities and two evaluations of the same risk
+Prior risk in [0.12337005501, 0.12337005502]
+0.10016117378 <= R_NH <= R_physical <= R_product <= 0.10814794193
+PASS  lambda=1: A=I/16, all B_i=0, both optima equal prior risk
+Expected failure caught: wrong trace
+Expected failure caught: wrong shared-parameter swap expectation
+Expected failure caught: negative Schur diagonal
+PASS  sanity checks only. Equality at lambda=1/2 remains undecided.

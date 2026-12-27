@@ -1,0 +1,14 @@
+PC-90930 | two vacuum Lindblad modes | S = Z/2
+h eigenvalues 3/2 and 5/2, Gamma^* Gamma = diag(1,3)
+K = (1+2i) I + B, B^2 = 0, g^* B g = -1/2
+alpha(t) = (1+t/2) exp(-(1+2i)t) for t >= 0
+J(omega) = (3+x^2)/(1+x^2)^2 > 0, x = omega-2
+Laplace pole -1-2i has order 2 and leading coefficient 1/2
+Certified F(j) < 2 for j = 0,...,6, Taylor error < 1e-25
+Second differences (display only):
+  -0.0800444055  -0.1674111454  0.0793494954  0.0060883336  -0.0173045142
+-0.00006350510 < det Hankel < -0.00006350509
+Maximum determinant change at diamond error 2e-8: 0.0000144
+Zero or one mode would force determinant zero.
+N_PM(2e-8) = 2 at T = 6 for this bath.
+PASS | an admissible optimal realization lies outside the stated exponential form
