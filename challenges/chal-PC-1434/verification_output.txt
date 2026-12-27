@@ -1,0 +1,8 @@
+Independent generators per layer = 9
+Real dynamical Lie algebra dimension = 15
+L=1  M=9  support=[0, 1]  rank cap=2  attained=2
+L=2  M=18  support=[0, 1, 2]  rank cap=4  attained=4
+L=3  M=27  support=[0, 1, 2, 3]  rank cap=6  attained=6
+Layer 3 QFIM block for X23,Y23,X12,Y12,X01,Y01 = 4 I_6
+Same nine controls, ascending pairs: rank 6 at L=1, M=9
+PASS: 18 > 15 but maximum rank 4 < 6. First full rank at 27 parameters.
