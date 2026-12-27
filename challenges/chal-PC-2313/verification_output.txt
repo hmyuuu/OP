@@ -1,0 +1,21 @@
+PC-2313 | Claim 4 relabeled (C,D,A,B) -> (A,B,C,D)
+Six nonnegative weights on [0,1/4], total mass 1.
+C,D independent and fair. A=0 if D=0. B=0 if D=1. Thus z=0 exactly.
+
+Exact coefficients in nats (divide by ln(2) for bits)
+       ln(2)  e*ln(2)  e*ln(e)        e      e^2      e^3
+g        0        0        0        0        2        4
+x        0        0        0        0        0        4
+y        0        0        0        0        0        4
+z        0        0        0        0        0        0
+For fixed finite k1,k2,k3 the gap g-k1*x-k2*y-k3*z has positive
+leading term 2*e^2/ln(2) in bits. All lower-order terms vanish.
+
+Direct entropy check in bits
+       e              g              x              y       z        g/(x+y)
+       1/8    6.127812E-2    1.248318E-2    1.248318E-2       0       2.454427
+      1/64    7.272910E-4    2.204609E-5    2.204609E-5       0      16.494785
+    1/1024    2.757109E-6    5.374489E-9    5.374489E-9       0     256.499674
+   1/65536   6.718277E-10   2.050193E-14   2.050193E-14       0   16384.499995
+1/16777216   1.025097E-14   1.222010E-21   1.222010E-21       0  4194304.500000
+PASS: exact series and structural identities agree with direct entropies.
