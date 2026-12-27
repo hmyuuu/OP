@@ -1,0 +1,23 @@
+PC-6178 selected fields SHA-256 ee4fd68b2d605b7b2f3e5b33a3b1aa9b29524f76e2be1a4db55885d98b032628
+  https://arxiv.org/abs/2402.07990 => posed
+  https://arxiv.org/abs/2505.16948 => restated as open
+earliest PDF SHA-256 2b3f25c1c0d2569bec5105ab55b6940e003ed2d511052f38a3a5fdfb8bb2d6b9
+  located passages on PDF pages 2, 3, 15
+  star / bottleneck / hub whole-word hits in body 0
+ring PDF SHA-256 2d9a2c21e99e16049d4ecbf189e4cdd88f744a15633a4f65b0d06e3ea5d69d25
+  located passages on PDF pages 2, 3, 15
+  star / bottleneck / hub whole-word hits in body 0
+star PDF SHA-256 83fb956df1f6e38efe98fc7fafba07d13e22b6cd291486df638ed1e2e15fef95
+  located passages on PDF pages 3, 5, 12, 13, 15
+journal PDF SHA-256 fc16347b2d726a05e159c1fa94885bd9c0447391be0c6ab53de0836739c0bdf3
+  located passages on PDF pages 3, 6, 12, 14, 15, 25
+PASS - source fingerprints and page locators. Attribution needs reading.
+leaves | fixed sites (swap, shift) | max hub distance | K floor at alpha=2
+     4 | (1, 0)                    |                2 | 4
+     8 | (1, 0)                    |                4 | 16
+    16 | (1, 0)                    |                8 | 64
+    64 | (1, 0)                    |               32 | 1024
+  1024 | (1, 0)                    |              512 | 262144
+Eq. (46) for delta=1/5, epsilon=1/16, k=2: N_R=512 > 404
+Eq. (44) gives normalized Frobenius distance >= 171/1024 > 1/16
+PASS - distinct targets and compatible restricted-case tolerance.

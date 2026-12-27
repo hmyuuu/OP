@@ -1,0 +1,14 @@
+PASS padded resolvent and coefficient identities | 10 cases
+PASS negative control rejected | missing right inverse
+PASS interference reconstruction | 48 ordered pairs in 3 states
+PASS negative control rejected | Pauli Y sign reversed
+PASS random sign flattening | 256 seeds, mean collision 1297/5000
+PASS conditional prefixes and routing | 4096 cases
+PASS entropy identity with formal logarithms | 81 pairs, slack bounds
+PASS hash decoding | 64 matrices, 173384 strategies, mean correctness 2835/4096
+PASS negative control rejected | dropping the honest decoding error
+PASS walk filter and truncated inverse | 40 filter cases
+PASS one-sided coefficient and trace bounds | 2652 scalar cases
+PASS negative control rejected | unweighted trace estimate on a null label
+PASS one-sided boundary equality | 9 dimensions
+All finite checks passed. The asymptotic security proof is mathematical.

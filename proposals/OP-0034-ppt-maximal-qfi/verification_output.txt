@@ -1,0 +1,10 @@
+d= 1  matrix=   4  rank=  2  PSD, PPT, SLD pass  F_Q=8
+d= 2  matrix=  16  rank=  6  PSD, PPT, SLD pass  F_Q=128/(8+4*sqrt(2))
+d= 4  matrix=  64  rank= 20  PSD, PPT, SLD pass  F_Q=32/3
+d= 8  matrix= 256  rank= 72  PSD, PPT, SLD pass  F_Q=2048/(128+16*sqrt(8))
+d=16  matrix=1024  rank=272  PSD, PPT, SLD pass  F_Q=64/5
+PRL Table II agrees to four decimals for d=2,...,6 (local size 2d)
+Product |++> with fixed ancillas passes PPT, F_Q=8
+Equal incoherent mixture of |00> and |11> passes PPT, F_Q=0, 4 Var(H)=16
+Expected rejection: Bell probe F_Q=16 fails PPT (principal minor -1/4)
+PASS. Finite benchmarks only. The universal upper bound remains untested.

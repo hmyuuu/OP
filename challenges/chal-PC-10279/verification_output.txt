@@ -1,0 +1,13 @@
+PC-10279 | three-qubit GHZ plus white noise | exact integer/rational checks
+m=16  sign words=65536  shift orbits=2048  retained=208
+  unordered pairs after first bound=21736  exact optimizations=108
+  verified L=2000797767168
+  Q in [4069978152219.483206761173549, 4069978152219.483235211871068]
+  L/Q in [0.491599141896352, 0.491599141896353]
+m=22  sign words=4194304  shift orbits=95326  retained=2133
+  unordered pairs after first bound=2275911  exact optimizations=1398
+  verified L=197360113906424909088
+  Q in [401605798763289935884.963904036652443, 401605798763289938751.009645895078420]
+  L/Q in [0.491427450784271, 0.491427450784272]
+At v=983/2000=0.4915, v Q_22 > L_22 and v Q_16 < L_16.
+PASS | the 22-setting witness gives a strictly tighter upper bound.
