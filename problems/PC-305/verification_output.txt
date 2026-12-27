@@ -1,0 +1,26 @@
+PPT rays | 60 commuting quartets, 192 sextets, 252 transpose simulations
+All 65535 nonempty masks checked | 36575 PPT supports
+rank   EB-only  all-activate  both   uniform-PPT  uniform-activate
+   4        60             0     0            60                 0
+   5         0             0     0             0                 0
+   6       120           192     0           312               192
+   7       960          1920     0             0                 0
+   8      1110          7200     0          2550              1440
+   9       160          4320  5760           160                 0
+  10        16           960  6912          4768               960
+  11         0             0  4368          1056                 0
+  12         0             0  1820          1820                 0
+  13         0             0   560           560                 0
+  14         0             0   120           120                 0
+  15         0             0    16            16                 0
+  16         0             0     1             1                 0
+ all      2426         14592 19557         11423              2592
+Uniform negative certificates | 8735 quartet mixtures (46 orbits), 96 swap extensions
+Rank-nine pair | common support, EB and activating choices verified
+Uniform one-use Q lower bound with E4 x E7 | 1/38400
+Perturbed sextet private gap lower bound | 245845/2415919104 > 1/10000
+Uniform qubit half-erasure | Ic > 1/100000 in 4398046511106 uses of the pair
+Filtered PPT example | first diagonal entry of image of I is 32/15
+Negative control rejected (flipped sign) | false row identity
+Negative control rejected (corrupted AD vector) | failed swap eigenvector
+PASS | exact finite certificates and rational bounds

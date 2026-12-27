@@ -1,0 +1,4 @@
+q=4/7  p=3/7  worst two-qubit PPT margin=1/196  GHZ PT value=-25/2744
+PASS  2-LEA, fails 3-LEA
+q=7/15  p=8/15  convex identity=64/64 matrix units  Choi PT value=-1/10
+PASS  3-LEA, fails EB
