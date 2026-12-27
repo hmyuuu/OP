@@ -1,0 +1,28 @@
+Exchange gap (triplet minus singlet) / (2 pi), MHz
+paper [-50,50] -> card [-100,100]. Card [-50,50] -> paper [-25,25].
+Fig. 3(b) reference J0/(2 pi) = 39 -> -78, outside card bound.
+PASS: both signs at 25 map to the boundary, both at 25.01 are outside.
+Nominal frequencies d/(2 pi), omega/(2 pi) in MHz: [10.216876562, 10.216876563] [1.400534247, 1.400534248]
+Static one-nucleus test at 27.2 degrees. CFI, QFI per radian squared.
+Card J = -d
+  p_S     [0.327811802944, 0.327811802945]
+  CFI     [0.037334553241, 0.037334553242]
+  QFI     [0.097594696089, 0.097594696090]
+  CFI/QFI [0.382546949144, 0.382546949145]
+Correct conversion J0 = d/2 -> J = -d
+  p_S     [0.327811802944, 0.327811802945]
+  CFI     [0.037334553241, 0.037334553242]
+  QFI     [0.097594696089, 0.097594696090]
+  CFI/QFI [0.382546949144, 0.382546949145]
+Negative control: copy J0 = -d -> J = 2d
+  p_S     [0.378281263065, 0.378281263066]
+  CFI     [0.000005596419, 0.000005596420]
+  QFI     [0.000086674485, 0.000086674486]
+  CFI/QFI [0.064568240676, 0.064568240677]
+Negative control: change sign only, QFI [0.000349554349, 0.000349554350]
+Negative control: halve only, QFI [0.000380424210, 0.000380424211]
+PASS: corrected value reproduces the benchmark, all three wrong mappings fail QFI >= 0.01.
+Independent +/- 1e-6 rad/us offsets on d and omega, J tied to d:
+  QFI with conversion [0.097590783, 0.097598609]
+  QFI without conversion [0.000086621, 0.000086728]
+PASS: QFI differs by more than 1000-fold throughout the box.

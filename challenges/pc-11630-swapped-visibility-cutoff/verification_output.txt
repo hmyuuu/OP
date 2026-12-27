@@ -1,0 +1,13 @@
+Scope: ideal complete Bell swaps on independent noisy singlets.
+Checks strategy (a) only. No claim of relay certification.
+Bell swap identity: 256 exact matrix equalities, all input labels and outcomes.
+v=4/5. Strict pass iff the corresponding column exceeds 1.
+m  V      quoted 2v^(m+1)  CHSH (S/2)^2  chain B^2  local-table cells
+2  16/25  128/125          512/625       32/25      64
+3  64/125 512/625          8192/15625    128/125    256
+Controls passed: ideal links, one fully mixed link, chain equality at V=1/2.
+REJECTED: quoted cutoff used for two-link CHSH
+REJECTED: quoted cutoff used for three-link chain test
+REJECTED: ignore the relay record but retain the swapped visibility
+REJECTED: reverse a Bell outcome's X parity
+PASS: exact rational arithmetic, no numerical thresholds or sampling.
