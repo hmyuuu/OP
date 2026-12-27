@@ -1,0 +1,16 @@
+PC-90431 | identical singleton qubit hypotheses | exact arithmetic
+rho_n = sigma_n = I/2^n, d=2, C=2, D_infinity=0
+n=1, epsilon=1/2: D_H=1, f=0, upper bound fails for every finite C'
+n=2, epsilon=1-2^(-L)
+t | L | D_H | f | required C' >= | rejected C'
+1 | 2 | 2 | 2 | 1 | 0
+2 | 16 | 16 | 4 | 4 | 3
+4 | 128 | 128 | 8 | 16 | 15
+8 | 1024 | 1024 | 16 | 64 | 63
+16 | 8192 | 8192 | 32 | 256 | 255
+32 | 65536 | 65536 | 64 | 1024 | 1023
+For every positive integer t: D_H/f = t^2. No finite uniform C' exists.
+REJECTED underaccept - test violates the acceptance constraint
+REJECTED nonoptimal - feasible test misses the exact minimum
+REJECTED equality - upper bound is not violated
+PASS | uniform finite-n claim refuted | fixed-epsilon question untouched

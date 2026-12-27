@@ -1,0 +1,11 @@
+PASS | vacancy, embedding, both decoders and coherent junk | n=2..6
+PASS | encoded n=2 | 4096 first keys x 12 generators x 64 basis states
+PASS | noncommuting filters | Tr R = Tr S = 4890225
+PASS | joint sharing state | d=3 | both ranks=9 | p=q=1/9
+PASS | joint sharing state | d=7 | both ranks=49 | p=q=1/49
+PASS | four-register Bell superposition | purity = 1201/2500
+PASS | four-register Bell superposition | purity = 42961/114244
+PASS | scalar grids and weights | n=3, error=1/100, r/4^n >= 239104369/400000000
+EXPECTED FAILURE | omitted inverse of 2 | remote data or junk mismatch
+EXPECTED FAILURE | misplaced matrix square | positive-edge square
+All finite checks passed. General bounds require the proof.
