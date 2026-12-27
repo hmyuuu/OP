@@ -1,0 +1,16 @@
+PC-248 | Exact low-noise interval | Total nonidentity Pauli error
+Mao and Fang v2, Eq. (113) signs (-,+) at (0.04317166, 0.04317167)
+Bhalerao et al. Lemma 9, Eqs. (63), (67), (68) PASS
+  Positive margins in (63), (68) = 441/400000000, 1633713307/1250000000000000
+Correia x = 2767/20000, total error = 22968867/422968867
+  96/96 PSD blocks, rank counts {9: 1, 10: 7, 15: 35, 16: 53}
+Correia x = 864691/6250000, total error = 2243071576443/41305571576443
+  96/96 PSD blocks, rank counts {9: 1, 10: 7, 15: 35, 16: 53}
+p = 11/250, each Pauli = 11/750, replacement = 22/375
+  Hashing rate in (0.669921024955, 0.669921024956) qubits/use
+p = 111/2500, each Pauli = 37/2500, replacement = 37/625
+  Hashing rate in (0.667513201793, 0.667513201794) qubits/use
+p = 1/20, each Pauli = 1/60, replacement = 1/15
+  Hashing rate in (0.634354917847, 0.634354917848) qubits/use
+PASS | Preprint intervals extend beyond the recorded Haar endpoint.
+Scope: finite certificate and arithmetic only. No positivity threshold inferred.

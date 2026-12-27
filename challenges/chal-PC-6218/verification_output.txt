@@ -1,0 +1,9 @@
+PC-6218 | Ahn convention: torque ASD = torque uncertainty * sqrt(time)
+Duration = 100 s, sqrt(time) = 10 sqrt(s)
+Preprint: 6E-28 N m -> 6E-27 N m / sqrt(Hz)
+Journal: (4.2E-28 +/- 1.2E-28) N m -> (4.2E-27 +/- 1.2E-27) N m / sqrt(Hz)
+Catalogue: ~4E-28 N m / sqrt(Hz) -> ~4E-29 N m in 100 s
+Preprint / nominal catalogue ASD = 15
+Journal central / nominal catalogue ASD = 10.5
+PASS  Both sources contradict the catalogue sensitivity.
+The revival target is a torque. A direct ratio to an ASD has units.

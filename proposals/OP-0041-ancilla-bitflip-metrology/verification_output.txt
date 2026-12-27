@@ -1,0 +1,10 @@
+No memory, N=100, zero-bias SLD QFI per call [0.24999999, 0.25000000)
+No memory, N=100, nonzero-bias limit per call [8.60000000, 8.60000001)
+Square in the upper bound verified. Its zero is r=4.
+N=100, odd probability [0.00101497, 0.00101498) derivative [1.01424001, 1.01424002)
+Exact rational parity FI per call enclosed in [10.14536098, 10.14536099)
+Taylor order 160 sum of norm bounds 916381/60000 tail per coordinate < 1e-20
+Limiting parity FI per call [10.33307446, 10.33307447)
+Expected rejection: gate fails unitarity
+Expected rejection: singular Bernoulli readout cannot certify regular FI
+PASS. Only benchmarks and certificates checked. The optimum remains undetermined.

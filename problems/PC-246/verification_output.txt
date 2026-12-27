@@ -1,0 +1,14 @@
+Duality and ratios: 840 geometries, 13440 pairs, 896 distinct first functions
+Sampling and compressed decoding: 896 extra-symmetry tables, 1 separated cubic table, 3584 nonmatches
+Arbitrary m=1 table pairs, bases and row choices: 6144
+Negative control rejected: unpenalized score bound
+Toeplitz matrices: 584 | exact binomial probabilities floored to ppm: 984321 15504 917875 132560
+Exact half-level outer bounds floored to ppm: 976337 37795
+Negative control rejected: insufficient outer threshold
+Exact half levels: 3360 protected-label comparisons and a separated pair
+Adaptive replay: 13440 paths, 12909 distinct rank-at-least-two tape/record pairs, max cross rank 7
+Comparison coupling: 13440 completions, 7944 fully coupled runs; conditional sign maps are permutations
+Threshold checks: 2080 dyadic level pairs
+Geometry and record bounds: 1224 parameter pairs
+Certified integer lower bound at m=4096, q=m^2, gap=1/3: 6604673 bits
+PASS: exact finite checks completed; the general theorems require the proof.

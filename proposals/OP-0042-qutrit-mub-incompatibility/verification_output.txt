@@ -1,0 +1,8 @@
+PASS: 12 rank-one projectors, all 144 ordered overlaps
+PASS: 81 strings, det counts 0:9 and 1:72, 72 nonzero effects
+PASS: parent PSD, sum I, all 12 exact marginals and PSD slacks
+PASS: 81 dual PSD constraints, exact gap zero, eta = (3+sqrt(5))/8
+EXPECTED FAIL: marginal PSD failed
+EXPECTED FAIL: dual PSD failed at (0, 0, 0, 1)
+EXPECTED FAIL: no strict improvement over benchmark
+PASS: fixed benchmark only. The universal four-POVM bound remains untested.

@@ -1,0 +1,16 @@
+PASS  Exact polynomial identities  16 by 16 grid, reciprocal and residual branches
+PASS  Fair soundness 5/6, critical gap 1/21, rational gap 169/2511
+PASS  0.68095146 < optimal weight < 0.68095147
+PASS  0.06731833 < optimal gap < 0.06731834
+PASS  0.06731649 < gap at 87/128 < 0.06731650, filter and repetition margins
+PASS  Negative control rejected  a false lower bound on the active product-test loss
+PASS  Explicit SWAP contractions  15 Schmidt examples, GHZ, unequal inputs, wedge^4
+PASS  Four-factor antisymmetrizer  24 signed terms in six cosets
+PASS  Extension constraints  40320 distinct-label and 20160 repeated-label words
+PASS  Minus-transposition connectivity  36 rectangular levels
+PASS  Negative control rejected  an antisymmetric sign substituted for one even block swap
+PASS  Pair inequality  70 subsets, 1120 exchanges and three spectral values
+PASS  Cross-swap lower bound  1836 exact positive-semidefinite blocks
+PASS  Invariant trace expansion  29976 signed cycle terms through degree three
+PASS  Discrete orthogonality, norms and extrapolation  324 basis polynomials
+PASS  All exact checks completed. General proofs are in the accompanying text.
