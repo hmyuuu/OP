@@ -1,0 +1,11 @@
+PASS | r=2..8 Bell insertion Gram matrices, both clone marginals on all matrix units, cutoff
+PASS | penalized Bell-diagonal recovery, 128 projection steps, 99 Bernstein clip bounds
+PASS | 42 exact degree and error certificates for dimension-independent clipping
+PASS | 240 integrated spectral-window words, ratios 2,4,8,16, unequal eigenvalues
+PASS | 336 exact Gaussian-rational Choi positivity and normalization certificates
+PASS | 28 nonuniform resolvent tests, k=2..8 flat logarithm coefficients and Taylor tails
+NEGATIVE CONTROL rejected | directed phase isolation
+PASS | all Walsh shifts n=1..4 and all conjugated gates and swaps n=1..5
+NEGATIVE CONTROL rejected | three-layer swap
+PASS | dyadic estimator through m=64 and rational bounds for all rectangle constants
+PASS | all finite exact checks. The asymptotic conclusions rely on the written proof.

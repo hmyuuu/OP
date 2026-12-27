@@ -1,0 +1,12 @@
+PASS  10 Majoranas on 32 kets, all Clifford relations
+PASS  even and odd sectors each have 1 + 45 + 210 orthogonal involutions
+PASS  even witness charpoly = F G^3, coefficients in descending order
+      F = (1, -36, -792, -1008, 7056)
+      G = (1, 12, -8, -432, -944)
+PASS  tr(H^2) = 3360 < 2*50^2, F changes sign from - to +
+      51.65811618 < alpha < 51.65811619
+PASS  0.2459910294 < alpha/210 < 0.2459910295
+PASS  1/sqrt(21) < alpha/210 < 1/sqrt(15)
+EXPECTED FAIL  all-plus control, parity 0 - block norm below alpha
+EXPECTED FAIL  all-plus control, parity 1 - block norm below alpha
+PASS  local benchmarks only. The global maximum remains unverified.

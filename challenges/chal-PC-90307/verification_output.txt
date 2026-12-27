@@ -1,0 +1,11 @@
+PC-90307 | noisy trine, epsilon = 1/20
+Full-rank spectra: 1/40, 39/40 | pairwise ray overlap squared: 1/4
+SDP primal trace = dual bound = kappa = 1/20
+R = ln(20) = 2.995732274 nats
+W <= (2/3) ln(39) = 2.442374431 nats
+Exact comparison: 39^2 = 1521 < 8000 = 20^3
+Uniform weights: the objective at the mean exceeds all three trial values.
+
+Independent three-state example from README.md
+kappa = 1/5 | R = ln(5) | W = ln(3)
+PASS | both counterexamples use exact rational comparisons.

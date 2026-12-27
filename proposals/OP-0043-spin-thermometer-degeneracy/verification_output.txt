@@ -1,0 +1,23 @@
+Star spectra at b=1 and a=N-3
+N= 2  states=   4  E0= -3  gap=4  g1=3
+N= 3  states=   8  E0= -4  gap=4  g1=6
+N= 4  states=  16  E0= -5  gap=4  g1=11
+N= 5  states=  32  E0= -6  gap=4  g1=20
+N= 6  states=  64  E0= -7  gap=4  g1=37
+N= 7  states= 128  E0= -8  gap=4  g1=70
+N= 8  states= 256  E0= -9  gap=4  g1=135
+N= 9  states= 512  E0=-10  gap=4  g1=264
+N=10  states=1024  E0=-11  gap=4  g1=521
+N=11  states=2048  E0=-12  gap=4  g1=1034
+N=12  states=4096  E0=-13  gap=4  g1=2059
+N=6 split levels (gap,g1) at a=4 and 2: (2,32), (4,5). Free spins: (2,6).
+All real fields and couplings, using the necessary triple constraints
+N=2  triples=  0  min above first= 0  max g1=3
+N=3  triples=  1  min above first= 1  max g1=6
+N=4  triples= 10  min above first= 4  max g1=11
+N=5  triples= 65  min above first=11  max g1=20
+N=6  triples=350  min above first=26  max g1=37
+Negative control (tie at half scale) REJECTED: g1=6 does not exceed 6
+Negative control (closed gap) REJECTED: ground multiplicity is 5
+Negative control (three-body input) REJECTED: expected a pair term [i,j,value]
+PASS. Upper check stops at N=6. No general upper bound proved.

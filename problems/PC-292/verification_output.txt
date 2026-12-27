@@ -1,0 +1,27 @@
+Series certificate: O <= 48/125 D_e <= 18/253 slack >= 6821/253000
+T ray: n, lambda, new F-1, Petkov F-1
+2 1/16 1/15 1/10
+3 1/24 1/23 1/30
+5 1/40 1/39 1/200
+11 1/88 1/87 1/28160
+12 1/96 1/95 1/61440
+20 1/160 1/159 1/26214400
+50 1/400 1/399 1/70368744177664000
+100 1/800 1/799 1/158456325028528675187087900672000
+Two-line table eta = -1 ZXY / XBY / YYY
+Two-line table eta = 1 ZXY / XXX / YXB
+Negative control rejected: replace true facet by octahedron plane - identity violates the proposed facet with value -1/7
+Inputs 1 signed Choi states 60 aligned cells 3 other cells 21 intersections 0
+  T q 9/8 z 3/8 zero witness 15 positive excess 0 strictness tests 0
+  unequal q 9/8 z 3/16 zero witness 13 positive excess 0 strictness tests 0
+  two nonzero costs q 9/8 z 3/16 zero witness 6 positive excess 0 strictness tests 0
+Inputs 2 signed Choi states 1080 aligned cells 342 other cells 2826 intersections 54
+  T q 9/8 z 3/8 zero witness 156 positive excess 18 strictness tests 432
+  unequal q 9/8 z 9/56 zero witness 132 positive excess 10 strictness tests 432
+  two nonzero costs q 9/8 z 81/512 zero witness 60 positive excess 32 strictness tests 432
+Negative control rejected: omit all overlap corrections - positive excess found
+Inputs 3 signed Choi states 36720 aligned cells 56673 other cells 550935 intersections 16038
+  T q 9/8 z 3/8 zero witness 2700 positive excess 3672 strictness tests 25920
+  unequal q 9/8 z 27/152 zero witness 2340 positive excess 2374 strictness tests 25920
+  two nonzero costs q 9/8 z 225/1304 zero witness 1140 positive excess 6105 strictness tests 25920
+PASS: all finite checks and both negative controls.
