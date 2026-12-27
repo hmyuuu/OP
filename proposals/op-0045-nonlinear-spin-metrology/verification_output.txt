@@ -1,0 +1,18 @@
+R_k = 1/s_k = maximum separable QFI / maximum unrestricted QFI
+PASS 8 sign-enumeration / moment / Bernstein checks, linear and quadratic anchors
+Certified N=6: R_3 < 1/6 = R_1, hence s_3 > s_1  [intervals=49, depth=3]
+FAIL (expected) rejected R_1 < 1/6 at dyadic endpoint, N=6, k=1, a=0, m=6
+PASS N=7 k=1: at p=7/8, R_3 >= 354979/2458624 > 1/7 = R_1
+For each N, compare every k from 1 through 64 with k+2.
+PASS N= 7  strict comparisons=64  intervals=8235  maximum depth=16
+PASS N= 8  strict comparisons=64  intervals=9189  maximum depth=14
+PASS N= 9  strict comparisons=64  intervals=9975  maximum depth=13
+PASS N=10  strict comparisons=64  intervals=10865  maximum depth=11
+PASS N=11  strict comparisons=64  intervals=11793  maximum depth=11
+PASS N=12  strict comparisons=64  intervals=12817  maximum depth=10
+PASS N=13  strict comparisons=64  intervals=13931  maximum depth=9
+PASS N=14  strict comparisons=64  intervals=15084  maximum depth=9
+PASS N=15  strict comparisons=64  intervals=16326  maximum depth=8
+PASS N=16  strict comparisons=64  intervals=17648  maximum depth=8
+PASS 640 finite comparisons over all products, including unequal local states.
+No conclusion for untested pairs or the universal statement.

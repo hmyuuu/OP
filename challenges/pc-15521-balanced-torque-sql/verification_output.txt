@@ -1,0 +1,29 @@
+PC-15521 | double-sided symmetrized torque power spectra
+D = 399 - 40i
+SQL = 401, independent zero-temperature bath / SQL = 40/401  (0.099750623)
+q = 0
+  squared relative angular gain = 1  (1.000000000)
+  noise determinant = 1/4
+  referred imprecision = backaction = 401/2  (200.500000000)
+  diagonal sum / SQL = 1  (1.000000000)
+  cross term / SQL = 0  (0.000000000)
+  added PSD / SQL = 1  (1.000000000)
+  direct vacuum propagation / SQL = 1  (1.000000000)
+Common G^2 for the two rotated readouts = 160801/399
+q = -40/399
+  squared relative angular gain = 159201/160801  (0.990049813)
+  noise determinant = 1/4
+  referred imprecision = backaction = 160801/798  (201.505012531)
+  diagonal sum / SQL = 401/399  (1.005012531)
+  cross term / SQL = -40/401  (-0.099750623)
+  added PSD / SQL = 144841/159999  (0.905261908)
+  direct vacuum propagation / SQL = 144841/159999  (0.905261908)
+q = 40/399
+  squared relative angular gain = 159201/160801  (0.990049813)
+  noise determinant = 1/4
+  referred imprecision = backaction = 160801/798  (201.505012531)
+  diagonal sum / SQL = 401/399  (1.005012531)
+  cross term / SQL = 40/401  (0.099750623)
+  added PSD / SQL = 176761/159999  (1.104763155)
+  direct vacuum propagation / SQL = 176761/159999  (1.104763155)
+PASS | identical balanced terms, added PSD below and above the SQL

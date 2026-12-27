@@ -1,0 +1,8 @@
+PASS SIC basis: K=27, Gram=27I, both normalized marginal sums=3I
+PASS complex seed: A and B match the predicted transposed marginals
+PASS 36 pairs per side: all 72 distances have L^2=16/27, L=4/(3 sqrt(3))
+PASS Bell basis: all 72 distances vanish
+PASS pair test only: rank-three and rank-two differences both give D=4/5
+PASS negative control (product basis): rejected, unequal distance on A at pair (0,3)
+PASS negative control (repeated vector): rejected, Gram entry (0,1) is wrong
+Benchmark checks only. Global optimality remains untested.

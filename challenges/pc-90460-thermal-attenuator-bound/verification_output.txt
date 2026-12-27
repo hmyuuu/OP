@@ -1,0 +1,13 @@
+PC-90460   eta=9/10   nu=2   N_S=3
+v=1/5   y=29/10   L=69/10   sqrt(discriminant)=21/10
+t=12/5   L-t=9/2   u=3/5   w=1/2   eta0=7/10
+2^(10 F) = 3^75 * 5^15 / (2^6 * 29^29)
+2^PLOB = 4000/2187
+Exact comparison   I_th < F < 7/10 < PLOB < 9/10 < U4
+Outward enclosures in qubits per channel use
+Thermal lower bound      [0.298457517043, 0.298457517044]
+Card U4                  [0.979144783505, 0.979144783506]
+PLOB 2017                [0.871046779613, 0.871046779614]
+Finite-energy F          [0.681966011869, 0.681966011870]
+U4 minus F               [0.297178771635, 0.297178771636]
+PASS   A strictly tighter upper bound predates PC-90460.
