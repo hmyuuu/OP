@@ -1,0 +1,9 @@
+Recorded release date 2026-10-06 precedes card check 2026-12-17 by 72 days.
+PASS - exact integers give old bound < 4/3 < g2(1/2) bits per mode
+Example with n = 2, tau = 1/2, K = 1, vacuum environment
+Input entropy in bits per mode       2.000000000000
+De Palma Eq. (33) in bits per mode  1.324461249531
+Corollary 1.2 in bits per mode      1.377443751082
+Increase in bits per mode           0.052982501550
+Thermal output in bits for n = 2    2.754887502163
+PASS - record comparison only. The preprint proof was not reverified.

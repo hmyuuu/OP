@@ -1,0 +1,11 @@
+PASS  rational bounds for entropy, rank, subspace, phase and decision constants
+PASS  59751 encoding cases and 201 amplification schedules
+PASS  3280 signed directions, 8 mixed channels, fixed input optimum 1/6
+      counts with all qubit overlaps at most t/8 for t=1..8: [0, 132, 1728, 2932, 3272, 3280, 3280, 3280]
+EXPECTED FAILURE  a qubit reply always permits the simultaneous cap 1/8 in this example
+PASS  binomial tails at 512 and 1024, 52896 good triples out of 64000
+EXPECTED FAILURE  forward order gives the same amplified success map
+PASS  YES case, 3 recursive levels, exact clean blocks and operator bounds
+PASS  NO case, 3 recursive levels, exact clean blocks and operator bounds
+PASS  7 exact one-copy repetition bounds and 48 oracle budgets
+PASS  all finite checks completed with exact arithmetic

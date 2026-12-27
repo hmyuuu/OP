@@ -1,0 +1,125 @@
+Live v1.1 replay (three unmodified CLI invocations)
+PC-90399 | rx90 reference durations [30, 31, 38, 44]
+All three hardware and continuum checks passed. Lists give beaten reference durations.
+original T=44.0                     E=12.850052780280  exact=[44] CLI=[44] exit=0
+witness  T=44.000000476837158203125 E=12.850052919539  exact=[]   CLI=[44] exit=0
+longer   T=44.00000095367431640625  E=12.850053058798  exact=[]   CLI=[]   exit=1
+Confirmed one false acceptance. 44 + 2^-21 exceeds every rx90 duration.
+
+CLI records
+{
+  "original": {
+    "input_sha256": "3b5078c8f90cf550eced30c1664fa594c202068c26d2da8a81455b445ea8a9d3",
+    "exit": 0,
+    "report": {
+      "hardware_ok": true,
+      "passband_certified": true,
+      "stopband_certified": true,
+      "continuum_certified": true,
+      "energy": 12.850053,
+      "duration_T": 44.0,
+      "N": 160,
+      "max_amp": 0.984937,
+      "max_slew": 2.854731,
+      "end_err": 0.0,
+      "min_sampled_pass_fidelity": 0.9971433,
+      "certified_pass_lb": 0.997,
+      "worst_point": [
+        0.41715,
+        1.14977
+      ],
+      "min_sampled_stop_fidelity": 0.9951028,
+      "certified_stop_lb": 0.995,
+      "worst_stop_point": [
+        -2.12166,
+        1.14985
+      ],
+      "L_delta": 22.0,
+      "L_lam": 10.5133,
+      "cells_evaluated": 422696,
+      "target": "rx90",
+      "improves_frontier": true,
+      "improved_reference_points": [
+        {
+          "file": "rx90_T44_N160.json",
+          "T": 44.0,
+          "E": 13.282678
+        }
+      ]
+    }
+  },
+  "witness": {
+    "input_sha256": "d67749efbbfa4fccaf98dabefdf98872385cc8b3e9f3ab6c86f3d73010981c2d",
+    "exit": 0,
+    "report": {
+      "hardware_ok": true,
+      "passband_certified": true,
+      "stopband_certified": true,
+      "continuum_certified": true,
+      "energy": 12.850053,
+      "duration_T": 44.0,
+      "N": 160,
+      "max_amp": 0.984937,
+      "max_slew": 2.854731,
+      "end_err": 0.0,
+      "min_sampled_pass_fidelity": 0.9971433,
+      "certified_pass_lb": 0.997,
+      "worst_point": [
+        -0.41715,
+        1.14977
+      ],
+      "min_sampled_stop_fidelity": 0.9951028,
+      "certified_stop_lb": 0.995,
+      "worst_stop_point": [
+        -2.12166,
+        1.14985
+      ],
+      "L_delta": 22.0,
+      "L_lam": 10.5133,
+      "cells_evaluated": 422696,
+      "target": "rx90",
+      "improves_frontier": true,
+      "improved_reference_points": [
+        {
+          "file": "rx90_T44_N160.json",
+          "T": 44.0,
+          "E": 13.282678
+        }
+      ]
+    }
+  },
+  "longer": {
+    "input_sha256": "a20f91e7a8adf9962887ff72ed486c471d954102ec7e0901b1c54a50a87569e4",
+    "exit": 1,
+    "report": {
+      "hardware_ok": true,
+      "passband_certified": true,
+      "stopband_certified": true,
+      "continuum_certified": true,
+      "energy": 12.850053,
+      "duration_T": 44.000001,
+      "N": 160,
+      "max_amp": 0.984937,
+      "max_slew": 2.854731,
+      "end_err": 0.0,
+      "min_sampled_pass_fidelity": 0.9971433,
+      "certified_pass_lb": 0.997,
+      "worst_point": [
+        0.41715,
+        1.14977
+      ],
+      "min_sampled_stop_fidelity": 0.9951028,
+      "certified_stop_lb": 0.995,
+      "worst_stop_point": [
+        -2.12166,
+        1.14985
+      ],
+      "L_delta": 22.0,
+      "L_lam": 10.5133,
+      "cells_evaluated": 422696,
+      "target": "rx90",
+      "improves_frontier": false,
+      "improved_reference_points": []
+    }
+  }
+}

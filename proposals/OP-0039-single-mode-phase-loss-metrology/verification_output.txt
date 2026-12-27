@@ -1,0 +1,11 @@
+PASS vacuum and Fock n=1,2,5: F_phi=0, F_eta=100n/9
+PASS three qubit probes, including equal amplitudes: F_phi=9/10, F_eta=55/18
+PASS closed-form phase QFI on supports {0,m}, m=1,...,6
+PASS a=[1, -2, 3]  phase ratio=2208476/102366505  transmission ratio=771102769/1944963595
+PASS a=[2, 0, 1, 3]  phase ratio=46621539313411/896807008711000  transmission ratio=2246915444133239/8071263078399000
+PASS a=[0, 1, 0, -2, 0, 6]  phase ratio=3567516262489688041308888/83747671880763941565174125  transmission ratio=27417998493299649425284053/83747671880763941565174125
+PASS equal superposition n=[3072, 3328, 3584, 3840, 4096] at eta=9/10
+Certified lower bounds rounded down to 9 decimals
+F_phi/(36N) >= 0.630450053, 9 F_eta/(100N) >= 0.874997277, score >= 0.752723665
+PASS negative control rejected: lost-photon flag gives 50/9, actual single-mode F_eta is 55/18
+Finite checks only. The asymptotic question remains undecided by this script.
