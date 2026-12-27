@@ -1,0 +1,56 @@
+Positive controls: roots, gcd, packed mod-4 arithmetic PASS
+Negative control rejected: C8 mask 10907 achieves 34, claimed 35
+Two-copy shadow sums times 256: 2950 0 1110 0 390 0 150 0 6
+Permutation trace test: 22 types, 7 survive including identity. Fifth-root spectra: 5
+Sylow subgroup counts by order 1,...,128: 1 43 167 215 111 31 7 1
+Minimal transitive actions: C8=4 C4xC2=10 D8=14 Q8=2 E8=2 order32=3
+C8 real phase parameters 15
+  maximum squared row norm 12 minor bound PASS
+  paired differences clauses 57 visited 571 surviving families 208
+   retained after symmetries 61
+  invariant cuts clauses 29 visited 9173 surviving families 3356
+   retained after symmetries 1310
+  invariant cuts clauses 58 visited 4602 surviving families 1372
+   retained after symmetries 864
+  other cuts clauses 13912 visited 9679 surviving families 0
+  mask 10907 exceptional GF(2) cut ranks {'0246': 4}
+  sharp number of perfect cuts 34 of 35
+C4xC2 real phase parameters 17
+  maximum squared row norm 12 minor bound PASS
+  paired differences clauses 72 visited 2176 surviving families 768
+   retained after symmetries 200
+  invariant cuts clauses 15 visited 26128 surviving families 0
+  mask 4410 exceptional GF(2) cut ranks {'0257': 4}
+  sharp number of perfect cuts 34 of 35
+D8 real phase parameters 19
+  maximum squared row norm 10 minor bound PASS
+  paired differences clauses 72 visited 580 surviving families 192
+   retained after symmetries 52
+  invariant cuts clauses 21 visited 4808 surviving families 1440
+   retained after symmetries 608
+  invariant cuts clauses 17 visited 9958 surviving families 5324
+   retained after symmetries 3280
+  invariant cuts clauses 29 visited 3528 surviving families 616
+   retained after symmetries 574
+  reflection 4 clauses 124 visited 5300 surviving families 1148
+  reflection 5 clauses 124 visited 1148 surviving families 283
+  other cuts clauses 13816 visited 283 surviving families 0
+  mask 19027 exceptional GF(2) cut ranks {'0123': 4}
+  sharp number of perfect cuts 34 of 35
+Q8 real phase parameters 15
+  maximum squared row norm 12 minor bound PASS
+  paired differences clauses 72 visited 9045 surviving families 3072
+   retained after symmetries 272
+  invariant cuts clauses 6 visited 1904 surviving families 0
+  mask 2362 exceptional GF(2) cut ranks {'0257': 4}
+  sharp number of perfect cuts 34 of 35
+E8 real phase parameters 21
+  maximum squared row norm 8 minor bound PASS
+  paired differences 1 clauses 72 visited 225 surviving families 48
+  paired differences 2 clauses 72 visited 2624 surviving families 768
+   retained after symmetries 60
+  plane clauses 80 active 36 points per family {1024: 60}
+  nonplane clauses 22680 survivors 0
+  mask 17679 exceptional GF(2) cut ranks {'0145': 4, '0246': 4, '0257': 6}
+  sharp number of perfect cuts 32 of 35
+PASS for transitive labelled-bit quadratic phases. Unrestricted PC-859 unresolved.
