@@ -1,0 +1,12 @@
+PC-90531 | Gu, Theorem 1 | exact arithmetic
+PASS: faithful at I8/8, tangent Gram diagonal (5/4, 63/50), fixed W positive
+PASS: spin 3/2 and two-copy spins 0,1,2,3; primal/dual contact and phase scores
+PASS: g > 2f, 1 < R0 < 1 + 2/100; anisotropy is in (0,1/100)
+PASS: 5 x 3 polynomial identity grid; root in (1/4,3/10)
+PASS: lambda >= 4745693/7452900 > 0; projected normality impossible for eta > 0
+PASS: two-copy total cost = 761/300 + (sqrt(6) + sqrt(30))/5
+EXPECTED REJECTION: endpoint - phase outcome has wrong score
+EXPECTED REJECTION: cost - F2 differs from the fixed cost square root
+EXPECTED REJECTION: corner - commutator identity
+PASS: finite certificates for MI(1) > NH(1) and MI(2) = NH(2).
+See challenge.md for the analytic implications and sources.md for provenance.
