@@ -1,0 +1,14 @@
+Negative control: swapped quinary sites rejected, overlaps 11
+10 levels: all 63 binary labels visible individually, 21 disjoint from quinary visibility, extras [16, 29, 32, 43, 48, 54]
+10 levels: 6435 cuts, binary 1215, quinary 150, overlap 0
+10 levels: joint rank 2 times binary multiplicity 2 = rank 4
+6 levels: 6435 cuts, ternary line counts [165, 115, 115, 115]
+6 levels: 12 coset-line pairs, all overlaps 0
+6 levels: 9 sectors times binary multiplicity 2 = rank 18
+AME(16,9): isotropic dimension 16, 12870 full-rank restrictions
+AME(16,19): 12870 invertible evaluation matrices
+AME(16,23): 12870 invertible evaluation matrices
+Negative control: erased site rejected: bad symplectic product q=9, rows 0, 1
+PASS AME(15,90) via rank 4 and AME(16,9)
+PASS AME(15,114) via rank 18 and AME(16,19)
+PASS AME(15,138) via rank 18 and AME(16,23)

@@ -1,0 +1,9 @@
+PASS  128 sign strings, squared norms and counts {3: 24, 11: 48, 19: 24, 27: 32}
+PASS  M^2 = 27, L = 3 + 4 sqrt(3), eta L = M
+PASS  128 PSD effects, 32 nonzero, sum I, all 14 marginals
+PASS  exact visibility for the cube = 3/(4 + sqrt(3))
+PASS  cube visibility exceeds sqrt(2131/7875) (ordering only)
+PASS  negative control rejected perturbation p + 1/1000 (wrong marginal)
+PASS  negative control rejected eta + 1/10^8 by the signed-sum bound
+PASS  cube equality rejected as a strict counterexample
+Scope: one seven-axis tuple. Global optimality remains unverified.
