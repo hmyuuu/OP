@@ -1,0 +1,9 @@
+PASS  n=2  all 32768 omissions: 192 UDP and UDA, 32576 neither
+PASS  n=2  rank-two witnesses for all 45 commuting pairs
+PASS  n=3  945 commuting four-sets, each with rank-two witness
+           products +I: 621, -I: 324
+PASS  n=4  T4 has minimum inertia (2,2), also after adjoining XXXX
+PASS  n=4  T8 hides |0000> vs |1110>, also after adjoining XXXX
+PASS  n=2  single-target separation only, mixed numerator minors [13, 10, 7, 4]
+EXPECTED FAIL  negative control: retained data coincide for |0000> and |1110>
+PASS  finite benchmarks only. These tests do not decide the general implication.

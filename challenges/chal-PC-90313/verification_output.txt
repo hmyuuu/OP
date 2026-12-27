@@ -1,0 +1,12 @@
+Both Bell labels have identical marginals I/2 on A and B (rank 2).
+The equiprobable product signals |00>, |11> give the same average state.
+Average entropies in bits: S(A)=1, S(B)=1, S(AB)=1.
+At (0, 1) the three classical slacks (A, B, sum) are (0, 1, 0)
+Bell converse: each rate >= 1/2. Alice's shortfall = 1/2.
+Two-copy check: 4/4 sign words give orthogonal sent Bell rays at (1/2, 1/2).
+Finite-block converse examples, F_n <= d_A^2 / 2^n:
+  n= 9, Alice sends 3 qubits, F_n <= 1/8
+  n=16, Alice sends 4 qubits, F_n <= 1/256
+  n=36, Alice sends 6 qubits, F_n <= 1/16777216
+  n=64, Alice sends 8 qubits, F_n <= 1/281474976710656
+PASS. The universal bound and limiting argument are in challenge.md.

@@ -1,0 +1,15 @@
+L = 86161/50000 leading minors = 5173717921/7754490000, 62312627558832762241/167033653222500000000, 18849090031788913277/96931125000000000000
+L = 86161/50000 leading minors = 4048717921/7754490000, 1072879769/2500000000, 2893655376309879253/10770125000000000000
+L = 1733/1000 leading minors = 2103289/3119400, 10273982165521/27029601000000, 3063551091437/15597000000000
+L = 1733/1000 leading minors = 1653289/3119400, 1311763/3000000, 472264343493/1733000000000
+f(U) = 137334709945109897/68928800000000000000000
+EXPECTED FAILURE: f(3/2) is not positive
+AS endpoint = 1000000/1502947 fraction of APPT interval = 1500000/1502947
+t = 133/200, squared distance after rescaling = 1167474/893467
+large-negative endpoint: normalized trace forced above and below 287/100
+rank-three PT pairing at t = 2/3 is zero
+EXPECTED FAILURE: PPT pairing negative at t = 667/1000
+6 x 4 complex filters, three unequal deficits, nonzero correction verified
+exterior comparison (trace 30): 12050 <= 35300 <= 125000
+both Gaussian minor integrations agree with the compressed norms
+PASS: all exact checks and both expected rejections

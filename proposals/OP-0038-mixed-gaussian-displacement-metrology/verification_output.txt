@@ -1,0 +1,11 @@
+one-mode cap for c=0: 1/8   4AC-B^2=7/64
+one-mode cap for c=1/25: 841/5000   4AC-B^2=198071/25000000
+one-mode cap for c=4/25: 9/25   4AC-B^2=0
+homodyne, heterodyne, displacement-only and covariance-only checks passed
+two-copy correlated seed in bright/dark coordinates: FI=32046369/98000000
+four copies: independent optimum=841/1250, displacement homodyne + dark=139/200
+optimized product after mixing=147/200, separate-term upper bound=41/50
+unresolved interval width for this benchmark=17/200
+negative control rejected: attainable FI 147/200 exceeds proposed cap 139/200
+negative control rejected: nonsymplectic mixer
+PASS: exact benchmarks only. These do not determine the joint Gaussian optimum.

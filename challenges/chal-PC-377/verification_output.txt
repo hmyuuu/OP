@@ -1,0 +1,11 @@
+PASS  C^T C = [[2, 1], [1, 2]]. All nominal amplitude decay rates are 1.
+PASS  P and Q are distinct rank-one projectors. Both unfold the EP.
+PASS  (7/8 K_Q,0 - 7/6 K_P,0) / (t exp(-t)) = 7(6-10t+t^2)/480
+      Lower bound on 0 < t <= 1/2 is 7/480.
+      Strict QFI factor from the kernel comparison > 49/36.
+Independent flat-pulse check, T = N = 1/2, Taylor order 28
+  EP       P    QFI in [0.0006929881660, 0.0006929881661]
+  regular  P    QFI in [0.0006728852962, 0.0006728852963]
+  regular  Q    QFI in [0.0014426457066, 0.0014426457067]
+PASS  regular P < EP P < (36/49) regular Q
+The all-detunings proof is in challenge.md. The three intervals test one pulse.

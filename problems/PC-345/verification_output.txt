@@ -1,0 +1,17 @@
+Exact qubit probabilities and 16 quantum mixtures checked
+n=2 t=1/18 T=1/9 AQ rank=7 deletions=6 noisy gap >= 24883/1000000
+n=3 t=1/30 T=1/10 AQ rank=11 deletions=8 noisy gap >= 14921/1000000
+n=4 t=1/42 T=2/21 AQ rank=14 deletions=10 noisy gap >= 10680/1000000
+n=5 t=1/54 T=5/54 AQ rank=17 deletions=12 noisy gap >= 8324/1000000
+n=6 t=1/66 T=1/11 AQ rank=20 deletions=14 noisy gap >= 6823/1000000
+n=7 t=1/78 T=7/78 AQ rank=23 deletions=16 noisy gap >= 5783/1000000
+n=8 t=1/90 T=4/45 AQ rank=26 deletions=18 noisy gap >= 5019/1000000
+3 by 3 settings, white noise 1/10000, gap >= 4677/1000000
+Reduced AQ tests also passed through n=1000000 (selected sizes)
+Negative control rejected | indefinite AQ completion | negative Gram pivot
+Negative control rejected | unmatched marginal omitted | restricted table mismatch
+Negative control rejected | above-threshold qubit mixture | negative qubit mixture weight
+Negative control rejected | white noise alone | no strict noisy exclusion certified
+AQ scalar branches, rank certificate at n=12 t=1/36, limit root, ML crossings n=1..100 checked
+Projection: 343 determinant identities, 5500 square completions, clamped example 4/41
+PASS: all finite checks, including four expected rejections
