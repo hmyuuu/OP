@@ -1,0 +1,17 @@
+Scope: seven-call construction, lower-bound arithmetic and small cases.
+The analytic lower-bound inequality is imported. Six calls remain undecided.
+d=2: B21 gives N >= 4, hence N >= 4
+d=3: B21 gives N >= 21/4, hence N >= 6
+d=4: B21 gives N >= 59/9, hence N >= 7
+d=5: B21 gives N >= 123/16, hence N >= 8
+d=2: one-call example, mean process fidelity = 1/2
+d=3: one-call example, mean process fidelity = 2/9
+PASS three-call program: wedge isometry, cofactor action, determinant vector
+PASS G0: cross-Gram identities, 309 nonzero coefficients per side
+PASS G1: cross-Gram identities, 507 nonzero coefficients per side
+PASS G2: cross-Gram identities, 159 nonzero coefficients per side
+PASS midpoint flip: 648 nonzero coefficients per side
+PASS forward calls: 3 preparation + 2 encoding + 2 decoding = 7
+REJECT reversed first relative phase at permutation (1, 2, 0)
+REJECT positive swap on the antisymmetric block at permutation (0, 1, 2)
+PASS all checks
