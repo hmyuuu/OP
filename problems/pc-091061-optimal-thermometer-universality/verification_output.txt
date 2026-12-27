@@ -1,0 +1,27 @@
+PC-91061  |  exact rational and symbolic verification
+PASS  (1)-(5)  score, curvature, scaling, contact and translation identities
+  REJECTED  omit the prefactor correction
+  REJECTED  wrong sign of variance
+  REJECTED  linear translation cost in place of quadratic
+PASS  section 1  cold and hot continuum certificates
+  REJECTED  uniform ladder reaches unit capacity at z=1
+  REJECTED  uniform hot segment without its atom
+PASS  section 1  matching, rounding, moment subtraction and tail estimates
+  REJECTED  coincident padding shifts are coercive
+  REJECTED  tail lower bound with reversed rate advantage
+PASS  (6)-(13)  cutoff identity, pivots, adjoint recursion and sign induction
+  REJECTED  reverse the adjoint sign
+  REJECTED  drop the top-atom probability
+  REJECTED  same-sign bumps force a unimodal weight
+PASS  (14)-(19)  product majorant, rescaling, covariance, mode and double zeros
+  REJECTED  reverse cutoff covariance
+  REJECTED  claim positivity from an excessive error budget
+  REJECTED  apply the mode comparison with two distinct peaks
+PASS  certified continuum control, 0 and ten copies of 5, C > 7/5 on [1,2]
+  REJECTED  six copies of 5 at T=1
+PASS  exact rational Laplace tests, 54 minors, 315 residuals, 9 one-crossing checks
+  REJECTED  one simple node gives nonnegative left residual
+  REJECTED  swapped Hermite rows
+  REJECTED  duplicate an evaluation without differentiating
+PASS  all arithmetic certificates and negative controls
+Analytic arguments are supplied in proof.md. No finite test substitutes for them.
