@@ -1,0 +1,9 @@
+PC-7284 | exact integer and rational arithmetic
+Plant dimension 5 | jumps 16 | required protected dimension >= 3
+Imaginary Gram identity verified on all 625 Hermitian basis pairs.
+Extra jump gives a rank-2 form, hence rank <= 2 on any subspace.
+All spectral coefficients verified. Ranks for aaa, aab, abb, abc = [0, 4, 4, 6]
+Cancellation requires a scalar compression of D.
+Scalar value 1 forces e3 and a vector w = e1 + z, z in span(e4,e5).
+All free coordinates cancel. Required zero imaginary pairing equals 2.
+PASS | No protected three-plane under the stated diffusive feedback model.
