@@ -1,0 +1,27 @@
+PC-1422 | lengths in sigma, N = 1000000 incident photons
+1. Direct-imaging information per photon, centroid known
+  s = 0.020: quadrature 4.99900027e-05 < bound 5.00150003e-05
+  s = 0.050: quadrature 3.12110025e-04 < bound 3.13085999e-04
+  s = 0.078: quadrature 7.58195893e-04 < bound 7.63971041e-04
+  s = 0.080: quadrature 7.97450862e-04 < bound 8.03841024e-04
+  s = 0.200: quadrature 4.90257719e-03 < bound 5.15025000e-03
+  control rejected: bound halved
+2. Interval and budget of the registered Lean milestone, [0.02, 0.08]
+  constant 0.05, zero light: worst MSE = 9.000000e-04
+  locally unbiased direct imaging: MSE at every s >= 1.244027e-03
+  ratio >= 1.3823
+  Lean limit 10*(4/N) = 4.000000e-05 -> constant rejected there
+  control rejected: same claim on the wide interval [0.02, 0.2]
+3. Narrower declared interval, [0.078, 0.080]
+  quantum Cramer-Rao value 4/N = 4.000000e-06
+  constant 0.079: worst MSE = 1.000000e-06 = 1/4 of it
+  any estimate clipped to the interval, any loss or offset: MSE <= 4.000000e-06
+  locally unbiased direct imaging: MSE at every s >= 1.244027e-03
+  control rejected: quantum claim on [0.02, 0.08]
+4. Proposed worst-case tests
+  [0.020, 0.080]: B_D >= 8.496051e-05, B_Q >= 3.831912e-06, constant/B_Q > 234.870
+  [0.078, 0.080]: B_D >= 1.013120e-07, B_Q >= 9.881716e-08, constant/B_Q > 10.120
+  issue 3883 bound 1.425000e-05 = 0.1677 B_D, 3.7188 B_Q -> passes with tolerance 4
+  control rejected: constant under the repaired direct test
+  control rejected: sorter bound inflated tenfold
+PASS | the stated comparison admits a receiver with zero transmission

@@ -1,0 +1,36 @@
+Exact checks over Q(sqrt 2). Scope: benchmark and finite examples, not a proof of the ceiling.
+
+[1] Separate readout
+PASS  homodyne and heterodyne tie at nu = 1 + sqrt(2)
+PASS  one-mode formula is a convex quadratic in 1/D and stays below 1/Gamma: 30 exact cases
+
+[2] Benchmark: the ceiling is approached by two of the four modes
+PASS  ideal Bell homodyne on (1, 1+sqrt2) gives 4 - 2 sqrt2: ratio 1.171572875
+PASS  four modes, two of them silent
+PASS  four modes, two active Bell pairs
+PASS  finite four-mode seed, squeezing 10: ratio 1.087868343
+PASS  finite four-mode seed, squeezing 100: ratio 1.161500659
+PASS  finite four-mode seed, squeezing 1000: ratio 1.170545694
+PASS  finite four-mode seed, squeezing 10000: ratio 1.171469954
+
+[3] The 2022 equality conjecture fails for two thermal modes (published exact witness)
+PASS  separate optimum is 153/400
+PASS  joint value is 1493661/3857296: ratio 1.012366196
+PASS  ideal Bell value is 1089/2704: ratio 1.052906370
+
+[4] Small exact cases
+PASS  N=2: 40 random passive networks obey the ceiling and the best pairing: largest 1.074759
+PASS  N=3: 40 random passive networks obey the ceiling and the best pairing: largest 1.063925
+PASS  N=4: 40 random passive networks obey the ceiling and the best pairing: largest 1.029558
+PASS  N=4: 12 random squeezed pure seeds obey the ceiling: largest 0.930214
+
+[5] Negative controls
+PASS  noise below the uncertainty limit: M violates the uncertainty relation
+PASS  asymmetric seed: M is not symmetric
+PASS  width below vacuum: a width is below the vacuum value 1
+PASS  noncommuting quadratures: the quadratures do not commute
+PASS  dropping the uncertainty relation breaks the ceiling: ratio 2.000000000
+PASS  the smaller constant 1.1714 is already false
+PASS  swapping the two responses destroys the gain: ratio 0.234314575
+
+ALL 23 CHECKS PASSED. The four-mode ceiling itself remains unproved here.
