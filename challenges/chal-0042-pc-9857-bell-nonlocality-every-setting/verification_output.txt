@@ -1,0 +1,39 @@
+== 1. Measurements, data and joint measurability structure ==
+ok   all Alice and Bob measurements are POVMs
+ok   data of T and D are normalized and no-signalling
+ok   settings 1,2 give CHSH = 14/5 > 2, so {Z, X} is incompatible  [CHSH=14/5]
+ok   T: setting 3 is compatible with 1 and with 2 (explicit parents)
+ok   D: settings 1 and 3 are compatible (explicit parent)
+     T: only minimal incompatible set {1,2}.  D: minimal incompatible sets {1,2}, {2,3}.
+== 2. The card's clause accepts both realizations ==
+ok   T passes with CHSH + 1/10*p_A(1|3)  [excess=4/5]
+ok   T passes with CHSH + 1*p_A(1|3)  [excess=4/5]
+ok   T passes with CHSH + 1000*p_A(1|3)  [excess=4/5]
+ok   D passes with CHSH averaged over the two copies  [excess=4/5]
+== 3. The source's own inequality: I_3322 with trivial settings ==
+ok   I_3322 <= 0 is a facet of the 3-setting local polytope  [polytope dim 15, face dim 14]
+ok   T with a trivial third Bob setting passes the card's clause  [I_3322=1/5]
+ok   that value is only I_2222 of settings 1,2
+== 4. The third setting adds nothing to the data ==
+ok   T: row 3 follows from Bob's marginal
+ok   D: row 3 equals row 1
+ok   deleting setting 3 keeps the full CHSH violation 14/5
+ok   a local model for settings 1,2 always extends to a post-processed setting 3
+== 5. The clause only counts labels ==
+ok   written as {I}, setting 3 is eliminable from every functional
+ok   written as {0, I}, the same measurement passes
+ok   perturbation step makes (Z,X,triv,triv) pass  [excess=7/10]
+ok   perturbation step makes (Z,X,Z,X,triv) pass  [excess=18/25]
+== 6. Negative controls (each claim below must be rejected) ==
+ok   plain lifted CHSH rejected: setting 3 is eliminable
+ok   CHSH + 5*sum_a p(a,0|3,2) rejected: coefficients on 3, but eliminable
+ok   compatible tuple (Z,Z,triv) rejected
+ok   unentangled state rejected
+ok   visibility 5/7 rejected (excess exactly 0), 5/7+1/100 accepted
+ok   local bound 2 for CHSH + p_A(1|3) rejected: the true bound is 3
+ok   the perturbed CHSH is not called a facet
+ok   I_3322 with one altered coefficient rejected: bound is not 0
+ok   (Z,X,X) is not called a copy of setting 1
+
+29/29 checks ok
+RESULT: CHALLENGE CONFIRMED
