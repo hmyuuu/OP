@@ -1,0 +1,4 @@
+# Sources for OP-0049
+
+1. Yujie Zhang and Thomas Jennewein, [Criteria for optimal entanglement-assisted long baseline telescopy](https://doi.org/10.1103/bf51-tj3j), *Physical Review Research* **7**, 043278 (2025). See the open question following Eq. (20) and Appendix D 2, especially Eqs. (D1)–(D5) and Conjecture 1. [Full text](https://harvest.aps.org/v2/journals/articles/10.1103/bf51-tj3j/fulltext) · [arXiv:2501.16670v3](https://arxiv.org/abs/2501.16670v3).
+2. Marta Maria Marchese and Pieter Kok, [Large Baseline Optical Imaging Assisted by Single Photons and Linear Quantum Optics](https://doi.org/10.1103/PhysRevLett.130.160801), *Physical Review Letters* **130**, 160801 (20 April 2023). Fig. 1 gives the optical architecture for a point source. [arXiv:2212.08516](https://arxiv.org/abs/2212.08516).
