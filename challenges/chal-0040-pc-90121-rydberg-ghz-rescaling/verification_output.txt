@@ -1,0 +1,95 @@
+PC-90121: certified test of the card's success criterion
+  [ok] challenger: embedded arrays equal the pinned file and SHA-256 matches
+  [ok] accepted: embedded arrays equal the pinned file and SHA-256 matches
+
+== A. The card's own challenger ==
+
+card challenger, unchanged
+  tier1_ghz4_ideal     T=7.961271559  F_nom=0.9999129502  F_rob=0.9999129502  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=19.193993853  F_nom=0.9995169940  F_rob=0.9995169940  +/-5.0e-11  T<=T_target:yes  valid
+  tier3_ghz8_robust    T=40.307885159  F_nom=0.9990200423  F_rob=0.9958393546  +/-1.2e-10  T<=T_target:yes  valid
+  T_sum=67.463150572  valid=True  all T_target met=True  shorter than reference in every tier and in sum=False
+  [ok] durations round to the printed 7.961272 / 19.193994 / 40.307885
+  [ok] total rounds to the printed 67.463151
+  [ok] fidelities round to the printed values
+  [ok] it already satisfies T <= T_target in all three tiers, so T_target excludes nothing new
+
+== B. Same schedule, dt -> max(0.02, 0.9999*dt), nothing optimized ==
+
+trivially rescaled challenger (reference = card challenger)
+  tier1_ghz4_ideal     T=7.960475432  F_nom=0.9999115132  F_rob=0.9999115132  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=19.192080454  F_nom=0.9995142414  F_rob=0.9995142414  +/-5.0e-11  T<=T_target:yes  valid
+  tier3_ghz8_robust    T=40.303856371  F_nom=0.9990173311  F_rob=0.9958400640  +/-1.2e-10  T<=T_target:yes  valid
+  T_sum=67.456412257  valid=True  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] strictly shorter than the exact challenger in every tier
+  [ok] segments held at the 0.02 floor: 0, 3, 1
+  [ok] MEETS THE CARD'S STATED GOAL
+
+== C. Accepted community result #2081 ==
+
+accepted schedules of #2081 (reference = card challenger)
+  tier1_ghz4_ideal     T=7.914193099  F_nom=0.9999003704  F_rob=0.9999003704  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=14.455841947  F_nom=0.9995018654  F_rob=0.9995018654  +/-3.9e-11  T<=T_target:yes  valid
+  tier3_ghz8_robust    T=29.597046762  F_nom=0.9990051866  F_rob=0.9958277666  +/-8.9e-11  T<=T_target:yes  valid
+  T_sum=51.967081808  valid=True  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] durations round to 7.914193 / 14.455842 / 29.597047, sum 51.967082
+  [ok] meets the card's stated goal; 22.97% below the printed 67.463151
+
+same schedules, dt -> max(0.02, 0.99999*dt) (reference = exact #2081)
+  tier1_ghz4_ideal     T=7.914113957  F_nom=0.9999002630  F_rob=0.9999002630  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=14.455697578  F_nom=0.9995017073  F_rob=0.9995017073  +/-3.9e-11  T<=T_target:yes  valid
+  tier3_ghz8_robust    T=29.596750791  F_nom=0.9990049196  F_rob=0.9958275967  +/-8.9e-11  T<=T_target:yes  valid
+  T_sum=51.966562327  valid=True  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] so replacing the record alone does not close the loophole: a minimum margin is needed
+
+same schedules, dt -> max(0.02, 0.999*dt) (a 0.1% cut)
+  tier1_ghz4_ideal     T=7.906278906  F_nom=0.9998617791  F_rob=0.9998617791  +/-1.7e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier2_ghz6_blockade  T=14.441406095  F_nom=0.9994581709  F_rob=0.9994581709  +/-3.9e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier3_ghz8_robust    T=29.567449715  F_nom=0.9988426221  F_rob=0.9956749797  +/-8.9e-11  T<=T_target:yes  INVALID: F_nom too low
+  T_sum=51.915134716  valid=False  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] a required margin of 0.1% blocks this rescaling of the record: every tier loses its fidelity
+
+== D. Independent integer recomputation of tier 1 (160-bit fixed point) ==
+  [ok] card challenger: |difference| = 4.1e-15 <= radius 1.7e-11
+  [ok] rescaled challenger: |difference| = 4.2e-15 <= radius 1.7e-11
+  [ok] accepted #2081: |difference| = 7.8e-15 <= radius 1.7e-11
+
+== E. Negative controls (each must fail the stated goal) ==
+
+E1 unchanged challenger against its own exact durations
+  tier1_ghz4_ideal     T=7.961271559  F_nom=0.9999129502  F_rob=0.9999129502  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=19.193993853  F_nom=0.9995169940  F_rob=0.9995169940  +/-5.0e-11  T<=T_target:yes  valid
+  tier3_ghz8_robust    T=40.307885159  F_nom=0.9990200423  F_rob=0.9958393546  +/-1.2e-10  T<=T_target:yes  valid
+  T_sum=67.463150572  valid=True  all T_target met=True  shorter than reference in every tier and in sum=False
+  [ok] rejected: no improvement
+
+E2 plain dt -> 0.9999*dt without the 0.02 floor
+  tier1_ghz4_ideal     T=7.960475432  F_nom=0.9999115132  F_rob=0.9999115132  +/-1.7e-11  T<=T_target:yes  valid
+  tier2_ghz6_blockade  T=19.192074454  F_nom=0.9995142475  F_rob=0.9995142475  +/-5.0e-11  T<=T_target:yes  INVALID: dt<0.02
+  tier3_ghz8_robust    T=40.303854371  F_nom=0.9990173312  F_rob=0.9958400640  +/-1.2e-10  T<=T_target:yes  INVALID: dt<0.02
+  T_sum=67.456404257  valid=False  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] rejected, for the expected reason (dt<0.02)
+
+E3 rescaling too far: dt -> max(0.02, 0.999*dt)
+  tier1_ghz4_ideal     T=7.953310288  F_nom=0.9998715702  F_rob=0.9998715702  +/-1.7e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier2_ghz6_blockade  T=19.174859859  F_nom=0.9993868083  F_rob=0.9993868083  +/-5.0e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier3_ghz8_robust    T=40.267597274  F_nom=0.9988579741  F_rob=0.9957122654  +/-1.2e-10  T<=T_target:yes  INVALID: F_nom too low
+  T_sum=67.395767421  valid=False  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] rejected, for the expected reason (F_nom too low)
+
+E4 challenger with all pulse phases set to zero
+  tier1_ghz4_ideal     T=7.960475432  F_nom=0.3469005680  F_rob=0.3469005680  +/-1.7e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier2_ghz6_blockade  T=19.192080454  F_nom=0.0249002385  F_rob=0.0249002385  +/-5.0e-11  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  tier3_ghz8_robust    T=40.303856371  F_nom=0.0083174808  F_rob=0.0082844246  +/-1.2e-10  T<=T_target:yes  INVALID: F_nom too low, F_rob too low
+  T_sum=67.456412257  valid=False  all T_target met=True  shorter than reference in every tier and in sum=True
+  [ok] rejected, for the expected reason (F_nom too low)
+
+E5 schedule stretched to the 13.5/24/52 baseline durations
+  tier1_ghz4_ideal     T=13.500000000  F_nom=0.2114093284  F_rob=0.2114093284  +/-2.8e-11  T<=T_target:NO   INVALID: F_nom too low, F_rob too low
+  tier2_ghz6_blockade  T=24.000000000  F_nom=0.1655739110  F_rob=0.1655739110  +/-6.2e-11  T<=T_target:NO   INVALID: F_nom too low, F_rob too low
+  tier3_ghz8_robust    T=52.000000000  F_nom=0.1377203252  F_rob=0.1307771115  +/-1.6e-10  T<=T_target:NO   INVALID: F_nom too low, F_rob too low
+  T_sum=89.500000000  valid=False  all T_target met=False  shorter than reference in every tier and in sum=False
+  [ok] rejected, for the expected reason (target)
+
+21/21 checks ok
+RESULT: CHALLENGE CONFIRMED
