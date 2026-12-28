@@ -1,0 +1,19 @@
+A. Protocol III.3 of arXiv:2505.16816, exact
+   d=3: success 1/6, ancilla photons 2, minimum d-2 = 1, at minimum: False
+   d=4: success 1/8, ancilla photons 2, minimum d-2 = 2, at minimum: True
+   d=5: success 1/15, ancilla photons 4, minimum d-2 = 3, at minimum: False
+B. One-photon qutrit scheme of arXiv:1906.09697, exact
+   same-port records 1/81; all records with feed-forward 1/9
+C. Qutrit row of Table IV of arXiv:2505.16816, double precision
+   r=1: computed 0.115777, printed 0.116
+   r=2: computed 0.116156, printed 0.116
+   r=3: computed 0.109361, printed 0.109
+   r=4: computed 0.140393, printed 0.140
+   r=5: computed 0.136109, printed 0.136
+   listed two-photon value / best cited one-photon value = 1.440
+D. Negative controls (each must fail)
+   qutrit ancilla with one term removed: rejected, success 0
+   d=3, same circuit with only d-2 = 1 photons: rejected, success 0
+   d=5, same circuit with only d-2 = 3 photons: rejected, success 0
+   'the listed values for d = 3, 4, 5 all use d-2 photons': false
+ALL CHECKS PASSED
