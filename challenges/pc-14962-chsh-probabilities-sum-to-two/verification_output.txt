@@ -1,0 +1,24 @@
+PC-14962, all identities hold for every p
+Card entries        3/4 + 1/4 p | 1/4 - 1/4 p
+Source Eq. (24)     3/8 + 1/8 p | 1/8 - 1/8 p
+Card row sum        2
+Card literal CHSH   4 + 4 p
+Source CHSH         2 + 2 p
+Defect
+[ok] card entries sum to 2 for each of the four settings
+[ok] card entries give S = 4 + 4p, not the stated 2 + 2p
+[ok] card entries are exactly twice the source entries
+Correction
+[ok] (3+p)/8 and (1-p)/8 equal source Eq. (24)
+[ok] corrected entries sum to 1 for each setting
+[ok] corrected entries give S = 2 + 2p
+[ok] corrected table = p PR + (1-p)/8 sum of eight local strategies
+Published benchmark, one-way threshold about 0.318
+[ok] corrected table: rate changes sign inside (0.3178, 0.3179)
+Negative controls, each must be rejected
+[ok] card table is not normalized
+[ok] dividing the card by 4 is not normalized
+[ok] swapping the two corrected entries breaks S = 2 + 2p
+[ok] dropping one local strategy breaks the decomposition
+[ok] card table misses the 0.318 benchmark
+PASS   13/13 checks
