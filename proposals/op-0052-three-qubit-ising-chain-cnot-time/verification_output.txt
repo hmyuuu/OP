@@ -1,0 +1,11 @@
+PASS exact benchmark: JT=sqrt(3/2) gives -CZ(1,3), hence CNOT(1,3) tensor identity on qubit 2
+PASS negative control rejected: time shortened by 1 percent
+PASS negative control rejected: Z2 field removed
+PASS negative control rejected: coupling 2-3 removed
+PASS lower-bound ingredients: |d r/dt| <= pi J sqrt(1-r^2), r goes 1 -> 0, so JT >= 1/2
+PASS negative control: Z1 is unchanged by CNOT(1,3), so it would give no bound
+PASS pulses on qubit 2 only: smallest admissible 2(JT)^2 is 3 for integers below 60 (proof for all in sources.md)
+PASS negative control: without the triangle inequality the search wrongly returns 2(JT)^2 = 1
+PASS floating point: rounded 2007 pulse, JT=1.254, has block overlap > 0.9999 and is slower than 1.2248
+PASS negative control rejected: 2007 pulse without coupling in its second half
+Scope: certified bracket 1/2 <= J T_min <= sqrt(3/2). Whether the upper value is optimal stays OPEN.
