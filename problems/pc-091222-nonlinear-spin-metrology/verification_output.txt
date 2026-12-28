@@ -1,0 +1,40 @@
+== A. finite range
+PASS A1 s_k(N)>s_{k+2}(N) for 7<=N<=399, 1<=k<=N-1 (all product states)  | pairs=79386 cells=1906669 failures=[]
+PASS A2 V_3(6) < 1/6 = V_1(6), hence s_1(6) < s_3(6)  | cells=20
+PASS A3 same, exact Bernstein over X=a+Bin(m,p), a+m<=6 (independent of Theorem 2)
+PASS A4 V_3(6) >= 0.1614 (so the ratio is resolved on both sides)  | Var=0.16141750
+PASS A5 exact rational re-proof of N=7,8, k=1..4 over all X=a+Bin(m,p)
+== B. infinite range N>=400, 0.8 sqrt(N) <= k <= N   (kappa=2k/N, lambda=Nq)
+PASS B1 Lemma 5.1 cover: optimum has lambda < 1/kappa+6, kappa in [0.03,2]
+PASS B2 Section 6 cover, kappa in [0.03,0.92]  | boxes excluded=529 lemma6.1=11 star=671, least lambda in (*)=0.500
+PASS B3 Lemma 6.2 cover, kappa in [0.92,2]  | least margin=0.01028
+PASS B4 kappa<=0.03: z<=2/3 and z>=1.6 excluded
+PASS B5 kappa<=0.03: single crossing up to I=floor(kappa^-1.5/2)+1  | 0.1915 < 0.3506
+PASS B6 kappa<=0.03: tail estimate (*)  | ratio=0.7604 I>=96.2
+PASS B7 N=400: q<0.0463, far tail and even-power corrections negligible
+== C. small powers k<=0.8 sqrt(N), N>=400, and large powers
+PASS C1 Section 4 budget 2<=k<=8 and 8<=k<=0.8 sqrt N  | 0.7415 0.0558 minus 0.000237
+PASS C2 Section 4 inequality evaluated directly for N=400,1e3,1e4,1e6, all k
+PASS C3 q in [0.35,0.5] excluded (Section 4)
+PASS C4 k=1: (4/3)(1-1/N)^4 > 1 at N=400
+PASS C5 Section 7, odd powers k>=N>=7  | 0.17432<0.17775, mu>0.2296, u<0.1353
+PASS C6 Section 7, even powers k>=0.85N
+== D. exact spot checks of the structural lemmas
+PASS D1 Theorem 2 (equal qubits optimal for monotone f): exchange step
+PASS D2 Var|f| <= Var f
+PASS D3 stationarity weights W_i
+PASS D4 projection and Efron-Stein bounds
+PASS D5 Jensen lower bound
+PASS D6 Psi_i decreasing up to the certified I (illustration, floating point)
+== N. negative controls (each corrupted input must be rejected)
+PASS N1 engine rejects the claim at N=6 and only for k=1
+PASS N2 upper bound below an attained variance is rejected
+PASS N3 upper bound 0.2% above the maximum is accepted
+PASS N4 cover B2 fails when run with N>=60
+PASS N5 cover B3 fails when run with N>=20
+PASS N6 crude even bound fails at k=0.8N
+PASS N7 Theorem 2 needs monotone f: unequal state beats every equal state
+PASS N8 exact Bernstein test rejects target 0.1614
+PASS N9 reversed inequality R_3(7)<R_1(7) is refuted
+checks passed: 33/33
+RESULT: N_* = 7 certified (with proof.md)

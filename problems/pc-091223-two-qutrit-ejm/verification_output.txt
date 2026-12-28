@@ -1,0 +1,40 @@
+== 1. Attainment: every SIC gives L* = 4/(3 sqrt 3) (exact, Q(omega))
+PASS  test phase (3+8w)/7 has modulus 1
+PASS  Hesse SIC: overlaps 1/4, basis orthonormal, all 72 distances^2 = 16/27
+PASS  another SIC of the family: same three properties
+PASS  the second SIC has a triple product that the Hesse SIC lacks (they are not equivalent)
+PASS  negative control: the Hesse SIC passes no such test against itself
+== 2. Relaxation 'all distances >= L' (exact, Q(i))
+PASS  K is anti-Hermitian
+PASS  U = (1+K)^-1 (1-K) is exactly unitary
+PASS  0.7707 > L*  [0.7707^2 = 0.593978 > 16/27 = 0.592593]
+PASS  all 72 distances of this basis exceed 0.7707
+PASS  negative control: not all 72 exceed 0.7709
+PASS  negative control: distances are not equal (some exceed 0.78, some do not)
+PASS  identity (2.1): sum_j Tr(rho_i rho_j) = 3 for every i, both sides
+PASS  purities agree on the two sides
+== 3. Relaxation 'equal distances on A only' (Krawczyk test, outward rounding)
+PASS  Krawczyk inclusion: exact solution of det(L -/+ H_d) = 0, d = 4 directions, L = 0.7704  [phases tan ~ 0.217212, 0.325844, -0.010025, -0.162648]
+PASS  negative control: a displaced centre is rejected
+PASS  L^2 > Tr(H^2)/2 in all four directions, so L is the largest absolute eigenvalue
+PASS  0.7704 > L*
+PASS  negative control: the B distances differ (one < 0.71, one > 0.80)
+== 4. Scalar steps of Theorem 2
+PASS  l0 = 3/4 < L*; excluded polynomial positive at l0 with positive slope  [value 5.221065]
+PASS  slope is increasing in L
+PASS  lambda = 25/27 gives s = 8/9 and L^2 = (3/4)s^2 = 16/27
+PASS  spectral step: (sqrt(3) + 8 sqrt(3/4))/9 = 5/sqrt(27)
+== 5. Theorem 3: no admissible basis has L >= 0.82
+PASS  E(T) is convex for 72*0.18^2 <= T <= 9/2
+PASS  0.8661 > sqrt(3)/2
+PASS  L in [0.820, 0.822]  [eta <= 0.134645, slope <= 0.06679, boxes 731]
+PASS  L in [0.822, 0.825]  [eta <= 0.129561, slope <= 0.06664, boxes 576]
+PASS  L in [0.825, 0.830]  [eta <= 0.121810, slope <= 0.06646, boxes 474]
+PASS  L in [0.830, 0.840]  [eta <= 0.108555, slope <= 0.06617, boxes 415]
+PASS  L in [0.840, 0.850]  [eta <= 0.080758, slope <= 0.06567, boxes 190]
+PASS  L in [0.850, 0.8661]  [eta <= 0.051195, slope <= 0.06480, boxes 65]
+PASS  the table covers [0.82, 0.8661] without gaps
+PASS  negative control: the same certificate is violated at L = 0.81  [value 0.001585]
+PASS  negative control: without the state identity (b0 = b1 = 0) the cover fails
+
+ALL CHECKS PASSED

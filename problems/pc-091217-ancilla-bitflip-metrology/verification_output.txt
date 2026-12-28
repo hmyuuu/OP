@@ -1,0 +1,21 @@
+PASS  axis change X->Z, Z->Y is an exact single-qubit unitary
+PASS  moment recursion = sum over all 2^5 error strings (code class and general U(4))
+PASS  code class: odd-parity probability = (m_N/4) eps^2 + O(eps^3) in the physical channel
+PASS  exact SLD QFI <= m_N on full-rank random protocols (last: 2.998379 <= 4.694624)
+PASS  negative control [nonunitary gate] rejected: control is not unitary
+PASS  limit protocol, 80 blocks: certified value 10.8839583600, error < 1e-20, exceeds 10.88395
+DIAGNOSTIC finite two-qubit simulation N=1000: m_N/N = 10.09000, zero-angle leakage 0.0e+00
+DIAGNOSTIC finite two-qubit simulation N=6000: m_N/N = 10.72292, zero-angle leakage 0.0e+00
+PASS  negative control [phase rotation and frame phases removed] rejected: limit value 8.663471 does not exceed 10.88395
+PASS  negative control [sign of memory-side control flipped] rejected: limit value 6.671715 does not exceed 10.88395
+PASS  negative control [claim 10.89] rejected: limit value 10.883958 does not exceed 10.89000
+PASS  scalar certificate, all U(4) protocols: max Phi = 14.120050 <= 14.13
+PASS  scalar certificate, code class:          max Phi = 11.653049 <= 11.66
+PASS  dim 4: one-call identity exact on 12 random inputs, increments <= 14.13
+PASS  dim 2: one-call identity exact on 12 random inputs, increments <= 11.66
+PASS  adversarial state: increment 13.8080 <= 14.13
+PASS  negative control [g scaled by 0.7, scalar test] rejected: Phi = 14.4735 > 14.1300 at box (0,0)
+PASS  negative control [g scaled by 0.7, actual state] rejected: true increment 15.2022 > 14.13
+PASS  negative control [claim 14.05 with the same table] rejected: Phi = 14.0700 > 14.0500 at box (0,0)
+PASS  negative control [wrong sign of the D-X_O term] rejected: one-call identity fails
+RESULT  10.88395 < c_1 <= 14.13 ;  code class value in (10.88395, 11.66]
