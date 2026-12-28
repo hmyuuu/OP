@@ -1,0 +1,34 @@
+[PASS] 2n pulses reach order n, n = 1..14, gamma = 1/4, 1/2, 9/10 (exact identity R' = k y^n q)
+[PASS] (a),(b) solvable exactly when 2m >= 3n/2, for n = 1..20 and m <= n
+[PASS] L = 12 pulses reach order 7 (2n = 14, L/n = 1.7143)  (ok)
+[PASS] L = 14 pulses reach order 8 (2n = 16, L/n = 1.7500)  (ok)
+[PASS] L = 16 pulses reach order 9 (2n = 18, L/n = 1.7778)  (ok)
+[PASS] L = 18 pulses reach order 10 (2n = 20, L/n = 1.8000)  (ok)
+[PASS] L = 20 pulses reach order 11 (2n = 22, L/n = 1.8182)  (ok)
+[PASS] L = 22 pulses reach order 12 (2n = 24, L/n = 1.8333)  (ok)
+[PASS] L = 24 pulses reach order 14 (2n = 28, L/n = 1.7143)  (ok)
+[PASS] L = 72 pulses reach order 42 (2n = 84, L/n = 1.7143)  (ok)
+[PASS] L = 6 pulses cannot reach order 4  (sup of weighted R = -0.0917)
+[PASS] L = 8 pulses cannot reach order 5  (sup of weighted R = -0.0426)
+[PASS] L = 10 pulses cannot reach order 6  (sup of weighted R = -0.00916)
+[PASS] L = 12 pulses cannot reach order 8  (sup of weighted R = -0.443)
+[PASS] L = 14 pulses cannot reach order 9  (sup of weighted R = -0.119)
+[PASS] L = 16 pulses cannot reach order 10  (sup of weighted R = -0.0729)
+[PASS] L = 18 pulses cannot reach order 11  (sup of weighted R = -0.0455)
+[PASS] L = 20 pulses cannot reach order 12  (sup of weighted R = -0.0189)
+[PASS] L = 22 pulses cannot reach order 13  (sup of weighted R = -0.00225)
+[PASS] table L(1..14) = [2, 4, 6, 8, 10, 12, 12, 14, 16, 18, 20, 22, 24, 24] is closed by the checks above
+[PASS] explicit 12 phases: orders 1..7 cancel to 1e-30, order 8 does not  (max residual 4.5e-41, order 8: 0.0935)
+[PASS] gamma = 1: L = 2n - 2 is impossible for n = 2..12
+[PASS] negative control rejected: claim order 8 for the 12-pulse solution
+[PASS] negative control rejected: top coefficient of P changed by 1e-12
+[PASS] negative control rejected: 12-pulse solution used for another angle, gamma = 1/2
+[PASS] negative control rejected: right orders but R < 0 somewhere (free coefficient 0)
+[PASS] negative control rejected: a 10-pulse member at order 6
+[PASS] negative control rejected: exclusion of the true case (12, 7) by the (10, 6) weights
+[PASS] negative control rejected: exclusion with a negative weight
+[PASS] negative control rejected: one of the 12 phases shifted by about 1e-6
+[PASS] negative control rejected: 12 equal phases
+time: 0.2 s
+RESULT: ALL CHECKS PASSED.  These are benchmarks; they do not decide the asymptotic question.
+exit code: 0
