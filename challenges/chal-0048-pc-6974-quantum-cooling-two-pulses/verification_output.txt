@@ -1,0 +1,51 @@
+== Part A: exact first-order coefficients from the Lindblad generator ==
+PASS  N=2: both pulses obey the cap g, have no local part, act as stated
+PASS  N=2: pulse started in level j leaves exactly pi*f_j/(16 g), 3 baths
+PASS  N=2: the card's protocol leaves exactly pi*<f>_thermal/(16 g), 3 baths
+PASS  N=3: both pulses obey the cap g, have no local part, act as stated
+PASS  N=3: pulse started in level j leaves exactly pi*f_j/(16 g), 3 baths
+PASS  N=3: the card's protocol leaves exactly pi*<f>_thermal/(16 g), 3 baths
+PASS  N=4: both pulses obey the cap g, have no local part, act as stated
+PASS  N=4: pulse started in level j leaves exactly pi*f_j/(16 g), 3 baths
+PASS  N=4: the card's protocol leaves exactly pi*<f>_thermal/(16 g), 3 baths
+PASS  N=5: both pulses obey the cap g, have no local part, act as stated
+PASS  N=5: pulse started in level j leaves exactly pi*f_j/(16 g), 3 baths
+PASS  N=5: the card's protocol leaves exactly pi*<f>_thermal/(16 g), 3 baths
+PASS  N=2: the card's protocol reproduces the source's Eq. (2)
+PASS  N=3,4: collective oscillator jumps give the same coefficients
+
+== Part B: min_j f_j < thermal mean of f, for every bath tried ==
+PASS  21000 random finite-temperature baths, N=2..8: strict gain every time
+PASS  equal upward rates, temperature up to 10^12 level spacings: still strict
+PASS  oscillator, N=3..12: running the card's own pulse twice already wins
+
+== Part C: full master equation at finite g, certified ==
+      N=2 gamma/g=0.01 nbar=0.5: one pulse 0.003648445, two pulses 0.002956858  [fill level 1, then card pulse]
+PASS  N=2, gamma/g=0.01: certified strict gain (error < 1e-9)
+      N=2 gamma/g=0.001 nbar=0.5: one pulse 0.000367822, two pulses 0.000294650  [fill level 1, then card pulse]
+PASS  N=2, gamma/g=0.001: certified strict gain (error < 1e-9)
+      N=3 gamma/g=0.01 nbar=0.5: one pulse 0.004488562, two pulses 0.003895277  [card pulse twice]
+PASS  N=3, gamma/g=0.01: certified strict gain (error < 1e-9)
+      N=3 gamma/g=0.001 nbar=0.5: one pulse 0.000452685, two pulses 0.000392376  [card pulse twice]
+PASS  N=3, gamma/g=0.001: certified strict gain (error < 1e-9)
+      N=4 gamma/g=0.01 nbar=0.5: one pulse 0.004884778, two pulses 0.003899899  [card pulse twice]
+PASS  N=4, gamma/g=0.01: certified strict gain (error < 1e-9)
+      N=4 gamma/g=0.001 nbar=0.5: one pulse 0.000492840, two pulses 0.000392423  [card pulse twice]
+PASS  N=4, gamma/g=0.001: certified strict gain (error < 1e-9)
+PASS  finite-g values obey |residual - first order| <= (2R t)^2/2
+PASS  the proof's threshold g = 40*pi*R^2/Delta is where the two bounds meet
+PASS  N=3: the same gain with a 25-level auxiliary and no reset
+
+== Part D: negative controls (false claims must be rejected) ==
+PASS  control: rejected: for a qubit, repeating the card's own pulse is enough
+PASS  control: rejected: for the 3-level oscillator, filling level 1 first is enough
+PASS  control: rejected: the gain survives for N=3 with degenerate excited levels, u0=u1=d2
+PASS  control: rejected: the gain survives at zero temperature
+PASS  control: rejected: a pulse of twice the strength obeys the cap
+PASS  control: rejected: the card's second set of couplings makes no difference
+PASS  control: rejected: the second pulse works on the used auxiliary
+PASS  control: rejected: a second pulse of half the length is as good
+PASS  control: rejected: the two-pulse residual at N=3, gamma/g=0.01 is below 0.0035
+
+35/35 checks passed
+RESULT: CHALLENGE CONFIRMED
