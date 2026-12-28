@@ -1,0 +1,40 @@
+PC-5963: does adding a QND measurement to twisting help? It depends on a limit the card omits.
+
+1. No cap, no loss: twisting alone reaches the absolute maximum F = N^2
+  ok   [exact] chi = pi gives F = N^2 for N = 2,...,8 (any state obeys F <= N^2)
+
+2. Two electrons, no cap: twisting plus rotations reaches every symmetric state
+  ok   [exact] concurrence C = sin(chi/2) covers 0 to 1, and best F = 2 + 2C
+  ok   [exact] best F = 2 + 2C on 300 random real symmetric states
+  ok   [float] 2000 random complex symmetric states each built from one twist and one rotation
+
+3. Two electrons, no cap: lowest transmission that beats shot noise (F > 2)
+  ok   [exact] closed-form maximum attained, and not exceeded on a grid (20 values of T)
+  ok   [exact] threshold between 0.7071067 and 0.7071068 (= 1/sqrt 2), reached by twisting alone
+
+4. Two electrons, no loss, with a cap chi_max < pi: the hybrid is strictly better
+       chi_max = 0.443: twisting 2.4390, measurement 3.0000, hybrid 3.2195
+       chi_max = 0.885: twisting 2.8566, measurement 3.0000, hybrid 3.4283
+       chi_max = 1.855: twisting 3.6000, measurement 3.0000, hybrid 3.8000
+       chi_max = 2.574: twisting 3.9200, measurement 3.0000, hybrid 3.9600
+  ok   [exact] ideal measurement: hybrid = 3 + C, above 2 + 2C and above 3, for four caps
+  ok   [exact] formula for one noisy record, 27 cases
+  ok   [exact] strict gain on a grid of 3540 pairs (cap, resolution)
+  ok   [float] integral over the noisy record at chi_meas = 2 matches the formula (3.350948)
+
+5. Forty electrons, no loss, twist capped at values quoted in the source
+       cap 0.122: twisting 267.1 (certified < 267.3), measurement 820, hybrid 837.3; no cap: twisting 1600
+       cap 0.177: twisting 427.6 (certified < 428.0), measurement 820, hybrid 838.2; no cap: twisting 1600
+  ok   [certified] with either cap: twisting < ideal measurement < hybrid; without: twisting = 1600
+
+6. Negative controls (each false claim must fail)
+  ok   rejected: the hybrid is strictly better without a cap (C = 1)
+  ok   rejected: the hybrid gains from a measurement with no resolution
+  ok   rejected: the hybrid gains over measurement alone with no twist
+  ok   rejected: half the twist (chi = pi/2) already reaches N^2 for N = 4
+  ok   rejected: no twist reaches the Heisenberg limit
+  ok   rejected: two electrons beat shot noise at transmission 0.70
+  ok   rejected: step 2 also holds for three electrons
+
+18 checks passed
+RESULT: CHALLENGE CONFIRMED
