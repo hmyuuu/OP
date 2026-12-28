@@ -1,0 +1,45 @@
+OP-0035: gamma(2,7) = 3/(4+sqrt3), certified verification
+Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
+
+[1] The cube: exact value and exact joint measurement
+PASS  max over signs of |sum s_i Y_i|^2 is 27, attained by 16 antipodal pairs
+PASS  L/M = (3 + 4 sqrt3)/sqrt27 = (4 + sqrt3)/3
+PASS  3/(4+sqrt3) * (4+sqrt3)/3 = 1
+PASS  weights p_s > 0, sum p_s = kappa, sum s_i p_s v_s = u_i  (joint measurement at 3/(4+sqrt3))
+PASS  the 16 active sign vectors span R^7
+PASS  negative control: a weight changed by 1e-6 is rejected
+
+[2] Local theorem: E <= 1/2000 implies L/M <= (4+sqrt3)/3
+PASS  linear response is exact: sum_s s_i A_s y = y_i for all y in R^21
+PASS  gauge space has dimension 18, tangent gauge space has dimension 11
+PASS  sum |P_s A_s y|^2 / p_s <= 0.52 |y|_T^2 on the tangent gauge space
+PASS  sum |P_s A_s y|^2 / p_s <= 6.04 |y|_T^2 on the gauge space
+PASS  |<v_s, A_s y>| <= 15 p_s |y|_T on the gauge space, all 16 s
+PASS  1/(4 t_min) <= 1.3
+PASS  final inequality (sqrt .52 + sqrt(6.04*1.3*eps))^2 < 1 - 15 sqrt(eps)
+PASS  negative control: the constant 0.50 instead of 0.52 is rejected
+PASS  negative control: eps = 1/1000 is rejected by the final inequality
+
+[3] Exhaustive search over all direction 7-tuples
+PASS  target + 1e-7 <= (4+sqrt3)/3
+PASS  packing bound: two of 7 lines have angle theta with cos(theta) >= 23/49 > 1/sqrt5
+PASS  C programs compile
+      probes 5000 lost 0 end_angle 0 end_dual 4927 end_local 73
+PASS  coverage probe: 5000 configurations each reach a closed leaf that contains them
+      complete 1 roots_total 4544 roots 4544 nodes 17894369 split 8904021 angle 836997 dual 8152054 local 1297 solves 15170896 hints 1885179 cells 2472 minr2 6.777e-05
+PASS  all 4544 root cells listed
+PASS  SEARCH TREE CLOSED: every leaf is certified
+PASS  every visited node is either split or a closed leaf (counts add up)
+
+[4] Negative controls for the search
+PASS  without the local theorem the cube cell never closes
+PASS  the false bound L/M <= 1.9087 is not certified at the cube
+PASS  positive control: the weaker bound 1.9117 is certified at the cube
+
+[5] Exact rational re-check of sampled leaf certificates
+      certificates re-checked: 408
+PASS  every sampled certificate holds in exact arithmetic
+PASS  exact L/M of random configurations in these cells is below (4+sqrt3)/3
+PASS  negative control: certificates with one reversed vector g_s are rejected
+
+ALL CHECKS PASSED.  gamma(2,7) = 3/(4+sqrt3) = 0.52337289...

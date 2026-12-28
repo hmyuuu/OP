@@ -1,0 +1,66 @@
+OP-0037 exact verification: UDP does not imply UDA
+
+[1] Block facts
+  ok   3-qubit types: I 1, N 14, M 21, odd 28
+  ok   1-qubit types: N = {X,Z}, reserve = {I}, odd = {Y}
+  ok   visibility, k=1: none of the 4 sign vectors has all X-string values 0
+  ok   visibility, k=3: none of the 256 sign vectors has all X-string values 0
+  ok   2 and 8 are not squares (hand proof of visibility)
+
+[2] The 8-qubit scheme S (blocks 3+3+1+1)
+  ok   |S| = 57793 including I; omitted |T| = 7743
+  ok   I is in S
+  ok   every string with an odd number of Y in some block is in S (so K consists of block-symmetric real matrices)
+  ok   T contains a commuting quartet with product +-I (needed by Li-Sun-Zeng Thm 1)
+  ok   T is not pairwise commuting (needed by Li-Sun-Zeng Thm 3)
+
+[3] The pure state psi = phi (x) phi (x) |00>
+  ok   phi = (-9,5,5,5,5,5,5,5)/16 has norm 1
+  ok   phi has expectations 7/32 (Z-type), 15/64 (X-type), -35/64 on X^x Z^z of type M, 0 (odd)
+  ok   purity sum of phi equals 8
+  ok   psi has norm 1
+
+[4] The mixed state sigma = (1/256)(U+V+V+T blocks on |00>,|01>,|10>,|11>)
+  ok   U is symmetric
+  ok   U - I/16 is positive definite (64 exact pivots > 0)
+  ok   V is symmetric
+  ok   V - I/16 is positive definite (64 exact pivots > 0)
+  ok   T is symmetric
+  ok   T - I/16 is positive definite (64 exact pivots > 0)
+  ok   tr sigma = 1
+       => sigma >= I/4096 > 0, so sigma is a density matrix of rank 256, hence mixed
+
+[5] Equal data on S, all 65536 strings
+  ok   1024*256*sigma is an integer matrix (no rounding in the transform)
+  ok   Tr(P psi) = Tr(P sigma) for every P in S
+  ok   psi and sigma differ on 3979 omitted strings (sigma != psi)
+       => UDA fails.  psi psi^T - sigma is negative definite on psi-perp (sigma > 0),
+          and it is traceless, so its exact inertia is (n+, n-, n0) = (1, 255, 0).
+
+[6] Finite facts used in the UDP proof
+  ok   k=3: I, N, M exhaust the 36 real strings, so a matrix invisible to N and M is c*I, rank 8 > 2
+  ok   real strings span Sym(8) and Sym(2): 36 and 3 dimensions
+  ok   all 3920 detection strings (<=1 reserve block, others in N) are in S
+
+[7] Exact examples for Lemma 2 (block-symmetric rank 2 => both supports have dimension <= 2)
+  ok   XX+ZZ: block-symmetric, rank 2, entangled eigenvectors, supports (2,2)
+  ok   difference of two real product states: block-symmetric, rank 2, supports (2,2)
+  ok   control: an entangled pure state is not block-symmetric
+
+[8] Negative controls (each one must break the construction)
+  ok   k=2: the bent vector (1,1,1,-1)/2 is invisible to all pure-Z and pure-X strings; odd k is needed
+  ok   block matrix O = sum of 4 commuting M strings has eigenvalues +4,-4 and 0 (rank 2)
+  ok   without the reserve strings, O (x) |000,00><000,00| is an exact rank-2 collision: UDP fails
+  ok   the true S does see this rank-2 matrix
+  ok   changing one datum of sigma by 1/262144 is detected
+  ok   the positive-definiteness test rejects indefinite matrices
+  ok   single block k=3 alone retains all strings, so it gives no separation (consistent with the n=3 theorem)
+
+[9] Extension to n = 9 (append |0>; retain P(x)Q for Q in {X,Y}, and P(x){I,Z} for P in S)
+  ok   psi' and sigma' have equal data on all 262144-string scheme S' (retained strings only)
+
+[10] SANITY (sampled, not part of the certificate)
+  ok   300 random maximal commuting groups G: S meet G generates G (no stabilizer collision)
+
+ALL 39 CHECKS PASSED
+Conclusion: with Theorem 1 of proof.md (UDP for S), the implication UDP => UDA is false for every n >= 8.

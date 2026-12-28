@@ -1,0 +1,77 @@
+== 1. The channel state in the real (magic) basis ==
+ok    E_0=|Phi>, E_j=-i(1 x sigma_j)|Phi> is an orthonormal basis
+ok    (1 x U)|Phi> = c E_0 + s n.E  with U = c - i s n.sigma
+ok    (id x Tr(.)1/2)|Phi><Phi| = 1/4, so one pair is |v><v|/2 + 1/8
+== 2. Prior moments A, B_i as quadratic forms on all 16 dimensions ==
+ok    |X|^2 = a^2 + tau^2/3 + |u|^2/2 + |d|^2 + |p|^2/2 + |q|^2/2
+ok    weights at eta=1/2: trace of rho = 1
+ok    <X|A|X> equals the block formula (all 16 dimensions)
+ok    <X|B_i|X> equals the block formula for i=x,y,z (sign of p,q coupling: 1)
+ok    NEGATIVE CONTROL: the opposite p,q sign is rejected
+== 3. Radial integrals ==
+ok    antiderivatives of x^2 cos(kx) and x^3 sin(kx), k=2,4
+ok    power-reduction formulas hold modulo cos^2+sin^2=1
+== 4. The sum-of-squares identity ==
+ok    |t|^2 A - 2 t.B + Y = sum of squares (identity in t, X, all parameters)
+ok    NEGATIVE CONTROL: dropping the |t x u|^2 term breaks the identity
+ok    NEGATIVE CONTROL: a 0.1% change of b_d breaks the identity
+ok    closed formula for Tr Y
+== 5. The 17-outcome POVM ==
+ok    12 icosahedron and 4 tetrahedron directions are unit vectors
+ok    icosahedron is a spherical 5-design; tetrahedron is a 2-design
+ok    NEGATIVE CONTROL: octahedron is not a 4-design
+ok    1+12+4 outcomes sum to the identity on all 16 dimensions
+ok    NEGATIVE CONTROL: octahedral directions do not give a POVM
+ok    all squares vanish at (t,psi)=(r0 n, psi_n), 12 directions
+ok    all squares vanish on the antisymmetric seeds, 4 directions
+ok    all squares vanish at t=0 on the vector orthogonal to f
+ok    NEGATIVE CONTROL: the doubled radius 2 r0 is not on the support
+ok    POVM cost = r0^2 D - 2 r0 N + 3 r1^2 (ap+aq) - 12 r1 bq
+== 6. Certified numbers ==
+ok    pi enclosure 3.14159265358979323846..., width < 1e-100
+ok    Tr A encloses 1
+ok    G changes sign on [0.1258,0.1259]: a root kappa* exists (IVT)
+ok    G is continuous there: the 2x2 determinant is > 0 on the whole bracket
+ok    all SOS weights are > 0 on the whole bracket [0.1258,0.1259]
+        lambda         >= 0.17469524
+        mu             >= 0.01200607
+        2av-5mu        >= 0.13651129
+        Aaa            >= 0.22071209
+        Aaa*Abb-Aab^2  >= 0.00257136
+        ad             >= 0.03285834
+        ap             >= 0.06482886
+        aq             >= 0.02892113
+ok    refined bracket for kappa* has width < 1e-60 and a certified sign change
+ok    estimates lie in the ball: 0 < r1 < r0 < pi/4
+ok    lower (NH dual) and upper (POVM) enclosures overlap, both width < 1e-50
+        kappa*         = 0.125836127239183786571860365577...
+        r0             = 0.281378134532127884601117386603...
+        r1             = 0.120595221436389516124782210473...
+        f_a            = 0.841828687860512638073932316038...
+        sqrt3 F_b      = 0.539744810345636933152431617713...
+        lambda         = 0.174776950692204303147970942827...
+        mu             = 0.012020509719299539541688052034...
+        R_phys=R_NH    = 0.104764107695067939126725015935...
+ok    phi=2 kappa P/Det solves the stationarity system; quartic is 5 Det^2=24(Pa^2+3Pb^2)
+ok    the quartic has degree 4 in kappa and its enclosure at kappa* contains 0
+== 7. Root-free two-sided bound (rational dual point, rational POVM) ==
+ok    rational kappa gives a strictly feasible dual point
+ok    rational f is exactly normalised
+ok    LOW <= R_NH <= R_phys <= UPP with UPP - LOW < 1e-28
+        LOW >= 0.1047641076950679391267250159348454
+        UPP <= 0.1047641076950679391267250159355704
+ok    NEGATIVE CONTROL: a claimed gap of 1e-6 (or 1e-20) is refuted
+ok    NEGATIVE CONTROL: the POVM with f=(1,0) is strictly worse by > 1e-4
+ok    NEGATIVE CONTROL: kappa=0.07 is not dual feasible (lambda < 0)
+ok    NEGATIVE CONTROL: kappa=0.127 is feasible but gives a strictly smaller bound
+== 8. Same theorem at other visibilities eta (ball radius pi/4) ==
+ok    eta=1/10: certificate positive, R_phys=R_NH=0.122563869026351...
+ok    eta=1/5: certificate positive, R_phys=R_NH=0.120174792053992...
+ok    eta=3/10: certificate positive, R_phys=R_NH=0.116294907882151...
+ok    eta=2/5: certificate positive, R_phys=R_NH=0.111085311265901...
+ok    eta=1/2: certificate positive, R_phys=R_NH=0.104764107695067...
+ok    eta=3/5: certificate positive, R_phys=R_NH=0.097581376375765...
+ok    eta=7/10: certificate positive, R_phys=R_NH=0.089790663642526...
+ok    eta=4/5: certificate positive, R_phys=R_NH=0.081623924679151...
+ok    eta=9/10: certificate positive, R_phys=R_NH=0.073273811009227...
+ALL 50 CHECKS PASSED: R_phys = R_NH = 0.104764107695067939126725015935...
