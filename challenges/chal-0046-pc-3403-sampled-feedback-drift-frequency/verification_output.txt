@@ -1,0 +1,37 @@
+A. Plant and nominal continuous-time law (exact matrices)
+PASS  held-command Bloch equations match the Lindblad generator
+PASS  nominal law: d<v>/dt = -gam v - g|w|^2/2 on correlated SR states, any Omega, kappa
+PASS  monitoring R has zero-mean innovation and leaves S unchanged on product states
+PASS  diagonal states decay at exactly gam: the nominal rate is lam = gam
+B. No positive Delta_max(kappa, g, lam) for a held command
+PASS  c = -sin(9/2)/(9/2) lies in (0.21722, 0.21723)
+PASS  local growth needs only g/lam > 1/(2c), below 2.3019
+PASS  margin c - (gam/g)(1/2 + gh/4) >= 0.0088 for g >= 3 gam, gh <= 1/2
+PASS  coherence cannot vanish: |q(h)| >= 1 - 1/12 - 1/2 > 0
+PASS  growth bound |q| >= 1 + h[cg - gam/2 - gam g h/4 - g(1+gh)^2(1-z)] at 120 points
+C. Two plants with equal kappa, g, lam and Delta, opposite outcomes
+      lam=1, g=8, Delta=1/20, kappa arbitrary, initial infidelity < 2.6e-7
+      Omega=90: infidelity after 100 bins [0.106749, 0.106750]  after 240 bins [0.372453, 0.372454]
+      proved floor for limsup infidelity: 0.0363
+PASS  Omega=90: start below 2.6e-7
+PASS  Omega=90: infidelity stays above 0.33 for all bins 120 to 240
+PASS  Omega=90: it exceeds the proved floor
+PASS  Omega=0: every bin multiplies the infidelity by at most 1 - Delta + Delta^2/2 < 1
+PASS  Omega=0: infidelity below 1e-11 after 240 bins
+D. Directly monitored qubit (sqrt(kappa) Z on S itself): one-step mean infidelity
+PASS  Omega=4500, Delta=1/1000: mean infidelity grows for kappa = 1/4, 1, 4
+PASS  Omega=0, same kappa, g, lam, Delta: mean infidelity falls
+E. A rule that includes the drift works for this plant
+PASS  Delta = 1/(|Omega| + lam/2 + g): one-bin factor at most 1 - Delta + Delta^2/2 at 32 points
+F. Negative controls (false claims that must be rejected)
+PASS  control rejected: a feedback law with the opposite sign keeps the nominal bound
+PASS  control rejected: the plant with Omega=0 also stays above 0.33
+PASS  control rejected: the plant with Omega=90 contracts in every bin
+PASS  control rejected: the growth constant 0.2173 is allowed (true c is smaller)
+PASS  control rejected: coherence also grows at g = 2 lam, below the threshold
+PASS  control rejected: coherence also grows when the drift turns only 1.5 rad per bin
+PASS  control rejected: the drift-aware rule could be stretched to Delta=1/20 at Omega=90
+PASS  control rejected: the nominal rate is 1.01 lam on diagonal states
+25 checks passed
+Scope: held command, the plant above; not a claim about other interpolation rules.
+RESULT: CHALLENGE CONFIRMED
