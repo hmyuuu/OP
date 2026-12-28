@@ -1,0 +1,27 @@
+[1] Upper bounds: explicit sequences
+PASS order 1: four equal intervals I X Y Z
+PASS order 2: seven intervals I X Y Z Y X I
+PASS order 3: quadratic decoupling, 16 intervals
+PASS field data: theta > 0, sqrt2 > 0, sqrt2^2 = 2
+PASS the 14 lengths are positive and sum to 1
+PASS order 3: 14 intervals IXIYZYZIXIXZYZ, all 63 forbidden words vanish
+PASS the 14-interval sequence does not reach order 4
+[2] Lower bounds for arbitrary unitary pulses
+PASS rotation entries span the 9 traceless symmetric 4x4 forms
+PASS order 2: six intervals end before 0.922, so N >= 7
+PASS order 3: nine intervals end before 0.978, so N >= 10
+PASS the 7-interval sequence respects every order-2 bound
+PASS the 14-interval sequence respects every order-3 bound
+[3] Negative controls (each defective input must be rejected)
+PASS reject 14 equal intervals
+PASS reject a timing error of 1e-9
+PASS reject one wrong frame
+PASS reject 13 intervals after merging the last two
+PASS reject the algebraic conjugate: equations hold, one length is negative
+PASS reject the 7-interval sequence at order 3
+PASS reject the 4-interval sequence at order 2
+PASS reject a repeated frame counted as two intervals
+PASS reject a false bound x_1 = 0.060
+PASS reject order-3 polynomials used at order 2
+ALL CHECKS PASSED: 10 <= N <= 14 at order 3; N = 7 at order 2.
+Not decided: whether 10, 11, 12 or 13 intervals suffice at order 3.
