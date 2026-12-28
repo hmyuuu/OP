@@ -1,0 +1,39 @@
+Scope: click-test model of PC-6206, 0 <= eps <= 1/d; plus one qubit remark.
+
+[1] Explicit product states against the card's construction
+    d  eps    W of our state      card's construction   gap at least
+    2  1/10   >= 2.559999  (= 64/25)   < 2.3486 (6446 cells)   0.211399
+    3  1/10   >= 2.579999  (= 129/50)  < 2.5612 (6058 cells)   0.018799
+    4  1/10   >= 2.599999  (= 13/5)    < 2.5489 (5952 cells)   0.051099
+    5  1/10   >= 2.597452              < 2.5507 (3938 cells)   0.046752
+    6  1/10   >= 2.615587              < 2.5913 (3010 cells)   0.024287
+    7  1/10   >= 2.671479              < 2.6300 (3092 cells)   0.041479
+    8  1/10   >= 2.695397              < 2.6677 (3558 cells)   0.027697
+    3  1/17   >= 2.169550              < 2.1492 (3514 cells)   0.020350
+    4  1/26   >= 1.923076              < 1.9053 (2878 cells)   0.017776
+
+[2] The ceilings are tight: some member of the family comes within 0.0003
+    ok for all rows
+
+[3] Qubits, all eps from 0.067 to 1/2: the circular state always wins
+    eps=67/1000  circular 2.250131   best sampled member of the card's family 2.207168
+    eps=1/10     circular 2.559999   best sampled member of the card's family 2.348528
+    eps=1/5      circular 3.239999   best sampled member of the card's family 2.682017
+    eps=3/10     circular 3.673030   best sampled member of the card's family 2.963591
+    eps=2/5      circular 3.919591   best sampled member of the card's family 3.203419
+    eps=1/2      circular 3.999999   best sampled member of the card's family 3.457106
+
+[4] Qubits, average-fidelity model, eps = 1/5: the literal construction misses 2
+    construction with fidelity exactly 4/5: W <= 99/50 < 2
+    aligned projective tests: fidelity >= 0.853553 > 4/5, W = 2
+
+[5] Negative controls
+  rejected as required: d=2, eps=1/100 claimed as a counterexample (our state loses here)
+  rejected as required: d=3, eps=1/100 claimed as a counterexample (our state loses here)
+  rejected as required: d=4, eps=1/100 claimed as a counterexample (our state loses here)
+  rejected as required: ceiling 2.3480 for d=2 (ceiling is false)
+  rejected as required: d=2 state with the factor i removed (W is only 2.29)
+  rejected as required: click test with fidelity 0.85 instead of 0.90 (fidelity is below 1-eps)
+  rejected as required: click vector longer than one (click vector is not normalized)
+
+RESULT: CHALLENGE CONFIRMED
