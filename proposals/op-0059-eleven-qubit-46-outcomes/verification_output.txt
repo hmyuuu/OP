@@ -1,0 +1,39 @@
+--- A. The conjectured formula and the counting rule
+      N: n = 2: 4, 3: 6, 4: 10, 5: 12, 6: 18, 7: 22, 8: 28, 9: 32, 10: 42, 11: 46, 12: 58, 13: 64, 14: 76, 15: 82
+PASS  formula equals its unknowns-versus-equations rule for N = 2..40
+PASS  formula gives 46 at N = 11; Fisher bound is 42
+PASS  N = 11, 23 antipodal pairs: 66 unknowns, 66 equations
+PASS  N = 11, 46 free directions: 135 unknowns, 144 equations
+--- B. Fisher equality n = 42 is impossible at N = 11 (exact)
+PASS  kernel is (21/8) t (33 t^4 - 30 t^2 + 5)
+PASS  pair count would be 693/10, not an integer
+--- C. Known solutions
+PASS  PRL solution N = 4 with 10 outcomes = formula  [defect 2e-78, 80-digit arithmetic]
+PASS  PRL solution N = 6 with 18 outcomes = formula  [defect 4e-78, 80-digit arithmetic]
+PASS  PRL solution N = 7 with 22 outcomes = formula  [defect 5e-78, 80-digit arithmetic]
+PASS  N = 9: icosahedron + dodecahedron, 32 outcomes = formula
+PASS  N = 11: Lebedev rule with 50 outcomes, exact rational test
+--- D. Exact existence proof: 48 outcomes suffice at N = 11
+PASS  cube rotations fix one harmonic in degrees 0,4,6,8,9,10 and none in the other degrees up to 11
+PASS  1, p, q, p^2, J, pq are independent, so they span these six
+PASS  moments: var p = 16/525, cov(p,q) = 16/385
+PASS  parametrisation matches 1, p, q, p^2, pq identically (tested at u = 6)
+PASS  sign change on 6.0247744093 < u < 6.0247744094 gives two free orbits, 24 + 24 = 48  [weights near 0.019783 and 0.021884]
+PASS  cross-check: explicit coordinates satisfy all equations through degree 11  [defect 1e-77, least distance 0.4933]
+--- E. The formula fails at N = 14 (McLaren 1963, 72 outcomes)
+PASS  72 directions satisfy all equations through degree 14; formula says 76  [high-precision check, defect 5e-77]
+PASS  control: the same set fails at degree 16  [defect 5.321]
+--- F. Negative controls: each false claim must be rejected
+PASS  best 46-direction set found numerically is not a solution  [defect 0.04688]
+PASS  the exact test rejects it too
+PASS  Lebedev rule with one weight moved by 1e-12 is rejected
+PASS  Lebedev rule is rejected at N = 13
+PASS  a repeated line is rejected
+PASS  a negative weight is rejected
+PASS  the 48-point certificate fails on a bracket without a root
+PASS  two orbits of the same handedness fail: the degree-9 moment is not zero  [sum of two terms of equal sign]
+PASS  N = 9 with equal weights is rejected  [defect 4.4e-3]
+
+ALL 28 CHECKS PASSED
+Scope: benchmarks only. Whether 46 outcomes suffice at N = 11 is not decided.
+exit code: 0
