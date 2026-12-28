@@ -1,0 +1,33 @@
+$ python3 -I verify_proposal.py
+-- the measurement
+PASS 16 states: equal norm, overlaps 1/5, resolution of identity
+PASS every 4 of the 16 states are linearly independent  [1820/1820]
+PASS Z4 x Z4 symmetry acts regularly on the 16 states  [48 monomial symmetries]
+PASS orbit average of every operator is a multiple of I
+PASS complex conjugation permutes the 16 states
+-- best known state
+PASS sum p = 1 and sum p^2 = 1/10 exactly
+PASS 0 <= H(best) - 2.3795273174 < 4e-11 nats  [2.3795273174310]
+PASS W >= 0.3930614048 nats  [0.3930614048086]
+PASS W >= 0.56706 bits  [0.5670677394823]
+PASS H(best) in bits rounds to the published 3.433  [3.4329322605176]
+PASS H(best) > ln 10, so a gap to the published bound remains  [0.0769422244370]
+PASS a YES answer fixes W to within 1e-10 nats  [0.3930614048397]
+-- solved small cases
+PASS d = 2: a state with p = (0, 1/3, 1/3, 1/3) attains ln 3
+PASS d = 3 (Hesse): a state with p = (0,0,0, 1/6 x 6) attains ln 6
+-- negative controls (each false claim must be rejected)
+PASS one wrong sign: not a SIC
+PASS 15 states: not a SIC
+PASS repeated state: not a SIC
+PASS determinant test sees a dependent set
+PASS trivial group does not average to I
+PASS a SIC state does not beat the threshold  [2.5933727954454]
+PASS a basis state does not beat the threshold  [2.5202533955772]
+PASS a shifted best state does not beat the threshold  [2.3795281749544]
+PASS claim "best state reaches ln 10" is false
+PASS claim "W = ln(8/5)" is not supported by the best state
+PASS logarithm enclosure: ln 16 = 4 ln 2, ln 10 = ln 2 + ln 5
+NOT DECIDED HERE: whether every state has H >= 2.3795273174 nats.
+RESULT: ALL CHECKS PASSED
+exit code: 0
