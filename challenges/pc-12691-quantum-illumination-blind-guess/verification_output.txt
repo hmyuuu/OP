@@ -1,0 +1,15 @@
+[self-test] ln 2, e and erfc(1) lie in their enclosures
+[Assouly et al. 2023] k=0.0302 N_S=0.0353 N_B=10.8  E_cl=2.467731e-05
+  blind guess, M = 7022: raw/E_cl = 4.00006  exceeds the 6 dB target; M = 7023 does not
+  blind guess, M = 14044: raw/E_cl = 2.00003  exceeds the 3 dB ceiling; M = 14045 does not
+  quoted example, M = 7000: raw/E_cl = 4.01263
+  coherent radar + homodyne, M = 50000: P = 0.0622994, raw/E_cl = 2.24968  exceeds the 3 dB ceiling
+    its asymptotic exponent is 0.955752 E_cl
+    negative control, M = 70000: raw/E_cl = 1.94739, no longer passes
+[Tan et al. 2008, Fig. 1] k=0.01 N_S=0.01 N_B=20  E_cl=1.250000e-06
+  blind guess, M = 138629: raw/E_cl = 4.00001  exceeds the 6 dB target; M = 138630 does not
+  blind guess, M = 277258: raw/E_cl = 2.00001  exceeds the 3 dB ceiling; M = 277259 does not
+[bright-noise limit] coherent radar passes the 3 dB test until M E_cl = 1.7297..1.7299, where P = 0.03144..0.03145
+[repaired test] blind guess -> 0; coherent homodyne -> 0.955752 E_cl; both fail the 3 dB test
+  positive control: a toy record with true exponent 3 E_cl passes
+PASS
