@@ -1,0 +1,16 @@
+PASS Wang-Xu lower bounds for d=5..9: 16, 18, 23, 24, 32
+PASS restriction to a hyperplane also gives 24 from d=7
+PASS real-root counter: cubic 3, x^2+1 0, x^2-2 2, near-double pair 0
+PASS control: 15 real points miss a mirror pair, the 27 vectors separate it
+PASS control: d=6, rotation N=1 fails with 8 real solutions of 14
+PASS control: d=6, rotation N=2 fails with 2 real solutions of 14
+PASS control: removing any one rotated vector from the 27 fails, real solutions [4, 4, 4, 2, 2, 2]
+PASS d=4: 11 independent forms, rotation not a root of unity
+PASS d=4: layers [1, 1], eliminant degree 2, real solutions 0: 11 outcomes suffice
+PASS d=6: 19 independent forms, rotation not a root of unity
+PASS d=6: layers [1, 6, 6, 1], eliminant degree 14, real solutions 0: 19 outcomes suffice
+PASS d=8: 27 independent forms, rotation not a root of unity
+PASS d=8: layers [1, 15, 50, 50, 15, 1], eliminant degree 132, real solutions 0: 27 outcomes suffice
+Scope: 24 <= n_min(8) <= 27. The upper bound is certified here; the lower bound is cited.
+Scope: whether 26 rank-one outcomes suffice for three qubits is NOT decided.
+ALL CHECKS PASSED
