@@ -1,0 +1,49 @@
+== 1. Two identical independent sources, up to two photons each ==
+       QFI = 256/25   counting = 192/25   balanced mixer = 256/25
+ok     every amplitude with 0, 1 or 2 photons per source is nonzero
+ok     quantum Fisher information is 256/25
+ok     counting alone gives 192/25, strictly less
+ok     a fixed balanced mixer followed by counting gives 256/25
+== 2. Same example at small nonzero phase (exact rational rotations) ==
+ok     derivative rule agrees with the exact rotation
+       tan(phi/2)=1/10    counting 8.350523   mixer 10.031389   QFI 10.240000
+       tan(phi/2)=1/100   counting 7.688174   mixer 10.237952   QFI 10.240000
+       tan(phi/2)=1/1000  counting 7.680082   mixer 10.239980   QFI 10.240000
+ok     at phase 2 atan(1/1000) the mixer is within 1/10000 of the QFI
+ok     at the same phase counting alone stays below 7.7
+ok     the mixer deficit shrinks as the phase goes to zero
+== 3. The step of the source that fails ==
+ok     one-click matrix is Hermitian, nonzero and has zero diagonal
+ok     the orthogonal vectors (1,1) and (1,-1) also solve the one-click condition
+ok     so does every real rotation (five rational angles)
+== 4. General identical sources (proof in challenge.md; exact tests here) ==
+ok     balanced mixer reaches the QFI for all 18 random identical pairs (1-3 time bins)
+ok     counting alone is strictly below the QFI in all 18
+== 5. Kerr-rotated coherent light: nonzero amplitudes at every order ==
+ok     closed forms match the series to 1e-12: chi=pi/2, n=1 (QFI 15.853475, counting 11.926737)
+ok     closed forms match the series to 1e-12: sin chi=4/5, n=1 (QFI 15.381562, counting 9.033419)
+ok     closed forms match the series to 1e-12: sin chi=5/13, n=2 (QFI 38.200769, counting 13.733945)
+ok     closed forms match the series to 1e-12: sin chi=4/5, n=25/32 (QFI 10.471996, counting 6.250000)
+ok     closed forms match the series to 1e-12: sin chi=5/13, n=169/50 (QFI 106.066205, counting 27.040000)
+ok     chi=pi/2, n=1: counting 11.9267..., QFI 15.8534..., strict gap
+ok     chi=pi/2 light cut at 4 photons: mixer equals QFI, counting does not
+ok     cut at 5 photons: 11.839 and 15.806, the values shown on the card for #6627
+== 6. Unbounded gap: n sin^2(chi) = 1/2 ==
+       photons 2n    counting     QFI          QFI/counting
+       1.562         6.25         10.472       1.6755
+       25.5          102.01       1226.7       12.026
+       2501          10002        1.0823e+07   1082
+       2.5e+05       1e+06        1.0808e+11   1.0808e+05
+ok     counting equals the coherent-light value 8n exactly
+ok     QFI exceeds 8n(1 + 0.864 n), so the ratio grows without limit
+== Negative controls (false claims that must be rejected) ==
+reject counting misses the QFI even when all amplitudes are real
+reject any balanced mixer works for the example (relative phase i)
+reject the balanced mixer works for every independent pair (phases 0 and pi/2)
+reject identical sources can be replaced by complex-conjugate sources
+reject a zero-diagonal Hermitian matrix is solved by every basis (phase i)
+reject counting equals 8n away from n sin^2(chi) = 1/2 (n=1, chi=pi/2)
+ok     dark-port rule: |1,1> needs it too (16 in the limit, 0 without it)
+
+24 checks passed, 6 negative controls rejected
+RESULT: CHALLENGE CONFIRMED
