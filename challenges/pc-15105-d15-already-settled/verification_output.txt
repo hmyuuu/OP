@@ -1,0 +1,30 @@
+A. The DZ set for (p,q) = (3,5)
+PASS  A1 Eq.(12) vectors are eigenvectors of X Z^r in C^3 and C^5
+PASS  A2 permutation Eq.(39) equals the printed cycles P15, Eq.(B11)
+PASS  A3 permuted product bases equal the printed vectors Psi(r,t), Eq.(41)
+PASS  A4 the four bases are orthogonal and pairwise unbiased with overlap 1/15
+PASS  A5 all 45 vectors with r = 1,2,3 are maximally entangled
+B. No vector is unbiased to the four bases in D = 15
+     [ok] small factor: the bases are a complete set (2-design identity)
+     [ok] large factor: Z basis measured, one or two bases omitted
+     [ok] large factor: all q+1 bases orthogonal and pairwise unbiased
+     [ok] large factor: j -> j-2s is one cycle for each s != 0
+     [ok] measured vectors are characters times fixed phases in each omitted basis
+     [ok] each p-subset of Z_q has a difference that occurs exactly once
+PASS  B1 all finite ingredients of the proof hold for (3,5)
+PASS  B2 same proof recovers the known case (2,3), D = 6
+C. Same set as the Weyl-Heisenberg eigenbases, up to a unitary and conjugation
+PASS  C1 D = 15: {Z,X,XZ,XZ^2} -> DZ product set, exact vectors, word Fp.Cq.Cq.Fq.Cq.Cq.Cq.Fq
+PASS  C2 D = 22: {Z,X,XZ} -> DZ product set, exact vectors, word Cp.Fp.Cq.Fq.K.Cq.Cq.Cq.Fq.Cq.Cq.K
+     equivalent by local Cliffords and conjugation: {10: False, 14: True, 22: True, 26: False, 34: True, 38: True}
+PASS  C3 D = 14, 22, 34, 38 are equivalent; D = 10, 26 are not reached by this route
+D. Negative controls (each must be rejected)
+PASS  D1 dropping one basis: the remaining three ARE extendible (by r = 3) ...
+PASS  D2 ... and the certificate refuses them
+PASS  D3 the certificate refuses (3,7), D = 21 (four omitted bases)
+PASS  D4 the certificate refuses (5,7), D = 35 (no lone difference)
+PASS  D5 one phase changed by exp(i pi/15): unbiasedness test rejects it
+PASS  D6 one extra chirp in the word: the bases no longer all match
+
+RESULT: PASS. PC-15105's example (3,5), D = 15 is settled in the negative.
+exit code: 0
