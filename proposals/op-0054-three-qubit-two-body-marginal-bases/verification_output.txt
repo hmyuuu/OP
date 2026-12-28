@@ -1,0 +1,9 @@
+PASS upper bound: seven adaptive Pauli settings determine all 36 one- and two-qubit Pauli averages; span dimension 50
+PASS counting argument: three-body parts span 13 dimensions, and 49 - 13 = 36
+PASS negative control: removing any one setting fails; covered targets [29, 29, 29, 29, 29, 29, 18]
+PASS negative control: the same settings without feed-forward cover only 24 of 36
+PASS lower bound: 5 x 7 = 35 < 36, so at least six bases; 6 x 7 = 42 does not exclude six
+PASS structural bound of arXiv:2610.36525 is satisfied at six: 36 <= 5 x 7 + 6, so it does not exclude six
+PASS known benchmark: nine fixed Pauli settings work, and no eight of these nine do
+PASS smaller case: two qubits need and reach five bases; every four of these five fail
+Scope: certified bracket 6 <= M_min <= 7. Whether six bases suffice stays OPEN.
