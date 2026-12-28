@@ -1,0 +1,34 @@
+A. Preparation
+[ok] the card's copy step turns the pure SE state into PSI
+[ok] the same step turns the dephased SE state into SIGMA
+[ok] SIGMA is an equal mixture of three product states (no entanglement)
+B. The card's checks (i)-(iii)
+[ok] (i)   PSI: S statistics unchanged by the copy and by swaps on E
+[ok] (ii)  PSI: swap undone by counterswap, coefficient 1 in 7 settings
+[ok] (iii) PSI: branch frequencies 1/3, 1/3, 1/3 and S frequencies 2:1
+[ok] (i)   SIGMA: S statistics unchanged by the copy and by swaps on E
+[ok] (ii)  SIGMA: swap undone by counterswap, coefficient 1 in 7 settings
+[ok] (iii) SIGMA: branch frequencies 1/3, 1/3, 1/3 and S frequencies 2:1
+[ok] (ii)  SIGMA: the state itself is restored, so this holds in all settings
+[ok] (i)   holds for an unrelated random state and a random EC unitary
+[ok] PSI and SIGMA do differ in the other settings (the checks compare each state only with itself)
+C. Tests that do see the difference
+[ok] controlled swap and counterswap, ancilla outcome +: PSI 1, SIGMA 2/3
+[ok] PSI: a phase on a_2 changes the Fourier-setting frequencies; the opposite phase on e_2 restores them
+[ok] SIGMA: the same phase leaves the state itself unchanged
+D. Threshold for the repaired test: separable across SC|E gives P(+) <= (1+p0)/2 + delta
+[ok] holds for 30 random separable states
+[ok] tight at SIGMA
+[ok] PSI with 10% white noise still exceeds it: 173/180 > 53/72
+[ok] branch coherence r makes a partial-transpose block [[0,r],[r*,0]] (negative, so entangled)
+E. Negative controls (false claims that must be rejected)
+[ok] control rejected: the swap alone leaves SIGMA's frequencies unchanged
+[ok] control rejected: the wrong counterswap e0<->e1 also restores SIGMA
+[ok] control rejected: a die with weights 1/3, 1/2, 1/6 passes (ii)
+[ok] control rejected: a die with weights 1/2, 1/4, 1/4 passes (iii)
+[ok] control rejected: a pure state with unequal weights passes (ii)
+[ok] control rejected: SIGMA passes the ancilla test
+[ok] control rejected: (ii) has no power at all: a state coherent only inside the s0 outcome also passes
+[ok] control rejected: PSI is separable (it obeys the threshold)
+27/27 checks ok
+RESULT: CHALLENGE CONFIRMED
