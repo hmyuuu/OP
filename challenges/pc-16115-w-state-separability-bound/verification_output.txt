@@ -1,0 +1,48 @@
+1. The witness is nonnegative on every product vector
+[PASS] polynomial identities m=3
+[PASS] polynomial identities m=4
+[PASS] polynomial identities m=5
+[PASS] polynomial identities m=6
+[PASS] polynomial identities m=7
+   Then 2|e2| >= s by the triangle inequality. If s <= 0 the form is >= 1.
+   If s >= 0 the form is >= 1 - b*s + g*s^2/4 = (1 - b*s/2)^2 >= 0, since b^2 = g.
+[PASS] independent matrix evaluation on random product vectors: 450 exact trials
+
+2. Exact threshold of the witness
+[PASS] m= 3: k^2 = 3; new 0.1779739, card 0.1779739
+[PASS] m= 4: k^2 = 8/3; new 0.0926101, card 0.0976791
+[PASS] m= 5: k^2 = 5/2; new 0.0470841, card 0.0513473
+[PASS] m= 6: k^2 = 12/5; new 0.0236341, card 0.0263502
+[PASS] m= 7: k^2 = 7/3; new 0.0117931, card 0.0133510
+[PASS] m= 8: k^2 = 16/7; new 0.0058710, card 0.0067204
+[PASS] m= 9: k^2 = 9/4; new 0.0029211, card 0.0033715
+[PASS] m=10: k^2 = 20/9; new 0.0014537, card 0.0016886
+[PASS] m=11: k^2 = 11/5; new 0.0007237, card 0.0008450
+[PASS] m=12: k^2 = 24/11; new 0.0003605, card 0.0004227
+
+3. States the card leaves undecided, certified as not fully separable
+[PASS] m=4, e=19/200: below the card's bound and Tr(H rho) < 0
+[PASS] m=5, e=1/21: below the card's bound and Tr(H rho) < 0
+[PASS] m=6, e=3/125: below the card's bound and Tr(H rho) < 0
+[PASS] m=8, e=3/500: below the card's bound and Tr(H rho) < 0
+
+4. Agreement with published tables
+[PASS] Ohst et al. Table 1, W (4 qubits) 0.0926: 0.0926101
+[PASS] Girardin et al. Table II, W4 full sep. 0.093
+[PASS] card at m=4 differs from both: 0.0976791
+[PASS] Ohst et al. W (5 qubits) lower bound 0.046956 is respected: 0.0470841
+
+5. Range where this matters, against the accepted solution #8137
+[PASS] W_m bound is the smaller of the two for 4 <= m <= M: M = 41
+
+6. Negative controls (each false claim must be rejected)
+[PASS] rejects: detection just below the threshold, m=4, e=0.0925
+[PASS] rejects: improvement over the card at m=3, e=0.1779
+[PASS] rejects: detection of the product state |0000>
+[PASS] rejects: detection of the maximally mixed state
+[PASS] rejects: witness with b raised by 5% is still nonnegative
+[PASS] rejects: witness with g lowered by 10% is still nonnegative
+[PASS] same test vector accepts the true witness
+[PASS] rejects: card constant sqrt(3) equals the W_4 threshold
+
+RESULT: PASS (all checks hold, all negative controls rejected)

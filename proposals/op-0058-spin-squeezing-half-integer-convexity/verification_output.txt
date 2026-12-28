@@ -1,0 +1,30 @@
+--- A. Solvable benchmarks
+PASS  J=1/2, lambda=1/5: e = -lambda^2/4 exactly
+PASS  J=1/2, lambda=1/2: e = -lambda^2/4 exactly
+PASS  J=1/2, lambda=9/10: e = -lambda^2/4 exactly
+PASS  J=1, lambda=2/3: F_1(4/5) = 1/5, optimum at c=0
+PASS  J=1, lambda=6/5: F_1(12/13) = 4/13, optimum at c=0
+PASS  J=1, lambda=3/8: F_1(3/5) = 1/10, optimum at c=0
+--- B. Small-lambda coefficient  e ~ -lambda^2 (J(J+1)/2 - 1/8), half-integer J
+PASS  J=3/2: coefficient 7/4
+PASS  J=5/2: coefficient 17/4
+PASS  J=7/2: coefficient 31/4
+PASS  J=9/2: coefficient 49/4
+--- C. Certified strict convexity of s -> e(sqrt s) on a finite grid
+PASS  J=3/2: 13 brackets of width 2e-9, 11 consecutive triples  [4 grid points on the c>0 branch, 9 at c=0]
+PASS  J=5/2: 13 brackets of width 2e-9, 11 consecutive triples  [5 grid points on the c>0 branch, 8 at c=0]
+PASS  J=7/2: 13 brackets of width 2e-9, 11 consecutive triples  [7 grid points on the c>0 branch, 6 at c=0]
+PASS  J=9/2: 13 brackets of width 2e-9, 11 consecutive triples  [8 grid points on the c>0 branch, 5 at c=0]
+--- D. Negative controls: each false claim must be rejected
+PASS  lower bound raised above the minimum is rejected
+PASS  upper bound pushed below the minimum is rejected
+PASS  forcing <Jx>=0 at J=3/2 misses the optimum by more than 1/10
+PASS  strict convexity at J=1/2 is rejected (e is linear in s)
+PASS  exponent alpha=3 is not convex at J=1/2
+PASS  generic tridiagonal matrix violates convexity, so the property is not automatic
+PASS  counterexample mode refuses a triple that satisfies convexity
+PASS  counterexample mode refuses an integer spin and an unordered triple
+
+ALL 22 CHECKS PASSED
+Scope: finite certified benchmarks only. The question for every half-integer J is not decided.
+exit code: 0

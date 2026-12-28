@@ -1,0 +1,51 @@
+PC-91221 verifier: exact arithmetic, single thread
+Step 1. Majorana algebra and the witness signing
+  [ok] Jordan-Wigner Majoranas satisfy the Clifford relations                                      0.0s
+  [ok] witness: x^4-36x^3-792x^2-1008x+7056 divides both parity blocks; norm = alpha               0.0s
+  [ok] alpha in (51.65811618, 51.65811619)                                                         0.0s
+  [ok] alpha/210 > 0.2459910294                                                                    0.0s
+  [ok] alpha has degree 4 over Q (quartic irreducible modulo 13)                                   0.0s
+  [ok] negative control rejected: witness with one sign flipped  <quartic factor divides even block>
+Step 2. Second-moment budget: sum_S <A_S>^2 <= 14 on every parity eigenstate
+  [ok] charge matrix C with all C*gamma_i symmetric                                                0.1s
+  [ok] cubic identity sum_i (psi^T C g_i psi) g_i psi = 0, all coefficients, both parities         0.1s
+  [ok] 1 + 45 + 210 operators give 256 distinct Paulis on a parity block                           0.1s
+  [ok] exact samples: A2+B2 = 15 and B2 >= 1 (smallest sampled B2 = 1.3079)                        0.1s
+Step 3. Seven modes: 35 quartics = traceless real symmetric 8x8 matrices
+  [ok] seven real antisymmetric anticommuting L_i on R^8                                           0.1s
+  [ok] L_1...L_7 = +-1                                                                             0.1s
+  [ok] the 35 products are symmetric, traceless, orthogonal                                        0.1s
+  [ok] random 35-signings: Fock-space block polynomial = (8x8 model polynomial)^2                  0.2s
+Step 4. Symmetry group and complete classification of the 2^35 signings
+  [ok] orthogonal conjugations act on F_2^35/V as a group of order 40320 = 8!                      0.6s
+  [ok] 15520 representatives, pairwise inequivalent, orbit sizes sum to 2^29: list is complete     7.1s
+  [ok] negative control rejected: one class removed from the list  <orbit sizes sum to 536868032, not 2^29>
+  [ok] negative control rejected: one class duplicated  <two representatives are equivalent>
+Step 5. Certified penalised optimum on seven modes
+       15520 classes have 10884 distinct characteristic polynomials
+  [ok] p.lambda - (108/7)|p|^2 <= 475/189 for all classes, all p with <= 4 nonzero weights        10.2s
+       next-largest certified value 2.513225409 < 475/189 = 2.513227513
+  [ok] 475/189 is attained (weights include 1/18, 1/18)                                           10.2s
+  [ok] 210*eta <= 6(475/189+27/14)+27 = 3380/63, eta <= 338/1323                                  10.2s
+  [ok] 338/1323 = 0.2554799698 < 1/sqrt(15) = 0.2581988897                                        10.2s
+  [ok] negative control rejected: target lowered by 1e-5  <bound 2.513225 exceeds target 2.513218>
+  [ok] negative control rejected: purity (rank <= 4) hypothesis dropped  <bound 2.551616 exceeds target 2.513228>
+  [ok] negative control rejected: understated eigenvalues  <eigenvalue upper bound>
+Step 6. Signings with a symmetry of order seven: exact optimum alpha
+  [ok] cyclic shift is implemented by a permutation matrix P of R^8                               15.1s
+  [ok] 30 orbits: 5 + 3*5 + 3*3 + 1                                                               15.1s
+  [ok] orbit matrices are +-(a,a,a,b,c) and +-J                                                   15.1s
+  [ok] 8^4 * 2^4 = 65536 extreme points cover all 2^30 invariant signings                         15.1s
+  [ok] invariant block: 654 polynomials, largest root is exactly alpha                            15.2s
+  [ok] every other polynomial in the list has all roots < 51.4066                                 15.2s
+  [ok] negative control rejected: Z7 bound lowered to 51.4  <invariant-block eigenvalue above 51.400>
+  [ok] every nontrivial character block has norm < 35.6652 < 51                                   15.2s
+  [ok] witness is invariant under a signed 7-cycle, modes (0, 1, 8, 4, 6, 2, 7)                   15.2s
+  [ok] random invariant signings: 4x4 model polynomial divides the 16x16 Fock polynomial          15.3s
+Step 7. The witness is an isolated local optimum (both parity blocks)
+  [ok] s_S <A_S> > 0.106 for all 210 quartets at both top eigenvectors                            15.3s
+  [ok] d < 0.106*(alpha-6)/2 holds for Hamming distance d = 1, 2                                  15.3s
+  [ok] six random signings at Hamming distance 2: exact norm < 51.65 < alpha                      15.5s
+RESULT  0.2459910294 < alpha/210 <= eta_star <= 338/1323 < 0.2554801 < 1/sqrt(15)
+RESULT  max norm over signings with a symmetry of order seven = alpha (exact)
+ALL 38 CHECKS PASSED

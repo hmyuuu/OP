@@ -1,0 +1,29 @@
+== recoupling data (exact identities) ==
+PASS  dimension and swap-trace identities d=3, all weights up to n=7
+PASS  dimension and swap-trace identities d=4, all weights up to n=9
+PASS  dimension and swap-trace identities d=5, all weights up to n=11
+== upper bounds (dual certificates) ==
+PASS  d=3: every 6-call circuit has average fidelity <= 1999/2000 < 1
+PASS  d=4: every 8-call circuit has average fidelity <= 999/1000 < 1
+PASS  d=5: every 10-call circuit has average fidelity <= 999/1000 < 1
+PASS  d=3, n=6 tight upper bound   F6 <= 998243015713/1000000000000
+== lower bounds (primal certificates) ==
+PASS  d=3, n=6 explicit comb weights   F6 >= 998243014912973/1000000000000000
+PASS  enclosure 0.998243014 < F6 < 0.998243016
+PASS  d=3: exact 7-call transposition weights
+PASS  d=4: exact 9-call transposition weights
+PASS  d=5: exact 11-call transposition weights
+== negative controls (each must be rejected) ==
+PASS  scaled dual (bound 0.99*0.9995 below the true optimum) rejected
+PASS  dual with only w_1 lowered to 0.998 rejected
+PASS  raising any single non-initial weight threefold rejected   49/49
+PASS  dual with one missing weight rejected
+PASS  six-call dual presented as a seven-call bound rejected
+PASS  six-call dual padded by copying its last level (n=7) rejected
+PASS  seven-call point with one entry moved by 1e-6 rejected
+PASS  seven-call point with one coherence sign flipped rejected
+PASS  near-optimal six-call point is not exact
+PASS  truncating the seven-call point to six calls is not exact
+PASS  wrong axial distance rejected by the trace identity
+ALL CHECKS PASSED
+exit status: 0
