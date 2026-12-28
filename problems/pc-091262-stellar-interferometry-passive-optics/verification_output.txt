@@ -1,0 +1,22 @@
+OP-0049 verifier: exact arithmetic, single thread, standard library only
+[PASS] Fourier circuit: orthonormal columns, eta = (16-4*sqrt7)/9 exactly, probabilities sum to 1 = 0.601888306194  (0.0s)
+    flat certificate: 12 PSD blocks, sizes [1, 2, 2, 1, 2, 14, 23, 14, 21, 40, 40, 49] harmonics 32
+[PASS] balanced circuits: eta <= kappa/4 = (16-4*sqrt7)/9 exactly   (1.7s)
+    universal certificate: degree (3, 2) blocks 296 largest 171 null generators 405
+[PASS] all circuits: certificate valid eta <= 688596145623/1099511627776 < 0.626275  (7.0s)
+[PASS] universal bound is below 2/3 and above the Fourier value   (7.0s)
+[PASS] universal bound is below claimed 0.626275   (7.0s)
+[PASS] sector reduction agrees with direct photon counting (floating sanity check) max diff 1.4e-16, max eta 0.2916  (7.0s)
+Negative controls (a control passes when the corrupted input is rejected)
+[PASS] control: flat certificate with smaller kappa -> rejected: constant term differs from kappa  (8.9s)
+[PASS] control: flat certificate with one diagonal entry changed by 1e-12 -> rejected: constant term differs from kappa  (10.6s)
+[PASS] control: flat block shifted by -1/1000 -> rejected: not positive definite  (10.6s)
+[PASS] control: universal certificate with smaller kappa -> rejected: t^0 identity fails  (11.6s)
+[PASS] control: universal certificate with one integer entry changed by 1 -> rejected: t^0 identity fails  (12.5s)
+[PASS] control: generator with nonzero trace -> rejected: generator outside the null classes  (13.4s)
+[PASS] control: indefinite test matrix [[1,2],[2,1]] -> rejected: not positive definite  (13.4s)
+[PASS] control: singular test matrix [[1,1],[1,1]] -> rejected: not positive definite  (13.4s)
+[PASS] control: claim that the Fourier value is 3/5 -> rejected: exact value differs  (13.4s)
+[PASS] control: non-isometric input matrix -> rejected: column norm^2 1.844  (13.4s)
+ALL CHECKS PASSED  total 13.4s
+exit 0
