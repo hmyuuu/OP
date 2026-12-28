@@ -1,0 +1,35 @@
+== A. Certified value of the single-axis benchmark ==
+PASS  area equation changes sign on [0.03, 0.04]
+PASS  area equation is positive at k=0 and negative at k=1
+      k  in [0.03748820740302287, 0.03748820740302287]
+      T* in [13.451457304847933, 13.451457304847933], width < 4.4e-25
+PASS  13.4514573048 < T* < 13.4514573049
+PASS  T*/pi = 4.28173...
+PASS  2 pi < T*
+== B. The benchmark pulse, independent propagation ==
+PASS  closed curve, zero vector area, pi flip, |drive| <= 1  [closure 8.3e-16, area 7.9e-16]
+PASS  total time equals the certified T*
+PASS  U(delta) - U(0) is cubic in delta  [error/delta^3 = 4.5581, 4.5622, 4.5632]
+PASS  switching times equal those printed in PRA 98, 012301
+PASS  published two-axis search value 4.28 agrees within its 0.005 time step
+== C. Pontryagin conditions for the benchmark (floating point) ==
+PASS  switching function vanishes at all four switches
+PASS  drive sign follows the switching function on all five arcs  [min on interior grid 1.0e-04]
+PASS  Pontryagin Hamiltonian is constant and positive  [H = 0.989193]
+== D. Small cases, exact in Q(sqrt 3) ==
+PASS  first-order NOT pulse of time 7 pi/3 closes exactly and flips
+PASS    ... but its signed area is not zero, so it is not second order  [area = 3.3028]
+PASS  two opposite circles, time 4 pi: exact second-order identity
+== E. Negative controls (each must be rejected) ==
+PASS  reject k = 0.04
+PASS  reject the first-order 7 pi/3 pulse
+PASS  reject a bare pi pulse
+PASS  reject the identity 4 pi pulse as a NOT gate
+PASS  reject amplitude 1.01 with shorter arcs
+PASS  reject one wrong phase
+PASS  reject a uniformly shortened pulse
+PASS  area-equation interval excludes zero at k = 0.0374 and 0.0375
+PASS  positive control: common phase offset is accepted
+
+Open question NOT decided here: whether any admissible pulse has T < T*.
+RESULT: ALL CHECKS PASSED
