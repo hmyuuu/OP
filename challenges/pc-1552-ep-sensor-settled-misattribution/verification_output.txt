@@ -1,0 +1,29 @@
+1. Lossless rings at matched decay rate, gamma = 1
+  second-order EP / isolated mode: 1024 / 256 = 4 at decay rate 1/4
+  third-order EP / isolated mode: 4096 / 576 = 64/9 at decay rate 1/6
+2. Ring with a partial mirror: EP (rho > 0) against DP (rho = 0)
+  rho = 3/5: 4096/25 / 64 = 64/25
+  rho = 1: 256 / 64 = 4
+3. Lossless two rings: the unbounded QFI is on the regular side
+  |V| = gamma/4: QFI = 1024  (EP)
+  |V| = gamma/8: QFI = 16384
+  |V| = gamma/16: QFI = 262144
+  |V| = gamma/32: QFI = 4194304
+4. Uniform internal loss kappa: the matched-decay comparison changes sign
+  kappa/gamma = 0.0000: EP/isolated = 4.000000
+  kappa/gamma = 0.1000: EP/isolated = 1.929012
+  kappa/gamma = 0.2071: EP/isolated = 1.000038
+  kappa/gamma = 0.2072: EP/isolated = 0.999473
+  kappa/gamma = 0.5000: EP/isolated = 0.250000
+  ratio = 4/(1 + 2 kappa/gamma)^4, so kappa_c = (sqrt(2) - 1) gamma/2
+5. Fixed kappa = 1 and freely tuned waveguide coupling (reading of Fig. 5b)
+  best EP = 729/256 = 2.847656, best isolated mode = 4
+6. Negative controls: each wrong input must be rejected
+  rejected: card read as 'an EP never beats a regular mode' [counterexample: EP 1024 > regular 256]
+  rejected: opposite slogan 'an EP always wins' (kappa/gamma = 1/2) [counterexample: EP 16 > regular 4]
+  rejected: isolated ring with unmatched decay (coupling gamma) [decay rates are not matched]
+  rejected: wrong enhancement factor 2 [ratio is 4, not 2]
+  rejected: |V| = gamma/3 presented as an EP [eigenvalues do not coalesce: not an EP]
+  rejected: two uncoupled equal modes presented as an EP [nilpotent part has too low an order: not a full EP]
+  rejected: frequency shift placed in the upper ring [QFI is 0 there]
+PASS: all exact checks hold and 7 of 7 negative controls were rejected
