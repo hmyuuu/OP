@@ -1,0 +1,69 @@
+$ python3 -I verify_proposal.py
+PASS  lemma, 2 qubits: every maximal commuting set is Bell pairs plus letters  [15 maximal sets]
+PASS  lemma, 3 qubits: every maximal commuting set is Bell pairs plus letters  [81 maximal sets]
+PASS  lemma, 4 qubits: every maximal commuting set is Bell pairs plus letters  [513 maximal sets]
+PASS  design: 4 qubits, 9 local settings
+PASS  design: 7 qubits, 12 local settings
+PASS  design: 8 qubits, 11 settings
+PASS  design: 10 qubits, 13 settings
+PASS  design: 14 qubits, 14 settings
+PASS  design: 11 qubits, 14 settings (cut from the design for 14)
+PASS  lower bound: 4 qubits need 54/6 = 9 settings
+PASS  lower bound: no design for 5 qubits with 10 settings  [3 layouts, all excluded]
+PASS  lower bound: no design for 9 qubits with 11 settings  [54 layouts, all excluded]
+PASS  positive control: the same search finds 8 qubits with 11 settings  [58 layouts, 1 solvable]
+Negative controls (each must be rejected)
+PASS  reject: 8-qubit design with one setting removed
+PASS  reject: 8-qubit design with the same Bell setting twice
+PASS  reject: 8-qubit local part alone
+PASS  reject: 8-qubit design with one letter changed
+PASS  reject: a qubit in two Bell pairs
+PASS  reject: a Bell triple XXY
+PASS  reject: a letter on a paired qubit
+PASS  reject: XX with XY as jointly measurable
+The question, 11 qubits with 13 settings, is not decided by this program.
+RESULT: ALL CHECKS PASSED
+exit code 0
+
+$ python3 -I verify_proposal.py --nine
+PASS  lemma, 2 qubits: every maximal commuting set is Bell pairs plus letters  [15 maximal sets]
+PASS  lemma, 3 qubits: every maximal commuting set is Bell pairs plus letters  [81 maximal sets]
+PASS  lemma, 4 qubits: every maximal commuting set is Bell pairs plus letters  [513 maximal sets]
+PASS  design: 4 qubits, 9 local settings
+PASS  design: 7 qubits, 12 local settings
+PASS  design: 8 qubits, 11 settings
+PASS  design: 10 qubits, 13 settings
+PASS  design: 14 qubits, 14 settings
+PASS  design: 11 qubits, 14 settings (cut from the design for 14)
+PASS  lower bound: 4 qubits need 54/6 = 9 settings
+PASS  lower bound: no design for 5 qubits with 10 settings  [3 layouts, all excluded]
+PASS  lower bound: no design for 9 qubits with 11 settings  [54 layouts, all excluded]
+PASS  positive control: the same search finds 8 qubits with 11 settings  [58 layouts, 1 solvable]
+Negative controls (each must be rejected)
+PASS  reject: 8-qubit design with one setting removed
+PASS  reject: 8-qubit design with the same Bell setting twice
+PASS  reject: 8-qubit local part alone
+PASS  reject: 8-qubit design with one letter changed
+PASS  reject: a qubit in two Bell pairs
+PASS  reject: a Bell triple XXY
+PASS  reject: a letter on a paired qubit
+PASS  reject: XX with XY as jointly measurable
+PASS  lower bound: no design for 9 qubits with 12 settings  [12583 layouts, all excluded, 38 s]
+The question, 11 qubits with 13 settings, is not decided by this program.
+RESULT: ALL CHECKS PASSED
+exit code 0
+
+$ python3 -I verify_proposal.py --design FILE    (14 settings for 11 qubits)
+11 qubits, 14 settings, 0 Pauli strings missing
+DESIGN VALID
+exit code 0
+
+$ python3 -I verify_proposal.py --design FILE    (the same list without its last setting)
+11 qubits, 13 settings, 15 Pauli strings missing
+DESIGN INCOMPLETE, for example ((0, 'X'), (1, 'Z'))
+exit code 1
+
+$ python3 -I verify_proposal.py --design FILE    (a malformed setting)
+INVALID: unmeasured qubit
+exit code 2
+
