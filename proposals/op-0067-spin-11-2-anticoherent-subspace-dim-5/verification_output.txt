@@ -1,0 +1,41 @@
+-- Known subspaces (exact square roots)
+PASS  spin 11/2: a subspace of dimension 4 exists
+PASS  spin 11/2: the same subspace in a complex non-orthogonal basis
+PASS  spin 5: a subspace of dimension 4 exists
+PASS  spin 9/2: the published subspace of dimension 4
+PASS  spin 3: the published subspace of dimension 3
+PASS  spin 4: a subspace of dimension 3 exists
+PASS  spin 2: a subspace of dimension 2 exists
+-- Upper bound k <= j
+PASS  spin matrices: commutators and Casimir, 2j = 1..12
+PASS  recoupling identity for every tensor rank, 2j = 2..12
+PASS  the weights allow k exactly when k <= j, 2j = 2..40
+PASS  spin 11/2: dimension 5 passes this bound, dimension 6 does not
+-- The case k = j is impossible for j = 4..10
+PASS  form of a tensor of rank 2j, j = 4, 5, 6
+PASS  diagonal of the square, j = 4..10
+PASS  integer certificate excludes dimension 4 at spin 4
+PASS  integer certificate excludes dimension 5 at spin 5
+PASS  integer certificate excludes dimension 6 at spin 6
+PASS  integer certificate excludes dimension 7 at spin 7
+PASS  integer certificate excludes dimension 8 at spin 8
+PASS  integer certificate excludes dimension 9 at spin 9
+PASS  integer certificate excludes dimension 10 at spin 10
+-- Negative controls (each must be rejected)
+PASS  wrong sign in the spin-11/2 example
+PASS  wrong weight in the spin-11/2 example
+PASS  published spin-9/2 example without its complex phase
+PASS  four vectors presented as dimension 5
+PASS  a repeated fifth vector
+PASS  the example plus any of 12 simple fifth vectors
+PASS  five Jz eigenstates
+PASS  single coherent state
+PASS  recoupling identity with L(L+1) in place of L(L+1)/2
+PASS  published value floor(j+1) at spins 1..10
+PASS  no certificate at spin 2, where dimension 2 exists
+PASS  certificate for spin 4 with one entry changed
+PASS  certificate offered for half-integer spin 11/2
+PASS  decimal input in a candidate file
+
+Open: is the largest dimension at spin 11/2 equal to 4 or 5?
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,29 @@
+1. Offset and phase convention enter as one phase
+ok    raw singlets: <XX> = -cos(omega(tB-tA) - omega*delta - chi)  [42 settings]
+ok    (delta,chi) and (delta+s, chi-omega s): identical transcript weights  [8 random two-pair, four-step instrument strings]
+ok    control: shifting delta alone changes the weights
+ok    control: raw singlets with a KNOWN common phase do read the offset
+ok    a delivered-pair phase eta = exp(-i chi) acts exactly like the convention phase chi
+2. Purification to the local-convention singlet erases the offset
+ok    12 twirl rotations are unitary
+ok    twirled pair = Werner state in the local view for every (delta,chi)  [12 cases]
+ok    fidelity = p/4 + (1-p) cos^2(phi/2): capture needs known |phi| < 90 deg  [p = 1/10]
+ok    full two-pair recurrence round follows the standard map F -> F'  [0.745->0.783, 0.745->0.783, 0.648->0.677]
+ok    known convention, offsets 0 and 2: same yield and same readout after one round
+ok    control: before purification the same readout separates offsets 0 and 2
+ok    target state is a fixed point of the local twirl and recurrence
+ok    its readout is -cos(omega[(tB-t2)-(tA-t1)]): no delta, no chi  [12 cases x 3 readouts]
+ok    recurrence map increases on the grid of [1/2,1]
+ok    cos(phi)=3/5 start (F=4/5): infidelity below 1e-6  [33 rounds; 1000 pairs at two offsets differ by < 2e-3 in trace distance]
+3. Exceptions and controls
+ok    control: purification at a known true simultaneity keeps the signal
+ok    control: a clock step made after purification is visible
+ok      ... but the offset present before the step is not
+ok    two species, independent conventions: offsets 0 and 1 are identical
+ok    control: two species with ONE common convention phase do read the offset
+ok    control: |phi| > 90 deg starts below F = 1/2 and is not captured  [F=9/25]
+ok    rejected: 'raw pairs never carry the offset'
+ok    rejected: 'purified pairs give -cos(omega(tB-tA-delta))'
+ok    rejected: 'a single common phase can hide the offset for two species'
+24/24 checks ok
+RESULT: CHALLENGE CONFIRMED
