@@ -1,0 +1,33 @@
+== Lemma 1: weights of pure states ==
+PASS  A2 = 3 and A1 + A3 = 4 on 60 exact random pure states
+PASS  A3 > 1 on the same entangled states, A3 = 1 on product states
+PASS  CONTROL: A2 = 3 fails for a mixed state
+== Theorem 1: upper bound, seven product settings ==
+PASS  seven orthonormal bases
+PASS  seven settings: dim V = 50, u = 13, sufficient
+PASS  CONTROL: every six of the seven settings are insufficient
+PASS  CONTROL: a basis with one repeated vector is rejected
+PASS  arithmetic: 7M+1 >= 37+9 fails for M=6 and holds for M=7
+PASS  CONTROL: the plain count 7M+1 >= 37 does not exclude M=6
+== Lemma 2: contraction ==
+PASS  24 exact random sets psi_12 x c: contraction has rank P_12 <= rank P_3
+PASS  CONTROL: a contraction vector with n.c = 0 loses rank
+== Lemma 3 and Theorem 2: stabilizer bases ==
+PASS  135 maximal commuting groups, all closed and commuting
+PASS  types (d1,d2,d3) = (3,3,1):27, (1,3,3):54, (0,3,4):54
+PASS  nine Latin-square Pauli settings: u = 9, dim V = 46, sufficient
+PASS  CONTROL: any eight of these nine are insufficient
+PASS  explicit product, Bell x single, GHZ bases have these profiles
+PASS  profiles and weight grading survive exact local rotations
+PASS  CONTROL: a feed-forward basis is not of stabilizer type (rank P_2 = 6)
+== Theorems 3 and 4: counts ==
+PASS  only s = 3 non-product stabilizer bases passes the pair count
+PASS  the pair count is then tight, and weight 1 gets at most 3 + 3 < 9
+PASS  CONTROL: with u = 9 allowed the same pair count permits s = 0
+PASS  Theorem 4: entangled vectors >= 3 per cut, >= 9 in total, k <= 3
+== Section 5: Lemma 2 needs the factorization hypothesis ==
+PASS  GHZ example: rank P_3 = 4 but rank P_12 = 5
+PASS  CONTROL: without the GHZ vectors the lemma holds again (4 <= 4)
+
+24/24 checks passed
+Certified scope: PARTIAL. Six arbitrary bases are not decided; 6 <= M_min <= 7 is unchanged.

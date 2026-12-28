@@ -1,0 +1,32 @@
+Part 1. Published counts, d = 2 and d = 3
+ok    d = 2: published 6 and 6
+ok    d = 3: published 26 (explicit), 17 (generic), 15 (explicit)
+ok    d = 3: d^2 + d = 12 outcomes for almost every gate
+Part 2. Five observables identify every qubit gate (exact)
+ok    XZ, YZ, ZY, XX-2YY, YX+2XY are independent
+ok    unseen differences are X(a,b,d,e) = [[2a,-b,0],[2b,a,0],[d,0,e]]
+ok    det X = 2e(a^2+b^2); for e = 0, X^T X = diag(4(a^2+b^2)+d^2, a^2+b^2, 0)
+ok    25 exact pairs: singular values of R - R' are (s, s, 0), and the five values differ
+ok    negative control: XX-YY, YX+XY instead confuses the gates I and Z
+Part 3. Fourteen observables identify every qutrit gate (exact steps of the proof)
+ok    the fourteen observables are independent
+ok    their values are the matrix v and the two triplets t(gamma_1), t(gamma_2)
+ok    normal form: v -> phase g v h, t(gamma) -> g t(h gamma) g^dagger, |v|^2 = 5c^4+2c^2+1
+ok    axes of v^dagger v and v v^dagger are n and m, with equal length, for 0 < c < 1
+ok    residual circle: K v L = v for the rotations about m and n
+ok    the condition on t has rank at least 2 on the circle (48 exact points)
+ok    det(gamma_1, gamma_2)^2 = 2i is not real, so no plane h Gamma is blind
+ok    40 exact random pairs of gates are told apart
+ok    negative control: without gamma_2 the eleven others confuse two explicit gates
+Part 4. Exact check of a proposed ambiguous pair
+ok    a bad set of twelve and its explicit pair are accepted
+ok    negative control: a pair that the set separates is rejected
+ok    negative control: a pair that differs by a phase is rejected
+Part 5. Thirteen observables, numerical (not a proof)
+ok    the thirteen integer observables are independent
+ok    14 starts find no ambiguous pair; smallest normalised difference is above 0.07
+ok    negative control: the first twelve of them have an ambiguous pair (residual below 1e-9)
+23 checks
+Scope: 5 (qubit) and 14 (qutrit) are proved in sources.md; the exact steps are checked here.
+Scope: 13 is numerical. The case of twelve observables is open and is not decided here.
+RESULT: ALL CHECKS PASSED

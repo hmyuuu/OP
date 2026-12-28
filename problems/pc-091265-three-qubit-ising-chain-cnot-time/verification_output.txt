@@ -1,0 +1,32 @@
+== 1. Algebra behind the certificates (exact) ==
+PASS  L is antisymmetric (the flow preserves sum o_i^2)
+PASS  o^T Q o equals the Z1Z3 coefficient of O^2 (random integer O)
+PASS  a rational involution in the orbit of X1 satisfies |o|=1 and o^T Q o=0
+PASS  operators commuting with Z3 are invariant under the drift
+      blocks for A: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4]  blocks for B: [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 4, 4]
+== 2. Theorem A: all local controls, J*T >= 1.14 ==
+PASS  certificate A: M(tau) is positive definite at both ends of all 1500 segments
+PASS  certificate A: c13(end) > c1(0) and total time/pi > 1.14
+      c13(end)-c1(0) = 3.991e-05, time/pi = 1.140200
+== 3. Theorem B: one end qubit not pulsed, J*T >= 1.21 ==
+PASS  certificate B: M(tau) is positive definite at both ends of all 1500 segments
+PASS  certificate B: c13(end) > c1(0) and total time/pi > 1.21
+      c13(end)-c1(0) = 2.354e-05, time/pi = 1.210200
+== 4. Theorem C and the upper bound sqrt(3/2) (exact) ==
+PASS  sector angles are pi, pi, 2*pi, so the gate is diag(-1,-1,-1,+1) on qubits 1,3
+PASS  this gate is -CZ(1,3)
+PASS  smallest (m^2+n^2)/2-k^2 over admissible integers up to 39 is 3/2
+PASS  CNOT maps X1 to X1X3 and Z3 to Z1Z3
+== 5. Negative controls (each false claim must be rejected) ==
+PASS  [negative control] certificate A stretched past sqrt(3/2)
+PASS  [negative control] certificate B stretched past sqrt(3/2)
+PASS  [negative control] certificate A without the O^2=1 multiplier
+PASS  [negative control] certificate B used for all controls
+PASS  [negative control] certificate A with one node changed by 1e-3
+PASS  [negative control] claim J*T >= 1.15 from certificate A
+PASS  [negative control] gate time 6/5 instead of sqrt(3/2) in the upper bound
+PASS  [negative control] an operator with O^2 != 1 obeys the multiplier identity
+== 6. Floating-point sanity test (not used by any theorem) ==
+PASS  phi never increases along 3 random pulse sequences (largest step -5.9e-06)
+time 0 s
+RESULT: ALL CHECKS PASSED
