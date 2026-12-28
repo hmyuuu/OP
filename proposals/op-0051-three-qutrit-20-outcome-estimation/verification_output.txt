@@ -1,0 +1,35 @@
+[1] Published 21-outcome benchmark
+PASS 21 distinct rays, positive weights, total weight 1
+PASS 9 rays are a SIC (squared overlap 1/4)
+PASS 12 rays are four mutually unbiased bases
+PASS SIC-MUB squared overlaps are 0 (36 pairs) and 1/2 (72 pairs)
+PASS sum of effects is the identity on Sym^3(C^3), all 100 entries
+PASS Welch equality of order 3 (independent test)
+PASS mean fidelity equals (N+1)/(N+3) = 2/3
+PASS the 21 tensor-cube projectors are independent, so no outcome can be dropped
+[2] Lower-bound identities
+PASS dimension of bidegree-(2,1) polynomials is 18
+PASS kernel 30 z(|z|^2 - 2/5) equals 18 on the diagonal
+PASS moments of |z|^2 are 1/3, 1/6, 1/10
+PASS kernel reproduces z and z|z|^2
+PASS weighted kernel matrix of the benchmark is a projection
+PASS that projection has trace, hence rank, 18
+PASS a zero-defect ray has orthogonal weight 1/4 = 4.5/18
+PASS so 18 outcomes would need 4.5 orthogonal rays (impossible)
+PASS average of |v^T v|^2 is 1/2, below the value 1 for real rays
+PASS average of |v_1|^2 |v^T v|^2 is 1/6, below 1/3
+[3] Smaller cases
+PASS two qutrits: 9 SIC outcomes are exact and meet the bound 9
+PASS three qubits: 6 octahedral outcomes are exact and meet the bound 6
+[4] Negative controls (each defective input must be rejected)
+PASS reject equal weights 1/21
+PASS reject SIC alone at order 3
+PASS reject MUB alone at order 3, though it is exact at order 2
+PASS reject 20 outcomes left after deleting a SIC ray
+PASS reject 20 outcomes left after deleting a MUB ray
+PASS reject one changed phase
+PASS reject wrong threshold 1/2 in the kernel identity
+PASS reject a repeated ray
+PASS candidate reader accepts the benchmark
+PASS candidate reader rejects a negative weight
+RESULT: benchmark certified with 21 outcomes; the 20-outcome case is not decided here.

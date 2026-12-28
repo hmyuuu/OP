@@ -1,0 +1,22 @@
+1. Threshold of the attack
+PASS [exact] (F-b2)(1-Q) = 4Q^3-12Q^2+8Q-1 at 49 points (degree 3 identity)
+PASS [exact] one root Q_M in (0,1/2]; Q_M = 0.162434564716676...
+PASS [float] closed form 1-(2/sqrt3)cos(arccos(-3sqrt3/8)/3) agrees
+2. At the card's bound the attack leaves key
+PASS [exact] f(0.1623) = -148678633/250000000000 < 0
+PASS [exact] best guess, q=2/5: I(U;B)-I(U;Z) > 0.000009230 bits at Q=0.1623
+PASS [exact] every per-copy POVM, q=9/20: positive at Q=0.16230 (> 1.5e-06 nats)
+PASS [exact] every per-copy POVM, q=19/40: positive at Q=0.16240 (> 9.9e-08 nats)
+PASS [exact] every per-copy POVM, q=49/100: positive at Q=0.16243 (> 1.5e-09 nats)
+3. The repaired bound
+PASS [exact] attack removes all one-way key at 0.162435, 0.1625, 0.163, 1/6
+4. Cross-check from Eve's explicit states
+PASS [float] Born-rule table at Q=0.1623, q=2/5: gap = 9.2309e-06 bits
+PASS [float] best guess attains F=0.455455; 3000 random POVMs stay below (max 0.442204)
+5. Controls
+REJECTED card claim: attack removes all key at Q=0.1623
+REJECTED card digit moved up only to 0.1624
+REJECTED positive certificate above Q_M (Q=0.163)
+REJECTED Eve without the A!=B branch still reaches 0.163
+PASS [float] the same test on BB84 switches at (1-1/sqrt2)/2 = 0.146447
+ALL CHECKS PASSED
