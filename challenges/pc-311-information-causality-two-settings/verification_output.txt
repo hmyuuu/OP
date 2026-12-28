@@ -1,0 +1,44 @@
+PC-311 record line under test:
+  A 2026 preprint refuted the general sufficiency of information causality via post-quantum counterexamples with three binary settings per party, even as a separate 2026 preprint claims generalized IC recovers the 2-setting boundary (characterized mathematically by Barizien and Bancal in 2025).
+
+A. The two-setting behaviour P* (exact)
+[PASS] A1 P* is normalised, non-negative, no-signalling
+[PASS] A2 P* has two settings and two outcomes per party: settings per party = 2
+[PASS] A3 marginals p(a=0|x), p(b=0|y): 1/4, 1/4, 1/16, 1/2
+[PASS] A4 CHSH = 9/4, between local 2 and Tsirelson 2 sqrt 2
+
+B. P* has no quantum realisation (exact sum-of-squares certificate)
+[PASS] B1 all unobservable operator words cancel: 7 observable terms
+[PASS] B2 a sum of squares would equal a negative number on P*: value = -1/8
+[PASS] B3 control: 16 local deterministic points give >= 0: min = 0
+[PASS] B4 control: exact two-qubit quantum points give >= 0: 3000 points, min = 2.0104, max CHSH = 2.6889
+[PASS] B5 control: certificate with one wrong sign is rejected
+
+C. P* satisfies the correlator (TLM) criterion that arXiv:2609.10508 derives (exact)
+[PASS] C1 squared renormalised correlators D^2: 1/5, 1/3, 1/5, 1/3
+[PASS] C2 renormalised TLM holds strictly: 8/15 < 1
+[PASS] C3 plain correlators also lie inside the quantum correlator body: 41/64 < 1
+[PASS] C4 control: isotropic box with CHSH 3.2 is rejected by TLM: 32/25 >= 1
+
+D. P* meets the hypothesis of Theorems 1-3 of arXiv:2610.06604v2 (exact)
+[PASS] D1 p(a|x) > 0
+[PASS] D2 contraction coefficients eta_x0 <= 1/4, eta_x1 <= 2/3
+[PASS] D3 sum over y of eta_xy <= 1 for each x: certified sums = 11/12, 11/12
+[PASS] D4 [float] the paper's closed-form values respect the certified bounds: 0.224340 + 0.500000 = 0.724340
+[PASS] D5 control: smaller claimed bounds 1/5 and 1/2 - 1/100 are rejected
+[PASS] D6 control: PR box admits no contraction bound below 1
+
+E. Information causality on small protocols [float]
+[PASS] E1 P* never exceeds the information bound: 65536 deterministic one-copy protocols, max excess = 4.44e-16 bit
+[PASS] E2 control: PR box violates it by one bit: max excess = 1.000000 bit
+
+F. The record line
+[PASS] F1 line places the counterexamples at three settings and exempts two
+[PASS] F2 a two-setting counterexample exists, so that boundary is wrong
+
+G. Live record
+[PASS] G1 quoted line is live, cites the unversioned abstract
+[PASS] G2 sister entry PC-2373 already records the two-setting P*
+
+ALL CHECKS PASSED
+exit code: 0
