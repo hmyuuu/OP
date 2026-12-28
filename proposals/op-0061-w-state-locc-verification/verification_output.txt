@@ -1,0 +1,32 @@
+1. Upper bound nu <= s/(1+s) for every separable pass operator, all n
+  [PASS] |sum z|^2 - sum |z|^2 <= 2|e2(z)| on 1,050 random complex rational vectors
+  [PASS] the witness is nonnegative on the same product vectors
+  [PASS] AM-GM discriminant is exactly zero, n = 2..200
+  [PASS] a separable pass operator reaches the bound: C(n,k)^2 <= C(n,2)^k, 2 <= k <= n <= 80
+  [PASS] n = 9 (s = 3/2, beta = 2/5): sector values beta, 1, beta, beta, then <= beta
+2. Published protocols, rebuilt in exact arithmetic
+  [PASS] Li et al. 2021, n = 3: target value 1, every other sector exactly 3/8, gap 5/8
+  [PASS] 5/8 is strictly below nu*(3), and nu*(3) is below the published bound (9-3*sqrt2)/7
+  [PASS] Li et al. 2021, general formula at n = 4 gives gap 3/8
+  [PASS] Cha-Lee 2026 (Zenodo), n = 5: rejection is 0 on the target, c_n on its sector, gap c/(1+c)
+     gaps: Li et al. n=3 0.625000, n=4 0.375000, n=5 0.379562; Cha-Lee n=4 0.360000, n=5 0.338624
+3. New explicit LOCC protocols, certified in exact arithmetic
+  [PASS] n = 3: measurements complete, target always passes
+  [PASS] n = 3: certified gap >= 0.6339745669  (limit nu* = 0.6339745962), within 1e-07
+  [PASS] n = 4: measurements complete, target always passes
+  [PASS] n = 4: certified gap >= 0.6202040522  (limit nu* = 0.6202041028), within 1e-07
+  [PASS] n = 5: measurements complete, target always passes
+  [PASS] n = 5: certified gap >= 0.6118718307  (limit nu* = 0.6125741132), within 1e-03
+4. Negative controls
+  [CONTROL REJECTED] claim 'n = 3 protocol beats the separable limit'
+  [CONTROL REJECTED] claim 'one changed angle keeps the gap within 1e-6'
+  [CONTROL REJECTED] claim 'the last party may accept the sign-flipped state'
+  [CONTROL REJECTED] claim 'the tree alone, without the Z test, has the same gap'
+  [CONTROL REJECTED] claim 'the bound holds with a 1% smaller constant' (n = 9)
+  [PASS] witness is exactly 0 on the separable operator at beta = 2/5
+  [CONTROL REJECTED] claim 'the projector on W is a separable pass operator' (n = 9)
+  [CONTROL REJECTED] claim 'W + 0.39 (1 - W) is separable' (n = 9)
+  [CONTROL REJECTED] truncated protocol file
+  [CONTROL REJECTED] claim 'the Z test alone verifies W'
+RESULT: PASS (16 checks, 9 negative controls, 0 failures)
+Scope: this run does not decide whether LOCC reaches nu* for every n.
