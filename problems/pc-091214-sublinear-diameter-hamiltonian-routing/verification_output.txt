@@ -1,0 +1,13 @@
+PC-91214 exact verifier (time unit: one isolated SWAP; one CZ round = 1/3)
+T2a  K_n: 4 rounds (time 4/3) realise all permutations, n<=6, plus n=17,40: 875 cases
+T2   full-amplitude checks (all columns, relative phases, up to a one-site Pauli): 13 cases
+T2b  path reversal: k+1 rounds succeed and k rounds fail (k=2..40)
+T2c  end-to-end SWAP with every interior qubit restored: at most d+7 rounds (d=1..40)
+T2d  P_L x K_m, L|m: all sampled permutations in 2L+14 rounds, D=L (70 cases; ratio -> 2/3)
+T1   recursion T(G^k)<=(2k-1)T(G), D(G^k)=kD(G) gives ratio below 2T(G)/D(G)
+T3   orthogonality and speed inequality on 200 exact stars; constant (pi/2)/(3pi/2)=1/3
+T4   tail sum_{k>=d} (d/e^2)^k/k! < 3/5 for d=1..29 (all d by the written estimate)
+T5   leaf independence on all 33 commuting sets; a pi/8 pulse splits a Pauli with weights 1/2,1/2 (rejected)
+T6   H*iota = iota*(Hbar+c) for 7 class patterns (3 random H each); both spoiled H rejected
+P7   K_{2,M}: vacuum middle transfers a -> -b exactly; singlet middle is frozen by the same H
+PASS  138077 exact checks. The asymptotic question itself is NOT decided.
