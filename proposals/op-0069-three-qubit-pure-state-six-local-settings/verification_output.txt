@@ -1,0 +1,41 @@
+== A. One qubit: 3 settings are needed and enough ==
+PASS  three axes X, Y, Z give rank 3, so no ambiguous pair exists
+PASS  two axes a, b fail: the pair along a x b is ambiguous
+== B. Two qubits: 5 settings are enough ==
+PASS  the five settings give 11 independent numbers; 4 free parameters remain
+PASS  exact sum-of-squares certificate: no nonzero matrix with zero data has rank <= 2
+== C. Lower bound 5: four settings fail (examples; general proof in [1]) ==
+PASS  XX, YY, ZZ, XY: the matrix YZ + ZY is an ambiguous pair
+PASS  the pair stays ambiguous when a third qubit in |0> is added
+== D. Three qubits: 7 settings are enough ==
+PASS  the seven settings give 37 independent numbers; 26 free parameters remain
+PASS  exact sum-of-squares certificate: seven settings identify every pure three-qubit state
+PASS  independent test: f(y) > 0 by direct matrix products at 20 integer points
+== E. The usual 2n+1 = 7 settings fail ==
+PASS  ZZZ and its six one-site changes do not separate |000> + |111> from |000> - |111>
+== F. Pauli axes only: 13 settings are the minimum ==
+PASS  945 commuting four-sets with product +-1
+PASS  each four-set contains a traceless rank-2 matrix, so one of its words must be measured
+PASS  13 listed settings meet all four-sets (enough by [4])
+PASS  the published 19 settings meet all four-sets
+PASS  complete search: no 12 Pauli settings meet all four-sets
+PASS  control: the search finds a solution with 13
+PASS  control: each 12-element subset of the 13 fails
+== G. Negative controls (each input must be rejected) ==
+PASS  two-qubit certificate with L = 0
+PASS  two-qubit certificate with a changed P that keeps the identity but is not positive
+PASS  certificate used for a different fifth setting
+PASS  certificate used for the first four settings only
+PASS  certificate with the sign of L and P reversed
+PASS  three-qubit certificate used after one axis is changed
+PASS  the first six of the seven settings: certificate is not accepted
+PASS  YZ + ZY is not ambiguous for the five good settings
+PASS  GHZ pair is not ambiguous once XXX is measured
+PASS  rank-4 matrix XYZ is not a pair of pure states
+PASS  matrix that is not Hermitian
+PASS  zero matrix
+PASS  setting with a zero axis
+
+Scope: whether 6 settings can work for three qubits is NOT decided here.
+30 passed, 0 failed
+RESULT: ALL CHECKS PASSED
