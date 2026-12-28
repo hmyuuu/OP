@@ -1,0 +1,28 @@
+== Part A: exact rational checks
+PASS A1 card file: both quotes match; no mention of #4156/#5117 (sha256 20fa944af92810b4...)
+PASS A1 PC-104: the ID cited for #780 is "Abundance of faint dwarf satellites around nearby galaxies"
+PASS A1 quotes: statement and still_open both stop at 0.5751923676 (commit d2075b3a7f)
+PASS A2 card number: U(U(0.6888)) = 0.57519236762477...
+PASS A2 one lift: U(0.6888) = 0.6167456950... (Corollary 1 of #4156)
+PASS A3 ordering: 0.5751923676 < 5/8 < 157991/250000; gains 0.049807 and 0.056771
+PASS control [card sentence as written: 0.5751923676 is the best listed] rejected: #4156 gives 0.625000 > listed best 0.5751923676
+PASS A3 repaired sentence: 0.631964 is not exceeded by any of the three accepted results
+PASS A4 absorption step: Sigma = 4832373/40000000000, v_cert = 7182277825536/11365009196875 = 0.631964101490... > 157991/250000
+PASS control [target 0.632] rejected: target 0.632000000 exceeds certified 0.631964101
+PASS control [no inradius gain (s = 1)] rejected: target 0.631964000 exceeds certified 0.631923657
+PASS A5 still open: 0.631964 < 0.69193845 < v_proj < 0.69235591; gap at least 0.059974 (card's number leaves 0.116746)
+== Part B: independent check of the 0.631964 certificate (own code)
+     sha256 c9b5de3d080e0b607b56cd183073ec72448d51554199f8614dc5f72c3637a036  qsqrt5_122vert_model.json
+     sha256 d2d0063589ded4c724909b9388ceb54b9d4d9b51e7372e700b7dcb21a01cb07e  alice_122_632.bin
+     sha256 246e761d54988cf3212ebbc5a650621a599e49257b53ed90e7ecaf5341ec6a75  bob_122_632_final.bin
+PASS B1 exact geometry: 60-element group closed; 122 invariant vertices; 240 facets; ball radius 31251/31250 inside [2s]
+PASS control [ball radius 1.0001] rejected: ball of radius 10001/10000 not inside facet
+PASS B2 enumeration: 922571 extreme points [61, 2240, 920270] in 7971 orbits [4, 41, 7926]; smallest nonzero determinant 1.0e-03 [3s]
+PASS B3 Alice, all orbits: 7971 orbits; max |residual|/alpha = 1.208623896e-06 < 1.209e-06 (margin 3.8e-10)
+PASS B3 Bob, all orbits: 7971 orbits x 12000 states; min response/beta = 1.358e-05; caps 0.989899<1, 1.681793<1.7, 1.850424<1.9 [15s]
+PASS B3 Alice, exact recheck: 3 worst orbits pass in exact Q(sqrt 5), including all 1 within 1e-7 of the bound; measured float error 1.9e-13, smallest margin 3.8e-10
+PASS B3 Bob, exact recheck: 120 tightest responses are >= 0 in exact Q(sqrt 5); smallest 5.722e-06
+PASS control [Alice multiplier shifted by 1e-3] rejected: Alice residual above bound
+PASS control [Bob sign coefficient flipped] rejected: negative response -2.96e+00
+     Part B time 17s, one thread
+ALL 21 CHECKS PASSED
