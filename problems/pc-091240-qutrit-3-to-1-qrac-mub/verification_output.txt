@@ -1,0 +1,49 @@
+PC-91240 verifier; numpy 2.5.5 mpmath 1.3.0 one thread
+[PASS] A1 MUB score equals T=36+18r  F=56.468844766859 T=56.468844766859 p=0.69714623169
+[PASS] NEGATIVE CONTROL p <= p_MUB - 1e-6: false claim rejected  
+[PASS] A2 0<m<1 and constants  r=1.137158042603 m=0.773318403094 T0=9.822948255620
+[PASS] B1 Phi(M)=T0, gradient 0 (50 digits; exact proof in text)  |grad|<1.0e-45
+[PASS] B2 Phi''/2 at M is negative definite  eigenvalues of Phi''/2: -0.54327 -0.54327 -0.28761 -0.22196 -0.22196 -0.18018 -0.06174 -0.06174
+[PASS] B3 smallest eigenvalue gap of K at M is 1  
+[PASS] B4 local lemma: Phi<=T0 within rho0=0.006 of M  P=0.5632 cubic=6.1582 coefficient=-0.00897<0
+[PASS] NEGATIVE CONTROL local estimate at rho0=0.02: false claim rejected  
+[PASS] C1 R/m >= -1.0 (from R/m >= -4.0)  251376 boxes
+[PASS] C1 R/m >= -0.6 (from R/m >= -1.0)  173744 boxes
+[PASS] C1 R/m >= -0.45 (from R/m >= -0.6)  488248 boxes
+[PASS] C1 R/m >= -0.4 (from R/m >= -0.45)  1068040 boxes
+[PASS] C1 R/m >= -0.38 (from R/m >= -0.4)  2182264 boxes
+[PASS] C2 J <= 5.27  547600 boxes
+[PASS] NEGATIVE CONTROL R/m >= -0.36: false claim rejected  
+[PASS] NEGATIVE CONTROL J <= 5.2: false claim rejected  
+[PASS] D1 crude class inequalities  sums 19.0586 (class 1), 21.7617 (class 2)
+[PASS] NEGATIVE CONTROL crude class 1 with c0 lowered by 0.01: false claim rejected  
+[PASS] D2 effects {I,0,0} are not optimal  51.5885 < T
+[PASS] D3 a projective (2,1,0) member is not optimal  55.0164 < T-1.4
+[PASS] D4 first bound on sigma  sigma <= 0.32733
+[PASS] D5 slope pays the class change  1.1187 < 2.1593
+[PASS] D6 second bound: sigma_M+sigma_O <= 0.1790 < 0.18  h=9.207 > budget 9.191
+[PASS] D7 near-fixed-trace inequality, class 1  sum 18.8864, 1084 boxes
+[PASS] NEGATIVE CONTROL near-fixed-trace class 1 with c0 lowered by 0.004: false claim rejected  
+[PASS] D7 near-fixed-trace inequality, class 2  sum 21.3642, 6024 boxes
+[PASS] NEGATIVE CONTROL near-fixed-trace class 2 with c0 lowered by 0.004: false claim rejected  
+[PASS] D8 loss of an R4 member with projective A is >= q(s)=4.9s-10.7s^2  max ratio -0.0329
+[PASS] D9 slope of a decomposed R4 member stays positive  2.2123 - 6.3840*0.179
+[PASS] D10 third bound: sigma_M+sigma_O < 0.0435 for every pair  q=0.1929, 0.5343 > 0.1902
+[PASS] D11 gap g of a (2,1,0) member against members with sigma_M+sigma_O<0.0435  g=2.0196
+[PASS] D12 one R4 member and two bases: F <= T-c1*sigma  c1=2.0117
+[PASS] D13 chain: c1(1-s)-2(9 kappa-g) > 0  margin=0.1403
+[PASS] NEGATIVE CONTROL chain with kappa=0.34: false claim rejected  
+[PASS] E1 kappa <= 0.3235 for |delta|<=1, sigma<=0.045  certified upper bound 0.32265
+[PASS] NEGATIVE CONTROL kappa <= 0.31: false claim rejected  
+[PASS] E2 random test of the mixture inequality  smallest slack 1.20e-06
+[PASS] G1 kernel: U unitary, U f=g, value is an upper bound of a direct eigenvalue evaluation  0<=diff<=2.2e-02, max Phi=9.8073
+[PASS] G2 box radii bound the true displacements (random test)  largest excess -2.01e-08
+[PASS] G3 Phi(M)=T0 in the search coordinates  9.822948255620
+[PASS] NEGATIVE CONTROL a box at M passes the curvature test: false claim rejected  
+[PASS] NEGATIVE CONTROL Phi <= T0-0.001: false claim rejected  
+[PASS] G4 the same box is removed by the local lemma  
+[PASS] G5 Phi<=T0 on a line through M (the direction that fixes m)  
+[PASS] NEGATIVE CONTROL Phi <= T0 with m=0.70: false claim rejected  max 9.823495
+[PASS] G6 GLOBAL SEARCH: Phi<=T0 on the whole 8-dimensional domain  1697194926 boxes, 1561936 local boxes, 695 s
+time 700 s
+RESULT: ALL CHECKS PASSED
