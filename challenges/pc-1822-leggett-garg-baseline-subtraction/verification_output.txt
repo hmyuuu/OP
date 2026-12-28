@@ -1,0 +1,33 @@
+A. Term-by-term expansion with white noise (exact enumeration)
+   noninvasive lag 1: raw = 6764/1125, printed terms = 1/125, I0^2 + I0*D*<Q> = 1351/225
+   noninvasive lag 2: raw = 6764/1125, printed terms = 1/125, I0^2 + I0*D*<Q> = 1351/225
+   invasive    lag 1: raw = 4981/900, printed terms = 9/100, I0^2 + I0*D*<Q> = 49/9
+   invasive    lag 2: raw = 49/9, printed terms = 0, I0^2 + I0*D*<Q> = 49/9
+   Subtracting I0 first reproduces the printed terms in all four cases.
+
+B. Constant Q = +1, no back-action. Bound = 1 in units of (D/2)^2
+   I0/D =  1/2: raw = 4, baseline subtracted = 1
+   I0/D =   10: raw = 441, baseline subtracted = 1
+
+C. All periodic histories with period 4 to 8, all lags a, b with a+b < period
+   8176 cases. Source combination G <= 1 always, maximum 1.
+   Raw = G + u^2 + 2u<Q>. Mean-subtracted = G - <Q>^2.
+   At I0/D = 10 every one of these histories breaks the printed bound.
+
+D. Sufficient baseline for failure by every macrorealist history
+   |I0/D| > (1+sqrt(37))/6, which lies between 1.18045 and 1.18050
+
+E. Quantum control, review Eq. (56) with Gamma -> 0, cos(Omega tau) = 1/2
+   baseline subtracted: quantum 3/2, macrorealist maximum 1
+   raw at I0/D = 10:    quantum 803/2, constant macrorealist 441
+
+F. Why the average must run over the start time
+   Q = +1, +1, -1: every lag taken from t = 0 gives 3; the Leggett-Garg triple gives 1
+
+G. Negative controls
+   omit-baseline      rejected (raw autocorrelation expansion)
+   subtract-baseline  rejected (raw witness value)
+   threshold          rejected (root bracket)
+   discriminates      rejected (ordering of raw values)
+
+ALL CHECKS PASSED

@@ -1,0 +1,37 @@
+Part A: exact arithmetic of the proof
+   n   |F|   Sigma      q >=      |F0| <=   needed >=
+   6    21     123  0.18791     7.4935       8
+   7    38     361  0.13702    14.6154      16
+   8    71    1082  0.15621    25.5026      29
+   9   136    3360  0.19032    43.6392      54
+  10   265   10085  0.24715    69.2307     103
+  tail n=11: tau/(1/4-eps^2) = 0.3380100288501168 < 3/8
+  equality case, |F|=2^(n-2)+n-2 (Mantel cap used in Sigma):
+   7    37     328  0.13559    14.1612      15
+   8    70     988  0.17332    23.9074      28
+   9   135    3012  0.21958    39.3938      53
+  10   264    9165  0.26892    63.1554     102
+  closed form of Sigma and minimum loss: checked for 4<=n<40
+Part B: lemmas on explicit Hamiltonians (exact)
+  895 random Hamiltonians and stars N=2..7: Lemmas 1-5 hold
+  largest g1 seen at random: {2: 3, 3: 6, 4: 10, 5: 10, 6: 7}
+Part C: sharpness and independent small-N check
+  star attains 2^(N-1)+N-1 for N=2..12
+  two-centre form (ghost is a leaf) attains it for N=2..10
+  N=2: complete search: maximum 3, attained by 1 families = the star families
+  N=3: complete search: maximum 6, attained by 3 families = the star families
+  N=4: complete search: maximum 11, attained by 10 families = the star families
+  N=5: complete search: maximum 20, attained by 15 families = the star families
+  N=2..7: D=1 on a star family determines all couplings (full rank)
+Part D: negative controls
+  rejected as required: star N=6 offered as a counterexample
+  rejected as required: two-centre form N=5 offered as a counterexample
+  rejected as required: g1=12 at N=4 with a 4-fold ground state
+  rejected as required: three-body projector N=3 passing Lemma 2
+  rejected as required: star family N=5 plus a leaf pair
+  rejected as required: table row n=8 without the factor 1/2 of Lemma 3
+  rejected as required: step 3 at n=7 without Mantel's theorem
+  rejected as required: equality table at n=6 (needs the separate argument)
+  rejected as required: tail inequality used already at n=10
+  rejected as required: bound lowered by one at N=4
+ALL CHECKS PASSED (98923 exact assertions)

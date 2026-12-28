@@ -1,0 +1,40 @@
+[1] Spins that have an order-3 state
+PASS spin 3: octahedron state has order 3
+PASS spin 11/2: published state (sqrt17, i sqrt55, i sqrt55, sqrt17)/12 has order 3
+PASS spin 11/2: the amplitudes of that state match
+PASS integer spins 4..40: three-level family has order 3
+PASS half-integer spins 13/2..81/2: four-level family has order 3
+PASS spin 4: the full test agrees with the weight test
+[2] Spins that have none (arbitrary pure states)
+PASS spins 1/2..5/2: rank bound, some s <= 3 has s+1 > n-s+1
+PASS spin 3 and above pass the rank bound
+PASS spin 7/2: tracing one qubit from I_5 gives (5/4) I_4
+PASS spin 7/2: rank 4 would be needed where at most 2 is possible
+[3] Spin 9/2: what is known
+PASS 2015 table, plus sign: order 2 holds
+PASS 2015 table, plus sign: order 3 fails, only because G_03 = 20 + 2 sqrt42 > 0
+PASS 2022 table, minus sign: order 2 holds
+PASS 2022 table, minus sign: order 3 fails, only because G_03 = 20 - 2 sqrt42 > 0
+PASS 2022 table: the printed multipole (10 sqrt429 - 3 sqrt2002)/1287 is not zero
+PASS 2020 paper, Eq. (65): order 2 holds
+PASS 2020 paper, Eq. (65): the order-3 measure is 2347/2352 < 1
+PASS rotation symmetry of order 3..9: one support survives the diagonal equations
+PASS that support fails G_03 = 0 for all phases: 20 y3 > 2 sqrt(y0 y3)
+PASS order 10 and above: a single level fails
+PASS no double Majorana point: (5/2)^2 < 33/4, while (7/2)^2 >= 33/4
+PASS equation count: 15 real conditions, 15 real parameters
+[4] Negative controls (each defective input must be rejected)
+PASS reject the 2022 spin-9/2 table entry as an order-3 state
+PASS reject the same state with one sign changed
+PASS reject the octahedron state at order 4
+PASS reject an amplitude error of 1e-9
+PASS reject the spin-11/2 state without its phases
+PASS reject a coherent state at order 1
+PASS reject the zero vector
+PASS reject the weight test on a support with gap 3
+PASS reject the spin-5/2 cat state at order 3
+PASS reject shifted weights at spin 13/2
+PASS reject a field without a real root
+ALL CHECKS PASSED: order 3 occurs at spins 3, 4, 5, 11/2, 6, ..., 81/2; not at 1/2..5/2 or 7/2.
+Larger spins: the moment identity in proposal.md covers both families.
+Not decided: whether a spin-9/2 state has order 3.
