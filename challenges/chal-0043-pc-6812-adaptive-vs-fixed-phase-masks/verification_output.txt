@@ -1,0 +1,46 @@
+PC-6812: does 'better than random masks' show that feedback helps?
+
+A. One electron, N = 2, relative phase +delta or -delta, sin(delta) = 20/101
+[ok] closed form of the one-electron risk agrees with Bayes' rule at 5 masks
+[ok] fixed mask theta = pi/2: risk/delta^2 = cos^2(delta)  (0.960788)
+[ok] 12-level random mask: exact mean risk is strictly larger  (0.968868)
+[ok] uniform random mask: certified enclosure of the mean risk contains 1 - s^2/(1+s)  ([0.967049, 0.967490] contains 0.967269)
+[ok] uniform random mask: whole enclosure lies above the fixed-mask risk
+[ok] so 'strictly better than random' holds although no earlier count exists  (fixed 0.960788 < random 0.967269)
+[ok] fixed mask theta = delta: risk/delta^2 = 2q/(1+q) < 2q, q = cos^(2m)(delta), for m = 1..60  (q is the feedback optimum reported in #7052)
+[ok] negative control rejected: the uninformative fixed mask theta = 0 beats random masks
+
+B. Fisher information of a feedback policy = that of a schedule fixed in advance
+[ok] two electrons, mask 2 chosen from count 1: joint Fisher matrix = p-weighted mean of one-mask matrices
+[ok] negative control rejected: the same identity with equal instead of true weights
+[ok] feedback and fixed matrices are not trivially zero  (trace 3.496999)
+
+C. Large dose, weak object: one fixed mask against random masks
+[ok] lemma: angular mean of cos^2(alpha) = (3 - t^2 + |1 - t^2|)/4, exact 12-point test at 4 values
+[ok] lemma: this mean is >= 1/2, so uniform random masks have mean tr F <= 2 for every N
+[ok] N=3: fixed mask (0, 0, 240) deg has no dark pixel and sum p = 1
+[ok] N=3: F <= quantum Fisher matrix (4/N)(I - J/N)
+[ok] N=3: quantum limit V = N(N-1)/4  (3/2)
+[ok] N=3: 12-level random masks, exact mean tr F <= 1.593834 < 2  (144 masks, 2 dark cases counted at their maximum)
+[ok] N=3: fixed mask beats 12-level random masks  (V fixed = 2 = 2.000000, V random >= 2.509672, quantum 1.500000)
+[ok] N=4: fixed mask (0, 60, 0, 120) deg has no dark pixel and sum p = 1
+[ok] N=4: F <= quantum Fisher matrix (4/N)(I - J/N)
+[ok] N=4: quantum limit V = N(N-1)/4  (3)
+[ok] N=4: 12-level random masks, exact mean tr F <= 1.811662 < 2  (1728 masks, 33 dark cases counted at their maximum)
+[ok] N=4: fixed mask beats 12-level random masks  (V fixed = 10/3 = 3.333333, V random >= 4.967813, quantum 3.000000)
+[ok] N=4: fixed mask beats uniform random masks (lemma: V >= (N-1)^2/2 = 9/2)  (3.333333 < 4.5)
+[ok] N=3: the fixed mask gives exactly F = I - J/3
+[ok] N=3: certified enclosure of c for uniform random masks contains 4/3 - sqrt3/pi and stays below 1  ([0.781439, 0.782570] contains 0.782004)
+[ok] N=3: fixed mask beats uniform random masks (V = 2/c)  (2 < 2.557530; random needs 1.278765 times the dose)
+[ok] N=3: closed form is close to the independent 12-level average  (1.593834 vs 1.564009)
+[ok] N=4: fixed mask also beats random masks with phases limited to [0, pi], flat object  (2401 masks, V random >= 4.719721)
+[ok] object phase a = 2 atan(3/19) is inside the source's range pi/10  (0.313204 bounds a from above)
+[ok] N=4: for each of 27 weak objects the same fixed mask still beats uniform random masks  (mean 3.552909, worst 4.292113, random >= 4.5)
+[ok] N=4: share of the gain that needs no feedback exceeds the most feedback can add  (mask choice >= 0.947091, any feedback <= 0.552909)
+[ok] negative control rejected: a poor fixed mask (120 deg on one pixel, N=4) beats random masks
+[ok] negative control rejected: the fixed N=4 mask beats the quantum limit
+[ok] negative control rejected: a halved quantum matrix still bounds the fixed N=4 mask
+[ok] negative control rejected: N=2 shows a local gain from mask choice (all masks tie there)
+
+36/36 checks ok
+RESULT: CHALLENGE CONFIRMED
