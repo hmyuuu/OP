@@ -1,0 +1,54 @@
+PC-6937: does cooperative emission exclude g2(0) < 1/2?
+
+A. One shared excitation: exact counterexample to P
+[PASS] 01 N=2: shared single excitation |W> decays at rate N gamma with g2(0) = 0 < 1/2  (rate = 2 gamma)
+[PASS] 02 N=2 control: fully inverted state does not go below 1/2
+[PASS] 03 N=3: shared single excitation |W> decays at rate N gamma with g2(0) = 0 < 1/2  (rate = 3 gamma)
+[PASS] 04 N=3 control: fully inverted state does not go below 1/2
+[PASS] 05 N=4: shared single excitation |W> decays at rate N gamma with g2(0) = 0 < 1/2  (rate = 4 gamma)
+[PASS] 06 N=4 control: fully inverted state does not go below 1/2
+[PASS] 07 N=5: shared single excitation |W> decays at rate N gamma with g2(0) = 0 < 1/2  (rate = 5 gamma)
+[PASS] 08 N=5 control: fully inverted state does not go below 1/2
+[PASS] 09 N=6: shared single excitation |W> decays at rate N gamma with g2(0) = 0 < 1/2  (rate = 6 gamma)
+[PASS] 10 N=6 control: fully inverted state does not go below 1/2
+[PASS] 11 two-emitter operator algebra: decay rate of |S> is 1 + f  (99/50 gamma)
+[PASS] 12 two-emitter operator algebra: g2(0) of |S> is 0 in both definitions
+[PASS] 13 collection efficiency 1: witness cited by the card certifies the light
+[PASS] 14 collection efficiency 1/10: witness cited by the card certifies the light
+[PASS] 15 collection efficiency 1/1000: witness cited by the card certifies the light
+[PASS] 16 imperfect preparation (1% double excitation) still has g2 < 4/9  (g2 = 0.0236)
+
+B. Geometry: certified coupling at k r = 3/10 (r = lambda/20.9), dipoles normal to the axis
+[PASS] 17 cooperative decay fraction f > 49/50  (f = 0.982087)
+[PASS] 18 dipole coupling J > 26 gamma  (J = 26.6115 gamma)
+
+C. Driven two-emitter master equation, exact steady states
+[PASS] 19 cooperative f=49/50 J=26: valid unique steady state
+[PASS] 20 cooperative f=49/50 J=26: both g2(0) < 4/9 < 1/2  (g2_all = 0.00039, g2_sym = 0.00039)
+[PASS] 21 same, dephasing 1 gamma: valid unique steady state
+[PASS] 22 same, dephasing 1 gamma: both g2(0) < 4/9 < 1/2  (g2_all = 0.00152, g2_sym = 0.00155)
+[PASS] 23 same, dephasing 5 gamma: valid unique steady state
+[PASS] 24 same, dephasing 5 gamma: both g2(0) < 4/9 < 1/2  (g2_all = 0.01319, g2_sym = 0.01345)
+
+D. The card's own witness is empty under the card's own premise
+[PASS] 25 if g2(0) >= 1/2 then 3 sqrt(g2) > 2, so the cited witness never fires
+[PASS] 26 threshold of the cited witness is g2 = 4/9, below 1/2
+
+E. Negative controls: the same code must NOT find a violation here
+[PASS] 27 control: fully inverted pair emits 2 photons, integrated g2 = 1/2, not certified
+[PASS] 28 control: independent pair, excitation 1/10, integrated g2 = 1/2 exactly
+[PASS] 29 control: independent pair, excitation 1/2, integrated g2 = 1/2 exactly
+[PASS] 30 control: independent pair, excitation 9/10, integrated g2 = 1/2 exactly
+[PASS] 31 control independent, pumped: valid unique steady state
+[PASS] 32 control independent, pumped: g2_all = 1/2 exactly  (g2_all = 0.50000, g2_sym = 1.00000)
+[PASS] 33 control independent, driven, dephased: valid unique steady state
+[PASS] 34 control independent, driven, dephased: g2_all = 1/2 exactly  (g2_all = 0.50000, g2_sym = 0.84233)
+[PASS] 35 control cooperative, incoherent pump: valid unique steady state
+[PASS] 36 control cooperative, incoherent pump: g2(0) is raised above 1/2, as the card says  (g2_all = 1.35886, g2_sym = 1.40179)
+[PASS] 37 control cooperative, driven, J removed: valid unique steady state
+[PASS] 38 control cooperative, driven, J removed: no violation without the coupling  (g2_all = 0.91192, g2_sym = 0.91321)
+[PASS] 39 control cooperative, driven, dephasing 100 gamma > J: valid unique steady state
+[PASS] 40 control cooperative, driven, dephasing 100 gamma > J: strong dephasing removes the violation  (g2_all = 0.77365, g2_sym = 0.78928)
+
+40/40 checks passed
+RESULT: CHALLENGE CONFIRMED
