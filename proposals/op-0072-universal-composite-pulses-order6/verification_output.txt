@@ -1,0 +1,41 @@
+A. Published sequences, exact cyclotomic arithmetic
+ok  1  U5a: 5 pulses, cancels through order 2 and not order 4
+ok  2  U5b: 5 pulses, cancels through order 2 and not order 4
+ok  3  U13a: 13 pulses, cancels through order 4 and not order 6
+ok  4  U13b: 13 pulses, cancels through order 4 and not order 6
+ok  5  U25a: 25 pulses, cancels through order 8 and not order 10
+ok  6  U25b: 25 pulses, cancels through order 8 and not order 10
+ok  7  U25a is U5a nested in U5b, and U25b is U5b nested in U5a
+B. Structure
+ok  8  odd length: only odd total degrees occur
+ok  9  even length: the degree-0 term has modulus 1, so no inversion
+ok 10  complex conditions for orders 2, 4, 6, 8 are 2, 6, 12, 20
+ok 11  polygon form of the third-order conditions matches the expansion
+C. Lower bounds
+ok 12  N=3: one first-order coefficient always has modulus 1
+ok 13  N=5: with order 2 cancelled, one third-order coefficient has modulus 1
+ok 14  N=7: both remaining exact cases violate a third-order condition
+ok 15  disc arithmetic contains 3000 sampled exact values
+ok 16  N=9, quadrilateral type 1: order 4 excluded (48336 boxes)
+ok 17  N=9, quadrilateral type 2: order 4 excluded (102096 boxes)
+ok 18  N=9, quadrilateral type 3: order 4 excluded (21024 boxes)
+D. Near miss with 23 pulses (floating point, not a proof)
+ok 19  23-pulse palindrome: sum of squared coefficients through order 6 is 7.158e-12
+E. Candidate checker accepts correct input of both formats up to its order test
+ok 20  U5a parsed, reported order 2
+ok 21  U5a over Q(sqrt 3) parsed, reported order 2
+ok 22  the order test itself reaches 6 on U25a
+F. Negative controls (each must be rejected)
+ok 23  U25a with one phase changed by pi/6 loses order 2
+ok 24  U13a with one phase changed by pi/24 loses order 4
+ok 25  23 pulses cut from U25a rejected
+ok 26  U25a rejected as an answer: too long
+ok 27  rounded near miss rejected
+ok 28  even length rejected
+ok 29  cos^2 + sin^2 != 1 rejected
+ok 30  interval without a root rejected
+ok 31  decimal phases rejected
+ok 32  N=9 search without the two mixed conditions no longer excludes everything
+RESULT: ALL 32 CHECKS PASSED
+Proved here: no sequence of 9 or fewer pulses reaches order 4; 25 pulses reach order 8.
+Not decided here: whether 11 to 23 pulses can reach order 6.

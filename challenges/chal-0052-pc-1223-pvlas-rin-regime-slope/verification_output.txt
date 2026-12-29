@@ -1,0 +1,57 @@
+PC-1223 challenge verifier
+
+0. Card text (live catalogue, read 2026-12-29)
+  [PASS] embedded statement matches the SHA-256 of the live card statement
+  [PASS] both disputed clauses are in the statement
+
+A. Regime: the source model does not grow like eta_0 for eta_0 >> sigma^2
+  [PASS] identity (S/N)^2 = s^2/h + s + h/2  (degree 2 in s and h; 5 x 5 grid is enough)
+  [PASS] identity g(b) - g(a) = (b - a)(1/2 - s^2/(ab)): S falls while eta_0^4 < 2 sigma^4, then rises
+  [PASS] sigma^2 = 1e-7: the minimum is at eta_0 = 2^(1/4) sigma, between 3760 and 3761 times sigma^2
+  [PASS] sigma^2 = 2e-7: the minimum is between 2659 and 2660 times sigma^2
+  [PASS] the predicted noise falls at every step eta_0/sigma^2 = 10, 30, 100, 300, 1000, 3000
+  [PASS] from 100 to 1000 sigma^2 the noise falls by a factor between 9.5 and 10; the card says it rises 10 times
+  [PASS] at eta_0 = 100 sigma^2 the model is more than 1414 times above the linear law
+  [PASS] at eta_0 = 1000 sigma^2 it is sqrt(221) = 14.9 times above the linear law
+  [PASS] repair: at eta_0 = 10 sigma the linear law holds within 1.1 percent
+
+B. Total standard noise model with the source parameters
+  [PASS] T = 273 K: total minimum at eta_0 in (0.0103, 0.0108); the source says about 1e-2
+  [PASS] T = 273 K: this is more than 50000 sigma^2
+  [PASS] T = 320 K: total minimum at eta_0 in (0.0103, 0.0108); the source says about 1e-2
+  [PASS] T = 320 K: this is more than 50000 sigma^2
+
+C. Slope: k = 1.6e-5 and 'about 50 times' do not fit together
+  [PASS] large-eta_0 limit: S_RIN = N eta_0 / sqrt(2), not N eta_0
+  [PASS] k / N is 53.3: 'about 50' divides k by N and omits the factor 1/sqrt(2)
+  [PASS] k divided by the slope that laser RIN accounts for is 75.4
+  [PASS] even k - 1 standard error gives a ratio above 61
+  [PASS] a fitted RIN parameter 1.6e-5 means a slope of 1.13e-5; the ratio is then again 53.3
+  [PASS] coherent demodulation instead (coefficient 3/4, or sqrt(10)/4 with equal noise at 3 nu_m): still above 67
+
+D. The source's own figures (vector coordinates; unit = 1/10 point)
+  [PASS] noise budget, RIN curve at eta_0 = 1e-5: read 6.0e-9, equals the model within 2.3 percent
+  [PASS] there (eta_0 = 50 sigma^2) the plotted RIN noise is more than 2700 times the linear law
+  [PASS] its lowest point is at eta_0 = 5.1e-4 (model 5.3e-4), more than 2500 sigma^2
+  [PASS] 25 Hz panel, calculated curve at eta_0 = 0.1: read 2.22e-8, equals the model with 1/sqrt(2)
+  [PASS] authors' fit at eta_0 = 0.1: read 1.27e-6, but the card's k eta_0 alone is 1.6e-6
+  [PASS] the fit curve has slope between 1.21e-5 and 1.28e-5 (reading error 2.5 units)
+  [PASS] sqrt(2) times that slope lies inside the fitted RIN parameter (1.6 +- 0.3)e-5
+  [PASS] first five data points, eta_0 = 3.8e-5 (over 180 sigma^2) to 6.4e-4: measured noise falls more than 5 times
+  [PASS] last data point (eta_0 = 0.049): k eta_0 = 7.9e-7 is above the error bar 5.3e-7 to 6.5e-7
+  [PASS] with slope 1.6e-5/sqrt(2) and the fitted constant the same point is reproduced: 5.9e-7
+
+Negative controls (each false claim must be rejected)
+  [REJECTED as required] 'RIN noise grows from eta_0 = 100 sigma^2 to 1000 sigma^2'
+  [REJECTED as required] 'the linear law holds within 10 percent at eta_0 = 1000 sigma^2'
+  [REJECTED as required] 'the noise still falls from eta_0 = 10 sigma to 100 sigma' (the repaired regime must survive)
+  [REJECTED as required] 'perfect polarizers (sigma = 0) show the same defect' (the defect must need sigma)
+  [REJECTED as required] 'the turnover is within a factor 10 of sigma^2'
+  [REJECTED as required] 'k is less than 60 times the laser-RIN slope'
+  [REJECTED as required] 'the calculated curve has slope N, without 1/sqrt(2)'
+  [REJECTED as required] 'the authors fit curve has slope 1.6e-5'
+  [REJECTED as required] 'the model also matches if the figure axis is misread by one decade'
+  [REJECTED as required] 'the live card already says eta_0 >> sigma'
+
+Checks passed: 31, failed: 0. Negative controls rejected: 10, wrongly accepted: 0.
+RESULT: CHALLENGE CONFIRMED
