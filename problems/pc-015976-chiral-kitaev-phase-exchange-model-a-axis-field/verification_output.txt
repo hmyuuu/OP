@@ -1,0 +1,25 @@
+PC-15976 | Partial Result | deterministic rational checks
+PASS geometry 400 hexagons | both seams | NN and J3 syndromes
+PASS matching rotations | nonvanishing field component and exchange powers
+PASS Schur and graph-distance samples | folded path inverses
+PASS Darboux numerator 1968846928893 | cost per defect > 0.001566128238 > 1/640
+PASS 20 moments and 10 double nodes | majorant below 0.196929857
+meV per spin | trial magnitude (down) | d | compression (up) | margin (down)
+PASS Star 3.409694852 2.599415000 3.165604729 0.244090124
+PASS Fit25 6.001838235 5.420652000 5.973180756 0.028657480
+PASS Fit5 1.539522058 1.083500000 1.320907279 0.218614780
+PASS common rho 1/2000 | Star 1/1250 | Fit5 1/625 | margin >= 0.025
+PASS weak | gap > 0.0000000577701 | hopping < 0.0000000274955
+PASS a-axis quadratic gain > 0.0073484692 | density >= epsilon^2/29400
+PASS spectral filters | bilocal order floor(F/48000) | RMS flow > 0.016
+REJECT truncate J3 flips to three | third flip count
+REJECT raise penalty to 1/600 | integrated flux penalty
+REJECT decrease interpolant constant | Hermite value
+REJECT lower cap to 0.1969 | matter energy cap
+REJECT ignore off-axis mixing | bond spectral bound
+REJECT reverse dimer coherence | dimer separation
+REJECT double common density | dimer separation
+REJECT double weak field | weak tail contraction
+REJECT raise quadratic gain to 1/130 | quadratic energy gain
+REJECT double filter rate | Chebyshev rate
+PASS 10/10 negative controls | analytic arguments and scope in proof.md

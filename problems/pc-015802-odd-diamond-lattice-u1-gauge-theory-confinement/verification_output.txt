@@ -1,0 +1,23 @@
+PC-15802 | Partial Result | exact finite checks
+PASS torus (8, 8, 7) | links 1792 | hexagons 1792
+PASS curl Gram stencil | shortest walks of lengths 1..7: 1684
+PASS colored packing | series through degree 40 | two trial bounds
+PASS oscillator inequalities | 44 exact strip flows and boundaries
+PASS jump translation | stationary pairing | finite island
+PASS cut classes: 16428 | mark tails, direction and time constants
+PASS twist | threaded faces: 896 | momentum in turns: 1/2
+REJECT flip one face incidence - hexagon divergence
+REJECT replace Gram diagonal - curl Gram polynomial
+REJECT change face coloring - disjoint colored faces
+REJECT change series coefficient - series ODE
+REJECT reverse strip orientation - strip boundary
+REJECT tighten variance to 26u - oscillator remainder
+REJECT invert work sign - history energy ratio
+REJECT allow nonzero type sum - island cancellation
+REJECT lengthen stationary window - stationary mark tail
+REJECT overshift direction - direction polytope
+REJECT lengthen torus window - torus mark tail
+REJECT remove twist seam - distributed twist
+REJECT integer flux instead of odd - odd translation phase
+PASS negative controls: 13 of 13
+Analytic limits and phase identification are outside these finite checks.

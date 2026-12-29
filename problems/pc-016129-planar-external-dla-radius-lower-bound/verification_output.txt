@@ -1,0 +1,14 @@
+PASS drift: 39 last-step lists, 278 incidence minima
+PASS spectral and asymptotic constants (rational inequalities)
+PASS geometry k=4: 496 base intervals, 61 arch prefixes, sealed core
+PASS geometry k=5: 780 base intervals, 77 arch prefixes, sealed core
+PASS geometry k=8: 2016 base intervals, 125 arch prefixes, sealed core
+REJECT increased attachment price - mean drift
+REJECT drop sole-choice bonus - mean drift
+REJECT bias among last edges - biased last step
+REJECT undersized spectral time - gap exponent
+REJECT moved connecting row - blocked bridge
+REJECT omit lateral adjustment - invalid approach to room
+REJECT arch stops a site early - unsealed arch
+REJECT short guard tape - insufficient tape
+PASS all finite checks and 8 negative controls. See proof.md for theorems.
