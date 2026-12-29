@@ -1,0 +1,18 @@
+PASS symbolic slice, PPT blocks, realignment, threshold, conditional map
+PASS opposite-phase product ensembles, both coherence signs, boundary weight 1/2
+PASS strict PPT interval, rational orthogonal witness, full trace-norm balls
+PASS fifth-root orthogonality, factorial adjoints, Gram bounds 81/972/72
+PASS exact conditional transfer on two splits with zero weights and Bob filter
+PASS subset allocation through 100 copies including all binomial terms
+PASS Gaussian-integer sign decoder and all shifted mask blocks in dimension 3
+PASS Bell constant 225, settings bound 8*3^(12n), rate and binomial gain
+CERTIFIED t=1/10800000: 100 < K_f <= K_0 <= 108000000
+PASS exact qutrit key inversion, conditional twirl, edge marginals, tree cuts
+REJECTED ppt - partial transpose fails strict positivity
+REJECTED boundary - no strict gain
+REJECTED transfer - pointwise conservation
+REJECTED budget - copy cutoff exceeded
+REJECTED decoder - decoder indices
+REJECTED copies - insufficient amplified score
+REJECTED key - key twirl
+ALL CHECKS PASSED, 7 negative controls rejected

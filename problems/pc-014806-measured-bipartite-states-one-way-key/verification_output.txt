@@ -1,0 +1,17 @@
+PASS 21 polynomial slacks on M >= 128, including all higher degrees
+PASS physical polynomial identities on a unisolvent 9 x 3 x 4 grid
+PASS plane trace polynomial, Walsh and balanced-entry checks
+PASS N = 2 | both sources, calibration, all shorter bounds, positive witness, direct entropy intervals
+PASS N = 3 | both sources, calibration, all shorter bounds, positive witness, direct entropy intervals
+PASS N = 4 | both sources, calibration, all shorter bounds, positive witness, direct entropy intervals
+PASS N = 5 | both sources, calibration, all shorter bounds, positive witness, direct entropy intervals
+PASS N = 17 | both sources, calibration, all shorter bounds, positive witness
+PASS N = 1009 | both sources, calibration, all shorter bounds, positive witness
+PASS N = 18446744073709551616 | both sources, calibration, all shorter bounds, positive witness
+REJECTED doubled q - calibration window
+REJECTED permuted data labels - Born table
+REJECTED indefinite effect - principal minor
+REJECTED zero auxiliary bias - direct Jensen gain
+REJECTED excess virtual noise - positive curvature
+REJECTED false uniform slack - ray bound
+PASS all checks and 6 required rejections
