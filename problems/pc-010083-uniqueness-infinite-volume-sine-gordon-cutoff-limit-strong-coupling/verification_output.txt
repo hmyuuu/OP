@@ -1,0 +1,23 @@
+PC-10083 | exact finite verification | Partial Result
+PASS 16 Fourier monomials and 254 charge lists
+PASS 279 nonzero rational coefficients, time order 5
+PASS 12 affine powers over 0 < d < 3/2 and 196 list pairs
+PASS association constant 5 and subset inversion through 24 points
+PASS 10 exact positive-semidefinite block tests
+PASS gap >= kappa/8, cost >= 8192, contour ratio <= 48/2^409
+PASS 65536 torus colorings and five tile classes
+REJECT replica | replica-difference identity
+REJECT wick | Wick diagonal and Yukawa pair coefficients
+REJECT flow | heat logarithm versus signed joining flow
+REJECT probe | probe and degree-four to degree-six defect
+REJECT neutral | positive powers on the open d interval
+REJECT odd | positive powers on the open d interval
+REJECT threshold | positive powers on the open d interval
+REJECT order | both increasing paths
+REJECT block | block Poincare pivot
+REJECT mass | uniform disseminated-event cost
+REJECT tail | quadratic exponential domain
+REJECT contour | contour series
+REJECT parity | dual degree parity
+PASS 7 suites | 13/13 negative controls rejected
+Scope: finite identities and bounds only. Analytic proofs require review.
