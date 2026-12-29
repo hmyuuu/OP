@@ -1,0 +1,32 @@
+PC-007506 | exact integer inertia certificate | Partial Result
+geometry OK | 2 shapes, 7 edge types, 8 vertex words | frequencies OK
+packed vs scalar OK | level 10 | grid bits 56 | slot bits 160
+All energy endpoints below are in thousandths.
+x_milli 1640 tile [2513, 4069] edge [15, 16, 9, 14, 14, 25, 17] vertex [0, -2, 3, 0, 3, -1, 3, -5]
+  ranks [18, 18, 38, 38, 39, 13] eta_ppm<= 654 delta_ppm<= 1964 vertex_error_ppb<= 2 label_numerator (46, -27)
+x_milli 1670 tile [2512, 4068] edge [14, 16, 10, 15, 14, 26, 17] vertex [-2, -4, 8, 3, 8, -2, 8, -5]
+  ranks [18, 19, 41, 40, 37, 13] eta_ppm<= 664 delta_ppm<= 1993 vertex_error_ppb<= 6 label_numerator (46, -27)
+closed exclusion 1332 1358 | mirror 4642 4668
+x_milli 1290 tile [3009, 4874] edge [13, 11, 7, 14, 14, 18, 10] vertex [2, 6, -7, -2, -7, 0, -7, 10]
+  ranks [21, 20, 39, 40, 42, 14] eta_ppm<= 659 delta_ppm<= 1976 vertex_error_ppb<= 2 label_numerator (6, -2)
+x_milli 1339 tile [2994, 4853] edge [24, 23, 15, 25, 25, 37, 22] vertex [2, 6, -2, -2, -2, -2, -2, 10]
+  ranks [23, 21, 43, 45, 45, 15] eta_ppm<= 655 delta_ppm<= 1965 vertex_error_ppb<= 2 label_numerator (6, -2)
+closed exclusion 1663 1708 | mirror 4292 4337
+x_milli 320 tile [4953, 8021] edge [20, 19, 12, 18, 18, 30, 19] vertex [2, 6, 10, 6, 10, 2, 10, 10]
+  ranks [15, 15, 31, 30, 30, 9] eta_ppm<= 645 delta_ppm<= 1935 vertex_error_ppb<= 4 label_numerator (45, -25)
+x_milli 330 tile [4953, 8021] edge [20, 19, 12, 18, 18, 30, 19] vertex [2, 6, 10, 6, 10, 2, 10, 10]
+  ranks [16, 16, 30, 29, 29, 9] eta_ppm<= 656 delta_ppm<= 1969 vertex_error_ppb<= 1 label_numerator (45, -25)
+closed exclusion 2672 2678 | mirror 3322 3328
+ordered labels (a+b*phi)/10 [(46, -27), (6, -2), (45, -25), (-35, 25), (4, 2), (-36, 27)]
+complementary window lengths [1332, 305, 964, 644, 964, 305, 1332] sum 5846
+REJECT half cut - triangle metric
+REJECT reversed split alignment - subedge metric
+REJECT forgotten vertex - catalog size
+REJECT altered edge weight - frequency equation
+REJECT unpaired port - port partition
+REJECT one-sided coupling - symmetric input and packing range
+REJECT zero pivot - nonzero pivot
+REJECT oversized product - product range
+REJECT wrong tile inertia - label mismatch
+REJECT lost energy margin - energy allowance
+PASS | 6 distinct internal gaps certified | 10 mutations rejected
