@@ -1,0 +1,66 @@
+1. Best fixed probe: T_fixed(n) = pi(1 - 1/n)
+[PASS] EXACT n= 2: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n= 2: just below it the only solution has a negative weight
+[PASS] EXACT n= 4: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n= 4: just below it the only solution has a negative weight
+[PASS] EXACT n= 6: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n= 6: just below it the only solution has a negative weight
+[PASS] EXACT n= 8: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n= 8: just below it the only solution has a negative weight
+[PASS] EXACT n=10: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n=10: just below it the only solution has a negative weight
+[PASS] EXACT n=12: just above pi(1-1/n) all overlaps vanish and the weights are positive
+[PASS] EXACT n=12: just below it the only solution has a negative weight
+[PASS] FLOAT n=2: 2^n amplitudes give orthogonal outputs at pi(1-1/n) (error 1e-16)
+[PASS] FLOAT n=4: 2^n amplitudes give orthogonal outputs at pi(1-1/n) (error 5e-17)
+[PASS] FLOAT n=6: 2^n amplitudes give orthogonal outputs at pi(1-1/n) (error 2e-17)
+
+2. Adaptive protocols (certified upper bounds on T)
+[PASS] EXACT n=4: 4-step protocol identifies the faulty half perfectly
+  n=4, m=4: T = 119.7013 deg, sqrt(n)*(pi-T) = 2.1048
+[PASS] EXACT n=4: faster than every fixed probe (135.0 deg)
+[PASS] EXACT n=4: faster than finding ONE faulty spin among n (120.0000 deg)
+[PASS] EXACT n=6: 4-step protocol identifies the faulty half perfectly
+  n=6, m=4: T = 131.6997 deg, sqrt(n)*(pi-T) = 2.0649
+[PASS] EXACT n=6: faster than every fixed probe (150.0 deg)
+[PASS] EXACT n=6: faster than finding ONE faulty spin among n (131.8103 deg)
+[PASS] EXACT n=8: 6-step protocol identifies the faulty half perfectly
+  n=8, m=6: T = 138.3003 deg, sqrt(n)*(pi-T) = 2.0585
+[PASS] EXACT n=8: faster than every fixed probe (157.5 deg)
+[PASS] EXACT n=8: faster than finding ONE faulty spin among n (138.5904 deg)
+[PASS] EXACT n=10: 5-step protocol identifies the faulty half perfectly
+  n=10, m=5: T = 143.0496 deg, sqrt(n)*(pi-T) = 2.0394
+[PASS] EXACT n=10: faster than every fixed probe (162.0 deg)
+[PASS] EXACT n=10: faster than finding ONE faulty spin among n (143.1301 deg)
+[PASS] FLOAT n=4: all Gram matrices agree when built entry by entry over 4! relabellings (error 1e-15)
+
+3. Lower bound: T(n) >= time to find one faulty spin among n/2+1
+[PASS] FLOAT m=2: rate inequality holds on 300 random families (largest ratio 0.870)
+[PASS] FLOAT m=3: rate inequality holds on 300 random families (largest ratio 0.494)
+[PASS] FLOAT m=4: rate inequality holds on 300 random families (largest ratio 0.251)
+[PASS] FLOAT m=2: a symmetric family reaches the rate bound at three angles
+[PASS] FLOAT m=3: a symmetric family reaches the rate bound at three angles
+[PASS] FLOAT m=4: a symmetric family reaches the rate bound at three angles
+[PASS] FLOAT m=5: a symmetric family reaches the rate bound at three angles
+[PASS] FLOAT m=6: a symmetric family reaches the rate bound at three angles
+[PASS] FLOAT n= 2:  90.0000 <= T(n) <=  90.0000 deg
+[PASS] FLOAT n= 4: 116.1118 <= T(n) <= 119.7013 deg
+[PASS] FLOAT n= 6: 120.0000 <= T(n) <= 131.6997 deg
+[PASS] FLOAT n= 8: 129.4860 <= T(n) <= 138.3003 deg
+[PASS] FLOAT n=10: 131.8103 <= T(n) <= 143.0496 deg
+[PASS] FLOAT n=12: 136.9898 <= T(n) <= 165.0000 deg
+[PASS] FLOAT sqrt(n)*2*asin(1/sqrt(n/2+1)) < 2 sqrt 2 for even n <= 2000 and tends to it
+
+4. Negative controls (each must be rejected)
+[PASS] EXACT one vector entry changed by 1, weights kept
+[PASS] EXACT angle reduced below the proved lower bound
+[PASS] EXACT correct vectors with explicit wrong weights
+[PASS] EXACT a negative weight
+[PASS] EXACT last step deleted
+[PASS] EXACT field switched off (h=0 everywhere)
+[PASS] EXACT odd n
+[PASS] EXACT true weights given explicitly are accepted
+[PASS] EXACT claim 'fixed probes reach 130 deg at n=4' is false
+[PASS] FLOAT claim 'T(10) = 130 deg' is false (below the proved bound)
+
+ALL CHECKS PASSED. The limit of sqrt(n)*(pi - T(n)) is NOT decided by this program.
