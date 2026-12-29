@@ -1,0 +1,21 @@
+PC-008861 | Partial Result | deterministic rational verification
+PASS cone | 6 formal identities over Q
+PASS exponents | cap L6^6=N^(-7/2), total=N^(-2), balls=N^1, area=N^(-1) up to losses
+PASS radial | T powers in (16) = -5/6, -2/3, -1/6, 0
+PASS strips | 271 open strips, 243 singular cuts, 2439 ray comparisons
+PASS time_windows | 348 clipped intervals on 36 exact torus windows
+PASS l_surface | 1 vertex, genus 2, periods 1 and sqrt(2) on each axis
+REJECT cross | quadratic flight time
+REJECT jac | frequency Jacobian
+REJECT strip | sector sixth moment
+REJECT volume | projected covering
+REJECT loss | source summability
+REJECT rate | critical cubic term
+REJECT cutoff | low frequency remainder
+REJECT vertical | closing scale
+REJECT last | missing vertex cut
+REJECT gluing | edge permutation order
+REJECT width | time width
+REJECT edge | edge translation
+PASS 6 groups and 12 expected rejections
+Checked finite identities and examples. Analytic theorems require proof review.

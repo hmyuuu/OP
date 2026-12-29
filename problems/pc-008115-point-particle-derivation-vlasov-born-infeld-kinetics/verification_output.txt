@@ -1,0 +1,24 @@
+PC-8115 | exact algebra and constants | offline
+PASS  point scaling, preparation and W1 exponents
+PASS  polynomial constitutive, stress and constrained entropy identities
+PASS  polynomial support form, Gram remainder and principal matrix
+PASS  static traction, radial divergence and symmetric vacuum flux
+PASS  87 rational reference jets, 870 linearized columns including vacuum
+PASS  shell mass 1, time 1/16, radial derivative >= 3/4, outer |D| >= 200704/183051 > 1
+REJECT  H cross sign  [h gradient]
+REJECT  stress sign  [stress (3)]
+REJECT  tilt sign  [tilted time column]
+REJECT  Gauss omission  [field flux constraint]
+REJECT  normal norm omission  [kappa norm]
+REJECT  transport sign  [frozen principal matrix]
+REJECT  wrong radial decay  [resting divergence]
+REJECT  Lorentz sign  [reference balances]
+REJECT  source derivative sign  [constraint linearization (12)]
+REJECT  beta derivative omission  [constraint linearization (12)]
+REJECT  fixed Born scale  [quadratic invariant]
+REJECT  wrong kernel radius  [preparation exponents]
+REJECT  wrong mass  [shell mass]
+REJECT  excess time  [no crossing bootstrap]
+REJECT  excess outer mass  [nonlinear shell]
+PASS  all 15 negative controls failed as intended
+Scope: algebra and constants only. Analytic proof and IVP premise are separate.
