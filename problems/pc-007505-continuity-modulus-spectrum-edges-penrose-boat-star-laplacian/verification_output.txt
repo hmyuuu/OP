@@ -1,0 +1,21 @@
+PC-7505 | Partial Result | exact finite checks
+PASS grid | 5 exact directions, tight frame, 4096 integer norms
+PASS penalty | 3 threshold tests, including a 5-dimensional kernel
+PASS two_modes | 2187 pair cases, 21 singular, 238 strict changes
+PASS weighted | 256 weighted tests, 64 intermediate ranks
+PASS profile | P_1(0,1) in [34942/10000, 34980/10000]
+PASS powers | 10 error powers, r^25/16, E^57/32, exceptional log^-3
+PASS edge_checks | 625 cutoff identities, ordered product 26873856
+REJECT direction | pentagrid recurrence
+REJECT mass | site congruence
+REJECT penalty | penalty removal
+REJECT splitting | pair polynomial
+REJECT weight | weighted sum
+REJECT orientation | profile normalization
+REJECT cutoff | low transverse
+REJECT tolerance | pair layer
+REJECT tail | retained high shifts
+REJECT typical | exceptional fraction
+REJECT localization | cutoff identity
+PASS 11 negative controls
+Scope: finite identities and bounds only. Analytic proof requires review.
