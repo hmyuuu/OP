@@ -1,0 +1,74 @@
+Fredkin needs seven CNOTs: exact checks for proof.md
+
+Section 0-1. Conventions
+[PASS]  1. Pauli multiplication table agrees with 2x2 matrices (entries 0, +-1, +-i)
+[PASS]  2. F = P0 + P1 (1 + sum sigma_i sigma_i)/2 is the Fredkin permutation matrix, and F^2 = 1
+[PASS]  3. F commutes with Z_c and with sigma_i(t1)+sigma_i(t2): frame freedom u x u and c-azimuth
+[PASS]  4. C(v;R)^2 = 1, and C(v;-R) = (v.sigma) C(v;R)
+[PASS]  5. (u.sigma_1) S = [u.sigma_1 + u.sigma_2 + i T_u]/2
+[PASS]  6. F X_c(u.sigma_1) F = [X(u1+u2) - Y T_u]/2 and F Y_c(u.sigma_1) F = [Y(u1+u2) + X T_u]/2
+
+Section 2. Heisenberg form of a degree-2 qubit
+[PASS]  7. C(z;R)(h.sigma)C(z;R) = h_z Z + (h_x X + h_y Y) R for every unit h
+
+Section 3. Targets: degree >= 4, and degree 4 forces orthogonal end axes
+[PASS]  8. block <i|F|j> on t1 = delta_ij P0 + P1 x |j><i| (sesquilinear, so all blocks follow)
+[PASS]  9. det(alpha + beta P + gamma Q + delta PQ) = a^2+d^2-b^2-g^2 + 2c(ad-bg) on a 2-dim block
+[PASS] 10. alpha delta - beta gamma = x3_i0 x3_i1 x1_0j x1_1j det(x2)
+[PASS] 11. singular values {s,s,1,0} never split into two equal pairs (s = 0, 1/2, 1 and symbolic s)
+
+Section 4. First letter A, last letter D (t1 has degree 4)
+[PASS] 12. (4.1) O_0 = a_m P1' sigma_m + Z' (a_n rho - mu_n u.sigma)/2 for all a, r, mu
+[PASS] 13. (4.2) O_n, O_k, O_m for a_m = 0
+[PASS] 14. (4.3) r = z: O_n = a_n P0 rho + mu_n P1 a, O_k = a_k P0 rho - mu_k P1 a, O_m = -mu_m P1 a
+[PASS] 15. (4.4) r = z, reversed: O'_0 = (b~.mu) P1 rho, O'_m = b_m P0 + P1 (b~ - (b~.mu)mu).sigma
+[PASS] 16. (4.5) mu = k, b = b_n n + b_m m: O'_n and O'_m
+[PASS] 17. (4.6) mu = n, b = b_k k + b_m m: O'_k and O'_m
+
+Section 5. First letter D, last letter D
+[PASS] 18. (5.1) P0-part of O_0 is a_n P0 (m' - (m'.n')n').sigma, so a_n = 0 when m' is orthogonal to n'
+[PASS] 19. (5.2) P0-parts: O_m = a_m n' - a_k (m' x n'), O_n = 0, O_k = a_k (m'.n') (zero if orthogonal)
+[PASS] 20. (5.3) P1-part of O_m = a_k[(m'.m)(k.n') + (m'.k)(n' x k).sigma]
+
+Section 6. First letter A, last letter A
+[PASS] 21. (6.1) O_0 for all a, r, r'
+[PASS] 22. (6.2) remaining point r' = x, r = +-y, a = k: O_n = (X k - Y m)/2, O_m = +-(n - Z)/2, not parallel
+
+Section 7. First letter A, last letter B (the control has degree 4)
+[PASS] 23. (7.0) C_out (alpha r' + w) C_out = alpha r' + w mu when w is orthogonal to r' (generic part checked on w = r' x v)
+[PASS] 24. (7.1) O_0 = alpha(r'_h.r)S' + w_z[mu2 - mu_n nu + r_z mu1']/2 + (w_h.r)mu1'/2 + (w~.r)T'/2
+[PASS] 25. (7.2) r = z: <0|O|1> = (-i lam + om mu_2) S nu_1 = S (M x 1), M = (-i lam + om mu) nu
+[PASS] 26. (7.3) r = (r_x,0,r_z), mu = n: O_r = alpha r'_z r_z + (om r_x/2)(nu1 + nu2)
+[PASS] 27. (7.4) w = 0, r' = (r'_x,0,r'_z), r_x = 0: O_x = (r'_x/2)(nu1 + nu2)
+[PASS] 28. nu1 + nu2 satisfies N^3 = 4N, N^2 not scalar, tr N^2 = 8 (of 4): eigenvalues 2,-2,0,0, so N is not p + qR
+[PASS] 29. char. polynomial of S(M x 1), M = diag(m1,m2), is (x-m1)(x-m2)(x^2-m1 m2)
+
+Section 8. Control of degree 3, three D gates
+[PASS] 30. (8.1) K = R3 (cos + i sin R2) on a 2-dim block: K^2 = (2i sin c) K + 1, so its eigenvalues are {l, -1/l}
+[PASS] 31. (8.2) product of two reflections on a 2-dim block: K^2 = 2c K - 1, so its eigenvalues are {l, 1/l}
+[PASS] 32. D(g x h)D = gd hd + go(Z hd) + (gd Z)ho + (go Z)(Z ho): weights b(g)b(h), ...
+[PASS] 33. S D and D: 4 equal Schmidt weights 1/4, versus weights 1/2,1/2
+[PASS] 34. sign chain: in slot 1 the only surviving Clifford frames give Psi(zeta_2) = -zeta_1 (all signs)
+[PASS] 35. slot 0: t2 insertion before D1 leaves alpha1 parallel to alpha3, impossible
+
+Section 9. Counting
+[PASS] 36. degrees (c,t1,t2) >= (3,4,4) with at most 6 CNOTs leave only (A,B,D) = (2,2,2),(1,2,3),(2,1,3)
+[PASS] 37. all 90 words with counts (2,2,2) have an end pair treated in Sections 4-7
+[PASS] 38. upper bound: explicit 7-CNOT circuit equals F exactly, degrees (4,5,5)
+
+Independent finite cross-check (exact, all axes in a rational test set)
+[PASS] 39. 927 axis choices: AD, AA, DD have no two-sided solution; AB has only r, r' = +-z (36 hits)
+
+Negative controls (each must be rejected)
+[PASS] 40. REJECT: formula (4.1) with one sign changed
+[PASS] 41. REJECT: the 6-CNOT near miss as a Fredkin gate
+[PASS] 42. REJECT: the 7-CNOT circuit with one angle changed by pi/8
+[PASS] 43. REJECT: the weaker bound 'targets >= 3' as sufficient (it leaves 13 count triples, some with 5 CNOTs)
+[PASS] 44. REJECT: one-sided use of Lemma 1 for AD (forward condition alone has 36 solutions in the test set)
+[PASS] 45. REJECT: P1 S (not unitary) as a multiple of a reflection
+[PASS] 46. REJECT: the claim that the A...D exclusion holds for every gate (it does not fire for CCZ)
+
+46/46 checks passed.
+RESULT: every identity and finite check used in proof.md is confirmed.
+THEOREM (proof.md): no circuit with at most 6 CNOTs implements the Fredkin gate; the minimum is 7.
+The case logic between the checks is in proof.md and is not formalised by this program.
