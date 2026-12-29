@@ -1,0 +1,24 @@
+PC-012133 | Partial Result | deterministic exact arithmetic
+PASS Hartree scaling, spin, signed Weyl integral, 7 hydrogen sums
+PASS 27 tensor coefficients and zero-energy virial sign
+PASS Besov weights and all four terms of (7) through (11)
+PASS 25 dyadic sums with closed tails, including (17) and (19)
+PASS 9 graph projections, 27 contractions, weighted gap inequalities
+PASS 9 rational transitions, 18 IMS identities, 36 allocations
+PASS 9 inverse-cost differences and 27 telescoping sums
+REJECTED kinetic=1 | kinetic scaling
+REJECTED spins=1 | Scott normalization
+REJECTED square=0 | current cancellation
+REJECTED delta_sign=1 | current cancellation
+REJECTED resolvent_weight=1/2 | threshold resolvent exponent
+REJECTED high_power=3/5 | patch unscaling
+REJECTED small_gain=0 | low spectral bands
+REJECTED gap_sign=1 | Sylvester gap
+REJECTED projector_sign=1 | graph sign
+REJECTED metric=0 | graph projection
+REJECTED linear_factor=1 | graph linear error
+REJECTED cutoff_sign=-1 | partition current
+REJECTED tail_power=1 | IMS allocation
+REJECTED cost_sign=-1 | field comparison sign
+PASS | 14 of 14 negative controls rejected
+Scope: algebra and finite models only. Analytic proof requires expert review.

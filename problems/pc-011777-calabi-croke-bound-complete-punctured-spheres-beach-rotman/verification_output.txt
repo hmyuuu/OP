@@ -1,0 +1,21 @@
+PC-11777 | Partial Result | exact finite checks
+PASS plane k_rays=2 triangles=3 vertex_pairs=2*4 max_cost_at_h=2r=1 -> 5/2
+PASS plane k_rays=3 triangles=5 vertex_pairs=4*9 max_cost_at_h=2r=1 -> 8/3
+PASS plane area / B^2 = 3/64 at threshold
+PASS excess above tent for sign separation 39/200, for balance 11/50
+PASS crossing inequality (5) on 72 vertices across 8 cases
+PASS diagonal area threshold at B=4 is 8/25 + (33/25) sqrt(2)
+PASS cylinder squared constant 400/(8+33 sqrt(2)) < 8
+PASS rotational action mass / A = 1/4, round period / pi = 2, pi < 22/7 < 2 sqrt(3)
+REJECT reverse connector | oriented joins
+REJECT place longest arc first | sector budget
+REJECT reduce sector coefficient | sector budget
+REJECT remove radial route | radial joins
+REJECT widen slice interval | separated signs
+REJECT remove shared point | intersection obstruction
+REJECT overcharge single slice | single slice calibration
+REJECT omit Jacobian factor | square Jacobian
+REJECT count one radial pass | action mass
+REJECT count one hemisphere | round period
+PASS 10/10 negative controls rejected
+Scope: algebra, diagrams and budgets only. Geometry requires review.
