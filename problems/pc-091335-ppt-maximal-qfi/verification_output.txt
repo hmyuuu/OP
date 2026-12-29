@@ -1,0 +1,43 @@
+== 1. Lemma 1: (V^G V^G+)^G <= d_B for unitary V, and the coherence bound ==
+PASS  test matrices V are exactly unitary (5 sizes, complex)
+PASS  d_B*1 - (V^G V^G+)^G is PSD for these V
+PASS  sum-of-squares identity behind Lemma 1 on arbitrary complex V, x
+PASS  NEGATIVE CONTROL: without the outer transpose the bound fails for V=swap
+== 2. Lemma 2: a <= 2c + nu*q/(nu+q) ==
+PASS  pure-vector identity Phi - phi = 2c nu(nu+2q)/((nu+q)n) on a 7^3 grid
+PASS  superadditivity identity of nu*q/(nu+q) (300 rational samples)
+PASS  canonical decomposition reproduces C = |C| V, ||C||_1 = c (25 exact states)
+PASS  optimally scaled witness values never exceed Phi (100 exact tests)
+== 3. Theorem 2: scalar optimisation, uniform bound, window ==
+PASS  window identity t - t^2(1+s+s^2) (degree 2 in s and t, 13x13 grid: proves it)
+PASS  R(s) = y*^2 = (1+s-2y*)/s
+PASS  completed square: R(1+sy) - (1+s)y + y^2 = (y-y*)^2
+PASS  R - s/(1+s) = (X-2T)/s^2, X^2-4T^2 = s^2/(1+s)^2, X > 2s
+   d   B_d=16 sqrt(d)/(1+sqrt d)   16 R(sqrt d) (all PPT)   excess < 4/(s(1+s)^2)
+     1     8.000000                   8.574374               1.000000
+     2     9.372583                   9.697661               0.485281
+     3    10.143594                  10.366456               0.309401
+     4    10.666667                  10.833990               0.222222
+     9    12.000000                  12.069151               0.083333
+    16    12.800000                  12.834849               0.040000
+   100    14.545455                  14.548591               0.003306
+PASS  0 < 16R - B_d < 4/(s(1+s)^2) by rational enclosures
+PASS  LIMIT OF METHOD: s=1 data with 2c = s q still allow a = 15/28 > 1/2
+== 4. Sharpness: rho_* at d=4 (real Hadamard U, s=2) ==
+PASS  rho_* has trace 1, is PSD and PPT
+PASS  witness value a = 2/3, i.e. F_Q = 32/3 = B_4
+PASS  Lemma 1 is saturated: 2||C||_1 = sqrt(d) q
+PASS  NEGATIVE CONTROL: untwisted variant |00ij>,|11ij> is rejected as not PPT
+PASS  NEGATIVE CONTROL: Bell state has a = 1 and is rejected as not PPT
+== 5. Theorem 4: B_min(dA,dB) is violated for unequal ancillas ==
+PASS  (1,2): trace 1, rho > 0 and rho^G > 0 exactly
+PASS  (1,2): F_Q/16 >= 0.5007546 > 5007/10000 > threshold 1/2
+PASS  (1,2): consistent with Theorems 2, 3: value < R(s) and p inside the open window
+PASS  (1,2): NEGATIVE CONTROL: after deleting the 00/11-01/10 coherence, the same witness gives only 0.2806
+PASS  (2,3): trace 1, rho > 0 and rho^G > 0 exactly
+PASS  (2,3): F_Q/16 >= 0.5863577 > 5863/10000 > threshold 2-sqrt2
+PASS  (2,3): consistent with Theorems 2, 3: value < R(s) and p inside the open window
+PASS  (2,3): NEGATIVE CONTROL: after deleting the 00/11-01/10 coherence, the same witness gives only 0.5612
+PASS  NEGATIVE CONTROL: a corrupted certificate is rejected
+PASS  the (2,3) value stays below B_3: no counterexample to the d x d conjecture
+RESULT: ALL CHECKS PASSED

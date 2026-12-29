@@ -1,0 +1,29 @@
+== 1. Main theorem: 26 rank-one outcomes on C^8 ==
+PASS  format: 26 nonzero vectors in Z[i]^8, Y is 28 x r over Z[i], kappa is a positive integer   r=27, kappa=256
+PASS  no two vectors are proportional (26 different outcomes)
+PASS  the 26 vectors span C^8
+PASS  structure: the frame is 13 pairs {a, J conj(a)}
+PASS  F, expanded, equals F evaluated from its definition at all e_a and e_a+e_b (2080 values)
+PASS  F is positive definite on Herm(8): all 64 leading principal minors > 0
+PASS  F is positive definite on Herm(8): LDL^T over Q, product rechecked
+== 2. Known cases, certified by the same method ==
+PASS  d=4, n=11: span, expansion, positive definite (two methods)
+PASS  d=6, n=19: span, expansion, positive definite (two methods)
+== 3. Theorem A: lower bound for even d ==
+PASS  d=8, r=4 (n=24): 2[S+] = 16 - 16m^2 + 16m^3 - 6m^4 - 4m^5 + 9m^6, so [S+] is not integral
+PASS  even d = 4..64: r is excluded, r+1 is the first integral rank, closed form (4) matches
+PASS  values of the bound: d=4:11, d=6:19, d=8:25, d=10:35, d=12:41
+== 4. Negative controls (each test below must REJECT its input) ==
+PASS  control: deleting any one of the 26 vectors is rejected (26 cases)
+PASS  control: deleting any one of the 13 pairs is rejected (n=24, impossible by Theorem A)
+PASS  control: replacing a vector by a copy of another one is rejected
+PASS  control: wrong sign of the compound term is rejected
+PASS  control: dropping the compound term (X=0) is rejected
+PASS  control: the same vectors rounded to 8 bits are rejected
+PASS  control: real vectors miss the planted rank-2 matrix i(E_01-E_10), F(Q) <= 0, form is rejected
+PASS  control: a random 26-vector frame with the same X is rejected
+PASS  control: d=6 with 18 of the 19 vectors is rejected (19 cases, impossible by Theorem A)
+PASS  control: both positive-definiteness routines reject a tampered matrix
+PASS  Lemma 1 spot check: tr(X C2(uu*-vv*)) <= 0 for 20 random pairs u, v
+-- all checks passed
+exit code: 0
