@@ -1,0 +1,22 @@
+ok    one-use probe on levels 0,1 has QFI E(1-E)/(e^gamma-1): 16 exact points
+ok    certificate satisfies T + T^t = dG (16 points, 9 levels)
+ok    certificate has <e_n|de_n> = 0 for every level
+ok    level costs touch the line at n=0,1 and line(E) = claimed rate
+ok    level costs stay strictly below the line for n=2..8
+ok    all of region R, level 2: cost/q^2 <= 1.338315 < 1.50
+ok    all of region R, every level n>=3: cost/q^2 <= 0.534483 < 2.25
+ok    exact costs at the 16 points respect both analytic bounds
+ok    exact QFI of other probes on up to 4 levels stays under the line: 32 cases
+ok    two adaptive calls with memory: cross term is exactly 0 (3 controls)
+ok    two adaptive calls: purified cost = sum of the one-call costs
+ok    two adaptive calls: cost <= 2 mu + nu * (total photon number)
+ok    control: certificate is rejected outside R (q=1/2, E=1/2)
+ok    control: a line lowered by 1 percent is rejected
+ok    control: a rate raised by 1 percent is not attained
+ok    control: probe on levels 0,2 with the same energy is strictly worse
+ok    control: a tampered tangent breaks T + T^t = dG
+ok    control: without <e_n|de_n> = 0 the cross term is not 0
+checks passed: 18
+Region: 0 < exp(-gamma/2) <= 1/32 and 0 < E <= 1/8, any number of uses.
+There the PC-90633 rate equals the best one-use value E(1-E)/(e^gamma-1).
+RESULT: CHALLENGE CONFIRMED

@@ -1,0 +1,47 @@
+OP-0085 verifier: Pauli settings needed to verify a stabilizer state
+
+1. The reading rule
+PASS  5-ring: the matrix rule matches a direct Pauli comparison for all 243 settings and 32 stabilizers
+
+2. Small examples
+PASS  Bell pair (2 qubits): no setting has rank 2, and XZ, ZX suffice, so exactly 2 settings
+PASS  5-ring: no setting has rank 3 and 2*2 < 5; three settings suffice, so exactly 3
+PASS  two joined pentagons (10 qubits): no setting has rank 4 and 3*3 < 10; four settings suffice, so exactly 4
+      settings: XXXZZXXYYY XXXZZXYYYX XXYXYXYXXY YYXXYYXXYZ
+
+3. Colouring does not decide the number of settings
+PASS  K_4 with 2 leaves per vertex (12 qubits): three settings verify it
+PASS     its orbit has 392 graphs; none is 3-colourable, and the graph itself is 4-colourable
+PASS  K_5 with 3 leaves per vertex (20 qubits): three settings verify it
+PASS     its orbit has 4809 graphs; none is 4-colourable, and the graph itself is 5-colourable
+
+4. A 30-qubit state in which no setting has rank 8
+PASS  symmetry: shift i -> i+1
+PASS  symmetry: scale i -> 4i
+PASS  symmetry: rotate the three axes
+PASS  symmetry: invert i -> -1/i
+PASS  every generator has even weight, so every stabilizer has even weight
+PASS  Griesmer: a binary [30,8] code with even weights >= 14 needs length 31 > 30, so rank 8 forces a weight <= 12
+PASS  all stabilizers of weight <= 12: 118755 of them, all of weight 12, in 10 orbits
+PASS  no setting of rank >= 8 contains one of them (8100973 search nodes)
+PASS  so every setting has rank <= 7 and 4*7 = 28 < 30: four settings never suffice on 30 qubits
+PASS  five listed settings verify the 30-qubit state, so it needs exactly 5
+PASS  deleting vertex 29 gives the Paley graph on 29 vertices; its settings have rank <= 7 too, and 28 < 29
+PASS  five listed settings verify the 29-qubit state, so it needs exactly 5
+PASS  one more deletion fails: four listed settings verify the 28-qubit state
+
+5. Negative controls (each false claim must be rejected)
+PASS  rejects 'every setting of the 30-qubit state has rank <= 6'
+PASS  rejects the three 5-ring settings after one letter is changed
+PASS  rejects five 30-qubit settings when one of them is a repeat
+PASS  rejects any four of the five 29-qubit settings
+PASS  rejects the symmetry list after one edge is flipped
+PASS  rejects 'three settings verify the two joined pentagons'
+PASS  rejects a two-setting list for K_4 with leaves
+PASS  rejects 'no graph in the orbit of K_4 with leaves is 4-colourable'
+PASS  the candidate checker refuses the 28-qubit state as an answer
+
+Not checked here: the lower bound on the number of qubits (exhaustive_search.c, sources.md Section 5).
+The open question itself is not decided by this program.
+
+RESULT: ALL CHECKS PASSED
