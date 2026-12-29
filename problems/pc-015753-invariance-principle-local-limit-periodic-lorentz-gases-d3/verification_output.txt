@@ -1,0 +1,20 @@
+PC-015753 | Partial Result | exact finite audits
+PASS walk, reversal, gap-count and interpolation identities
+PASS transverse graph circulation and curvature signs
+PASS regular mass and phase separation (pair fraction >= 5/39)
+PASS paired expansion, moving phase and transport induction
+PASS return cost per paired unit = 917/512 < 15/8
+PASS joint Fourier exponent and clock scaling
+PASS 121 age rectangles, normalized mass = 155/72
+REJECT omit corner [gap count]
+REJECT wrong reflection [circulation]
+REJECT wide arcs [arc separation]
+REJECT wrong pair sign [paired expansion]
+REJECT omit phase correction [moving partner]
+REJECT lose chord saving [return budget]
+REJECT omit real Fourier coordinate [joint Fourier scale]
+REJECT wrong clock Jacobian [clock scaling]
+REJECT wrong initial cell [cell lift sign]
+REJECT skip Liouville factor [age normalization]
+PASS all 10 negative controls rejected at intended checks
+Scope: finite algebra only. Analytic arguments and inputs require review.

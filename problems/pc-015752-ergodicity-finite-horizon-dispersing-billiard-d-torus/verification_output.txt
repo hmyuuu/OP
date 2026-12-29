@@ -1,0 +1,18 @@
+PC-015752 | exact finite checks | rational arithmetic
+The analytic proof requires independent review.
+PASS | polynomial identities | slope increments, distance, order, geometric sum
+PASS | d=3 | grazing, optics, slopes, angular and pair Jacobians
+PASS | d=4 | grazing, optics, slopes, angular and pair Jacobians
+PASS | d=5 | grazing, optics, slopes, angular and pair Jacobians
+PASS | 48 pencils | lengths 1,3,6,9 | oblique sections
+PASS | 1024 return patterns with side | tube integrals and index cutoffs
+REJECTED | lost cosine | ambient reflection derivative
+REJECTED | wrong sign | reverse addition
+REJECTED | missing denominator | pencil determinant
+REJECTED | slope difference | intersection Jacobian
+REJECTED | one inverse | slope differential
+REJECTED | tangent sign | grazing pencil
+REJECTED | reset distance | distance telescope
+REJECTED | extra return | return exponent
+REJECTED | lost linear term | index cutoff
+PASS | all positive checks | 9 of 9 negative controls rejected
