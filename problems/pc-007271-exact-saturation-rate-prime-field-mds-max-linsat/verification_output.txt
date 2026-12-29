@@ -1,0 +1,16 @@
+PC-7271 | exact finite checks
+Polynomial audit: matrices=61 vectors=169788 certified=113594 minimal_zeros=9063 tight_zeros=6837
+Grid audit: list_tuples=928350 certified=139806 infeasible=213471 tight_failures=421 prescriptions=30828
+Balanced sharpness: primes=16 one_symbol_repairs=1728
+Non-GRS grid: p=17 n=3 m=6 square_rank=6 surviving_terms=6 solutions=135
+Subgroup obstruction: p=293 n=4 m=8 minors=70 square_rank=8 candidates=16 misses=1
+Half-rate rounding: parameter_cases=11946 miss_caps=2,6
+REJECT lower list budget by one | empty balanced intersection
+REJECT degree alone through n(p-1) | zero truncated product
+REJECT omit a derivative summand | derivative identity fails
+REJECT shorten annihilator length by one | nonzero deletion times one form
+REJECT use full column rank alone | incompatible repeated row
+REJECT allow a repeated direction in the basis lemma | squarefree products do not span
+REJECT remove nonempty-list assumption | empty list blocks all words
+REJECT identify graded and functional reductions | different evaluations
+PASS | all audits passed and all 8 negative controls failed as intended
