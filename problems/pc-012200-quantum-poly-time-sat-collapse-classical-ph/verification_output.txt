@@ -1,0 +1,25 @@
+PC-12200 | exact finite checks | integers and rational numbers
+PASS projected tree assignments 24
+PASS central decision paths 16384
+PASS joint swap distributions 4096
+PASS thinned aggregate cases 19456
+PASS thinning estimates 240
+PASS two-layer paired inputs 256
+PASS detector counts 899
+PASS product hybrid measures 5
+PASS encoding clock placements 73478
+PASS exact signed rows 3640
+PASS coherent query comparisons 196
+PASS parameter checks 970
+REJECT identify live variables | distinct live variables
+REJECT union instead of parity | joint swap law
+REJECT AND of witnesses | aggregate witnesses
+REJECT oversample masks | avoid old differences
+REJECT discard first layer | intermediate table
+REJECT OR of batches | detector false positives
+REJECT ignore hybrid cost | hybrid bound
+REJECT allow self-query | strictly earlier layer
+REJECT accept wrong branch | decoded label
+REJECT halve address load | query distance
+PASS all 12 check groups and 10 expected rejections
+Only finite identities are checked. See proof.md for the asymptotic argument.
