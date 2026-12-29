@@ -1,0 +1,27 @@
+PASS  Maxwell and Proca energy, 3 momentum identities, stress cancellation
+PASS  cone and interior kernel, boost, radial and curl signs
+PASS  kappa=1, 0<=z<=1: k in [7/16,1/2], L in [11/96,1/8]
+PASS  retarded derivatives, boundary fields and inverse velocity Jacobians
+PASS  odd trace, charge scaling and distinct-label weights
+PASS  stopping absorption, relative inverse <= 15/13, count bounds
+PASS  failure powers (minimum, slow, four neighbors): -2, -19/16, -5/2
+PASS  row powers before logarithms (outer, inner): -1/16, -1/8
+REJECT  reverse Proca stress (momentum divergence)
+REJECT  omit mass momentum (energy divergence)
+REJECT  reverse Ampere mass (energy divergence)
+REJECT  halve cone delta (cone delta)
+REJECT  reverse retarded sign (boosted cone distance)
+REJECT  omit radial subtraction (radial cancellation)
+REJECT  reverse interior sign (tail electric)
+REJECT  reverse time derivative (retarded implicit derivative)
+REJECT  reverse boundary curl (boundary magnetic)
+REJECT  even angular bias (odd self cancellation)
+REJECT  unscaled charge (charge normalization)
+REJECT  keep equal labels (pair diagonal)
+REJECT  large stop threshold (relative slice inverse)
+REJECT  slow encounter scale (summable failure)
+REJECT  zero inner decay (row integrals vanish)
+REJECT  coarse minimum bound (summable failure)
+REJECT  insufficient count tail (grid union costs)
+PASS  all positive checks and 17 expected rejections
+Scope: exact companion checks, not formal verification of the analytic proof.

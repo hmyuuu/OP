@@ -1,0 +1,22 @@
+PC-12919 | exact finite checks | rational arithmetic
+PASS scales - uniform power saving >= 2/21
+PASS kinetic - refined leakage exponent 9/4 < 7/3
+PASS spectral - free sign, discarded spectral weight, dispersion
+PASS dual - field subtraction, neutrality and pressure signs
+PASS phase - spin-two pressure and derivative, A_*/pi^2 = 81/8
+PASS ode - radial equation, charge, Lyapunov identity and growth gap
+PASS overlap - c_*/A_*^2 > 1/15360, shell loss < half the gain for L=16K
+REJECT 01 scales alpha=2/9 - strict exterior saving
+REJECT 02 scales packet=2 - TF packet width
+REJECT 03 kinetic shell=1/2 - coarse leakage
+REJECT 04 spectral leak_factor=1 - negative block sign
+REJECT 05 dual cross=1 - renormalized field
+REJECT 06 dual shift=1 - trace multiplier
+REJECT 07 phase spin=4 - spin multiplicity
+REJECT 08 phase pressure=3/5 - pressure coefficient
+REJECT 09 ode drift=-7 - radial Laplacian
+REJECT 10 ode potential=-12/5 - ODE energy
+REJECT 11 overlap radius=1/4 - midpoint ball
+REJECT 12 overlap factor=2 - gain beats cutoff
+OK | 7 groups passed | 12 mutations rejected
+Scope: finite algebra and inequalities only. Analytic arguments require review.
