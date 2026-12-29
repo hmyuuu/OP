@@ -1,0 +1,28 @@
+PC-3720 | exact finite checks | integers and rational numbers
+PASS  Gram pseudoinverse, rank and cycle transform | 90 class checks
+PASS  N = 2 | H(3) = -11/64 | sign -1 on 3 .. 32
+PASS  N = 3 | H(3) = 4/135 | sign -1 on 11 .. 32
+PASS  N = 4 | H(3) = 1/256 | sign 1 on 26 .. 32
+PASS  Multinomial restrictions | 11705 nonconstant profiles
+PASS  Signed anchor | 32 sublists and 80 deletion ratios
+PASS  N = 2 | disk | maps 1 | connected test 1/256
+PASS  N = 2 | rectangle | maps 1 | connected test 1/16384
+PASS  N = 2 | double | maps 256 | connected test -1/10368
+PASS  N = 2 | three petals | maps 36 | connected test -139/150994944
+PASS  N = 2 | overlap | maps 2304 | connected test -7/10616832
+PASS  N = 3 | disk | maps 1 | connected test 1/6561
+PASS  N = 3 | rectangle | maps 1 | connected test 1/4782969
+PASS  N = 3 | double | maps 256 | connected test -1/13436928
+PASS  N = 3 | three petals | maps 36 | connected test 61/627621192180
+PASS  N = 3 | overlap | maps 2304 | connected test 11/220399211520
+REJECT full rank at N=2, m=3
+REJECT remove a factorial from G
+REJECT replace signed edge weights by magnitudes
+REJECT forget the boundary puncture
+REJECT retain only one endpoint constraint
+REJECT drop partition signs
+REJECT keep vacuum components
+REJECT delete blue-face fugacity
+REJECT use the unweighted trace moment for the test
+PASS  9 of 9 negative controls rejected
+PASS  All finite checks. Asymptotic estimates are proved in proof.md.

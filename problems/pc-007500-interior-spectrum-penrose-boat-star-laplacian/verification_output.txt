@@ -1,0 +1,21 @@
+PC-7500 | exact finite checks for the lower spectral edge
+PASS  A4 full rank, golden unit and inverse, both projections
+PASS  60 signed faces, 20 oriented roots, 720 level checks
+PASS  return radius 26/h, at most 41 levels per side, 7380 before thickening
+PASS  polynomial identities, 32 interpolation moments, exponent and interval bounds
+PASS  60 exact inertia and Schur tests, including 6 threshold ties
+REJECT  changed inflation [inverse on A4]
+REJECT  missing face [face census]
+REJECT  wrong internal plane [level conjugacy]
+REJECT  radius 25 [rounding radius]
+REJECT  only 40 levels [line packing]
+REJECT  wrong cutoff sign [cutoff identity]
+REJECT  reversed resolvent sign [scale identity]
+REJECT  excessive scale change [scale margin]
+REJECT  no third derivative gain [third derivative gain]
+REJECT  excessive threshold shift [threshold domain]
+REJECT  closed high block gap [high block]
+REJECT  uncorrected mass [counting mass]
+REJECT  wrong matrix mass [threshold inertia]
+PASS  all 13 negative controls rejected for their specified reasons
+Finite verification complete. Analytic estimates and hull arguments are in proof.md.
