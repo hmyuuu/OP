@@ -1,0 +1,25 @@
+PC-7653 | d=4 | I=J=(1,1,2)
+PASS  interpolation, frame, two cofactor steps, both involutions
+PASS  base planes, exceptional directions, common center and returns
+PASS  first integral, transverse common zero, 52 cubic factor patterns
+PASS  40 complementary boundary cases and 10 singleton recoveries
+PASS  36 prime symbols, character relations, reflections, matrix identity
+PASS  (2+sqrt(3))^2 = 7+4*sqrt(3)
+Independent polynomial line over F_1000003
+  step 0   X=1   Y=4   sum=5
+  step 1   X=7   Y=13   sum=20
+  step 2   X=34   Y=46   sum=80
+  step 3   X=148   Y=172   sum=320
+  step 4   X=583   Y=622   sum=1205
+  step 5   X=2230   Y=2290   sum=4520
+PASS  reduced line degrees agree with divisor calculation
+Deliberate negative controls
+  REJECTED  last offset 4 to 3 (cofactor mismatch)
+  REJECTED  second weight unchanged (cofactor mismatch)
+  REJECTED  reverse output ratio (cofactor mismatch)
+  REJECTED  center scaling squared (wrong center transport)
+  REJECTED  omit singleton subtraction (character relation)
+  REJECTED  omit intermediate exchange (first cancellation)
+  REJECTED  replace 4 by 3 (matrix polynomial)
+  REJECTED  reverse quadratic sign (integral mismatch)
+PASS  all exact checks and 8 negative controls

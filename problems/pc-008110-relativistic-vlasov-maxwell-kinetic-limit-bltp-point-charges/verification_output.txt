@@ -1,0 +1,31 @@
+PC-8110 | exact finite checks
+PASS cone, Bessel series, straight field and tail
+PASS Maxwell and Proca stress, four-divergence and power
+PASS Fourier data, scaling and derivative allocation
+PASS tagged inverse estimate and volume factor
+PASS sampling, stops and field exponents
+POWER concentration margin = 1/10
+POWER bootstrap margin = 1/20
+POWER fast margin = 1/10
+POWER gap decay = 2
+POWER slow decay = 8/5
+POWER G decay = 1/50
+POWER W decay = 1/100
+POWER field derivative decay = 1/25
+REJECT cone-curl | cone sign
+REJECT tail-half | tail chain rule
+REJECT Bessel-sign | Bessel derivative
+REJECT KG-current | four-momentum divergence
+REJECT stress-sign | four-momentum divergence
+REJECT boost-sign | massive second datum
+REJECT fixed-charge | charge normalization
+REJECT unweighted-self | inverse absorption
+REJECT bootstrap | trajectory bootstrap
+REJECT coarse-gap | gap union bound
+REJECT large-near-ball | slow row summability
+REJECT drop-velocity | slow row summability
+REJECT fast-cost | fast row closure
+REJECT large-kappa | subpower growth
+REJECT excision | field excision
+PASS 15 negative controls rejected as intended
+Scope limited to finite identities and inequalities. Analytic proof requires review.
