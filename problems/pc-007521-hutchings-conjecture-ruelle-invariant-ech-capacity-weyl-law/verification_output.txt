@@ -1,0 +1,23 @@
+PC-7521 | Partial Result | exact finite checks
+PASS mixed lengths and three supporting lines: 16
+PASS perturbed rational blocks: 1544
+PASS closed column counts versus enumeration: 48
+PASS sharp simplex boundary checks: 4
+PASS Farey blocks and interval counts: 189
+PASS graph and radial identities; radial area = 211/420
+PASS mesh exponents: 11
+PASS ball plateaus: 98
+PASS Bernstein arc signs, visibility, areas and floors
+Triangles inside = 768 outside = 896
+Budgets k = 2157709761 ell = 6432421439
+Finite radial example, using the ECH inputs and triangle bound:
+-22856/1000 <= e_k <= 31633/1000
+REJECTED double action - mixed symmetry
+REJECTED drop closed endpoints - sawtooth endpoint
+REJECTED quarter perimeter - boundary half
+REJECTED reverse second frequency - rotation sign
+REJECTED swap inward and outward offsets - chord side
+REJECTED undersize short-edge Q - mesh powers
+REJECTED advance terminal index - plateau endpoint
+PASS 7 negative controls
+Finite arithmetic only. See proof.md for ECH inputs and limits.
