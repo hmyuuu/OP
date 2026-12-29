@@ -1,0 +1,48 @@
+PC-11380: does certified non-Gaussianity certify the state |1>?
+
+A. Formula checks
+PASS  vacuum: pi*exp(r^2)*W = 1 at 49 points
+PASS  |1>: pi*exp(r^2)*W = 2r^2 - 1 at 49 points
+PASS  |n>: pi*W(0,0) = (-1)^n and population of level n is 1, n = 0..5
+
+B. Other Fock states pass the readout clause with zero |1> population
+PASS  |2>: pi*exp(r^2)*W(1,0) = -1 < 0 and <1|rho|1> = 0
+PASS  |3>: pi*exp(r^2)*W(0,0) = -1 < 0 and <1|rho|1> = 0
+
+C. Mostly-vacuum states psi_m ~ 1 + H_3(x)/m^3 at the point (-m/2, 0)
+      m=2: p0=0.5714286 p1=0.0000000 p3=0.4285714 pi*W=-1.577e-01
+PASS  m=2: W < 0, p1 = 0, p0 + p3 = 1, closed form exact
+      m=3: p0=0.9382239 p1=0.0000000 p3=0.0617761 pi*W=-1.164e-01
+PASS  m=3: W < 0, p1 = 0, p0 + p3 = 1, closed form exact
+      m=4: p0=0.9884170 p1=0.0000000 p3=0.0115830 pi*W=-1.549e-02
+PASS  m=4: W < 0, p1 = 0, p0 + p3 = 1, closed form exact
+      m=8: p0=0.9998169 p1=0.0000000 p3=0.0001831 pi*W=-2.969e-08
+PASS  m=8: W < 0, p1 = 0, p0 + p3 = 1, closed form exact
+      m=20: p0=0.9999993 p1=0.0000000 p3=0.0000007 pi*W=-1.657e-45
+PASS  m=20: W < 0, p1 = 0, p0 + p3 = 1, closed form exact
+
+D. The card's own control terms: eta*x^3 plus a linear force f*x acting on |0>
+PASS  force f = -(3/2)*eta: (x^3 - 3x/2)|0> is H_3/8, so it only reaches |3>
+PASS  matrix element <1|(x^3 - 3x/2)|0> = 0 and norm^2 of the |3> part = 3/4
+PASS  control: without the force, x^3 does reach |1>
+
+E. Non-Gaussianity witness without Wigner negativity: (1-e)|0><0| + e|1><1|
+PASS  a pure Gaussian state with no population above level 1 has b^3 = 0, so it is |0>
+PASS  e=1/2: target population e > 0, W >= 0 everywhere
+PASS  e=1/100: target population e > 0, W >= 0 everywhere
+PASS  e=1/1000000: target population e > 0, W >= 0 everywhere
+
+F. Proposed rule: 95% lower confidence bound on <1|rho|1> above 1/2
+PASS  pi*W(0,0) = sum (-1)^n p_n on 40 random states
+PASS  pi*W(0,0) <= 1 - 2 p1, so p1 > 1/2 already gives W(0,0) < 0
+PASS  rule accepts p1 = 0.995 (source example) and p1 = 0.60
+PASS  rule rejects every state of parts B, C and E
+
+G. Negative controls: each false claim must be rejected
+PASS  vacuum is not a false pass
+PASS  the true target |1> is not a false pass
+PASS  adding a |1> component removes the false pass
+PASS  psi_2 at the mirrored point (+1,0) has W > 0
+
+25/25 checks passed
+RESULT: CHALLENGE CONFIRMED
