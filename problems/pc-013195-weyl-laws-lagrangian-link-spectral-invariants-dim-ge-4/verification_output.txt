@@ -1,0 +1,22 @@
+PC-13195 | exact arithmetic checks
+Symbolic identities: 13
+Rational cover normalizations: 117
+Cycle types (k=1..12): 271 | complementary degree checks: 42529
+Below degree 2 after omitting untwisted units: n=1 transposition only (even bulk)
+Tensor n=2 k=1 q=1/3 dim=3 val(Z)=2/3 val(e)=-2/3
+Tensor n=2 k=2 q=2/5 dim=9 val(Z)=8/5 val(e)=-8/5
+Tensor n=2 k=4 q=1/7 dim=81 val(Z)=8/7 val(e)=-8/7
+Tensor n=3 k=3 q=2/9 dim=64 val(Z)=2 val(e)=-2
+Tensor n=4 k=2 q=3/2 dim=25 val(Z)=12 val(e)=-12
+Ordered basis pairs checked: 11372
+REJECTED age | age multiplicity
+REJECTED mark | product support
+REJECTED bulk_sign | product support
+REJECTED average | fixed area coefficient
+REJECTED dual | dual contraction
+REJECTED bridge | Hessian bridge
+REJECTED wrap | wrap cost
+REJECTED vector | eigenline
+REJECTED trace | trace polynomial
+PASS | 9 of 9 negative controls rejected
+Scope: identities and finite algebra tests. Geometry and Floer inputs are in proof.md.

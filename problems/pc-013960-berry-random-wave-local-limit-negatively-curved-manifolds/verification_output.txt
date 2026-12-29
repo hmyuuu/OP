@@ -1,0 +1,24 @@
+PC-013960 | exact finite checks | stdlib
+PASS Fourier, conformal, connection and Jacobian identities
+PASS unit-circle division and 24 ordered jet assignments
+PASS Gaussian contractions, density and mixed-mass identities
+PASS Gaussian Q = 1, squared Hessian determinant = 3/16
+PASS four-sample normalization: 265641286108966 < 10^20 b0 < 265641286108967
+waves | directions | L4 | Q | det^2 | directional Hessian fourth
+R=1 | 2 | 3/2 | 0 | 0 | 105/256
+R=1 | 4 | 99/50 | 16/25 | 4/25 | 1929/6400
+R=5 | 12 | 81/32 | 2307/2500 | 2524251/12250000 | 1056358971/3136000000
+R=25 | 20 | 3033/1100 | 43746841/47265625 | 62388053734877/369262695312500 | 18123823424977221/47265625000000000
+R=65 | 36 | 183141/64082 | 570537743064/571951875625 | 148906987749343662/785361419217578125 | 77399524881033188427/201052523319700000000
+REJECT green-sign | Fourier determinant
+REJECT metric | conformal divergence
+REJECT curl | line connection curvature
+REJECT spin | angular transport
+REJECT jacobian | crossing Jacobian
+REJECT stress | pair selection
+REJECT Q-factor | positive jet versus signed difference
+REJECT mixed | mixed Liouville mass
+REJECT samples | four-sample Gaussian pairing
+REJECT pairs | renormalized jet pairing count
+PASS 10/10 negative controls rejected
+PASS finite checks only; analytic proofs require expert review

@@ -1,0 +1,17 @@
+PC-13569 | Partial Result | exact finite checks
+PASS Virasoro vacuum level 6 determinant and coset sign
+PASS level 3 quasiprimary, norm, exchange zero, Ward gradients
+PASS thermal inequalities and scalar-count constant 1/32
+PASS circle shells and multiplicities: AA, BB, BC
+PASS stress 2, vacuum 7/3, ordinary 5/4, residual 1/2
+PASS three-current splitting coefficient 2/3
+PASS conditional radius-two charge bound and saturation
+REJECT coset | vacuum determinant
+REJECT quasiprimary | L1 condition
+REJECT norm | level-three norm
+REJECT count | scalar count
+REJECT shell | circle selection
+REJECT mixed | mixed level four
+REJECT charge | charged current saturation
+PASS all 7 mutations rejected for the specified reasons
+Analytic arguments and dependencies are in proof.md. c_* remains open.
