@@ -1,0 +1,20 @@
+PC-9168 | exact finite checks | integers, Q and Q(sqrt(2))
+PASS magic square and twisted shifts on 1, 2 and 3 qubits
+PASS gate teleportation, label bases, tomography and Clifford banks 7 gates, 112 indices
+PASS controlled-H prefixes with entangled reference, 4096 incoming triples
+PASS 65536 bank frame updates and uniform conditional counts
+PASS retiring-wire identity and adaptive reference marginal on matrix units
+PASS noncommuting projector trees and prefix mirror norm
+PASS cyclic isometries, port overlaps and rational angle enclosures
+PASS calibration constants, dyadic scores and repetition, 12 parameter pairs
+REJECT reverse last column - square parity
+REJECT flip Bell bit - Bell contraction
+REJECT omit correction - uncorrected gate
+REJECT freeze incoming key - prefix weight
+REJECT mix fresh mask into index - prefix joint density with reference
+REJECT drop X-mask branches - retiring-wire instrument
+REJECT omit projector completion - missing off-branch subspace
+REJECT reverse cyclic shift - interior intertwining
+REJECT identify different ports - port projector overlap
+REJECT overweight signed test - signed loss calibration
+PASS all checks and 10 expected rejections
