@@ -1,0 +1,21 @@
+PC-13563 / genus two, type A1 / exact arithmetic
+Singular products checked: 1292
+Matched (4.21)-(4.36) including regular pairs: 138 unordered pairs
+Null identities B.4 and B.10: exact zero in Fock space
+Lowest-weight elimination: (charge, weight) in {(0,0), (0,-1), (-1,-1), (-2,-1)}
+Independent Zhu calculation: both constraints in the rank-37 span
+C2 identities by weight: [(4, 27), (5, 56), (6, 34)]
+Weight 4: 12 direct C2 columns, rank 8, augmented rank 9
+Weight 6: 146 direct C2 columns, rank 49, augmented rank 50
+Presentation dimensions in weights 0 to 8: 1 1 12 17 49 48 81 80 112
+Chart: 17 symbols and 289 Poisson brackets, fourth odd product survives
+Higgs quotient determinant: exact on a unisolvent 3^6 grid
+REJECTED: change q1 second-derivative coefficient
+REJECTED: replace central charge -26 by -24
+REJECTED: omit the chart-kernel correction to xy
+REJECTED: change 3tD=4t^3 to 3tD=5t^3
+REJECTED: force t^3 into C2
+REJECTED: erase weight-four torsion
+REJECTED: halve the reduced xy bracket
+REJECTED: admit positive top at (0,1)
+PASS: all finite checks, including 8 rejected mutations
