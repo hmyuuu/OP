@@ -1,0 +1,28 @@
+PC-11598 | exact finite checks
+Walk n=2  swaps=2  scaled returns at 4,6 steps=2,2
+Walk n=3  swaps=6  scaled returns at 4,6 steps=3,9/4
+Walk n=4  swaps=24  scaled returns at 4,6 steps=5,89/36
+Compression  S4 tensor block dimension=9  rank-two cases=54  moments=1..6
+Translation  W3 size=72  left and right actions and diagonal normalization verified
+Paths  old=0  h=1  acceptance=1/4  good-pair contribution=97/896
+Paths  old=0  h=2  acceptance=1/4  good-pair contribution=7/64
+Paths  old=1  h=1  acceptance=1/4  good-pair contribution=9/128
+Paths  old=1  h=2  acceptance=1/4  good-pair contribution=95/1792
+Pair sums  126 conditional table cases  28 mask comparisons with auxiliary completions
+Auxiliary tables  masks=7  diagonal Gram matrices=388  premature restriction detected
+Suffix  conditional label laws=9  all reference completions enumerated
+Revisit bound  weighted cases=3744
+Bound n=128  q=100  k=12  R=128  mean L1 <= 2^-16
+Bound n=256  q=512  k=48  R=256  mean L1 <= 2^-48
+Bound n=512  q=1500  k=100  R=512  mean L1 <= 2^-120
+Negative 01 rejected | return moment
+Negative 02 rejected | swap count
+Negative 03 rejected | trace norm determinant
+Negative 04 rejected | translated diagonal
+Negative 05 rejected | pair expansion
+Negative 06 rejected | fixed label reuse
+Negative 07 rejected | orbit Gram diagonal
+Negative 08 rejected | suffix completion law
+Negative 09 rejected | coset multiplicity
+Negative 10 rejected | eighth-power certificate
+PASS | 10 negative controls failed as required
