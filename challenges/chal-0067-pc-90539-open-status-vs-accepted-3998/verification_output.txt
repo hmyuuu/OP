@@ -1,0 +1,29 @@
+A. M is both a displaced-photon mixture and a signed coherent mixture
+PASS  F >= 0 on [0,1]: F = 3(1-u)^2
+PASS  F(1) = F'(1) = 0, so integration by parts leaves no boundary term
+PASS  F + d/dx(x dF/dx) = 3u^2 + 2u - 1 at s = 3/2
+PASS  Fock law of D(b)|1> follows from its degree-1 Bargmann function, n = 0..60
+PASS  both forms of M have equal Fock weights in Q + Q*exp(-3/2), n = 0..60
+B. Signs, traces and positivity
+PASS  m = (3u-1)(u+1): negative on [0,1/3), positive on (1/3,1]
+      Tr P = 32/27, Tr Q = 5/27, Tr M = 1, Tr R = 59/27
+PASS  Tr M = int F = 1 and Tr R = 59/27
+C. Two-copy identity, coefficients in the basis PP, PQ, QP, QQ
+      R(x)R - M(x)2P - 2P(x)M = {'PP': '0', 'PQ': '0', 'QP': '0', 'QQ': '1'}
+PASS  the remainder is exactly Q(x)Q, a coherent mixture
+PASS  the same identity holds for the densities on a 61 x 61 rational grid
+PASS  traces of the three positive terms add to (Tr R)^2 = 3481/729
+D. rho is not a mixture of pure Gaussian states
+      mean of (1-u)^10 in rho = -16417327/498196413 (about -0.032954)
+PASS  the mean of a square is strictly negative
+E. Negative controls (each faulty input must be rejected)
+PASS  weight 1 instead of 2: remainder has a negative PP coefficient
+PASS  weight 19/10: remainder still has a negative PP coefficient
+PASS  scale s = 1: the two forms of M disagree
+PASS  density 3u^2 + 2u - 9/10: the two forms of M disagree
+PASS  true coherent mixture P: the witness is not negative
+PASS  true coherent mixture Q: the witness is not negative
+PASS  pure state |1>|1>: Bargmann degree is 2, so pure-state additivity is untouched
+
+Conclusion: rank(rho) = rank(rho (x) rho) = 1 < 1 + 1. The answer to PC-90539 is no.
+RESULT: CHALLENGE CONFIRMED

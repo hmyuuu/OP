@@ -1,0 +1,36 @@
+A. Exact algebra
+ok  1  path formula for c_ij, degrees 1 and 3, N = 3,5,7,9,11 (Gaussian rationals)
+ok  2  path formula for c_ij, degrees 1, 3 and 5, N = 7 and 13 (Gaussian rationals)
+ok  3  reduced degree-3 sums equal the path sums modulo the degree-1 equations, N = 5..13
+ok  4  reduced degree-5 sums equal the path sums modulo the degree-1 equations, N = 13
+B. Upper bound: published sequence U13a, exact cyclotomic arithmetic
+ok  5  U13a (13 pulses) cancels errors through order 4 and not order 6
+ok  6  control values: U5a has order 2, U25a has order 8
+C. Tests of the box arithmetic
+ok  7  N=11 second-order model encloses 5000 sampled values (largest error/bound 0.826)
+ok  8  palindromic N=13 model encloses 5000 sampled values (largest error/bound 0.917)
+ok  9  N=11: 12800 boxes around planted solutions are kept, and the solution stays inside
+D. Lower bound for order 4 (Theorem 1)
+ok 10  N=1 and N=3: one degree-1 coefficient is a single unit number
+ok 11  N=5: with degree 1 cancelled, the a*^3 coefficient is a single unit number
+ok 12  N=7: order 4 excluded (20 boxes, smallest width 0.786)
+ok 13  N=9: order 4 excluded (31399 boxes, smallest width 0.147)
+ok 14  N=11: order 4 excluded, all phases free (10465869 boxes, smallest width 0.063)
+E. Palindromes of 13 pulses at order 6 (Theorem 2)
+ok 15  N=13 palindromic: order 6 excluded (949371 boxes, smallest width 0.048)
+ok 16  N=15 palindromic: order 6 excluded (56601259 boxes, smallest width 0.049)
+F. Controls (searches 16, 17, 20, 21 must NOT exclude; 22 must exclude)
+ok 17  N=11 with only the degree-1 equations: a box survives
+ok 18  N=11 without the two mixed degree-3 equations: a box survives
+ok 19  U13a solves the reduced N=13 order-4 equations (largest residual 6.3e-15)
+ok 20  N=13, order 4: 800 boxes around U13a are all kept
+ok 21  N=13, order 4, search near U13a: a box survives
+ok 22  N=13 palindromic, order 4, full search: a box survives
+ok 23  N=13, order 6, search near U13a: excluded, because U13a stops at order 4
+ok 24  U13a with one phase changed by pi/24 loses order 4
+ok 25  a wrong sign in one reduced term is detected by the exact comparison
+RESULT: ALL 25 CHECKS PASSED
+Proved: n(4) = 13. Hence n(r) >= 13 for every r >= 4, in particular 13 <= n(6) <= 25.
+Proved: no palindromic sequence of 13 pulses cancels errors through order 6.
+Proved: no palindromic sequence of 15 pulses cancels errors through order 6.
+Not decided: whether some sequence of 13 to 23 pulses reaches order 6.
