@@ -1,0 +1,22 @@
+PC-15487 | deterministic integer and rational checks
+Scalar vs bit DP and structural bounds: 21806 pairs
+Explicit match-chain enumeration: 7722 equal-length pairs
+Exact rational search probabilities: 520 cases
+Length equalization: 3877 pairs
+Two-sided guard identity: 8732 cases
+Sparse weight identity: 8876 cases
+Anchor endpoint inequalities: 16641 offset pairs
+Isolated-column alignment bounds: 90 matrices, 512 probability checks
+Shifted construction: 1853 cases, 711 positive, 8 full scalar DP
+Empty band, extra padding and composed search: passed (5 tests in search)
+REJECT free shift on 01/10 (mutant 1, required 0)
+REJECT one copy of deficit in transition bound (mutant False, required True)
+REJECT ignore saturated subsequence case (mutant False, required True)
+REJECT remove equalizing separator (mutant 0, required 2)
+REJECT remove panel guards (mutant 2, required 3)
+REJECT remove reverse-shift protection (mutant 1, required 0)
+REJECT alter layout shield (mutant 9, required 1)
+REJECT alter layout right (mutant 0, required 1)
+REJECT alter layout shift (mutant 0, required 1)
+Negative controls rejected: 9/9
+PASS
