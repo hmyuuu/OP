@@ -1,0 +1,21 @@
+PC-015244 | exact rational and polynomial checks
+PASS | trace bands and log weights
+PASS | two parities, Jacobian and weighted remainder ideal
+PASS | 41 spectral moments, wells, entrance flow and rates
+PASS | radial potential, tube curvature and discrete response
+PASS | paired recursion, operator, symplectic gauge and cone
+PASS | periodic and tail gaps, partition denominator
+EXPECTED FAIL | band | trace bands
+EXPECTED FAIL | log | bond log coefficient
+EXPECTED FAIL | chart | chart R identity
+EXPECTED FAIL | s | weighted bond remainder
+EXPECTED FAIL | quartic | weighted bond remainder
+EXPECTED FAIL | mixed | weighted bond remainder
+EXPECTED FAIL | prefix | first-site spectral moments
+EXPECTED FAIL | flow | entrance ODE
+EXPECTED FAIL | wall | left tube curvature
+EXPECTED FAIL | sign | staggered sign
+EXPECTED FAIL | clock | canonical time factor
+EXPECTED FAIL | hopping | unit-circle gap
+PASS | 6 groups | 12 mutations rejected
+Scope | finite identities and bounds only. See proof.md for the limits.
