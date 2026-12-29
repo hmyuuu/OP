@@ -1,0 +1,51 @@
+PC-14428 | exact finite checks
+d  k  cost  active  labelled patterns  leading mass
+3 1 1 2 1 8/9
+3 2 2 4 6 104/81
+3 3 3 6 60 1984/2187
+3 4 3 6 10 8/243
+closure exclusions 10
+4 1 2 2 1 243/64
+4 2 4 4 6 164025/8192
+4 3 6 5 10 2187/256
+4 3 6 6 120 37974825/524288
+closure exclusions 0
+5 1 3 2 1 12288/625
+5 2 6 4 6 193462272/390625
+5 3 9 5 10 1528823808/1953125
+5 3 9 6 120 2470116851712/244140625
+closure exclusions 0
+6 1 4 2 1 78125/648
+6 2 8 4 6 14892578125/839808
+6 3 12 5 10 7812500000/59049
+6 3 12 6 120 3814422119140625/1632586752
+closure exclusions 0
+Single and double pair formulas verified for d = 3..32
+Cubic laws | k, exponent, exact mass, tail mass
+1 1 8/9 8/9
+2 2 104/81 104/81
+3 3 1984/2187 2056/2187
+4 3 8/243 8/243
+5 4 64/2187 64/2187
+6 5 832/19683 832/19683
+7 6 15872/531441 16160/531441
+8 6 32/59049 32/59049
+Boundary invariance | modulus 3 | assignments 243 | arrays 9
+Boundary invariance | modulus 9 | assignments 59049 | arrays 81
+Deletion and pivot checks | modulus 5 | source pairs 25
+Deletion and pivot checks | modulus 25 | source pairs 625
+Deletion and pivot checks | modulus 49 | source pairs 2401
+Cubic n 4 | nullity frequencies {0: 1} | singular without twins 0
+Cubic n 6 | nullity frequencies {2: 60, 4: 10} | singular without twins 60
+Cubic n 8 | nullity frequencies {0: 15995, 1: 3360} | singular without twins 0
+REJECT lost exterior factorial [twin mass]
+REJECT omitted internal square [two-mode mass]
+REJECT unsaturated interpretation of K33 [hidden modes on exterior]
+REJECT merged exact and tail at three [four-mode tie]
+REJECT independent-pair exponent at four [component exponent]
+REJECT omitted local pivot [no unit pivot]
+REJECT wrong diagonal sign [parent transfer]
+REJECT dependent rows counted as full rank [binary row rank]
+REJECT nonunit division [no unit pivot]
+Negative controls rejected 9/9
+PASS | finite identities and exhaustive ranges only

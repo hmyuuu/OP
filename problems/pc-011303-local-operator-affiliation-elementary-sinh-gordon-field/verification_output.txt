@@ -1,0 +1,23 @@
+PC-11303 | exact finite audits for proof.md
+Residue polynomials through k=7, all slot pairs: 56
+Parity, reflection signs and reversal through k=8: PASS
+Boundary orders for all 8 edge types: PASS
+Two-color Pfaffians through k=9: 9216 splits and bit strings, 134564 terms
+Fourier intervals and symbol bounds: 20 cases
+Quadratic channel identities: 1016 cases
+Mixed differences with and without coincidences: 126 cases
+Squared monomial factors: 10075 cases | entire-vector bound: PASS
+REJECTED | reverse rational orientation | residue k=3 slots=1,2
+REJECTED | reverse residue sign | residue k=3 slots=1,2
+REJECTED | omit intervening exchanges | residue k=3 slots=1,3
+REJECTED | omit color flip | uncancelled edge divisor
+REJECTED | erase Pfaffian signs | two-color product k=3 cut=1
+REJECTED | drop untouched product | two-color product k=2 cut=0
+REJECTED | double Fourier symbol | D transform
+REJECTED | erase truncation tail | D transform
+REJECTED | omit self interaction correction | channel decomposition
+REJECTED | reverse charge sign | channel decomposition
+REJECTED | erase difference signs | mixed difference identity
+REJECTED | omit spectator factorial | normal monomial spectator factorial
+PASS | all positive audits and 12 expected rejections
+Analytic estimates and operator-domain arguments require the written proof.

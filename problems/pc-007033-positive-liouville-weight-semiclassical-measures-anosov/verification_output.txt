@@ -1,0 +1,20 @@
+PC-7033 | exact finite checks
+PASS tree density, walks through 24 and sphere Gram entries = 845
+PASS product Gram entries = 1296 | filter norm squared = 233
+PASS diagonal relation, filtered moments and product Parseval
+PASS finite localization and spectral splits = 96
+PASS scaled matrix commutators = 3584
+PASS multinomial types = 2196
+PASS rational majorant of each series in (9) = 388
+PASS hyperbolic transport identities = 16
+EXPECTED FAIL | tree density
+EXPECTED FAIL | sphere Gram
+EXPECTED FAIL | product normalization
+EXPECTED FAIL | filter norm
+EXPECTED FAIL | spectral split
+EXPECTED FAIL | commutator scale
+EXPECTED FAIL | type count
+EXPECTED FAIL | tail numerator
+EXPECTED FAIL | transport cancellation
+PASS all positive checks and 9 rejected mutations
+Scope: finite identities only. The general results require the written proof.
