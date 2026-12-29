@@ -1,0 +1,45 @@
+PC-9685: the 'roughly 10 dB' squeezing estimate
+
+A. The unit
+[PASS]  1. 20/ln(10) is 8.686, not 20  [8.68588, 8.68589]
+[PASS]  2. the source rule is too large by the factor ln(10) = 2.3026  [2.30258, 2.30259]
+[PASS]  3. photon-number series gives V/V_vac = exp(-2r) for five exact states
+[PASS]  4. V/V_vac = 1/4 is 6.02 dB  [6.02059, 6.02060]
+[PASS]  5. the source rule calls the same state 13.86 dB  [13.86294, 13.86295]
+[PASS]  6. the GKP paper cited for the 10 dB threshold uses base 10 (all 8 nonzero rows of its Table IV)
+
+B. The source's own coupling formula
+[PASS]  7. I(eta) = I_1(eta) I_1'(eta)/eta (26 exact series coefficients)
+[PASS]  8. the formula reproduces three curves of Fig. 2(b) at eta = 0.2 (read to 0.02)  [0.098, 0.099] [0.392, 0.393] [0.882, 0.883]
+[PASS]  9. 5 eV, a = 3 nm, 60 meV gives |sigma_0| = 0.456  [0.45579, 0.45580]
+[PASS] 10. the source rule turns this into its '~10 dB'  [9.115, 9.116]
+[PASS] 11. the correct squeezing is 3.96 dB  [3.958, 3.959]
+[PASS] 12. V/V_vac is 0.402, not 0.100  [0.40188, 0.40189]
+[PASS] 13. even |sigma_0| = 1/2 (source rule: exactly 10) is only 4.34 dB  [4.342, 4.343]
+[PASS] 14. rounding of the inputs cannot give 10 dB: 4.5 eV, 2.5 nm, 55 meV stays below 7 dB  [6.604, 6.605]
+[PASS] 15. true 10 dB needs |sigma_0| = 1.151, about 2.5 times more  [2.525, 2.526]
+[PASS] 16. same model, a = 1.9 nm: true 10 dB, which the source rule would call 23 dB  [9.995, 9.996]
+
+C. What the error changes for the experiment
+[PASS] 17. the mode is squeezed only if |M_2| > tanh(r) (tested on both sides)
+[PASS] 18. one PINEM stage reaches |M_2| = 0.486 > tanh(0.456) = 0.427
+[PASS] 19. so one stage already gives a variance below vacuum, by about 0.28 dB  [0.279, 0.280]
+[PASS] 20. at true 10 dB, tanh(r) = 9/11 > 1/sqrt(2) >= |J_2|: one stage can never squeeze
+[PASS] 21. chance to emit any photon pair: 9.6 % per electron, not 42 %  [0.0955, 0.0956] vs [0.4250, 0.4251]
+
+D. Side remark: linear coupling with an unbunched electron
+[PASS] 22. the state is a Poisson mixture with purity 0.309, not a coherent state (purity 1)  [0.30850, 0.30851]
+[PASS] 23. with full coherence (M = 1) the same code returns purity 1
+
+Negative controls (each is a false claim and must be rejected)
+[REJECTED]  1. '5 eV, 3 nm, 60 meV gives 9 to 11 dB'
+[REJECTED]  2. '20|sigma_0| is the decibel value of exp(-2|sigma_0|)'
+[REJECTED]  3. 'the GKP paper uses natural logarithms'
+[REJECTED]  4. 'another vacuum unit (1/2 for 1/4) repairs the number'
+[REJECTED]  5. 'a 50 eV electron in the same hole also gives at least 3.9 dB'  [1.275, 1.276]
+[REJECTED]  6. 'the integral identity survives if the axial field is dropped'
+[REJECTED]  7. 'an incoherent even-number mixture (M_2 = 0) is squeezed'
+[REJECTED]  8. 'one stage squeezes at |sigma_0| = ln(10)/2'
+
+23/23 checks passed, 8/8 negative controls rejected
+RESULT: CHALLENGE CONFIRMED

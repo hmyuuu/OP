@@ -1,0 +1,62 @@
+== A. operator model ==
+PASS 01  N=2 coupled basis is orthonormal and complete  [error 2.2e-16]
+PASS 02  N=3 coupled basis is orthonormal and complete  [error 2.2e-16]
+PASS 03  N=4 coupled basis is orthonormal and complete  [error 4.4e-16]
+PASS 04  N=2 B(psi) equals the direct Haar integral, random tilted state  [error 1.1e-16]
+PASS 05  N=3 B(psi) equals the direct Haar integral, random tilted state  [error 1.0e-16]
+PASS 06  N=1 gives F = 2/3
+== B. published values ==
+PASS 07  N=3 word: exact value 38/45
+PASS 08  N=2 word: (3+sqrt 3)/6
+PASS 09  F_A reproduces Table I of PRA 64 022305, N=2..7
+PASS 10  F_O reproduces Table I of PRA 64 022305, N=2..7
+PASS 11  N=3 entangled optimum is (6+sqrt 6)/10  [gap to 38/45 = 5.045e-04]
+PASS 12  parallel word gives (N+1)/(N+2), N=2..12
+PASS 13  among words the smallest |m| is strictly best, N=2..40
+PASS 14  F_A < F_O strictly, N=3..60
+PASS 15  entangled optimum strictly decreases in |m|, N=2..40
+== C. two-sided SDP certificates for words ==
+PASS 16  N=2 word ud  [0.788675135 .. 0.788675135]
+PASS 17  N=2 word uu  [0.750000000 .. 0.750000000]
+PASS 18  N=3 word uud  [0.844444444 .. 0.844444444]
+PASS 19  N=3 word uuu  [0.800000000 .. 0.800000000]
+PASS 20  N=4 word uudd  [0.884773458 .. 0.884773459]
+PASS 21  N=4 word uuud  [0.876038432 .. 0.876038432]
+PASS 22  N=4 word uuuu  [0.833333333 .. 0.833333333]
+== D. tilted product states: certified upper bounds below F_A ==
+PASS 23  N=3 trine in the equator  [F <= 0.625000 < 0.844444]
+PASS 24  N=3 trine containing z  [F <= 0.750001 < 0.844444]
+PASS 25  N=3 orthogonal triad  [F <= 0.741810 < 0.844444]
+PASS 26  N=3 u, d, equatorial  [F <= 0.788675 < 0.844444]
+PASS 27  N=4 tetrahedron  [F <= 0.796793 < 0.884773]
+PASS 28  N=4 u, u, d, equatorial  [F <= 0.844445 < 0.884773]
+PASS 29  N=4 u, d, x, -x  [F <= 0.801194 < 0.884773]
+PASS 30  N=3: 40 random product states  [largest upper bound 0.793864]
+PASS 31  N=4: 12 random product states  [largest upper bound 0.815774]
+PASS 32  N=3: 16 random small tilts of the balanced word  [largest upper bound 0.8439860]
+PASS 33  Lemma 2 (one off-axis spin never helps), N=3
+== E. why the relaxation 'receiver is told m' cannot settle it ==
+PASS 34  rational tilted witness: relaxed score exceeds 38/45  [0.8448744 > 0.8444444]
+PASS 35  the true score of the same state is below 38/45  [F <= 0.787822]
+== F. explicit ceiling for all product states (Theorem 3) ==
+PASS 36  Bessel zero: J_0(j0) = 0
+PASS 37  ceiling is consistent with F_A, N=1..400
+PASS 38  ceiling alone separates product from entangled for N0 <= N < N0+60  [N0 = 38]
+PASS 39  N(1-ceiling) increases to 1/2  [0.3705 0.4848 0.4985]
+PASS 40  N(1-F_A) approaches 1/2, even and odd N  [0.49510 0.49516 0.49950 0.49950]
+== G. candidate checker: controls ==
+PASS 41  positive control: balanced word beats the parallel threshold 4/5  [F in [0.844444444, 0.844444444], threshold 0.800000000]
+PASS 42  rejects balanced word itself (equality is not a counterexample)  [F in [0.844444444, 0.844444444], threshold 0.844444444]
+PASS 43  rejects tilted witness of the relaxation  [F in [0.787822328, 0.787822328], threshold 0.844444444]
+PASS 44  rejects equatorial tilted spin  [F in [0.788675135, 0.788675135], threshold 0.844444444]
+PASS 45  rejects over-long Bloch vector  [Bloch vector is not exactly a unit vector]
+PASS 46  rejects mixed spin  [Bloch vector is not exactly a unit vector]
+PASS 47  rejects floating-point entries  [entries must be integers or 'p/q' strings]
+PASS 48  rejects wrong number of spins  [need N Bloch vectors]
+PASS 49  rejects N=2 (settled case)  [N must be an integer from 3 to 7]
+PASS 50  rejects state vector instead of Bloch vectors  [keys must be exactly N and bloch]
+PASS 51  rejects claimed score supplied by the submitter  [keys must be exactly N and bloch]
+PASS 52  engine detects a real violation: the entangled N=3 optimum exceeds 38/45  [0.84494897 .. 0.84494897]
+PASS 53  a false target 0.8450 for N=3 is refuted by F_O
+PASS 54  a wrong diagonal coefficient m^2/sqrt(j(j+1)) misses the table value 0.8444
+ALL 54 CHECKS PASSED
