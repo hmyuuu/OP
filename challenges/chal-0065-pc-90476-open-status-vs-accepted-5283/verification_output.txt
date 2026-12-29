@@ -1,0 +1,36 @@
+PC-90476: the card's open question against accepted result #5283
+
+1. What the listed results cover, on the card's own range 0 < d <= 1
+  [ok] #4277 alone (d <= 1/25) leaves 1/25 < d <= 1 open
+  [ok] #5283 (0 < d <= 1, all n, k, X) leaves nothing open
+
+2. The scalar inequalities behind #5283, certified again over their whole range
+  [ok] pi enclosed, width 1600 units of 2^-96
+  [ok] near-unit pairs: constant (5.2) <= 0.4547876 < 0.4552
+  [ok] Claim 5: both bounds positive, at least 0.1127 and 0.2465
+  [ok] Claim 4: R > 0.4552 M for every rate and every 0 < d <= 1 (53 cells)
+  [ok] Claim 3: short pairs pay for themselves for every rate, 0 < d <= 1, 0 <= s <= 4/5 (3712 cells)
+
+3. Direct energy enclosures with the full tail, at widths the card calls unresolved
+  [ok] n=2 k=1 d=1: E(X)/E(U) >= 2.1095 > 1
+  [ok] n=3 k=1 d=1: E(X)/E(U) >= 2.2666 > 1
+  [ok] n=3 k=2 d=3/4: E(X)/E(U) >= 26.296 > 1
+  [ok] n=4 k=2 d=1: E(X)/E(U) >= 6.0781 > 1
+  [ok] n=4 k=1 d=9/10: E(X)/E(U) >= 4.1878 > 1
+  [ok] n=5 k=2 d=1: E(X)/E(U) >= 2.0642 > 1
+  [ok] n=5 k=3 d=1/2: E(X)/E(U) >= 11.06 > 1
+  [ok] n=6 k=3 d=1: E(X)/E(U) >= 5.3452 > 1
+  [ok] n=9 k=4 d=1: E(X)/E(U) >= 1.2959 > 1
+
+4. Negative controls (a false statement must be rejected)
+  [ok] d=7/4 > 1, outside the card: the comparison fails, E(X)-E(U) <= -1.421e-05
+  [ok] d=11/5 > 1, outside the card: the comparison fails, E(X)-E(U) <= -2.32e-05
+  [ok] Claim 3 with margin 0.002 is false: value <= 0.0017736 at rate 1/64, d=1, s=2/5
+  [ok] Claim 4 with 0.53 in place of 0.4552 is false at rate 4096
+  [ok] the certifier itself rejects the corrupted constant 0.53
+
+21 checks passed.
+Every inequality that #5283 needs holds on all of 0 < d <= 1.
+Together with the written reduction in #5283, the card's question is answered: yes.
+The page text 'Open: no solution is known' is out of date.
+RESULT: CHALLENGE CONFIRMED
