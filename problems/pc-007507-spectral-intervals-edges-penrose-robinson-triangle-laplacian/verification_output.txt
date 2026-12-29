@@ -1,0 +1,16 @@
+Geometry: 40 oriented tiles, all seam words and child hands checked
+Positive-hand rotation indices on the two loops: 3 4
+Distance and positive-area overlap tests agree with second exact predicates
+Close pairs: 2570
+Shifted seeds, reachable defects, transitions: 170 187 340
+Maximum descendants at depths 0 through 8: 1 7 15 30 55 102 171 290 475
+Vector identity v8 - v7 - 2*v6 + v5 + v4 = 0 holds in all 187 entries
+Negative controls
+REJECTED reverse short seam - boundary arrow mismatch
+REJECTED drop child - boundary arrow mismatch
+REJECTED omit close pair - close pair missing
+REJECTED delete transition - wrong overlap row
+REJECTED start recurrence too early - recurrence violated
+REJECTED alter depth-eight count - recurrence violated
+REJECTED use 36-degree chord - recurrence violated
+PASS: exact finite certificate, 7 negative controls rejected

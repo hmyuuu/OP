@@ -1,0 +1,21 @@
+PC-10765 | finite exact certificates
+PASS  binary endpoint, work, apsidal defect, Jacobi conversion
+PASS  orbital moments, signed torque, remainders, saddle reduction
+PASS  projected force integral algebra, work signs and balance
+PASS  collision matching area, orientation and phase derivative floor
+PASS  fixed hierarchy and rational pi enclosure
+PASS  n=4 N=43  10^9 S_N/N in [-289572603, -289572601]
+PASS  n=5 N=225  10^9 S_N/N in [246064263, 246064265]
+PASS  n=6 N=1393  10^9 S_N/N in [-213854448, -213854441]
+REJECT  reversed angular motion (relative acceleration)
+REJECT  wrong impact constant (binary collision constant)
+REJECT  reversed energy correction (endpoint eccentricity correction)
+REJECT  opposite tidal torque (signed tidal torque)
+REJECT  undersized remainder (tidal Taylor bound)
+REJECT  insufficient hierarchy (second torque remainder)
+REJECT  no time reversal (time orientation of work)
+REJECT  reversed eccentricity column (control orientation)
+REJECT  outer axis too large (moderate hierarchy)
+REJECT  upper used as lower (side of convergent)
+PASS  all finite checks and 10 expected rejections
+Scope: algebra and finite intervals. Analytic proof in proof.md.
