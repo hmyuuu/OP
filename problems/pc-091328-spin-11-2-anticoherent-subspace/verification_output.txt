@@ -1,0 +1,45 @@
+-- A. Lower bound (exact)
+PASS  spin 11/2: a four-dimensional anticoherent subspace exists
+-- B. Recoupling coefficients against explicit matrix elements (exact)
+PASS  spin 11/2: block coefficients (6j), 8606 comparisons
+PASS  spin 11/2: P^2 = P relation (6j), 1739 comparisons
+PASS  spin 11/2: P J_a P = 0 relation (9j), 1584 comparisons
+PASS  spin 13/2: block coefficients (6j), 8019 comparisons
+PASS  spin 13/2: P^2 = P relation (6j), 2757 comparisons
+PASS  spin 13/2: P J_a P = 0 relation (9j), 2561 comparisons
+-- C. Certificates (exact)
+PASS  spin 11/2: all coefficients are exact, odd invariants cancel
+PASS  spin 11/2: all K >= 0, K != 1 and |K-R| = 1, R != 1 in the relations
+PASS  spin 11/2, k = 5: 18 squares sum to -1.340309e-06, all other terms at most 2.00e-10
+PASS  spin 13/2: all coefficients are exact, odd invariants cancel
+PASS  spin 13/2: all K >= 0, K != 1 and |K-R| = 1, R != 1 in the relations
+PASS  spin 13/2, k = 6: 19 squares sum to -3.921726e-04, all other terms at most 4.79e-07
+-- D. Cross-check on explicit matrices (floating point, not used in the proof)
+PASS  spin 11/2: the 144 matrices T_{L,mu} are orthonormal
+PASS  random Hermitian matrix, trace 5: Phi = -1.340310e-06
+PASS  the 4-dimensional subspace: all relations hold, all squares >= 0
+PASS  the 4-dimensional subspace: squares sum to the k = 4 polynomial, 2.967200e-03
+-- E. Negative controls (each must be rejected)
+PASS  the certificate at k = 4, where a subspace exists
+PASS  the certificate at k = 49/10
+PASS  the spin-13/2 certificate at k = 5
+PASS  one vector entry changed by 1/1000
+PASS  one square with 1-P replaced by P
+PASS  one square moved from spin 19/2 to 21/2
+PASS  one square removed
+PASS  relations from P J_a P = 0 removed
+PASS  relations from P^2 = P removed
+PASS  one multiplier with the wrong sign
+PASS  6j formula without its sign: matrix elements disagree
+PASS  6j formula without its sign: certificate fails
+PASS  9j formula without its sign: matrix elements disagree
+PASS  9j formula without its sign: certificate fails
+PASS  P^2 = P formula with a wrong sign: matrix elements disagree
+PASS  four-dimensional subspace with a wrong weight
+PASS  four-dimensional subspace with a wrong sign
+PASS  a repeated fifth vector
+PASS  a coherent state as fifth vector
+
+Proved: no five-dimensional anticoherent subspace at spin 11/2, so k_max(11/2) = 4.
+Proved: no six-dimensional anticoherent subspace at spin 13/2, so k_max(13/2) <= 5.
+RESULT: ALL 36 CHECKS PASSED

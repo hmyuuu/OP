@@ -1,0 +1,39 @@
+== A. Constants (interval arithmetic) ==
+PASS  interval cos/sin agree with the C library and satisfy cos^2+sin^2 = 1
+PASS  k in (0.03, 0.04) and T* enclosed  [k = 0.037488207403, T* = 13.451457304848]
+PASS  T* < 13.4515 < 5 pi
+== B. Theorem 1: single-axis pulses, no symmetry assumption ==
+PASS  three arcs: exactly two closed candidates, both have nonzero area  [T = 7.3304, 2*area = -6.6057, T = 11.5192, 2*area = 12.8889]
+PASS  the known pulse solves the k=2, n=1 equations
+PASS  its solution is unique in a box of half-width 0.05 (interval Jacobian)
+PASS  5, 7, 9, 11 arcs, all windings: no other solution with T <= 13.4515  [528 boxes]
+== C. Theorem 2: second-order form of the planar problem ==
+PASS  the four switches lie on the circle |r-c| = R; endpoint and heading close
+PASS  H > 0 and every switching slope |M'(t_j)| > 0.037  [H = 0.989193, slope = 0.037292]
+PASS  the kernel vector J satisfies all linear constraints
+PASS  q(J) < 0  [q(J) = -0.497385662, J = (1, 25.6751, -25.6751, -1)]
+== D. Theorem 2: out-of-plane second variation ==
+PASS  inertia routine on a 4x4 matrix with known inertia (2,2)
+PASS  int m x'^2 + (H-2m) x^2 >= 0.1 ||x||^2 on the constrained space
+== E. Theorem 3: T > 3 pi with phase control ==
+PASS  every box (L, y) at T = 3 pi is excluded  [344 boxes, smallest certified sum 0.0143 > 0.01]
+== F. Independent checks on real pulses (floating point) ==
+PASS  known pulse: flip exact, error cubic in the detuning  [err/d^3 = 4.5581, 4.5622, 4.5632]
+PASS  three nonplanar test pulses are second-order NOT gates  [T = 16.823, 14.249, 16.244]
+PASS  all inequalities of part E hold along these four pulses, and Z+ + Z- = 0  [largest violation 1.9e-03, |Z+ + Z-| <= 2.6e-06]
+== N. Negative controls (each must be rejected) ==
+PASS  planar search without the exception box finds the known pulse and fails
+PASS  planar search with a wrong exception box fails
+PASS  the pulse with k = 0.04 closes but has nonzero area
+PASS  form D is not positive if the closure or rotation constraints are dropped
+PASS  form D does not have the false bound 0.2
+PASS  certificate E fails with zero multipliers
+PASS  certificate E fails when one record is removed
+PASS  certificate E fails at T = 13.4515, where a pulse exists
+PASS  no multiplier in the certificate excludes the known pulse at its own (L, y)
+PASS  the inequality test rejects a falsified total time
+PASS  the first-order 7 pi/3 pulse is not second order
+
+28 checks, 0 failed
+Proved: Theorems 1-3 of proof.md.  Not decided: whether a phase-controlled pulse with 3 pi < T < T* exists.
+ALL CHECKS PASSED
