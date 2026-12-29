@@ -1,0 +1,23 @@
+PC-13568 / exact finite checks
+SL2 orders 336,15600 | Borel orders after quotient 21,600 | K 25200
+Both character choices: 72 lines, two 36-orbits fused, one invariant pairing
+Untwisted neutral dimensions below 4: 1,0,2,2
+All 12 table entries checked for each choice. Diagonal twists per choice, energy=count
+0=1 24/5=12 27/5=12 39/7=6 204/35=72 207/35=72 213/35=72 216/35=72 33/5=12 48/7=6 36/5=12 9=1
+Nontrivial diagonal minimum 24/5 | cycles and exchange >= 9/2 per twisted 72-block
+Exchange OPE, 3 cyclic restrictions, E8 shifted reflection (256 residues): PASS
+Extremal theta coefficients for ranks 8,16,...,72
+240 480 196560 146880 39600 52416000 15590400 2611200 6218175600
+At least 246753 charged (2,2) primaries from shell orbits
+Current norm lower bound: d + d^2*(c-10)/(c*(5*c+22))
+REJECT omit outer coset - ordered bilinear invariant not unique
+REJECT omit exchange - extra low oscillator invariant
+REJECT halve twist energy - twist table entry
+REJECT divide twist energy by three - diagonal twist below 9/2
+REJECT allow fixed lines in cycle bound - cycle energy too small
+REJECT drop lift sign - exchange violates OPE
+REJECT skip diagonal restriction - undetected mixed anomaly
+REJECT drop characteristic shift - reflection fails level matching
+REJECT change cusp exponent - incorrect rank-72 shell
+REJECT change L2-squared overlap - current projection
+PASS: finite checks complete, 10 mutations rejected
