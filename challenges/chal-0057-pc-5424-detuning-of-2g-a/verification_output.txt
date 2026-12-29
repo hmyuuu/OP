@@ -1,0 +1,44 @@
+== 1. Model derived from the source master equation (exact operator algebra)
+PASS  rotating-wave drift equals the printed H_NH, with delta_omega = omega_2 - omega_1 (bare)
+PASS  optical binding itself shifts the two trap frequencies by +g_a and -g_a
+PASS  shifted frequency difference = bare (omega_2 - omega_1) - 2 g_a
+PASS  source convention: d<n_->/dt = -2 g_a <n_-> + D11 - g_a exactly
+PASS  source convention: plateau is D11/(2 g_a) - 1/2, as the card says
+== 2. Every reading of 'phase difference' and 'detuning of 2 g_a' (units g_a = 1, g_r = 0)
+PASS  phi = phi1-phi2, bare omega2-omega1 = 2 g_a: H^2 = -1 g_a^2, b_- decays
+PASS  phi = phi1-phi2, bare omega1-omega2 = 2 g_a: H^2 = 3 g_a^2, no decaying mode
+PASS  phi = phi2-phi1, bare omega2-omega1 = 2 g_a: H^2 = 3 g_a^2, no decaying mode
+PASS  phi = phi2-phi1, bare omega1-omega2 = 2 g_a: H^2 = -1 g_a^2, b_- grows
+PASS  phi = phi1-phi2, shifted omega2-omega1 = 2 g_a: H^2 = 0 g_a^2, exceptional point
+PASS  phi = phi1-phi2, shifted omega1-omega2 = 2 g_a: H^2 = 0 g_a^2, exceptional point
+PASS  phi = phi2-phi1, shifted omega2-omega1 = 2 g_a: H^2 = 0 g_a^2, exceptional point
+PASS  phi = phi2-phi1, shifted omega1-omega2 = 2 g_a: H^2 = 0 g_a^2, exceptional point
+PASS  exactly 1 of the 8 readings gives the decay stated in the card
+== 3. Occupation of b_- in the failing readings (exact, vacuum start, D22 = D11)
+PASS  second moments obey C' = -iHC + iCH^+ + D11*1 in all three cases (operator algebra)
+PASS  omega1-omega2 = 2 g_a: f(t) = 2/3 + (sqrt3 sin - cos)^2/3 >= 2/3 at all times
+PASS  omega1-omega2 = 2 g_a: <n_-> gains exactly (4/3) D11 T per period T = pi/(sqrt3 g_a)
+PASS  shifted difference = 2 g_a: f = 1 - 2u + 2u^2 = 2(u-1/2)^2 + 1/2 with u = g_a t
+PASS  both cases: <n_-> + 1/2 >= D11 t/2, so <n_-> has no upper limit and no plateau
+== 4. Independent certified integration of the moment equations (g_a t = 5, D11 = 10 g_a)
+      source    <n_-> in [4.499795700, 4.499795700]
+      reversed  <n_-> in [66.479106799, 66.479106799]
+      shifted   <n_-> in [653.333333333, 653.333333333]
+PASS  source convention: <n_-> is within 0.001 of the plateau 9/2
+PASS  omega1-omega2 = 2 g_a: <n_-> is more than 10 times the plateau
+PASS  shifted difference = 2 g_a: <n_-> = 1960/3 exactly, more than 100 times the plateau
+== 5. Where a decaying mode exists (g_r = 0)
+PASS  H^2 = d(d-4)/4 with d = (omega2-omega1)/g_a (6 points fix a quadratic): decay only for 0 < d < 4
+PASS  d = +2 is the best point; d = -2 lies outside the window; d = 0 and 4 are its edges
+PASS  swapping the particle labels turns b_- into b_+ (up to a phase)
+PASS  in the source convention b_+ grows at rate g_a
+== 6. Negative controls
+PASS  [control] rejected: 'b_- decays for omega1-omega2 = 2 g_a'
+PASS  [control] rejected: 'b_- decays when the shifted difference is 2 g_a'
+PASS  [control] rejected: 'the source convention also has no plateau'
+PASS  [control] rejected: 'the plateau is D11/(2 g_a) without the -1/2'
+PASS  [control] rejected: 'the local shift can be left out of the model'
+PASS  [control] rejected: 'the couplings named in the card plus a 2 g_a detuning give decay'
+PASS  [control] rejected: 'reversing omega1 and omega2 leaves the equations unchanged'
+CHECKS PASSED: 33
+RESULT: CHALLENGE CONFIRMED
