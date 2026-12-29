@@ -1,0 +1,19 @@
+PC-14816 | finite certificates | rational arithmetic
+Pairs: 3491 mass/coherence tuples, recurrence l = 3 rate [0.0157790084, 0.0157790085]
+  rejected: weakened Cauchy coefficient
+  rejected: bad recurrence input
+  rejected: undersized Schmidt majorant
+Bounds: exact order and singular-probe checks, 1026 optimizer comparisons
+  d=8 x=1/10000, 2B = [0.0008885245, 0.0008885246]
+  lambda=1/16, (11) [0.0000009233, 0.0000009234] (12) [0.0000073865, 0.0000073866] (12a) a=2 [0.0000018466, 0.0000018467]
+Geometry: both Choi-slice interpolations, cone identity, weighted jump sum
+Hadamard family:
+  shield 4 local 8 rank 20 DW at 1/256 [0.0660948475, 0.0660948476] endpoint jump <= [0.9182958340, 0.9182958341]
+  shield 16 local 32 rank 272 DW at 1/256 [0.2622455617, 0.2622455618] endpoint jump <= [0.7219280948, 0.7219280949]
+  uniform analytic lower bound [0.0402737434, 0.0402737435] > 1/25
+  rejected: overstated interval bound
+  rejected: error projector
+  rejected: PPT invariance
+  rejected: incorrect Bell filter
+Helpers: pure filters, exact binomial tails, commuting flags, block budgets
+PASS | 7 negative controls rejected | asymptotic proof in proof.md
