@@ -1,0 +1,25 @@
+PC-5977 | exact finite verification
+PASS  two concave cubics, rational tangents at 9/16 and 13/16, cap 17/50
+PASS  trial, moments, norm, quantile, log conversion, half-level cutoff
+PASS  pair compression and incidence identities on n=8, level=4
+PASS  fresh steps on n=10, level=4, grades 0..2, parents=9420
+      paths with tail intersections 0/1/2 = 3780/5760/1350, charges=34560
+PASS  bare and marked heap counts by length = [1, 6, 33, 180, 981, 5346]
+PASS  heap operator recurrence instances = 9600
+PASS  n=6 level=3 E tr Y^6 = 779/81, fresh paired walks=0
+PASS  n=7 level=3 E tr Y^6 = 2917/324, fresh paired walks=0
+PASS  n=8 level=4 E tr Y^4 = 5/2, fresh paired walks=468
+PASS  n=10 level=4 E tr Y^4 = 73/30, fresh paired walks=7020
+PASS  n=10 level=4 E tr Y^6 = 67657/8100, fresh paired walks=118260
+PASS  independent guide monomials = 315
+PASS  amplified probability identities = 64
+EXPECTED FAIL  remove weight tilt [tangent bound]
+EXPECTED FAIL  shrink cap to 0.339 [tangent bound]
+EXPECTED FAIL  move marked ratio root [matching ratio]
+EXPECTED FAIL  overclaim cutoff 0.74 [cutoff]
+EXPECTED FAIL  halve pair multiplicity [pair matrix multiplicity]
+EXPECTED FAIL  omit heap reversal [heap recurrence]
+EXPECTED FAIL  omit lowering multiplicity [Gaussian moment]
+EXPECTED FAIL  omit partition ordering [ordered multiplicity]
+EXPECTED FAIL  change rotation denominator [amplification average]
+PASS  all positive checks and 9/9 expected failures

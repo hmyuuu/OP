@@ -1,0 +1,20 @@
+PC-13573 | exact finite certificates
+PASS  phase and pole exponents: 21 quadratic interpolation points
+PASS  localization: 11 extreme directions, 36 branch checks
+PASS  complementary contours: 3 vertices and open boundary edge
+PASS  endpoint: 6 affine arguments, 2 crossed poles, 3 possible pinches
+PASS  modular rotation and reflected contraction: 64 triples, 256 quadruples
+PASS  slice identities and sharp norm in an 8 by 8 compression
+PASS  right-sector reversal: both sets of elliptic prefactor exponents
+REJECTED  change kernel shift [phase]
+REJECTED  change pole weight [residues]
+REJECTED  omit contour gain [segment]
+REJECTED  alter exponential cost [cost]
+REJECTED  alter complementary height [strip decay]
+REJECTED  reverse endpoint pole shift [crossed poles]
+REJECTED  drop modular twist [reflected]
+REJECTED  discard off-diagonal slices [slice contraction]
+REJECTED  underestimate matrix norm [finite bound]
+REJECTED  use s ordering for t [t reversal]
+PASS  10/10 negative controls rejected
+Scope: exact algebra and inequalities only. Analytic arguments are in proof.md.
