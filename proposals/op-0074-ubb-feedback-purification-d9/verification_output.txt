@@ -1,0 +1,34 @@
+Part A. Reduction from the measurement dynamics
+[PASS]  1 eigenvalue equation agrees with a direct weak-measurement step (D=3): error 1.4e-06 at dt=1e-6, 1.3e-08 at dt=1e-8
+[PASS]  2 equal weights widen the smallest gap at rate >= 8*wbar: 5.00e-04 -> 2.97e-02
+[PASS]  3 equal weights give the published lower bound 2(D+1)/3 (D=5): rate 4.00000000
+[PASS]  4 explicit D=4 protocol purifies at a rate close to the limit 5: rate 4.99833
+Part B. Limit (D^2-1)/3 and the dimensions where it is reached
+[PASS]  5 D=3: exact protocol reaches 8/3: slacks 0.0000
+[PASS]  6 D=4: exact protocol reaches 5: slacks 0.3750, 0.0000
+[PASS]  7 D=6: exact protocol reaches 35/3: slacks 0.3333, 0.3750, 0.3333, 0.0000
+[PASS]  8 D=7: exact protocol reaches 16: slacks 0.0918, 0.0510, 0.0510, 0.0918, 0.0000
+[PASS]  9 D=7: every column of |X|^2 sums to (D^2-1)/12
+[PASS] 10 D=5: largest single weight is (25+11 sqrt5)/50: 0.991934955
+[PASS] 11 D=5: it is below A=1, so S = 4+44 sqrt5/25 < 8: S = 7.935479640
+Part C. The open case D=9
+[PASS] 12 D=9: A = 10/3 and limit 8A = 80/3 lies below D^2/2
+[PASS] 13 Fourier matrix, zigzag levels: circulant weights: c1=3.292130, c2=0.000463, c3=0.037037, c4=0.003703
+[PASS] 14 D=9: S >= 8 c1 > 26.336: 8 c1 = 26.337041
+[PASS] 15 D=9: all conditions hold with A replaced by 3.2921
+[PASS] 16 D=9: this matrix gives w(Q)+w(Q') = 19.8287 < 20: 19.828707
+[PASS] 17 c1/A stays between 96/pi^4 and 1 for D=3..59 (floating point): D=59: 0.985585, 96/pi^4 = 0.985534
+Part D. Negative controls
+[PASS] 18 control rejected - D=7 matrix used without reversal: condition M=4 fails
+[PASS] 19 control rejected - D=5 Fourier matrix at the limit: condition M=2 fails
+[PASS] 20 control rejected - D=9 Fourier matrix at the limit: condition M=2 fails
+[PASS] 21 control rejected - D=6 first matrix alone: condition M=2 fails
+[PASS] 22 control rejected - D=6 probabilities that sum to 3/2: probabilities are not a distribution
+[PASS] 23 control rejected - one changed phase: columns are not orthogonal
+[PASS] 24 control rejected - one entry of modulus 2: an entry does not have modulus 1
+[PASS] 25 control rejected - stretched levels: levels are not those of J_z
+[PASS] 26 control rejected - repeated state in the order: order is not a permutation
+[PASS] 27 control rejected - candidate file with the Fourier matrix: condition M=2 fails
+[PASS] 28 control rejected - candidate file with a decimal entry: bad entry; decimals are not accepted
+[PASS] 29 candidate loader accepts the D=6 protocol
+All 29 checks passed. D = 9 is not decided by this program.
