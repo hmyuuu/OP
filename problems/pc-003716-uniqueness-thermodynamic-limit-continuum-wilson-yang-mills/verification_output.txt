@@ -1,0 +1,34 @@
+PASS 384 signed permutations | rank 21 | commutant 7 | Weyl 5+5
+PASS single direction (1,2,3,4) | rank 26 | DC zero by polarization
+  SS 11
+  SD 11
+  SP 11
+  QQ 11
+  DD 11 12 13
+  DP 11 13
+  DA 11
+  DB 11
+  PP 11 12 14
+  PA 11
+  PB 11
+  PC 11
+  AA 11 12
+  AB 11
+  AC 12
+  BB 11 12
+  BC 11
+  CC 11 12
+PASS 9 radial entries + 3 calibrations | DD det -1/24 | AA det -128/25
+PASS angular moments 0,2,4 | positive shift and 5-atom determinant
+PASS rational contour bounds | all 1716 first-window subsets
+REJECT Hodge sign | Hodge star
+REJECT axis | pivot list SP
+REJECT missing pair | pivot list DD
+REJECT wrong angular coefficient | angular reproduction
+REJECT signed shift | invisible spectral atom
+REJECT short grid | contour remainder
+REJECT loose tolerance | noise exponent
+REJECT small disk | disk fit
+REJECT wrong cubic sign | cubic tail
+REJECT uncancelled quadratic | DP calibration
+PASS 10 negative controls | finite certificates only

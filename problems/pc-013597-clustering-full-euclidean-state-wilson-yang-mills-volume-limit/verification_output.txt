@@ -1,0 +1,25 @@
+PC-13597 | exact finite checks | comparison data only
+PASS cone identity and rotated scalar derivatives
+PASS positive index 2 | determinant 179627/786432
+PASS spectral integrals | trace 6912 | time-time 1440
+PASS forward momenta checked 1092
+PASS signed shells | orders 0 and 4 | series through degree 40
+PASS 256 tensor entries | double trace 11520
+PASS scalar Ward flux and mirror | contractions 9
+PASS n = 2 | tilt width [240024, 240025) / 1000000 | trace width [223991, 223992) / 1000000
+PASS n = 3 | tilt width [179438, 179439) / 1000000 | trace width [93040, 93041) / 1000000
+PASS n = 4 | tilt width [141537, 141538) / 1000000 | trace width [43913, 43914) / 1000000
+PASS n = 6 | tilt width [95803, 95804) / 1000000 | trace width [12075, 12076) / 1000000
+PASS n = 8 | tilt width [69517, 69518) / 1000000 | trace width [4000, 4001) / 1000000
+PASS n = 12 | tilt width [41543, 41544) / 1000000 | trace width [636, 637) / 1000000
+PASS fixed tilt | scalar variance 1/13 | undetected at 6, detected at 8
+REJECTED wrong spatial sign - rotated translation sign
+REJECTED altered Fejer weights - Fejer quotient
+REJECTED missing tilt penalty - tilt bracket
+REJECTED false rank certificate - positive index two
+REJECTED wrong spin coefficient - stress shell integrals
+REJECTED reversed dilation sign - trace bracket
+REJECTED broken shell difference - ninefold cancellation
+REJECTED wrong tensor ratio - tensor cancellation
+REJECTED reflected flux sign - Ward flux sign
+PASS all checks | 9 of 9 negative controls rejected

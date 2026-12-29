@@ -1,0 +1,23 @@
+PC-015246 | beta = 2 | exact algebra verification
+PASS  quartic scaling, bulk phase, reflection, Jacobian
+PASS  both curvatures, parabolic transport, Airy gauge
+PASS  Painleve II recurrence and ODE residual through c[10]
+PASS  both transport equations and unit determinant through w^(-20)
+PASS  two kernel blocks, D1 and marginal correction
+PASS  rational enclosures and uniform tail inequalities
+PASS  symbolic 2+2 determinant and rank-one affinity
+PASS  signed laws on 32 configurations (32 nonzero corrections)
+REJECT  halve bulk scale [bulk phase]
+REJECT  reverse edge orientation [edge reflection and scale]
+REJECT  flip q-prime sign [Lax curvature]
+REJECT  halve parabolic speed [parabolic cancellation]
+REJECT  alter first PII coefficient [PII residual order]
+REJECT  perturb tenth vector [transverse residual]
+REJECT  omit parity flip [reflected numerator]
+REJECT  double cross amplitude [cross amplitude]
+REJECT  omit quadratic edge shift [edge correction D1]
+REJECT  shrink certified enclosure [inverse root interval]
+REJECT  flip determinant sign [mixed determinant]
+REJECT  double dependence term [signed-law factor]
+PASS  all 12 negative controls rejected at the intended checks
+Analytic estimates and limiting arguments are given in proof.md.
