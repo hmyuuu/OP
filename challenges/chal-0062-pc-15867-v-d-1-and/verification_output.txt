@@ -1,0 +1,42 @@
+PC-15867: V^2 + D^2 at finite Gaussian precision a, exact arithmetic
+q = exp(-a h^2); main test point q = 1/8, i.e. a = ln 8, h1 = h2 = 1
+
+A. Setting
+PASS  [01] e < 2.7183 (series plus tail bound)
+PASS  [02] a = ln 8 > 2, so the source conditions h1,h2 >= 1 and a >= 2 hold
+PASS  [03] marginals rederived from the wavefunction match source Eqs. (8), (10) at 44 angles
+
+B. Pure state of the source at xi = pi/4 (maximal entanglement)
+PASS  [04] P(k1)/G = 1 + q^2 cos(2 k1), as a polynomial identity in q
+PASS  [05] P(k+)/G = 1 + cos(2 sqrt2 k+), so V(k+) = 1 for every q
+PASS  [06] P(k-)/G is constant, so V(k-) = 0 and D = 1 for every q
+PASS  [07] V^2 + D^2 = 1 + q^4 > 1 at 7 exact values of q
+      q=1/8: V = 1/64, D = 1, V^2 + D^2 = 4097/4096
+PASS  [08] at a = ln 8 the exact value is 4097/4096
+PASS  [09] source closed forms (11), (20), (21) give the same V and D here
+PASS  [10] source deviation bound (24), |1-V^2-D^2| < 2q, is respected (source not at fault)
+PASS  [11] route (ii) premise: this pure state does not sum to exactly one
+
+C. Genuinely mixed states
+PASS  [12] Werner-type mixture (weight 1e-5 of four incoherent packets): V^2 + D^2 = w^2 (1 + q^4)
+PASS  [13] that mixed state violates V^2 + D^2 <= 1
+PASS  [14] overlap of the state with its copy shifted by (1,-1) is q = 1/8
+PASS  [15] 50/50 mixture of the two copies has purity 65/128, yet P(k1,k2), V, D are unchanged
+      equal mixtures of 1, 2, 10, 50 shifted copies: purity = 1.0000, 0.5078, 0.1028, 0.0206
+PASS  [16] purity falls below 0.021 while V^2 + D^2 stays 4097/4096: purity does not set the deficit
+
+D. The finite-a value also depends on an unstated envelope convention
+      cos 2xi = -3/5, sin 2xi = 4/5: source closed form 1.095950, exact fringe extrema 0.883176
+PASS  [17] source closed form gives V^2 + D^2 > 109/100
+PASS  [18] exact extrema of the same marginals give V^2 + D^2 < 1
+
+E. Negative controls (the test must not flag these)
+PASS  [19] sharp limit q = 0: V^2 + D^2 = 1 exactly at all 44 pure angles
+PASS  [20] sharp limit q = 0: 400 random real mixtures obey V^2 + D^2 <= 1
+PASS  [21] separable state xi = 0 gives exactly 1 at q = 1/8 (no violation)
+PASS  [22] 50/50 mixture of xi = pi/4 and 3pi/4 gives a value below 1 at q = 1/8
+PASS  [23] Werner-type mixture with 1% noise is not flagged
+PASS  [24] wrong excess formulas 1 + q^2 and 1 + q^8 are rejected
+
+CHECKS PASSED: 24
+RESULT: CHALLENGE CONFIRMED
