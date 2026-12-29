@@ -1,0 +1,15 @@
+PC-10091 | exact arithmetic | geometric arguments in proof.md
+PASS deletion covers (4, 5 edges) = (4, 0)
+PASS two linear branches and all four pole assignments
+PASS envelope integral = 17/72 | area threshold = 233/288
+PASS squared estimates pi/4 < 288/233 < pi/2 < 2
+PASS continuous block examples (pairs, positive deficit) = [(1, 1), (4, 4), (36, 36), (576, 576)]
+EXPECTED FAIL | negative dual weight | negative multiplier
+EXPECTED FAIL | altered scale transfer | linear identity
+EXPECTED FAIL | altered chord Lipschitz factor | linear identity
+EXPECTED FAIL | extra collision gain | linear identity
+EXPECTED FAIL | wrong crossing point | envelope knot
+EXPECTED FAIL | inflated area | area constant
+EXPECTED FAIL | corrupt rectangle mass | mixed mass
+EXPECTED FAIL | discarded tie loss | tie inequality
+PASS | all certificates checked | 8 negative controls rejected

@@ -1,0 +1,20 @@
+PC-13565 | conformal SU(N) SQCD | exact arithmetic
+Sugawara relation and charge-conjugation conventions passed
+N=3 weight 6: 89 trace monomials, 46 color rows, 0 residual
+Reconstruction, independent color actions and determinant checks passed
+Ward identities: exact polynomial grid 10 x 3 passed
+N=3 m=2: normalized stress ratios 1, 5/3   separation 2/3
+N=4 m=3: normalized stress ratios 1, 7/5, 7/3   separation 8/15
+N=5 m=3: normalized stress ratios 1, 9/5   separation 4/5
+N=6 m=4: normalized stress ratios 1, 11/7, 99/35   separation 24/35
+N=3 m=3: three Ward responses agree with baryon coefficient -720
+REJECT omit both baryon terms (41 residual monomials)
+REJECT reverse the cubic-current sign (42 residual monomials)
+REJECT drop D_6 (6 residual monomials)
+REJECT double H_5 H_1 (7 residual monomials)
+REJECT drop the P_33 contraction (18 residual monomials)
+REJECT reverse one baryon sign (41 residual monomials)
+REJECT drop D_2 H_2 H_2 (18 residual monomials)
+REJECT N=3 square in C2
+REJECT N=4 cube in C2
+PASS | 9 negative controls rejected

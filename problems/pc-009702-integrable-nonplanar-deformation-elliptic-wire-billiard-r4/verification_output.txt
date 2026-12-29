@@ -1,0 +1,16 @@
+PASS confocal coordinates and adjacent mixed-mode Laurent terms
+PASS squared chord identities and m=4 detuning
+PASS Chebyshev and endpoint recurrences for symbolic index
+PASS anisotropy, circular resonance and nonsquare discriminant 73
+PASS m=2 tuned series through r^4 and untuned circular term
+PASS reduced numerator -128*(4-E)*(10-3*E)
+PASS m=4 E=1/3 reduced determinant 2000683008
+REJECT ellipse length
+REJECT resonance numerator
+REJECT second-order tuning
+REJECT third-order tuning
+REJECT cubic primitive
+REJECT fourth-order coefficient
+REJECT resonant primitive
+REJECT resonant anisotropy
+PASS all exact algebra checks and 8 negative controls
