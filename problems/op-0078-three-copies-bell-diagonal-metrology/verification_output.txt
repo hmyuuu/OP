@@ -1,0 +1,32 @@
+A. Formulas (exact)
+PASS  1  Theorem 0: F_Q from the spectral definition equals 8 g+ or 8 g- (1 and 2 copies)
+PASS  2  Lemma 1: 1+C-2s+ and 1-C-2s- equal g+ and g- of PROBLEM.md, all strings of length <= 4, 3 states
+PASS  3  Lemmas 2 and 3: composition bound and monotonicity on 40 random exact samples
+PASS  4  Lemma 2: polynomial identity behind the harmonic inequality
+B. Small weight q3 <= 1/64 (Lemma 4)
+PASS  5  identity (i):   2x q1-(x+q1)(d+q1) = S/2-S^2-2d^2-2dS,  x=1/2+d, q1=1/2-d-S
+PASS  6  identity (ii):  z-4(z+3/64)^2 = 4(z-1/64)(9/64-z)
+PASS  7  identity (iii): 2xz-(x+z)(d+z) = z/2-z^2-d/2-d^2
+PASS  8  end values: 1/4-(31/2)/64 > 0 and z/2-z^2-d/2-d^2 > 0 at z=9/64, d=3/64
+PASS  9  Lemma 4 (a)-(c) on 3579 exact sample states, (d)-(e) on the 3287 of them that are useless with 1 copy
+C. Computer-assisted region q3 >= 1/64 (Lemma 5)
+         1716 boxes: 435 outside, 508 useful with <= 3 copies, 773 closed (longest search: length 30)
+PASS 10  every box of the partition is certified
+PASS 11  the boxes are disjoint and fill [1/2,3/4] x [1/64,17/64]^2 exactly
+D. Three is optimal (exact)
+PASS 12  Werner p=0.62: useless with 1 and 2 copies, useful with 3
+E. Negative controls (each false claim must be rejected)
+PASS 13  rejected: 'two copies are enough' at the Werner point p=0.62
+PASS 14  rejected: 'one copy is enough' at the Werner point p=0.635
+PASS 15  accepted: both points with three copies
+PASS 16  rejected: the undivided root box
+PASS 17  rejected: partition with one box removed
+PASS 18  rejected: partition with one box doubled
+PASS 19  rejected: partition with one shrunken box
+PASS 20  rejected: Lemma 4 with 1/64 replaced by 1/16 (ZZ is not deletable at q3=1/16, d=3/16)
+PASS 21  rejected: reversed harmonic inequality
+PASS 22  rejected as counterexample: Werner p=0.62, ZZZZ
+PASS 23  rejected as counterexample: Werner p=0.61, ZZZZZ
+PASS 24  rejected as counterexample: (0.7,0.1,0.1,0.1), ZZZZ
+PASS 25  rejected as counterexample: (0.68,0.15,0.10,0.07), XZZZ
+ALL 25 CHECKS PASSED.

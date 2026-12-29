@@ -1,0 +1,79 @@
+== T1. Explicit states (lower bounds)
+[PASS] T1 Bell pairs, k=2 : average 3/2
+[PASS] T1 Bell pairs, k=4 : average 9/2
+[PASS] T1 Bell pairs, k=6 : average 27/2
+[PASS] T1 Bell pairs, k=8 : average 81/2
+[PASS] T1 Bell pairs, k=10 : average 243/2
+[PASS] T1 Bell pairs, k=12 : average 729/2
+[PASS] T1 Bell pairs, k=14 : average 2187/2
+[PASS] T1 Bell pairs, k=16 : average 6561/2
+[PASS] T1 k=16, blocks Bell Bell GHZ10 Bell : 6939/2 > 6561/2
+[PASS] rejected: claim that GHZ16 blocks beat Bell pairs at k=16
+[PASS] rejected: block with anticommuting generators : generators do not commute
+
+== T2. Steps of the proof, by brute force in exact arithmetic
+[PASS] T2 PQ + QP = 0 or PQ = sR, PR = sQ, QR = sP : 3000 random pairs
+[PASS] T2 k=2: <Z,G> = N B_k - sum_W A_W on an entangled state, ring N=8 : sum_W A_W = 9.123445
+[PASS] T2 k=4: <Z,G> = N B_k - sum_W A_W on an entangled state, ring N=10 : sum_W A_W = 20.515851
+[PASS] T2 k=4 with a mirror pair: the same identity, ring N=10 : sum_W A_W = 14.787906
+[PASS] rejected: the same identity shifted by 1/1000
+[PASS] T2 k=2: block formula K_S against direct sums over letters
+[PASS] T2 k=4: block formula K_S against direct sums over letters
+[PASS] T2 k=4 with the mirror pair {0,1,2,4}, {0,2,3,4}: momentum polynomials against direct sums
+[PASS] T2 k=8: momentum polynomials against direct sums
+[PASS] T2 the mirror-pair example: block formula and certificate
+[PASS] T2 positivity test on small matrices
+[PASS] T2 the fast positivity test never accepts a matrix that exact elimination rejects : 400 random matrices, 204 accepted
+[PASS] T2 fast test accepts a matrix with smallest eigenvalue 10^-12 of the largest
+[PASS] rejected: fast test on the same matrix made slightly indefinite
+[PASS] T2 interval test accepts (c-1/3)^2 + 10^-6
+[PASS] rejected: (c-1/3)^2 - 10^-6 on [0,1]
+
+== T3. Certificates: E_k <= B_k
+[PASS] T3 k=2: E_k <= 3/2 : 3 parameters, 2 blocks, 1 momentum intervals, extra supports none
+[PASS] T3 k=4: E_k <= 9/2 : 23 parameters, 7 blocks, 3 momentum intervals, extra supports {0,1}
+[PASS] T3 k=6: E_k <= 27/2 : 51 parameters, 23 blocks, 4 momentum intervals, extra supports {0,1}
+[PASS] T3 k=8: E_k <= 81/2 : 176 parameters, 79 blocks, 8 momentum intervals, extra supports {0,1} {0,2}
+[PASS] T3 k=10: E_k <= 243/2 : 604 parameters, 287 blocks, 14 momentum intervals, extra supports {0,1} {0,2} {0,3}
+[PASS] T3 k=12: E_k <= 729/2 : 2168 parameters, 1087 blocks, 29 momentum intervals, extra supports {0,1} {0,2} {0,3}
+[PASS] T3 k=14: E_k <= 2187/2 : 16299 parameters, 4224 blocks, 33 momentum intervals, 37 extra supports
+
+== T4. Negative controls for the certificates
+[PASS] rejected: k=2 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=2 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=4 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=4 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=4 with one coupled entry changed : linear identities fail
+[PASS] rejected: k=6 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=6 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=6 with one coupled entry changed : linear identities fail
+[PASS] rejected: k=8 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=8 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=8 with one coupled entry changed : linear identities fail
+[PASS] rejected: k=10 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=10 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=10 with one coupled entry changed : linear identities fail
+[PASS] rejected: k=12 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=12 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=12 with one coupled entry changed : linear identities fail
+[PASS] rejected: k=14 with bound B_k - 10^-9 : zero-momentum matrix is not positive
+[PASS] rejected: k=14 with one same-window parameter lowered by one unit : zero-momentum matrix is not positive
+[PASS] rejected: k=14 with one coupled entry changed : linear identities fail
+[PASS] k=6 with a raised parameter still passes the zero-momentum test
+[PASS] rejected: the same certificate, by the block test alone : 1
+[PASS] k=6 with a raised parameter still passes the zero-momentum test
+[PASS] rejected: the same certificate, by the momentum test alone : no Bell zero at momentum pi
+[PASS] rejected: k=4 certificate with one half of a mirror pair : the list of supports must be mirror symmetric, with distinct even sets that start at site 0 and span <= k+2 sites
+[PASS] rejected: k=12 certificate with an extra row removed : wrong number of parameters
+[PASS] rejected: k=12 certificate with all free parameters zero : zero-momentum matrix is not positive
+
+== T5. All tilings by contiguous GHZ blocks, any sizes and any period
+[PASS] T5 k=10: no tiling is above Bell pairs
+[PASS] T5 k=12: no tiling is above Bell pairs
+[PASS] T5 k=14: no tiling is above Bell pairs
+[PASS] rejected: the same statement for k=10 with a smaller bound
+
+== Summary
+[PASS] E_k = B_k for every even k <= 14
+[PASS] k_* = 16: no smaller even k, and E_16 >= 6939/2 > B_16
+67 checks, 0 failed

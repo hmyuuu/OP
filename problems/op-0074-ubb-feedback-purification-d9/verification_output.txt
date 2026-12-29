@@ -1,0 +1,40 @@
+Part A. The Fourier family F9(4) and its weight arrays (Lemma 3)
+[PASS]  1 index identity: row 3b+a, column 3k+g of F9 has exponent 3(bg+ak)+ag mod 9
+[PASS]  2 weight formulas of Lemma 3 hold exactly for a generic member
+Part B. Every single weight in the family is at most v* = (151+12 sqrt93)/81 (Theorem 1, upper part)
+[PASS]  3 number of level partitions into three triples: 280
+[PASS]  4 same-group weights are at most 3: max = 3, v* = 3.2928865325
+[PASS]  5 cross weights: exactly one partition is not strictly below v*: [((-4, 1, 2), (-3, 0, 3), (-2, -1, 4))], next value < 3.253254564
+[PASS]  6 for that partition the maximum equals v* exactly: (sqrt27 + 2 sqrt31)^2 = 151 + 12 sqrt93
+[PASS]  7 8 v* < 80/3: 8 v* = 26.3430922599 < 26.6666...
+Part C. One member of the family attains v* (Theorem 1, lower part)
+[PASS]  8 explicit matrix is complex Hadamard and W(M) >= (M-1) v* for M=2..9: slacks 0.000000, 0.000347, 0.032285, 0.072732, 0.121687, 0.202234, 0.283128, 3.656908
+[PASS]  9 condition M=2 is tight and all others are strict
+[PASS] 10 total weight W(9) = 30 and W(8) = 70/3
+[PASS] 11 Lemma 1 agrees with a direct weak-measurement step for this matrix (floating point): errors 6.8e-04, 6.8e-06
+Part D. Two blocks of four columns inside the family (Theorem 2)
+[PASS] 12 w(Q)+w(Q') < 19.843 < 20 for the whole family, all level orders, all disjoint Q, Q': certified bound 19.842782, 22 block signatures, 630 exact dual certificates
+[PASS] 13 a protocol mixture that reaches 80/3 needs probability > 4.49% outside the family: 0.044981
+Part E. The family is not optimal: S(9) >= 26.407 (Theorem 3)
+[PASS] 14 a complex Hadamard matrix B exists within eta of the given phases: eta = 1.2e-11, contraction defect 2.0e-11, |L| = 33.11
+[PASS] 15 B is not equivalent to a member of the family: w_01 = 4.274330 > v*
+[PASS] 16 mixture of two family members and B: W(M) >= (M-1) 26.407/8 for M=2..9: slacks 0.000049, 0.000076, 0.000132, 0.032591, 0.097451, 0.162341, 0.227208, 3.593000
+[PASS] 17 26.407 > 8 v*, so S(9) is larger than the family value: 26.407 > 26.343092
+Part F. Negative controls
+[PASS] 18 control rejected - attaining protocol with target v* + 10^-12: condition M=2 fails
+[PASS] 19 control rejected - F3 x F3 with the same levels and order: condition M=2 fails
+[PASS] 20 control rejected - column order 0,1,2,...: condition M=2 fails
+[PASS] 21 control rejected - two levels exchanged: condition M=2 fails
+[PASS] 22 control rejected - one phase changed: columns are not orthogonal
+[PASS] 23 control rejected - one entry of modulus 2: an entry does not have modulus 1
+[PASS] 24 control rejected - repeated level: levels are not -4,...,4
+[PASS] 25 control rejected - dual certificate with negative slack: dual certificate is not positive semidefinite
+[PASS] 26 control rejected - block bound claimed as 19.84: certified bound is not below 19.84
+[PASS] 27 control rejected - matrix B with one phase moved by 10^-4 turns: start is not close to unitary, defect 2.8e-04
+[PASS] 28 control rejected - fixed-point certificate at F9, where the Jacobian is singular: Jacobian has no right inverse
+[PASS] 29 control rejected - mixture without B: condition M=2 fails by 9.71e-03
+[PASS] 30 control rejected - mixture at the limit 80/3: condition M=2 fails by 3.24e-02
+[PASS] 31 control rejected - probabilities that do not sum to 1: probabilities are not a distribution
+ALL 31 CHECKS PASSED (14 of them negative controls).
+Proved: S = 8(151+12 sqrt93)/81 = 26.34309... for the Fourier family; 26.407 <= S(9) <= 80/3 in general.
+PARTIAL RESULT: whether S(9) = 80/3 for all order-9 matrices is not decided.

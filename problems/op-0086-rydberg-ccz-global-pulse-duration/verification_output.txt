@@ -1,0 +1,31 @@
+OP-0086   exact integer interval verification
+PASS  Four local residues alone exclude S <= 10.8 (margin > 17/10^6)
+PASS  Four-residue test fails at 10.81435 (negative at v=4/5)
+PASS  Excluded S <= 10.813394220002 with 80 moved nodes
+      p0 in [0.00434469792309812770, 0.00434469792309812771]
+      p1 in [-0.01161330292322016820, -0.01161330292322016819]
+      p2 in [0.00859222718096198313, 0.00859222718096198314]
+      p3 in [-0.00107993591108808690, -0.00107993591108808689]
+      p(V) in [0.00000000000000115626, 0.00000000000000115627]   derivative in [0.00000000087771049744, 0.00000000087771049745]
+      quadratic coefficient in [0.00579531844380952429, 0.00795519026598569809]
+      certified uniform lower bound >= 0.00000000000000112302
+PASS  Exact gate near 3072 linear phase ramps
+      center duration 10.8133942200059712338257428543960
+      residual <= 0.0000000000000000000000000000001325818819
+      inverse norm <= 53.9823163807352804418932609163647343779419
+      inverse defect <= 0.0000000000000000000000116347223963117174
+      parameter radius <= 0.0000000000000000000000539823163807352805
+      contraction <= 0.0000000000000000291409164530204021845690
+      center real parts in [0.99999999999999999999, 1.00000000000000000001] [0.99999999999999999999, 1.00000000000000000001]
+PASS  Rotating-frame endpoint overlap and all eight secant bounds
+PASS  Rejected damaged duration derivative (derivative bound)
+PASS  Rejected sharp certificate at 10.81435 (phase separation)
+PASS  Rejected sharp certificate at 10.813394220006 (phase separation)
+PASS  Rejected first node shifted by one (phase separation)
+PASS  Rejected first node below the targets (pole order)
+PASS  Rejected perturbed first block (contraction test)
+PASS  Rejected zero inverse (contraction test)
+PASS  Rejected opposite sign for sector two (gate signs)
+PASS  Rejected claiming the upper witness below 10.8 (upper endpoint)
+ALL CHECKS PASSED
+10.813394220002 < S_min < 10.813394220006

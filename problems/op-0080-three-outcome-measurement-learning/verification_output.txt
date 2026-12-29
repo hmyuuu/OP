@@ -1,0 +1,60 @@
+A. Laplacian and integrals on E_3 (Section 5.1)
+[01] ok  Laplacian in (x,y,z,s) equals 4 sum d_u d_ubar in R^6
+[02] ok  negative control rejected: Laplacian without the mixed term s d_i d_s
+[03] ok  volume of E_3 is pi^3/4
+[04] ok  integrals of det^k equal pi^3/((k+1)(k+2)^2), k=0..6
+[05] ok  moments are symmetric in x,y,z although the formula treats z differently
+[06] ok  Green identity for functions that vanish on the boundary, 12 exact cases
+[07] ok  negative control rejected: Green identity without the boundary factor det
+B. Bessel zeros (Section 5.3), t = j^2/4
+[08] ok  J_0 > 0 for t in [0,1.445], J_0 < 0 for t in [1.447,7.6]
+[09] ok  dJ_0/dt < 0 on [1.445,1.447], so exactly one zero there
+[10] ok  J_1 > 0 for t in (0,3.6]
+[11] ok  negative control rejected: J_0 has no zero below t = 7.7
+[12] ok  enclosure of j_0^2  (5.783185962947)
+[13] ok  second symmetric level of the polydisc is above 41.96
+C. Certified value (Section 5)
+[14] ok  Rayleigh and Temple bounds for lambda_1(E_3)  ([26.5354172674946, 26.5354172675232])
+[15] ok  39.80312590124 < C_3 < 39.80312590129
+[16] ok  simplest trial function det gives lambda_1 <= 32, C_3 <= 48
+[17] ok  negative control rejected: trial function with one flipped sign reaches the same bracket
+[18] ok  negative control rejected: claim C_3 <= 39.8031
+[19] ok  negative control rejected: claim C_3 >= 39.8032
+[20] ok  negative control rejected: trial function without det is admissible (its boundary form must be symmetric)
+D. Same formula for two outcomes: C_2 = lambda_1(unit disc) = j_0^2
+[21] ok  exact Rayleigh-Temple bracket on the disc contains j_0^2 (width < 1e-9)  ([5.78318596295, 5.78318596295])
+E. Lower-bound algebra (Section 3), exact 27x27 matrices, N=2
+[22] ok  covariance [E_ab - N P_ab, Q_i] = 0
+[23] ok  negative control rejected: covariance with the wrong sign of the memory generator
+[24] ok  N[P_ab, <i|Q_i|j>] = d_ia <b|Q_i|j> - d_bj <i|Q_i|a>
+[25] ok  negative control rejected: the same commutator with the opposite sign
+[26] ok  <j|Q_j|i> = -<j|Q_i|i> - <j|Q_k|i>
+[27] ok  -div V - 2|V|^2 = -Lap g/(2g) for V = grad g/(2g), 50 exact cases
+[28] ok  negative control rejected: the same identity with |V|^2 instead of 2|V|^2
+F. Weight-space traces (Section 4.2), exact Gelfand-Tsetlin representation
+[29] ok  the matrices satisfy [E_ab,E_cd] = d_bc E_ad - d_ad E_cb
+[30] ok  weight-shift identity tau_mu(T12 T21 q) = tau_mu'(T21 q T12)
+[31] ok  dim V_lambda[mu] <= n+1 for n=9, all weights
+[32] ok  <T12 T21> at n = 6,12,24,48 is the flat average 1/27 plus exactly 1/(3n)
+[33] ok  sixth-order word tends to the flat average: error falls with n  (14.625, 4.359, 1.600, 0.675)
+[34] ok  negative control rejected: limit measure is det * Lebesgue instead of Lebesgue
+G. Constants of the adaptive scheme (Section 4.4)
+[35] ok  Chernoff rate q = (4 p (1-p))^(1/2) at p=1/8: q^6 = (7/16)^3 <= 1/8
+[36] ok  exact binomial tail obeys q^r for r=1..40
+[37] ok  uses of all stages <= 2^K n_0 (2r+12)
+[38] ok  negative control rejected: constant repetitions r at every stage give a failure cost below q^r (needs growth)
+[39] ok  prefactors: (2/d)(1/4) d^2 = d/2 for d=2..6; d=3 gives 3/2
+H. Consistency with the known bracket and more negative controls
+[40] ok  the bracket for C_3 passes the screen  (consistent and improving)
+[41] ok  both ends of the known bracket are improved
+[42] ok  pairwise disc bound: lambda_1(E_3) > 3 j_0^2, so C_3 > 9 j_0^2/2
+[43] ok  negative control rejected: lower above upper  (lower above upper)
+[44] ok  negative control rejected: bracket below 4 j_0^2/3  (contradicts the known lower end)
+[45] ok  negative control rejected: bracket above 14 pi^2/3  (contradicts the known upper end)
+[46] ok  negative control rejected: no improvement  (no improvement)
+[47] ok  negative control rejected: C_3 = 14 pi^2/3 (port-based teleportation is optimal)
+[48] ok  negative control rejected: C_3 = 4 j_0^2/3 (pair reduction is tight)
+[49] ok  negative control rejected: C_3 = (3/2) * 3 j_0^2 (det constraint ignored)
+
+All 49 checks passed.
+C_3 = (3/2) lambda_1(E_3), certified: 39.80312590124 < C_3 < 39.80312590129

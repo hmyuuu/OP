@@ -1,0 +1,42 @@
+1. Reduction to a chain (Lemma 1, exact linear algebra)
+[PASS] n=2: dimensions d_j and cumulative weights C(n,l)/C(n,n/2)
+[PASS] n=2: every up set couples only neighbouring levels j, j+1
+[PASS] n=2: every coupling is at most g_j; the half set h=n/2 attains all g_j
+[PASS] n=4: dimensions d_j and cumulative weights C(n,l)/C(n,n/2)
+[PASS] n=4: every up set couples only neighbouring levels j, j+1
+[PASS] n=4: every coupling is at most g_j; the half set h=n/2 attains all g_j
+[PASS] n=6: dimensions d_j and cumulative weights C(n,l)/C(n,n/2)
+[PASS] n=6: every up set couples only neighbouring levels j, j+1
+[PASS] n=6: every coupling is at most g_j; the half set h=n/2 attains all g_j
+
+2. Exact value T(4) = sqrt3 arccos sqrt(2/3) + arctan sqrt(2/3) + arctan(1/3) (Theorem 2)
+[PASS] n=4: the two-stage path ends exactly at the target and the dual minors stay positive
+
+3. Lower bound on c (Theorem 3)
+[PASS] early path: 640 cubic pieces, flux bound holds on every link at all times
+[PASS] early path reaches the profile 1-(1-Q)^3 at X=144 in time 11.223404 < 11.2235
+[PASS] Lemma 5, region t <= 1/5 (interval grid)
+[PASS] Lemma 5, region t >= 1/5: loss constant 1.2500 <= 1.3
+[PASS] Lemma 5, link next to the front: 12.170 >= 9
+[PASS] Lemma 6: supremum 0.61546 <= 0.6156
+[PASS] liminf sqrt(n)(pi-T(n)) >= 1.53545 > 1.5
+
+4. Upper bound on c (Theorem 4)
+[PASS] test function: 1125 cubic pieces, quadratic form <= 0 at all times, start value V = 2.912156
+       late-time error E = 0.002771 (first level 271); mean of f at c=2.19: 2.915389
+[PASS] V + E < mean of f under the final law at c = 2.19, so limsup sqrt(n)(pi-T(n)) <= 2.19
+
+5. Negative controls (each must be rejected)
+[PASS] couplings g_j^2 reduced by 10% (n=4)
+[PASS] T(4) path with a wrong end point
+[PASS] early path run 0.1% too fast: flux bound violated at link 0, stage 0
+[PASS] one node of the early path changed by 0.1%: flux bound violated at link 0, stage 38
+[PASS] one piece of the early path deleted: path is not continuous
+[PASS] Lemma 5 inequality is false on the larger region t <= 1/2
+[PASS] loss constant 1.2 and supremum 0.6 are not accepted
+[PASS] test function with end values lowered by 0.1%: terminal condition
+[PASS] test function against couplings 1% too large: no certificate near t=19.9999
+[PASS] the certificate does not prove c <= 2.17
+[PASS] the certificate does not prove c >= 1.6
+
+ALL CHECKS PASSED: 1.5 < liminf <= limsup <= 2.19.  Existence of the limit is NOT decided.

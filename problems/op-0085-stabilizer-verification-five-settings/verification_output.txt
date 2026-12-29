@@ -1,0 +1,56 @@
+OP-0085 / exact partial theorem
+1. Connected mass and small covers
+n= 2  connected classes     1   labelled mass 6
+n= 3  connected classes     1   labelled mass 54
+n= 4  connected classes     2   labelled mass 1134
+n= 5  connected classes     4   labelled mass 47142
+n= 6  connected classes    11   labelled mass 3676590
+n= 7  connected classes    26   labelled mass 535836870
+n= 8  connected classes   101   labelled mass 148282470990
+n= 9  connected classes   440   labelled mass 79372493677350
+n=10  connected classes  3132   labelled mass 83324734812862830
+n=11  connected classes 40457   labelled mass 173020269722034716550
+2. Connected extensions and three-setting certificates
+n= 8  extensions     3302   blocks     103   individual     0   reserved 0
+n= 9  extensions    25755   blocks     706   individual     0   reserved 0
+n=10  extensions   224840   blocks    5501   individual     2   reserved 1
+n=11  extensions  3204036   blocks   64309   individual  1110   reserved 32
+n=12  extensions 82815479   blocks 1324288   individual 16939   reserved 44
+3. Rank-five reduction
+n=11  rank bases 40457   direct >=5 37273   remaining extensions 532605   next list 12323
+n=12  rank bases 12323   direct >=5     0   remaining extensions  46162   next list  1194
+n=13  rank bases  1194   direct >=5     0   remaining extensions     19   next list    19
+n=14  rank bases    19   direct >=5     0   remaining extensions      0   next list     0
+4. Residual restrictions
+case 0   core 10   site 0   neighbourhoods 1024   surviving restrictions  31
+case 1   core 11   site 1   neighbourhoods 2048   surviving restrictions  42
+case 2   core 10   site 0   neighbourhoods 2048   surviving restrictions  93
+case 3   core 12   site 6   neighbourhoods 4096   surviving restrictions 115
+case 4   core 12   site 2   neighbourhoods 4096   surviving restrictions  53
+case 5   core 12   site 3   neighbourhoods 4096   surviving restrictions  56
+case 6   core 12   site 3   neighbourhoods 4096   surviving restrictions  82
+case 7   core 11   site 1   neighbourhoods 4096   surviving restrictions 126
+case 8   core 10   site 0   neighbourhoods 4096   surviving restrictions 279
+case 9   core 10   site 0   neighbourhoods 4096   surviving restrictions 403
+5. Weight-four case
+14-site row  0   first/second pairs 5928   all third neighbourhoods covered
+14-site row  2   first/second pairs 7296   all third neighbourhoods covered
+14-site row  5   first/second pairs 8132   all third neighbourhoods covered
+14-site row  6   first/second pairs 6992   all third neighbourhoods covered
+14-site row  8   first/second pairs 7144   all third neighbourhoods covered
+14-site row 14   first/second pairs 6216   all third neighbourhoods covered
+14-site row 18   first/second pairs 7238   all third neighbourhoods covered
+6. Negative controls
+rejected omitted connected class
+rejected duplicate class
+rejected dependent rank vectors
+rejected incompatible generators
+rejected wrong local map
+rejected empty LC path on Q10
+rejected corrupt cover block
+rejected three copies of one setting
+rejected proper subgroup of the fixed-axis space
+rejected incomplete lift pool
+rejected removed contraction constraints
+PASS. If s >= 5 then n - r >= 13. All states through 17 sites have s <= 4.
+At 18 sites s >= 5 would force r = 5 and minimum weight >= 5. Existence remains undecided.

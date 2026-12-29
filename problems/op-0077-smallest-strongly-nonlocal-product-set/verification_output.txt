@@ -1,0 +1,53 @@
+== 1. arithmetic and counting bound ==
+[01] PASS  P = 2147483629 is prime, 1 mod 4, IU^2 = -1
+[02] PASS  L(3), L(4), L(5), L(6) = 12, 21, 32, 45
+[03] PASS  d = 5: 31*30 = 930 < 936 <= 992 = 32*31, so 31 states are not enough
+[04] PASS  sqrt(3/2)*sqrt(d^4-1) <= L(d) < sqrt(3/2)*d^2 + 2 for 3 <= d < 120
+== 2. Theorem 1: explicit sets (exact proof) ==
+[05] PASS  d = 3: the orbits give 12 nonzero product states
+[06] PASS  d = 3: all 66 pairs are orthogonal (Gaussian integers)
+[07] PASS  d = 3: ranks BC/AC/AB = 80/80/80 of 80, useful pairs 42/42/42, so N(3) = 12
+[08] PASS  d = 4: the orbits give 21 nonzero product states
+[09] PASS  d = 4: all 210 pairs are orthogonal (Gaussian integers)
+[10] PASS  d = 4: ranks BC/AC/AB = 255/255/255 of 255, useful pairs 130/130/130, so N(4) = 21
+[11] PASS  d = 5: the orbits give 32 nonzero product states
+[12] PASS  d = 5: all 496 pairs are orthogonal (Gaussian integers)
+[13] PASS  d = 5: ranks BC/AC/AB = 624/624/624 of 624, useful pairs 318/318/318, so N(5) = 32
+   negative controls
+[14] PASS  d = 5: three 31-state subsets are rejected (also excluded by the counting bound)
+[15] PASS  d = 5: adding 1 to one amplitude breaks orthogonality
+[16] PASS  d = 5: a repeated state is rejected
+[17] PASS  the 27 computational-basis states of d = 3 have rank 72 < 80 and are rejected
+[18] PASS  d = 6: 48 states in 16 cyclic orbits, all 1128 pairs orthogonal
+[19] PASS  d = 6: rank BC = 1295 of 1295; the cyclic symmetry gives AC and AB, so 45 <= N(6) <= 48
+== 3. Lemma 1 (windmill) ==
+[20] PASS  four shapes: orthogonal, centre empty, size formula (3), both one-party ranks equal dim^2 - 1
+[21] PASS  control: tile T1 alone does not give rank 15
+== 4. Theorem 3 and Theorem 4 with e = 1: 4 -> 5 levels ==
+[22] PASS  21 + 34 windmill + 4 link states = 59 = N(4) + 6*4 + 14
+[23] PASS  the 59 states are mutually orthogonal
+[24] PASS  ranks 624/624/624: strongest nonlocal in 5x5x5
+[25] PASS  control: without link states the ranks are 624/623/622, as Step 5 predicts
+[26] PASS  control: with only kappa+- the ranks are 624/624/623, as Step 5 predicts
+[27] PASS  N(7) <= N(6) + 50 <= 98, below the published size 192
+== 5. Connector level (Steps 1-4 of Theorem 4) ==
+[28] PASS  base set: 24 states in 4x4x4 with ranks 255/255/255
+[29] PASS  two A-orthogonal states share a new B-level; the windmill around their hull is orthogonal to all
+[30] PASS  ranks 398/398 = 400 - 2: only the scalars on Q and P_x are left, as Step 4 predicts
+[31] PASS  control: without the windmill the ranks are 307/302
+== 6. Colouring rule of Lemma 2, exact in Q(sqrt 6) ==
+[32] PASS  p0 = 1 - sqrt(2/3) satisfies (4)
+[33] PASS  p0, theta, eta, p1 lie strictly between 0 and 1
+[34] PASS  at most one of the events A, B, C is possible for each bit pattern
+[35] PASS  each row of the table sums to 1
+[36] PASS  all 12 conditional colour probabilities equal p0 exactly
+[37] PASS  control: a uniform table fails this test
+[38] PASS  1/beta = sqrt(6)/2 = sqrt(3/2)
+== 7. Lemma 3 ==
+[39] PASS  all primes 5 <= L < 1500: each difference occurs at least twice in D and |D| <= 3 sqrt(L) + 4
+[40] PASS  L = 7, |D| = 4: the equations on the 931 bad blocks have rank 930, so only scalars are left
+[41] PASS  control: |D| = 3 (each difference once) is not enough
+[42] PASS  control: F1 without F2 is not enough
+ALL 42 CHECKS PASSED
+Proved here: N(3) = 12, N(4) = 21, N(5) = 32, 45 <= N(6) <= 48. In proof.md: N(d)/d^2 -> sqrt(3/2).
+Not decided: whether N(d) = L(d) for every d >= 6 (partial result).

@@ -1,0 +1,34 @@
+== A. Upper bound: 88 strings identify every pure state
+PASS  cubic relations vanish exactly on random rank-two integer matrices
+PASS  they do not vanish on random rank-three matrices
+PASS  exact certificate, so m(4) <= 88: 88 strings, group of order 20, 1948 relations, 5491 classes, 95 blocks (largest 168), correction 37
+== B. Lower bound: 75 strings (identity included) never suffice
+PASS  maximal commuting groups: 135 for three qubits, 2295 for four
+PASS  each string lies in 135 groups, each commuting pair in 15
+PASS  commutation graph: A^2 = 63 I - 2 A + 63 J
+PASS  three qubits: symmetry is transitive on (group, ordered basis)
+PASS  three qubits: partitions into 9 groups: 960 used
+PASS  Lemma 4: a three-qubit set that generates every commuting group has at least 30 strings; if it has 30 (31), then at least two (one) of them commute with at most 10 others: exhaustive, 339349 nodes, sets by size {30: 720, 31: 24600}
+PASS  Lemma 5: N(a) = 36 is impossible for an omitted string a: exhaustive, 2959 nodes
+PASS  Lemma 6: arithmetic for s <= 74
+PASS  Lemma 7: no 10 strings anticommuting with a meet all 120 blocks: exhaustive, 4517 nodes
+PASS  Lemma 7: 22 anticommuting strings are impossible
+PASS  degree sum: at least 73 non-identity strings
+PASS  73 non-identity strings are impossible: total excess 128, second moment needs 2272, at most 1664
+PASS  74 non-identity strings are impossible: total excess 259, second moment needs 2183, at most 2107
+      so m(4) >= 76
+== C. Negative controls
+PASS  the 88 strings generate every commuting group
+PASS  no string can be dropped: each of the 87 smaller sets has an exact ambiguous pair
+PASS  a deliberately wrong relation does not vanish on rank two
+PASS  certificate with one altered multiplier is rejected: a Gram block is not positive definite
+PASS  certificate with one altered Gram entry is rejected: a Gram block is not positive definite
+PASS  certificate for a set with one string removed is rejected: generator does not preserve the set
+PASS  certificate with a false symmetry is rejected: generator is not symplectic
+PASS  search of Lemma 4 does find a set when 30 strings are allowed: 85 nodes
+PASS  Lemma 4 is sharp: some 31-string set has fewer than two such strings: 20 nodes
+PASS  search of Lemma 7 does find a set when 11 strings are allowed: 3812 nodes
+PASS  search of Lemma 5 does find solutions when the lift equations are dropped: 18 nodes
+PASS  the arithmetic of Lemma 6 fails at s = 75 (honest limit)
+PROVED: 76 <= m(4) <= 88.  Not decided here: whether 87 or fewer strings can suffice.
+RESULT: ALL CHECKS PASSED

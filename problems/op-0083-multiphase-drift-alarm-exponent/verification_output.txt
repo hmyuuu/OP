@@ -1,0 +1,40 @@
+0. Interval arithmetic
+   PASS pi and sin^2+cos^2 enclosed to 1e-25
+1. Theorem A (the regular curve is optimal for its covering pattern)
+   PASS identities (A5), (A6) on a 5^4 rational grid
+   PASS shift identity (A2) for d = 2,3,4,5,10
+   PASS d =  2: mu feasible at all sample points, 2C >= 2/L_d = 0.600566
+   PASS d =  3: mu feasible at all sample points, 2C >= 2/L_d = 0.450196
+   PASS d =  4: mu feasible at all sample points, 2C >= 2/L_d = 0.366142
+   PASS d =  5: mu feasible at all sample points, 2C >= 2/L_d = 0.311130
+   PASS d = 10: mu feasible at all sample points, 2C >= 2/L_d = 0.184139
+   PASS d = 15: mu feasible at all sample points, 2C >= 2/L_d = 0.133507
+   PASS 900 random admissible poles: a.mu(tau) <= max(0, max a)
+2. Bounds for d = 3 (known, re-derived)
+   PASS kappa_3 >= 0.4377 (ellipsoid)
+   PASS kappa_3 <= 0.4502 (regular curve, L_3 >= 2/0.4502)
+3. Theorem B (centrally symmetric strategies have rate <= 2/d)
+   PASS L_15 < 15
+   PASS L_d <= tan(1.3) + d/1.3 < d for every d >= 16
+   PASS L_d >= d for d = 1..14, so d = 15 is the first case
+   PASS beta = 0 ellipsoid: d*kappa_d > 1.998 at d = 10^6, so the constant 2 is sharp
+4. Theorem C (limit for vanishing false-alarm level): exact block tests
+   PASS n = 100, a = 1/10, eps = 1/50
+   PASS n = 400, a = 1/20, eps = 1/1000
+   PASS n = 30, a = 1/5, eps = 1/9
+5. Theorem D (sub-additivity of 1/kappa)
+   PASS splitting 3 = 1 + 2 gives 0.3752 < 0.4377 (consistent)
+   PASS d*(2/L_d) increases along d = 1,2,3,4,5,10,15,40 and stays below pi
+6. Negative controls (each must be rejected)
+   PASS rejected: identity (A5) with a wrong sign (identity (A5))
+   PASS rejected: certificate scaled up by 0.1 percent (would prove C > 1/L_3) (sum of mu at a switching pole exceeds 1)
+   PASS rejected: forbidden pole: arm i crosses inside its own interval (pole gains more than it costs)
+   PASS rejected: claim kappa_3 >= 0.4378 from the ellipsoid (claimed rate too large)
+   PASS rejected: ellipsoid that leaves the simplex (ellipsoid leaves the simplex)
+   PASS rejected: claim kappa_3 <= 0.4501 from the regular curve (certified point below the claimed bound)
+   PASS rejected: claim L_15 >= 15 (certified point below the claimed bound)
+   PASS rejected: claim L_14 < 14 (L_14 is at least 14)
+   PASS rejected: block test with a too large exponent (miss bound violated)
+   PASS rejected: block test with too few blocks (silence probability too small)
+ALL CHECKS PASSED
+STATUS: partial result. kappa_3 is NOT determined; 0.4377 <= kappa_3 <= 0.4502 is unchanged.
