@@ -1,0 +1,14 @@
+PASS cyclic local rewrites (length:patterns) [(2, 25), (3, 225), (4, 2704)] residual rectangles 2
+PASS disjoint bridge at 5; affine parity bases and step for Gram order
+PASS graph bit abstraction and 2048 two-vertex graph seeds
+PASS exact bottom distributions: 36 incidence tests, both gamma cases
+PASS 9-level attachment graph, common-seed roles and square elimination
+PASS Figure 14 label compatibility: 2916 ordered type pairs
+PASS marginal and product restrictions: 3600 binary endpoint cases
+PASS exact matrix fixture: 40 projections; 50625 cyclic fourth moments
+REJECT omit the square argument - no disjoint bridge
+REJECT erase final odd parity - wrong parity
+REJECT add opposite READ edge - nondiagonal joint attachment
+REJECT drop locally absent outcomes globally - incorrect leg restriction
+REJECT reverse one endpoint sign - incompatible endpoints
+PASS all finite checks and negative controls

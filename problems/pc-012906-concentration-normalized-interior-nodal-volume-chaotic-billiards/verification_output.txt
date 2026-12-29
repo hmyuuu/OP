@@ -1,0 +1,31 @@
+PASS lift and packing geometry
+PASS two scales, dyadic sums and optimal power balance
+PASS symmetric band and quotient rule
+PASS angular loss, sign rate and sphere normalization
+PASS Gaussian and Student constants, parity and endpoint integrals
+Exact squared band averages at h=1/2: 1/9, 625/4913, 1301881/9765625
+Normalization cross-check: s=1 through 128 (s=1 is an induction base)
+REJECT wall - cuboid covers lifted target
+REJECT lift - Wang dilation
+REJECT doubling - submean exponent
+REJECT dyadic - dyadic coefficients
+REJECT balance - power balance
+REJECT jump - sign jump
+REJECT quotient - quotient derivative
+REJECT angle - summable angular loss
+REJECT log - sign logarithm balance
+REJECT endpoint - positive endpoint
+PASS all finite certificates and 10 negative controls
+Scope: exact algebra only. The analytical proofs require human review.
+
+Individual mutation runs
+wall (exit 1)  FAIL cuboid covers lifted target
+lift (exit 1)  FAIL Wang dilation
+doubling (exit 1)  FAIL submean exponent
+dyadic (exit 1)  FAIL dyadic coefficients
+balance (exit 1)  FAIL power balance
+jump (exit 1)  FAIL sign jump
+quotient (exit 1)  FAIL quotient derivative
+angle (exit 1)  FAIL summable angular loss
+log (exit 1)  FAIL sign logarithm balance
+endpoint (exit 1)  FAIL positive endpoint
