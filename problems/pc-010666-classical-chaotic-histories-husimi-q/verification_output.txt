@@ -1,0 +1,18 @@
+PC-10666 | exact checks | integers, fractions, polynomial identities
+PASS Q matrix units, meter dilation, signed diffusion and noise
+PASS gamma tails, endpoint TV > 267/5000, limiting threshold 4
+PASS sphere map, seven-symbol coding and contraction < 1/16
+PASS 4097 occupations, 4095 ladder terms, both imbalance tails > 1/10
+PASS global Jacobians n=1..4, bridge identities and three time slicings
+PASS conditional path error and propagation bounds
+REJECT ordering | matrix-unit eigenvalue
+REJECT meter-sign | orthogonal meter reduction
+REJECT pulse-rate | two-site normal tail
+REJECT gaussian-bridge | stationary Gaussian construction
+REJECT wide-chart | coding box inclusion
+REJECT phase-half | twist phase
+REJECT local-product | full residual determinant
+REJECT type-I-time | type I quadratic variation
+REJECT action-sign | action correction
+PASS all checks and 9 expected rejections
+Scope: finite certificates. Analytic arguments are in proof.md.
