@@ -1,0 +1,30 @@
+== 1. Model and gate identity ==
+PASS  2 blockaded atoms reduce to one two-level system with coupling sqrt(2)  | error 1.8e-14
+PASS  3 blockaded atoms reduce to one two-level system with coupling sqrt(3)  | error 2.6e-15
+PASS  diag(1, z, -z^2, z^3) becomes +1 on 000 and -1 elsewhere after equal Z rotations
+PASS  flipping all three qubits turns that gate into minus CCZ
+== 2. Published pulses (floating point) ==
+PASS  Locher et al. Table I CZ pulse, S = 7.6114  | defect 9.8e-06
+PASS  Locher et al. Table II CCZ pulse, S = 10.8326  | defect 6.7e-07
+PASS  Locher et al. Table II CCZ pulse, S = 10.9709  | defect 1.9e-04
+== 3. Certified upper bound ==
+PASS  the Jacobian agrees with central differences  | error 1E-32
+PASS  an exact gate exists near the stored 240-segment pulse  | residual 1.0E-45, |A| 52.8, H 18.8
+PASS  its duration is below 10.81435  | S = 10.814344859729 +- 2E-43
+PASS  it is shorter than the 10.8326 pulse of Locher et al.
+PASS  it is NOT below the threshold 10.8 of the open question
+== 4. Lower bounds ==
+PASS  sectors 1 and 2 of a CCZ pulse satisfy the CZ condition g2 = -g1^2
+PASS  elementary sector bound: S >= 2 pi sqrt(4 sqrt(3/2) - 9/2)  | 3.9688
+PASS  the one-sector bound S >= 2 sqrt(a(2 pi - a)/k) is attained by constant detuning  | 5.9e-08
+PASS  bracket is consistent: 3.968 < 7.6 < 10.8 < 10.81435
+== 5. Negative controls (each must be rejected) ==
+PASS  one phase changed by 0.05 rad  | defect 2.0e-03
+PASS  the certificate refuses that changed pulse (no refinement)
+PASS  the same phases squeezed into S = 10.79  | defect 3.8e-03
+PASS  the certificate refuses the squeezed pulse (no refinement)
+PASS  the pulse is not the unflipped CCZ target  | defect 2.00
+PASS  the fastest known CZ pulse is not a CCZ pulse  | defect 0.74
+PASS  a resonant 2 pi pulse is not a CCZ pulse  | defect 1.67
+
+ALL CHECKS PASSED.  Known bracket: 7.6 < S_min <= 10.81435.  Whether S_min < 10.8 is not decided here.

@@ -1,0 +1,35 @@
+$ python3 -I -B verify_challenge.py --live
+PC-90370, status on the card: open
+
+1. Exact certificate check (own algebra, 14-variable monomials)
+  h                 = 1465771/1000000
+  V at the start, I = 374999/1000000000000
+  integral of E     = 1915823938725678822443/250000000000000000000000000000 (about 7.663e-09)
+  I - integral      = 91833926061274321177557/250000000000000000000000000000 (about 3.673e-07)
+  2h = 2.931542 > B = 2.931287735220 : True   excess = 0.00025426478
+  2h < known global upper bound      : True
+
+2. Direct exact test of the drift inequality from the card's equations
+  allowed deficit: c * Emax, Emax = 50566750571124931/250000000000000000000000 (about 2.023e-07)
+  1000 random rational states, exposures and site fields |u_j| <= 1: violations = 0
+
+3. The pulse class is not empty
+  pi(1), 2pi(2), pi(1) closes exactly as CZ: True   C = 7/4 * pi
+
+4. Negative controls
+  [rejected as required] one square factor changed: error budget exhausted
+  [rejected as required] wrong closure sign G = +g1 g2 (trivial gate): end symmetry
+  [rejected as required] bound stretched to 2.935876, above the known upper bound: error budget exhausted
+  separate fields per input sector (infimum is 0 there): violations = 9 of 1000, must be > 0
+
+5. Current public card
+  live status            as quoted
+  live community_status  as quoted
+  live statement         as quoted
+  live best_known        as quoted
+  accepted #3582 listed on the card, grade: ['A']
+  best_known mentions 2.931542 or #3582: False
+
+Answer to the card's question: NO. C > 2.931542 for every allowed pulse.
+RESULT: CHALLENGE CONFIRMED
+exit code: 0
