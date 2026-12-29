@@ -1,0 +1,14 @@
+J1 first zero [3.831705970207, 3.831705970208] J0 signs certified
+Untruncated residuals [0.000293873955, 0.000293873956] [0.014693761563, 0.014693761564]
+Finite sums S0 and S1 [0.052756373310, 0.052756373311] [0.026473138273, 0.026473138274]
+Difference [0.026283235037, 0.026283235038]
+Aliasing < 2e-8, omitted frequencies < 1e-8
+Certified normalized lower bound > 0.026283
+Arc probability > (2/125) times length, deviation coefficient < 0.666
+Directional moments and comparisons with 0.000139 and 0.011 verified
+REJECTED root - root bracket
+REJECTED cone - cone or product
+REJECTED bias - crossing sum
+REJECTED pair - first sum
+REJECTED target - uncertified lower bound
+PASS - finite certificates only

@@ -1,0 +1,24 @@
+PC-14015 | exact integer phase checks modulo 420
+PASS S3/C2 sections, complements, pointed labels, orbits = (4, 1, 3, 3)
+  REJECTED nonclosed transversal - missing spin
+  REJECTED single face phase - sheet eigenvector
+  REJECTED altered recovered cochain - failed descent
+PASS plain star/projector entries 46656 parent orbits and open patch
+PASS S3/C3 sections, complements, pointed labels, orbits = (3, 3, 6, 2)
+  REJECTED omitted noncentral prism - prism correction
+PASS coboundary star/projector entries 20736 parent orbits and open patch
+PASS C4/C2 sections, complements, pointed labels, orbits = (2, 0, 0, 0)
+PASS V4/C2 twisted sections, complements, pointed labels, orbits = (2, 2, 4, 2)
+  REJECTED ignored Postnikov shift - prism correction
+  REJECTED zero trivialization on diagonal - failed trivialization
+PASS postnikov star/projector entries 4096 parent orbits and open patch
+PASS torus flip/vertex prism relations across H holonomies 288
+PASS fourth-root grid K [0, 2] accepted 2048 of 65536 rays 32 gauge size 64
+PASS fourth-root grid K [0, 3] accepted 2048 of 65536 rays 32 gauge size 64
+PASS nonsplit Postnikov class and subgroup restriction
+PASS V4 4-cycle pairing = 1/2, obstructing H=1
+PASS interval and endpoint identities for C2
+PASS interval and endpoint identities for C3
+  REJECTED inverted endpoint sign - non-real endpoint phase
+PASS interval and endpoint identities for C4
+PASS all finite checks and 7 failing negative controls
