@@ -1,0 +1,52 @@
+[1] exact algebra
+    M = X*S - sum b_i V_i, line moves keep M, k=2 polynomials, sum rule: exact on random rational points
+    sector projectors: exact idempotents, n=3..8
+[2] Theorem A: exact interval replay of finite LOCC protocols
+    n= 3 tree 3a  moves       17  A=0.419207944  l21=0.419207944  max k>=3: 0.218500  sha256 f8c931575bc8
+    n= 3 CERTIFIED nu_LOCC = nu_* = 0.633974596216   weight 1.000000  A-beta >= 5.318e-02  A-lambda(k>=3) >= 2.007e-01
+    n= 4 tree 4a  moves      456  A=0.387624727  l21=0.387624727  l22=0.387624727  max k>=3: 0.363105  sha256 7312481882fb
+    n= 4 CERTIFIED nu_LOCC = nu_* = 0.620204102887   weight 1.000000  A-beta >= 7.829e-03  A-lambda(k>=3) >= 2.452e-02
+    n= 5 tree 5a  moves     6051  A=0.388267593  l21=0.387813412  l22=0.389175955  max k>=3: 0.261820  sha256 32346f60fd3f
+    n= 5 tree 5b  moves    12206  A=0.386094655  l21=0.387316960  l22=0.383650045  max k>=3: 0.261639  sha256 2ed9ee6b7c51
+    n= 5 CERTIFIED nu_LOCC = nu_* = 0.612574113277   weight 0.729086  A-beta >= 2.530e-04  A-lambda(k>=3) >= 1.267e-01
+    n= 6 tree 6a  moves    16860  A=0.408004272  l21=0.407845750  l22=0.408268477  max k>=3: 0.379242  sha256 d8e983b333cf
+    n= 6 tree 6b  moves    14750  A=0.400837237  l21=0.418017880  l22=0.372202832  max k>=3: 0.357193  sha256 781711652362
+    n= 6 CERTIFIED nu_LOCC = nu_* = 0.607719043941   weight 0.990857  A-beta >= 1.566e-02  A-lambda(k>=3) >= 2.930e-02
+    n= 7 tree 7a  moves    24113  A=0.399681649  l21=0.398977837  l22=0.400737367  max k>=3: 0.381435  sha256 7c24f22d28cf
+    n= 7 tree 7b  moves    26374  A=0.387412872  l21=0.396431545  l22=0.373884862  max k>=3: 0.347398  sha256 443756529004
+    n= 7 CERTIFIED nu_LOCC = nu_* = 0.604356076261   weight 0.927609  A-beta >= 3.150e-03  A-lambda(k>=3) >= 1.982e-02
+    n= 8 tree 8a  moves    84849  A=0.404583578  l21=0.399859363  l22=0.411197479  max k>=3: 0.394205  sha256 4560a0f75237
+    n= 8 tree 8b  moves    80264  A=0.402022424  l21=0.407305022  l22=0.394626786  max k>=3: 0.377475  sha256 352a85ded77a
+    n= 8 CERTIFIED nu_LOCC = nu_* = 0.601888306194   weight 0.527899  A-beta >= 5.263e-03  A-lambda(k>=3) >= 2.059e-02
+    n= 9 tree 9a  moves   312802  A=0.401680974  l21=0.401466825  l22=0.401966506  max k>=3: 0.382035  sha256 e5159cda8dd2
+    n= 9 tree 9b  moves   359723  A=0.406190182  l21=0.410531109  l22=0.400402279  max k>=3: 0.388391  sha256 717be2af040b
+    n= 9 CERTIFIED nu_LOCC = nu_* = 0.600000000000   weight 0.952986  A-beta >= 1.893e-03  A-lambda(k>=3) >= 1.956e-02
+    n=10 tree 10a moves   141408  A=0.391010310  l21=0.353688546  l22=0.438995436  max k>=3: 0.453821  sha256 78482f63148c
+    n=10 tree 10b moves   370705  A=0.402764713  l21=0.402846401  l22=0.402659686  max k>=3: 0.387938  sha256 5ef90e5d52b2
+    n=10 CERTIFIED nu_LOCC = nu_* = 0.598508375909   weight 0.002183  A-beta >= 1.247e-03  A-lambda(k>=3) >= 1.485e-02
+    n=11 tree 11a moves  4188042  A=0.403958337  l21=0.403042047  l22=0.405103701  max k>=3: 0.393977  sha256 58d4bcb9ff54
+    n=11 tree 11b moves  4246779  A=0.403804353  l21=0.404493927  l22=0.402942385  max k>=3: 0.394747  sha256 c0935f66feb3
+    n=11 CERTIFIED nu_LOCC = nu_* = 0.597300252151   weight 0.429409  A-beta >= 1.171e-03  A-lambda(k>=3) >= 9.454e-03
+    n=12 tree 12a moves  1243116  A=0.404738656  l21=0.402037782  l22=0.408039724  max k>=3: 0.395743  sha256 9950d5c880d1
+    n=12 tree 12b moves  2769069  A=0.404921930  l21=0.405979336  l22=0.403629546  max k>=3: 0.388244  sha256 c0a8803c417a
+    n=12 CERTIFIED nu_LOCC = nu_* = 0.596301783902   weight 0.281353  A-beta >= 1.172e-03  A-lambda(k>=3) >= 1.546e-02
+[3] independent dense-matrix check
+    n=3: effects add up to 1 (defect<1e-9), <W|Omega|W>=1, second eigenvalue 0.3660254038 = beta 0.3660254038
+  control rejected: same protocol without the Z test [second eigenvalue]
+    n=4: effects add up to 1 (defect<1e-9), <W|Omega|W>=1, second eigenvalue 0.3797958971 = beta 0.3797958971
+[4] Theorem B: nu_LOCC(n) >= 0.555 for all n>=3
+    table reproduces <W|Omega|W>=1, s*A+lambda_11=1, the k=2 sum rule and all moment symmetries for 3<=n<=N0
+    table: 304 levels, N0=118, smallest relative remainder 4.29e-05, rounding allowance 4.8e-05
+    worst margin 3<=n<=118: 3.198e-03    worst margin n>118: 5.217e-04
+[5] negative controls
+  control rejected: n=7 with one protocol only [lambda_22 > A]
+  control rejected: n=7 with the two protocols exchanged [lambda_22-lambda_21 does not change sign]
+  control rejected: truncated tree [truncated tree]
+  control rejected: launch without the balancing burn [unbalanced launch]
+  control rejected: line slope wrong by 1e-6 [accepted leaf misses e2=1]
+  control rejected: split that does not contain the mean [mean not inside the split]
+  control rejected: n=8 without the independent launch signs [sum rule]
+  control rejected: perturbed projector coefficient [projectors do not add up to 1]
+  control rejected: Theorem B with 0.58 [margin negative]
+  control rejected: Theorem B with 0.56 [margin negative]
+ALL CHECKS PASSED

@@ -1,0 +1,77 @@
+--- 1. Antipodal sets: no solution with 23 or fewer lines (46 or fewer outcomes)
+PASS  1a  multipliers belong to valid relations (parities, degrees <= 10, block shapes)  [223 equality multipliers, 46 matrices]
+PASS  1b  all matrices Z are positive definite and all sign-constrained multipliers are >= 0 (exact)
+PASS  1c  exact scalars: val < 1/23, h_s >= 1, h_A >= 0  [1/val = 23.009783, h_s = 1.000150, h_A = 0.000150]
+PASS  1c' H3 is invariant under relabelling and sign changes; HB is even
+PASS  1d  HB > 0 on [-1,1] (exact Bernstein subdivision)  [9 intervals]
+PASS  1e  exact Fourier table agrees with the polynomial at a test point
+PASS  1f  H3 > 0 for all triples of unit vectors (box cover with remainder and rounding allowance)  [7008 boxes, allowance 1.4e-07, least certified bound 7.3e-08]
+PASS  1g  test design: Lebedev's 50 points = 25 lines are exact in degree 10 (rational)
+PASS  1h  identity (3.3) holds on this design, and its matrices are PSD (float test of the bookkeeping)  [gap 5.6e-16, least eigenvalue -2.1e-18]
+PASS  1i  the design obeys the proved bound: sum of squares <= val  [1/sum = 24.4981]
+--- 2. Sets that are not antipodal: no solution with 47 or fewer outcomes
+      a = (1, 1, 1, 1, 1, 1, 1)  L = 28  |Y| by flat value: {1: 15}  removed by Lemma 5
+      a = (1, 1, 1, 1, 1, 1, 1, 1)  L = 29  |Y| by flat value: {1: 15}  removed by Lemma 5
+      a = (1, 1, 1, 1, 1, 1, 1, 1, 1)  L = 30  |Y| by flat value: {1: 15}  removed by Lemma 5
+      a = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1)  L = 31  |Y| by flat value: {1: 15}  removed by Lemma 5
+      a = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)  L = 32  |Y| by flat value: {1: 15}  removed by Lemma 5
+      a = (2, 1, 1, 1, 1, 1, 1)  L = 29  |Y| by flat value: {1: 16}  removed by Prop. 8(i)
+      a = (2, 1, 1, 1, 1, 1, 1, 1)  L = 30  |Y| by flat value: {1: 16}  removed by Prop. 8(i)
+      a = (2, 1, 1, 1, 1, 1, 1, 1, 1)  L = 31  |Y| by flat value: {1: 16}  removed by Prop. 8(i)
+      a = (2, 2, 1, 1, 1, 1, 1)  L = 30  |Y| by flat value: {2: 10, 1: 17}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 1)  L = 34  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 1, 1)  L = 35  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 1, 1, 1)  L = 36  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 1, 1, 1, 1)  L = 37  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 2)  L = 35  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 2, 1)  L = 36  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 2, 1, 1)  L = 37  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (2, 2, 2, 2, 2, 2, 2, 2)  L = 37  |Y| by flat value: {2: 10}  removed by Lemma 5
+      a = (3, 1, 1, 1, 1, 1, 1)  L = 30  |Y| by flat value: {1: 17}  removed by Prop. 8(ii)
+      a = (3, 2, 2, 2, 2, 2, 1)  L = 35  |Y| by flat value: {2: 11}  removed by Lemma 6
+      a = (3, 2, 2, 2, 2, 2, 1, 1)  L = 36  |Y| by flat value: {2: 11}  removed by Lemma 6
+      a = (3, 2, 2, 2, 2, 2, 2)  L = 36  |Y| by flat value: {2: 11}  removed by Lemma 6
+      a = (3, 3, 3, 3, 3, 2, 1)  L = 39  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (3, 3, 3, 3, 3, 2, 1, 1)  L = 40  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (3, 3, 3, 3, 3, 2, 1, 1, 1)  L = 41  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (3, 3, 3, 3, 3, 3, 1)  L = 40  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (3, 3, 3, 3, 3, 3, 1, 1)  L = 41  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (3, 3, 3, 3, 3, 3, 2)  L = 41  |Y| by flat value: {3: 6}  removed by Lemma 5
+      a = (4, 3, 3, 3, 3, 2, 1)  L = 40  |Y| by flat value: {3: 7}  removed by Prop. 8(iii)
+      a = (4, 4, 4, 4, 3, 2, 1)  L = 43  |Y| by flat value: {4: 3}  removed by Lemma 5
+      a = (4, 4, 4, 4, 3, 2, 1, 1)  L = 44  |Y| by flat value: {4: 3}  removed by Lemma 5
+      a = (4, 4, 4, 4, 4, 2, 1)  L = 44  |Y| by flat value: {4: 3}  removed by Lemma 5
+      a = (5, 5, 5, 4, 3, 2, 1)  L = 46  |Y| by flat value: {5: 1}  removed by Prop. 8(iv)
+PASS  2a  every admissible Hilbert function for n <= 47 is covered by a lemma  [32 cases]
+PASS  2b  Lemma 5: weight-set count for sl2 on binary forms of degree 12, sizes 2..5 (exhaustive)
+PASS  2c  Lemma 6: each 3x3 block has corank <= 1 for every conic
+PASS  2d  Lemma 6: the three 3x3 blocks are never singular together
+PASS  2e  Lemma 6: the 6x6 block never has corank >= 3  [ideal full in degree 5]
+PASS  2f  Lemma 6: corank >= 2 of the 6x6 block never occurs with two singular 3x3 blocks
+PASS  2f' sharpness: for D = x^2-y^2 the corank is 2+1 = 3, so the bound 3 in Lemma 6 is attained
+PASS  2g  profiles of P6^m, m = 1..5, and P6 ~ 231z^6-315z^4+105z^2-5
+PASS  2h  roots w1, w2 of 33w^2-30w+5 in (0,1); P6''' does not vanish there
+PASS  2i  Prop. 8(ii): the two rings have different degree-8 amplitudes  [0.016507 vs 0.000835]
+PASS  2j  Prop. 8(iv): R0 > R1 > R2 > 0  [R = 0.036941, 0.016507, 0.000835]
+PASS  2k  Prop. 8(iv): R0(1-(R2/R0)^2) > R1 rho1 (squares compared exactly)
+PASS  2l  Lemma 7: weights 2,3,4 force b^3/18 + 2b = 0, so b = 0 for real b
+PASS  2m  Lemma 7: b = 0 forces gamma = -1/13 < 0
+--- 3. Existence: 48 outcomes suffice
+PASS  3a  harmonics fixed by the cube rotations, degrees 0..11
+PASS  3b  exact sign change gives two free orbits, 24 + 24 = 48
+--- 4. Negative controls: every false variant must be rejected
+PASS  N1  the certificate does not prove L > 24 (24 lines exist)  [scalars]
+PASS  N2  the box cover rejects H3 - 0.00014, which is negative somewhere  [lower bound -7.7e-05]
+PASS  N3  one equality multiplier moved by 0.01 is rejected  [HB]
+PASS  N4  an indefinite matrix is rejected  [multiplier sign]
+PASS  N5  a relation of degree 12 (not implied by exactness 11) is rejected  [shape]
+PASS  N6  identity (3.3) fails for a set that is not a design
+PASS  N7  Lebedev's 25 lines are not exact in degree 12
+PASS  N8  Lemma 5 count fails at size 12 (two intervals), so the size limit matters
+PASS  N9  'corank of the 6x6 block <= 1' is false and is not certified
+PASS  N10 for n = 48 new Hilbert functions appear, so the list does not prove too much  [24 new]
+PASS  N11 the 48-outcome certificate fails on a bracket without a root
+
+37 of 37 checks passed
+Conclusion with proof.md: no optimal measurement for N = 11 has 47 or fewer outcomes; 48 is attained.
+ALL CHECKS PASSED
