@@ -1,0 +1,28 @@
+== 1. Two and three qubits (known values)
+PASS  two qubits: necessary condition needs 10 strings plus identity (all 2^15 subsets)
+PASS  three qubits: published 31-string set omits no commuting quartet
+PASS  three qubits: that set meets the necessary condition
+== 2. Counting facts for the lower bounds
+PASS  maximal commuting groups for n = 2, 3, 4: 15, 135, 2295
+PASS  n = 2: 5 groups partition the 15 non-identity strings: m(2) >= 11
+PASS  n = 3: 9 groups partition the 63 non-identity strings: m(3) >= 28
+PASS  n = 4: 17 groups partition the 255 non-identity strings: m(4) >= 69
+PASS  each string is in 135 groups, each commuting pair in 15, and commutes with 126 others
+PASS  averaging with the published three-qubit minimum: m(4) >= 71
+== 3. The 88-string set
+PASS  88 distinct strings with the identity
+PASS  necessary condition holds in all 2295 groups
+PASS  no string can be dropped: all 87 deletions fail
+PASS  numerical only: largest quartic ratio found is below 1/2: 0.494
+== 4. The 99-string set (proof)
+PASS  99 distinct strings, containing the 88
+PASS  exact certificate: every pure state is identified, so m(4) <= 99: 256 blocks, largest 157, 204945 integers
+== 5. Negative controls (each must be rejected)
+PASS  88-set without IIZI: two exact states with equal data
+PASS  all 175 strings on at most three qubits: rejected: hidden: XXXX XXYY XYXY XYYX YXXY YXYX YYXX YYYY
+PASS  99-set: the published quartet criterion does not apply
+PASS  tampered certificate is rejected
+PASS  truncated certificate is rejected
+PASS  99-set certificate is rejected for the 88-set
+Not proved here: that 88 strings suffice, that 87 do not, or the three-qubit minimum 31.
+RESULT: ALL CHECKS PASSED

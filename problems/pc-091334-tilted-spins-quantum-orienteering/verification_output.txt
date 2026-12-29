@@ -1,0 +1,62 @@
+OP-0073 verifier: Theorem 1 (N=3), Theorem 2 (N=4), Theorem 3 (strict local maximum, all N)
+
+== 1. kernel, balanced word (Lemmas 1, 2) ==
+PASS 01 [E] kernel K equals the Clebsch-Gordan product for all j <= 5  {791 entries}
+PASS 02 [E] weights a_j^2 of the balanced word: Clebsch-Gordan and sum 1, N=2..30
+PASS 03 [E] a_{j-1}^2/a_j^2 >= (2j-1)/(2j+1) (odd N < 60)
+PASS 04 [I] x_A(3) encloses 31/45, i.e. F_A(3)=38/45  {0.688888888888888}
+PASS 05 [I] x_A(4) agrees with 2/(3 sqrt5)+sqrt2/3  {F_A(4)=0.884773458896}
+PASS 06 [F] F_A table of the problem statement, N=3..7
+PASS 07 [F] N=3: Lemma 1 equals a direct Haar integral (6 random tilted states and seeds)  {max deviation < 1e-10}
+PASS 08 [F] N=4: Lemma 1 equals a direct Haar integral (6 random tilted states and seeds)  {max deviation < 1e-10}
+
+== 2. Theorem 1, N=3 ==
+PASS 09 [E] coupling constant K=sqrt2/3 and diagonal constants 4/15, 1/3
+PASS 10 [E] Step 2: both 2x2 forms are below 3/5, and 3/5 < 31/45
+PASS 11 [E] Step 3: m=-1/2 form is below 0.6455
+PASS 12 [E] Step 3: AM-GM coefficients give (2/3)p + A^2/15, and 2/3+1/45 = 31/45
+PASS 13 [I] Step 4: 31/45 - mu - sqrt3/45 > 0.0049  {0.004989}
+PASS 14 [F] Step 4: e <= (sqrt3/2)(1-p) on a 13^3 grid
+
+== 3. Theorem 2, N=4: constants and structure ==
+PASS 15 [I] q* < 0.2573 and kappa < 0.34645  {q*=0.257295 kappa=0.346429}
+PASS 16 [I] x_A - lambda_1 > 0.01457 and 4/6 < lambda_1
+PASS 17 [I] sector m=+-1: largest eigenvalue is lambda_1=(5+2 sqrt10)/15
+PASS 18 [E] graph matrix has eigenvalues 4,0,-2 on spin 2,1,0; spin-0 vectors are killed by J_-
+PASS 19 [I] x_A+4 delta = 2/sqrt5 and x_A-2 delta = 1/sqrt2 (enclosures contain 0)
+PASS 20 [E] near-word step: 3e(1-e)^2 < 0.43, 2e(1-e) < 0.43, 3e^2 < 0.2 at e=0.2573, all below 1-e
+PASS 21 [E] component table of 3.2 (complete test on {0,1}^4)
+PASS 22 [E] formula (3.4) for a_0 and w_0 on 200 random Gaussian-integer points
+PASS 23 [E] (3.5): kappa(1+s^2/4)-s < 0 at s=0.3576 and at s=1.4 >= 4 kappa
+PASS 24 [I] phase step: delta (sigma^2/8+sigma/2) < 0.0063 < 0.01457
+PASS 25 [F] (3.7) is below the exact second bound on 400 random points of the region  {smallest true relative margin 0.0694}
+PASS 26 [F] M/sigma is non-increasing in sigma on 200 random pairs
+
+== 4. Theorem 2: certified inequality M > 0 ==
+PASS 27 [I] branch and bound proves M > 0 on [1/2,1]x[0,1]^2 at sigma_0=0.3576  {CERTIFIED, 21769 boxes}
+
+== 5. Theorem 3: strict local maximum ==
+PASS 28 [E] Lemma 3: polynomial identity and T_{j+1} relation, nu <= 12
+PASS 29 [I] Delta_j > 0 for all nu <= 40
+PASS 30 [I] even N=4..100: inequality (4.2) directly from the definition (cross-check of 4.5)  {min N*gap = 1.0108 at N=100}
+PASS 31 [E] odd N: a_j^2 = 2k B_k and the moments (4.3), L=2..40
+PASS 32 [I] odd N: identities d = x_A-1 and (4.5), bound (4.6): enclosures agree, L=2..150  {enclosure widths < 1e-9}
+PASS 33 [I] odd N=3..397: inequality (4.2) from the definition of p, q, x_A  {min L*gap = 0.5025 at L=199}
+PASS 34 [E] odd N >= 399: numerical constants of 4.6 (i)-(iv)  {L_0=200}
+
+== 6. negative controls ==
+PASS 35 [N] lowering the N=4 target by 0.02 is refuted  {REFUTED after 2 boxes}
+PASS 36 [N] the N=4 inequality fails on the larger shell sigma=0.45  {REFUTED after 2 boxes}
+PASS 37 [N] dropping the product structure at N=3 (e-term) does not give 31/45: the entangled optimum is larger  {0.689898 > 0.688889}
+PASS 38 [N] first bound alone does not settle N=4 (tilted state above x_A), the second bound does  {first 0.77288, second 0.75220, x_A 0.76955}
+PASS 39 [N] second bound alone does not settle N=4 (word with three up spins is above x_A)  {0.77116 > 0.76955}
+PASS 40 [N] local criterion p+q > x_A is sharp to about 1/N: p+q > 1.1 x_A is false at N=20
+PASS 41 [N] interval division by an interval containing 0 is rejected
+
+SUMMARY
+  checks: 41 total = 15 exact, 13 interval, 6 floating-point cross-checks, 7 negative controls
+  Theorem 1: F_prod(3) = 38/45
+  Theorem 2: F_prod(4) = 1/2 + sqrt2/6 + 1/(3 sqrt5) = 0.8847734589
+  Theorem 3: a balanced word is a strict local maximum for every N >= 3
+  Status: PARTIAL RESULT (global optimality for N >= 5 is not proved)
+ALL 41 CHECKS PASSED

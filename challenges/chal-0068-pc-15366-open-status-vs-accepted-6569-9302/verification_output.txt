@@ -1,0 +1,44 @@
+== 0. Public record used as input (read 2026-12-29, not checked here)
+   card status      : open
+   page status line : Open: no solution is known.
+   card asks to     : prove or disprove the inequality for all states and all sets of m >= 4 quadratures with nonsingular C
+   accepted #6569   : proves it for finite unit-bin entropy (all finite-energy states)
+   accepted #9302   : proves it for every state with defined entropy sum
+
+== A. The accepted constant implies the bound in the card (m = 4)
+PASS  det B = (c1+c2+c3)^2 as a polynomial identity (729-point grid)
+PASS  normalisation: (2 pi e)^4 det C = (pi e)^4 det B, since det(B/2) = det(B)/16
+PASS  accepted - card = min(positive part, negative part) >= 0 (20000 integer matrices)
+
+== B. Explicit two-mode Gaussian states (hard case of the card)
+PASS  B1 has Pfaffian terms (1,1,1) and all six commutators nonzero
+PASS  B1 B1^T = 3 I, so |B1| = sqrt(3) I and prod(2 Gamma_jj) = 9
+PASS  B1: Gaussian value = accepted infimum = card bound (factor 3)
+PASS  B2 has Pfaffian terms (1,-1,1) and all six commutators equal to i
+PASS  |B2| found exactly in Q(sqrt 2): |B2|^2 = B2 B2^T
+PASS  2 Gamma = |B2| satisfies the uncertainty relation (all 255 principal minors >= 0)
+PASS  B2: prod(2 Gamma_jj) = 4, so the state sits at 2 ln(pi e) + ln 2
+PASS  B2: this equals the accepted infimum (factor 2); the card's bound has factor 1
+PASS  [control] rejected: the same covariance shrunk by 1% is still a quantum state
+
+== C. Exact stress test on random pure two-mode Gaussian states
+PASS  all generated matrices are exactly symplectic
+PASS  no violation of the accepted infimum in 3000 states
+PASS  no violation of the card's bound in 3000 states
+      (865 of these frames are beyond the pairing argument in the card)
+PASS  [control] rejected: the m=4 formula with the sign of B13*B24 dropped (56 violations)
+PASS  [control] rejected: a constant 1% above the accepted infimum (state B2 beats it)
+
+== D. 'Every state' includes states with an undefined entropy sum
+PASS  Z is finite: sum 1/k^2 <= partial sum + 1/199 < 2, so 2 < Z < 4
+PASS  16 k^4 <= 2^k at k = 32
+PASS  induction step: (1+1/k)^4 <= 2 at k = 32, hence for all k >= 32
+PASS  [control] rejected: the inner estimate already holds at k = 8
+PASS  dyadic blocks of sum 1/k are >= 1/2 (each of 2^j terms is >= 2^-(j+1))
+      => int (p ln p)_+ = +inf and int (-p ln p)_+ = +inf, so h(R_1)
+         is inf - inf.  This works for any choice of R_1.
+PASS  [control] rejected: shell masses 2^-k also give a divergent sum
+
+== Verdict
+PASS  recorded card is 'open' and has no settled / still_open / status_note / best_known field
+RESULT: CHALLENGE CONFIRMED
