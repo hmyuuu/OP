@@ -1,0 +1,28 @@
+PC-8247 | exact integer and rational certificate
+PASS restriction potential and error budgets | 36 parameter sets
+PASS survival and independent rounding | 62 distinct masks
+PASS two-evaluation mean and second moment | 81 patterns
+PASS affine parity projections | 486 patterns with mixer signs
+PASS both mixer orientations, full amplitudes and phase modification
+PASS diffuse output example | 3 exact settings
+PASS cyclic exchange | 64 copy tuples, 448 balls
+PASS complete shell transforms and Parseval | m = 12, 24, 48
+PASS finite shells | m = 2^48, 18 nodes, injected mass = 2^-88
+PASS every nonconstant character bounded by 2^-232
+PASS finite geometry | n = 158455871681346319701147385856 | r = 39613967920336579925286846464 | R = 39614024588734374361029410816
+PASS quantum | shots per batch = 237684487542793012780631851008 | calls = 2139160387885137115025686659072 | success >= 2/3
+PASS classical | queries <= 2^112 | success < 2^-84 on average
+REJECT drop all pins | potential
+REJECT remove marginal scaling | marginal mean
+REJECT remove Y input signs | affine parity
+REJECT swap mixer orientations | mixer orientation
+REJECT ignore changed phases | phase change
+REJECT reuse a copy across dependent classes | product law
+REJECT mix opposite shell parities | vanishing orders
+REJECT shift compensating mass | interpolation
+REJECT oversize the injected mass | positivity
+REJECT claim excessive cancellation | low and high bias
+REJECT extend the outer radius to the mean | center tail
+REJECT allow too many classical queries | adaptive likelihood
+REJECT halve the training shots | training budget
+PASS | all positive checks and 13 expected rejections

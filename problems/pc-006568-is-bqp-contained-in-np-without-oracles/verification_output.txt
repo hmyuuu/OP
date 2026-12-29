@@ -1,0 +1,34 @@
+PC-6568 | exact and interval verification
+PASS constants, shifted checkpoints, decision margins and exponents
+PASS squared-error deletion inequality | 15552 cases
+PASS affine phase sums vs enumeration | 1024 cases
+PASS rational Gram projection and 100-qubit heavy-prefix recovery
+PASS symbolic residual (6) and cancellation through order two
+PASS elementary reflection with clean scratch | 64 cases
+Ideal cycles | k=1024 | M=2097152 | 224 fractional bits
+  mu=  -1  acceptance [0.954647, 0.954648]
+  mu=-5/6  acceptance [0.997703, 0.997704]
+  mu=-2/3  acceptance [0.985968, 0.985969]
+  mu=-1/2  acceptance [0.920734, 0.920735]
+  mu=-1/3  acceptance [0.809184, 0.809185]
+  mu=   0  acceptance [0.500000, 0.500000]
+  mu= 1/3  acceptance [0.190815, 0.190816]
+  mu= 1/2  acceptance [0.079265, 0.079266]
+  mu= 2/3  acceptance [0.014031, 0.014032]
+  mu= 5/6  acceptance [0.002296, 0.002297]
+  mu=   1  acceptance [0.045352, 0.045353]
+PASS dyadic times and final readout gaps
+PASS 256 spreading masks and coordinate-deletion bound
+REJECT insufficient stride - insufficient schedule budget
+REJECT odd elimination sign - phase sum mismatch
+REJECT missing atom - projection defect
+REJECT flipped prefix - prefix decoding
+REJECT wrong correction h - formal residual identity
+REJECT wrong eigenphase sign - uncancelled low-order term
+REJECT missing flag CZ - controlled reflection
+REJECT unprotected work - work leakage
+REJECT reversed probe phase - NO readout gap
+REJECT half the cycles - YES readout gap
+REJECT missing inverse spread - clean recombination
+REJECT too few spread bits - mask hybrid bound
+PASS | 12/12 negative controls rejected for the intended reason

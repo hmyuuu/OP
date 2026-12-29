@@ -1,0 +1,21 @@
+PC-5147 | exact finite verification
+PASS  full n=2 m=4 support, rank 496 of 4096, idempotence and range
+PASS  integral special characters on 1224 wreath elements and all swaps
+PASS  1554 ordered products, n=3 m=6 regular moments 3/32 207/2048 3807/32768 613755/4194304
+PASS  5295 partitions through length 8, 2055 noncrossing, parity tests
+PASS  4748 support histories through depth 6, 4469 with composite letters
+PASS  15017 ordered dictionary pairs, 240 covering translation strings
+PASS  1386 Jacobi inner products, 36 separated-band tests
+PASS  PPT excess 43648/98415, squared norm 432227992384/26904200625, squared bound 24006400/1960711659 > 121/10000
+PASS  582 rational tuning cases, 642 split-register expansions
+REJECTED  swap with inverse omitted
+REJECTED  odd character evaluated without flip
+REJECTED  crossing assigned maximal return mass
+REJECTED  every odd subword counted as a conjugate
+REJECTED  right transpose leaves the ordered dictionary unchanged
+REJECTED  Jacobi recurrence without the back step
+REJECTED  second band starts one degree too early
+REJECTED  PPT bound rounded up to 0.111
+REJECTED  floor used for register count at n=3
+PASS  all 9 negative controls failed as required
+PASS  all finite checks completed
