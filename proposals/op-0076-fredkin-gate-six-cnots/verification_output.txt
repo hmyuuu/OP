@@ -1,0 +1,43 @@
+Fredkin gate from six CNOTs: exact checks in Q(exp(i pi/8))
+
+Setup
+[PASS]  1. sqrt2^2 = 2 and i^2 = -1 in the field
+[PASS]  2. Fredkin = |0><0| x 1 + |1><1| x SWAP, and it is its own inverse
+[PASS]  3. Fredkin = CNOT(t2,t1) Toffoli(c,t1;t2) CNOT(t2,t1)
+[PASS]  4. Fredkin is unchanged when t1 and t2 are exchanged
+
+Upper bound and near misses
+[PASS]  5. explicit 7-CNOT circuit equals Fredkin exactly, up to a scalar
+[PASS]  6. explicit 6-CNOT circuit has process fidelity (2+sqrt2)/4 = cos^2(pi/8) = 0.853553
+[PASS]  7. that 6-CNOT circuit is exactly Fredkin * exp(+-i pi/8 ZZZ), up to a scalar
+[PASS]  8. explicit 5-CNOT circuit has process fidelity ((2+sqrt2)/4)^2 = 0.728553
+
+Lemma 1: each target needs at least three CNOTs
+[PASS]  9. Gram spectrum of Fredkin at t1 is (5,1,1,1)
+[PASS] 10. Gram spectrum of Fredkin at t2 is (5,1,1,1)
+[PASS] 11. (5,1,1,1) fails the two-CNOT condition v1 v2 = v3 v4 for every pairing
+[PASS] 12. formula 4{cos^2(1+-w), sin^2(1+-w)} holds on 6 exact random two-CZ circuits
+
+Lemma 2: the control needs at least three CNOTs
+[PASS] 13. control spectrum of Fredkin is {1,1,1,-1} (= that of CCZ)
+[PASS] 14. no scalar multiple of {1,1,1,-1} splits into complex-conjugate pairs
+
+Layouts (A = c-t1, B = c-t2, D = t1-t2)
+[PASS] 15. degree >= 3 on each qubit excludes every circuit with at most 4 CNOTs
+[PASS] 16. with Lemma 3, a 5-CNOT circuit must have counts (A,B,D) = (2,2,1)
+[PASS] 17. number of layout classes to search: 25 for 5 CNOTs and 134 for 6 CNOTs
+
+Candidate test: positive and negative controls
+[PASS] 18. textbook 6-CNOT Toffoli circuit is accepted as Toffoli
+[PASS] 19. REJECT: that Toffoli circuit as a 6-CNOT Fredkin
+[PASS] 20. the textbook 8-CNOT Fredkin circuit is accepted, but its count 8 does not settle the question
+[PASS] 21. REJECT: the 6-CNOT near miss as a solution
+[PASS] 22. REJECT: the 7-CNOT circuit with one CZ removed
+[PASS] 23. REJECT: the 7-CNOT circuit with one angle changed by pi/8
+[PASS] 24. REJECT: swap of t1 and t2 without control
+[PASS] 25. REJECT: a one-qubit gate that is not unitary
+[PASS] 26. REJECT: a CNOT with equal control and target
+[PASS] 27. REJECT: a hidden CNOT under an unknown gate name
+
+27/27 checks passed.
+The question (at most six CNOTs) is not decided by this program.
