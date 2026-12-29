@@ -1,0 +1,21 @@
+PC-12659 | exact rational polynomial verification
+PASS | cone transfer, six wave rows, angular kernels and ray geometry
+PASS | Jacobians, Lorentz acceleration, positive form and curl
+PASS | derivative estimates and retarded scaling exponents
+PASS | Gronwall integral in (1.386, 1.4) and cone time cutoff
+PASS | velocity and position recursions for orders 0 through 12
+PASS | first charge and current coefficients on a mixed affine chart
+PASS | top logarithms against a 3D inverse Jacobian through order 7
+REJECTED | denominator | time transfer
+REJECTED | boundary | sphere transfer
+REJECTED | magnetic | sphere transfer
+REJECTED | lorentz | radial acceleration
+REJECTED | retardation | coupled field scale
+REJECTED | integral | Gronwall enclosure
+REJECTED | resonance | position equation
+REJECTED | tail | position equation
+REJECTED | density | first density
+REJECTED | current | first current
+REJECTED | factorial | top density logarithm
+PASS | 7 check groups | 11 negative controls rejected
+Scope | finite algebra checks only. See proof.md for the analytic estimates.

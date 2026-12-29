@@ -1,0 +1,25 @@
+PC-12655 | Exact algebra and rational interval certificates
+PASS  Form constants and complex strip | residual margin 21/100
+PASS  Schur determinant, score covariance and pinning identities
+PASS  Wick contractions | cubic covariance factor 1/6
+PASS  On-shell parameter reduction | integral 1/64
+PASS  Independent rational enclosure [0.0156249999999999999999, 0.0156250000000000000001]
+PASS  Squared-mass and mass coefficients in units of pi^2 | -1/6, -1/12
+PASS  Normalized gamma prediction in units of pi^2 | -1/12
+PASS  Mass correction lies in (-0.823, -0.822)
+REJECT 01  real form bound
+REJECT 02  complex twist
+REJECT 03  projected coercivity
+REJECT 04  Schur sign
+REJECT 05  score term
+REJECT 06  cube subtraction
+REJECT 07  on-shell factorization
+REJECT 08  inversion factor
+REJECT 09  Machin angle
+REJECT 10  independent integral interval
+REJECT 11  regulator cancellation
+REJECT 12  gamma expansion
+REJECT 13  square root
+REJECT 14  mass normalization
+PASS  Rejected 14 of 14 negative controls
+The finite certificates passed. The analytic proof requires expert review.

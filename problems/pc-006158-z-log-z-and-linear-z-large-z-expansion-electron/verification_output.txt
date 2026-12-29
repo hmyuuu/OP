@@ -1,0 +1,25 @@
+PC-6158 | finite checks for the iterated closed-shell limit
+PASS quadratic projection and density restoration
+PASS spin contractions and antisymmetric pair sum
+PASS direct and crossed traces in spatial and spectral bases
+PASS shell polynomials and traces n=1..20, counts and gaps m=1..128
+PASS two length scales, radial bounds and dyadic powers
+PASS phase volumes, row mass, Fourier and logarithm factors
+PASS integer rescaling law for reference coefficients
+BOUND pi [3.14159265358979323846, 3.14159265358979323847]
+BOUND log(2) [0.69314718055994530941, 0.69314718055994530942]
+BOUND A_C [0.02072712724643659668, 0.02072712724643659669]
+REJECT linear | quadratic sign/factor
+REJECT radius | density normalization
+REJECT ordered | spin multiplicities
+REJECT swap | spin multiplicities
+REJECT edge | four endpoint contractions
+REJECT shell | Laguerre shell identity
+REJECT volume | trace Jacobian
+REJECT average | row Plancherel
+REJECT coulomb | Fourier measure
+REJECT logN | N log N coefficient before square integral
+REJECT triangle | square integral bracket
+REJECT shift | reference shift sign
+PASS all finite checks | 12 negative controls rejected
+Analytic limits require the proof. The neutral limit is open.
