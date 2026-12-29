@@ -1,0 +1,55 @@
+PC-13543: is eta_jm >= (1+1/sqrt(d))/2 for every pair of bases, d >= 3?
+Part A. Identities for every pair of bases at once (free algebra)
+  ok    d=3: row marginals of G equal eta0*P_i + (1-eta0)*(row marginals of H)
+  ok    d=3: column marginals of G equal eta0*Q_j + (1-eta0)*(column marginals of H)
+  ok    d=3: G and H each sum to the identity
+  ok    d=4: row marginals of G equal eta0*P_i + (1-eta0)*(row marginals of H)
+  ok    d=4: column marginals of G equal eta0*Q_j + (1-eta0)*(column marginals of H)
+  ok    d=4: G and H each sum to the identity
+  ok    d=5: row marginals of G equal eta0*P_i + (1-eta0)*(row marginals of H)
+  ok    d=5: column marginals of G equal eta0*Q_j + (1-eta0)*(column marginals of H)
+  ok    d=5: G and H each sum to the identity
+  ok    d=6: row marginals of G equal eta0*P_i + (1-eta0)*(row marginals of H)
+  ok    d=6: column marginals of G equal eta0*Q_j + (1-eta0)*(column marginals of H)
+  ok    d=6: G and H each sum to the identity
+  ok    d=7: row marginals of G equal eta0*P_i + (1-eta0)*(row marginals of H)
+  ok    d=7: column marginals of G equal eta0*Q_j + (1-eta0)*(column marginals of H)
+  ok    d=7: G and H each sum to the identity
+Part B. Coefficients for every d (polynomials in r, d = r^2)
+  ok    coefficient of I agrees
+  ok    coefficient of Phi_Q(P_i) agrees
+  ok    coefficient of P_i agrees
+  ok    G is normalised: d + (2d+4r) + d = D
+  ok    pair counts d-2, d-2, d-1 confirmed for d = 3..39
+  ok    H is normalised: [(d-1) + (d-1)]/(2(d-1)) = 1
+Part C. Concrete exact bases (G, H tested PSD; noise read off from G)
+  ok    d=3, random pair 1 (9 different overlaps): eta_jm >= eta0
+  ok    d=3, random pair 2 (9 different overlaps): eta_jm >= eta0
+  ok    d=3, random pair 3 (9 different overlaps): eta_jm >= eta0
+  ok    d=3, random pair 4 (6 different overlaps): eta_jm >= eta0
+  ok    d=4, random pair 1 (16 different overlaps): eta_jm >= eta0
+  ok    d=4, random pair 2 (15 different overlaps): eta_jm >= eta0
+  ok    d=5, random pair 1 (25 different overlaps): eta_jm >= eta0
+  ok    d=3, nearly equal bases sharing one vector: eta_jm >= eta0
+Part D. Mutually unbiased bases attain eta0
+  ok    d=3: all overlaps are 1/d
+  ok    d=3: P_i + Q_j <= (1+1/sqrt(d)) I for all i,j
+  ok    d=3: primal certificate gives eta_jm >= eta0
+  ok    d=3: G saturates the dual bound
+  ok    d=3: hence eta_jm <= eta0
+  ok    d=4: all overlaps are 1/d
+  ok    d=4: P_i + Q_j <= (1+1/sqrt(d)) I for all i,j
+  ok    d=4: primal certificate gives eta_jm >= eta0
+  ok    d=4: G saturates the dual bound
+  ok    d=4: hence eta_jm <= eta0
+  ok    X^3 - 2X^2 + (1-1/d)X = 0 for X = P_i+Q_j, d = 2..59
+Part E. Negative controls (each false claim must be rejected)
+  ok    rejected: only one half K^P_i(Q_j) already is the noise parent
+  ok    rejected: P_k+P_l may replace P_k-P_l in the noise parent
+  ok    rejected: the cross term of G may have weight r instead of 2r
+  ok    rejected: unbiased bases in d=3 stay compatible at eta0 + 1/1000
+  ok    rejected: P_i + Q_j <= (1 + 1/sqrt(d) - 1/1000) I for unbiased bases in d=3
+  ok    rejected: positive noise effects are enough (d=2: sharp noise that must commute)
+Checks passed: 40   Negative controls rejected: 6   Failures: 0
+The question posed in PC-13543 has a proved answer: yes, for every d >= 3.
+RESULT: CHALLENGE CONFIRMED
