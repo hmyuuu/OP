@@ -1,0 +1,46 @@
+Part 1. Exact algebra
+[01] PASS  d_c = c01^2 + (1-c00)(1+c11) is -det(eta+c) for signature (-,+)
+[02] PASS  the hyperbolic worldline solves the equation of motion with a~ = a/sqrt(d_c)
+[03] PASS  (eta+c)_{mu nu} U^mu U^nu = -1 on it, so d tau^2 = -(eta+c) dx dx
+[04] PASS  the card's sign d tau^2 = +(eta+c) dx dx would need +1 and fails
+[05] PASS  the other signature (+,-) does not rescue the sign: its d_c differs by 2(c00-c11)
+[06] PASS  A and B agree with source Eq. (107)
+[07] PASS  -4 a^2 A B equals the card's bracket exactly
+[08] PASS  A - B = w sqrt(d_c)/(a sqrt(1-c00)) > 0, so bracket > 0 forces A > 0 > B
+
+Part 2. Certified Fourier integral (units a = 1; x = Omega/a~)
+     c=0, M=1, p=0, Omega=1/2: x=1/2, z=1
+       P(Omega)/card law = 0.207879576   P(-Omega)/P(Omega) = 23.1406926   card ratio = 1
+[09] PASS  P(Omega) = exp(-pi x) * card law, and the factor 1 is excluded
+[10] PASS  P(-Omega)/P(Omega) = exp(2 pi x), and the card value 1 is excluded
+     c=0, M=1, p=0, Omega=1: x=1, z=1
+       P(Omega)/card law = 0.0432139183   P(-Omega)/P(Omega) = 535.491656   card ratio = 1
+[11] PASS  P(Omega) = exp(-pi x) * card law, and the factor 1 is excluded
+[12] PASS  P(-Omega)/P(Omega) = exp(2 pi x), and the card value 1 is excluded
+     c=0, M=1, p=3/4, cos=3/5, Omega=1: x=1, z=1.16619
+       P(Omega)/card law = 0.0432139183   P(-Omega)/P(Omega) = 535.491656   card ratio = 1
+[13] PASS  P(Omega) = exp(-pi x) * card law, and the factor 1 is excluded
+[14] PASS  P(-Omega)/P(Omega) = exp(2 pi x), and the card value 1 is excluded
+     c00=0, c01=1/10, c11=1/5, M=1, p=3/4, cos=3/5, Omega=1: x=11/10, z=1.336039
+       P(Omega)/card law = 0.0315635622   P(-Omega)/P(Omega) = 1003.75559   card ratio = 1
+[15] PASS  P(Omega) = exp(-pi x) * card law, and the factor 1 is excluded
+[16] PASS  P(-Omega)/P(Omega) = exp(2 pi x), and the card value 1 is excluded
+[17] PASS  same x with a different mode (M,p,theta) gives the same ratio
+[18] PASS  a second contour and a halved step reproduce P(Omega)
+
+Part 3. Consequence for a Fisher analysis of the pair (Omega, -Omega)
+     x=1/2: share at -Omega = 0.958576168, information on ln(a~) per count = 0.391901248; card: 1/2 and 0
+[19] PASS  the true split carries information on a~ (0.39 < I < 0.40); the card's split 1/2 carries none
+
+Part 4. Negative controls
+[20] PASS  the corrected law exp(-pi x) K^2 is accepted in all 8 spectra
+[21] PASS  the card law K^2 is rejected
+[22] PASS  wrong factors exp(+pi x), exp(-2 pi x), exp(-pi x/2) are rejected
+[23] PASS  at Omega = 0 the card law is accepted, so the test is not biased against it
+[24] PASS  a bracket with the sign of c11 flipped in the mass term is rejected
+[25] PASS  d_c with -c01^2 is rejected
+[26] PASS  a worldline with rate a instead of a~ is rejected
+[27] PASS  source Eq. (111) prefactor 1/(4 a~^2) holds only at d_c = 1; the correct one is 1/(4 a^2)
+
+checks passed: 27
+RESULT: CHALLENGE CONFIRMED
