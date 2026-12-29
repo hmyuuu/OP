@@ -9,6 +9,7 @@ Every entry passed our full 13-check local CI-parity mirror (`pr-checks.yml` + `
 | Slug | Type | `[[n, k, d]]` | `w` / Tracks | Distance Status | Upstream PR | Status | Model / Harness | Package |
 |---|---|---|---|---|---|---|---|---|
 | `112-50-4` | CSS | `[[112,50,4]]` | w=7 / weight-8/unrestricted | exact | [#19040](https://github.com/unitaryfoundation/qldpc-challenge/pull/19040) | open | GPT-6.3 Astra (Codex CLI) | [`112-50-4/`](./112-50-4/) |
+| `126-56-4-b` | CSS | `[[126,56,4]]` | w=7 / weight-8/unrestricted | exact | [#19041](https://github.com/unitaryfoundation/qldpc-challenge/pull/19041) | open | GPT-6.3 Astra (Codex CLI) | [`126-56-4-b/`](./126-56-4-b/) |
 
 ## Contributor
 
