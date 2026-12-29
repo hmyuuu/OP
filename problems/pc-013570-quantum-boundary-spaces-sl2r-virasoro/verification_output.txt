@@ -1,0 +1,24 @@
+PC-13570 | exact finite checks | rational arithmetic
+PASS slice coordinates, chirp signs, tail boxes and residue algebra
+PASS nontracial M3: modular identities, channels, vacuum transport
+PASS S3 grading: 27 nonzero products x 6 group vectors
+PASS 270 moment inequalities and 32 growing diagonal sections
+PASS contour and weight identities coefficientwise; 27 exact contours
+PASS mass obstruction: both sign regimes, pole strips, 882 cost checks
+REJECT singular W | W translation determinant
+REJECT wrong Fourier phase | chirp phases
+REJECT exchange tail costs | one-sided exponential cost
+REJECT omit modular twist | KMS rotation
+REJECT use S for right adjoint | right adjoint
+REJECT preserve order under star | star reverses products
+REJECT reverse one channel | ordered four-point channels
+REJECT reverse coaction legs | weak slice covariance
+REJECT drop coaction adjoint | weak slice covariance
+REJECT use weights instead of reciprocals | weighted moment bound
+REJECT unpaired seed | seed Hermiticity
+REJECT change denominator shift | pair decay rates
+REJECT reverse contour slack | contour margins
+REJECT halve tail exponent | weighted continuation slack
+REJECT change mass exponent | divergence exponent
+REJECT parallelize pole strips | strip Jacobian
+PASS all checks; 16 negative controls rejected
