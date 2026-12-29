@@ -1,0 +1,20 @@
+Operator form (2): all 16 coefficients agree.  Local maximum 0.
+Chain form (4): equal to the full Bell value for 108 explicit projective strategies.
+Closed chains with all labels sqrt(3)/2: value exactly 1/4 for 2, 4, 6, 8, 10 vertices.
+Open chain with 12 vertices (Falconi, Section 7.4): value > 1/4 + 6/100000.
+Lemma 3: product identity, positivity and threshold 33/50 hold in Q(sqrt 3).
+Transfer grid: 341 labels in [-1,1].
+Lemma 4: open chains with 1..11 vertices, bound 1.2499 (6810 products, 1057782 cells).
+Lemma 5: closed chains with 2..12 vertices and a label |c| <= 33/50, bound 5/4
+         (85 label intervals, 636735 products, 99534490 cells).
+Negative controls:
+  control refused: open chains with 12 vertices at 5/4 [closing cell]
+  control refused: closed chains cut at the label sqrt(3)/2, bound 1.2499 [closing cell]
+  control refused: closed chains with 16 vertices by the same cut (method limit) [nonpositive weight]
+  control refused: lowered weight F_5(0) [weight product]
+  control refused: raised weight G_5(0) [cell]
+  control refused: lowered cut weight [cut weight]
+  control refused: operator that is not a projector [projector]
+PASS
+Aligned states with at most 11 Schmidt coefficients: maximum of I3322 is exactly 1/4.
+Not decided here: states that are not aligned.  beta_11 > 1/4 remains open in general.
