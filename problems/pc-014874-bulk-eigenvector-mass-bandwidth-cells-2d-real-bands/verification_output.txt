@@ -1,0 +1,17 @@
+PC-14874 | exact finite checks | rational and Gaussian rational arithmetic
+PASS torus, inverses, Ward, positivity, both cancellations, derivatives | 180 ordered signed contractions
+PASS second-cut words | off-diagonal double = 6 | diagonal double with off-diagonal single = 6
+PASS circular trace cuts at orders 1, 2, 3 | 2 6 24
+PASS Taylor bounds through degree 10 | second moment = 2 | third moment = 2
+PASS piecewise affine powers | 8 vertices | 360 inequalities
+REJECT omit real transpose | real derivative
+REJECT count diagonal twice | real derivative
+REJECT drop mixed second cut | second cut
+REJECT double signed trace | sign combination
+REJECT reverse minor correction | rank-one minor identity
+REJECT assume vanishing third moment | skew coefficient
+REJECT retain crude row weight | weighted transpose and trace
+REJECT bound skew term entrywise | third moment
+REJECT use excessive moment gain | moment root
+PASS 9 negative controls failed as intended
+Finite certificates only. The asymptotic argument requires proof review.

@@ -1,0 +1,30 @@
+PC-15848 | exact algebra and interval certificates
+PASS cubic norm, twist and energy factor
+PASS resonant vector and Hamiltonian kick
+PASS rational clock period and gate separation
+PASS curved sheet, symbolic action and phase in the kick number
+PASS positive actions and radius doubling over 2^121 kicks
+PASS second averaging powers for every d >= 3
+PASS logarithmic normalization and endpoint localization
+PASS smoothing and sharpness exponents
+PASS cutoff product checks
+N = 2^128 | physical time < N^2
+initial radius squared in (1593, 1594) / 1000000
+final radius squared in (41955, 41956) / 1000000
+REJECT twist determinant
+REJECT tangency
+REJECT clock period
+REJECT gate isolation
+REJECT phase correction
+REJECT curved tangency
+REJECT root enclosure
+REJECT initial divisor
+REJECT integer phase recurrence
+REJECT strict doubling
+REJECT rotation bracket
+REJECT map displacement
+REJECT Taylor margin
+REJECT contour loss
+REJECT first averaging balance
+PASS | 9 groups | 15 negative controls rejected
+Scope: finite certificates and symbolic identities. See proof.md for analysis.
