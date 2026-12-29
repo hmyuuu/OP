@@ -1,0 +1,38 @@
+PC-11462: value of the planar-conductor benchmark for Rb above gold
+
+Part A. The prefactor, derived from the near-field Green tensor
+[PASS] check  1: frequency integral of w(W-w) over [0,W] is W^3/6
+[PASS] check  2: angular and radial sum is exactly 864
+[PASS] check  3: prefactor is 18/pi^3, as printed on the card
+[PASS] check  4: second route (moment recursion) gives the same sum
+[PASS] check  5: same code gives (864/5)/pi^3 for the 2016 dipole model (arXiv:1604.06405)
+
+Part B. The formula evaluated for Rb above gold
+[PASS] check  6: pi enclosed to 1e-12 (Machin)
+[PASS] check  7: Rb polarizability volume [46.33, 48.24] cubic angstrom contains 47.28
+[PASS] check  8: SI units of the formula are newton; no factor is missing
+[PASS] check  9: alpha0*rho is the same number in SI and Gaussian units
+[PASS] check 10: gold at 293 K: |a| in [0.2121, 0.2299] um/s^2
+[PASS] check 11: this does not round to 3
+[PASS] check 12: card value / formula value in [13.05, 14.14], more than 13
+[PASS] check 13: authors' 'gold' Drude set 9 eV, 30 meV: rho in [2.753e-08, 2.753e-08], |a| in [0.328, 0.3556] um/s^2
+[PASS] check 14: authors' 'gold' Drude set 9 eV, 35 meV: rho in [3.212e-08, 3.212e-08], |a| in [0.4465, 0.484] um/s^2
+[PASS] check 15: for every rho up to 4e-8 Ohm m (gold up to 500 K), |a| < 0.76; bound 0.750
+[PASS] check 16: even rho = 7.2e-8 Ohm m stays below 2.5 um/s^2
+[PASS] check 17: 7.2e-8 Ohm m is above gold at 800 K (6.808e-8)
+[PASS] check 18: central alpha0: exactly 3 um/s^2 needs rho between 8.1e-8 and 8.2e-8 Ohm m
+[PASS] check 19: that is the resistivity of gold between 900 K and 1000 K
+[PASS] check 20: gold at 1-10 K (residual 2.2e-10 Ohm m): |a| in [2.094e-05, 2.396e-05] um/s^2
+[PASS] check 21: for that cold sample the card value is over 1e5 times too large
+
+Part C. Negative controls (each wrong input must be rejected)
+[PASS] control  1: wrong polarization sign gives 108/pi^3, not 18/pi^3
+[PASS] control  2: dropping the off-diagonal tensor part gives 63/pi^3
+[PASS] control  3: the test accepts 'about 3' when rho = 8.2e-8, so it can pass
+[PASS] control  4: wrong height 2 nm does not rescue the card
+[PASS] control  5: using z^10 instead of (2z)^10 overshoots: |a| > 217 um/s^2
+[PASS] control  6: 2016 prefactor with 293 K gold gives [2.036, 2.207]: still below 2.5
+[PASS] control  7: 2016 prefactor with 9 eV, 30 meV gives [3.149, 3.413], but 18/pi^3 does not reach 3
+
+21 checks passed, 7 negative controls passed
+RESULT: CHALLENGE CONFIRMED
