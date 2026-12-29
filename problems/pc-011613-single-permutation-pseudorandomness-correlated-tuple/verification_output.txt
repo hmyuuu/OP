@@ -1,0 +1,21 @@
+PC-11613 | exact rational and interval checks
+PASS constants and inequalities | size probes 193
+PASS parity example | forward and inverse specifications 476
+PASS walk bridges and transpositions | walks 1024
+PASS moment derivatives | powers 4 | inner fibers 648
+PASS convolution and joint tilt | schedules 256 | density range 15/16 9/8
+PASS Poisson quantiles | cells 4096 | flagged 5
+PASS local forward and inverse evaluation | schedules 1000
+PASS comparison lift | partial bijections per direction 13327 | conditioned groups per direction 21147
+REJECT short routing walk - walk length
+REJECT low final moment - moment exponent
+REJECT coarse time cells - time precision
+REJECT overstate parity density - joint density
+REJECT omit path return - endpoint swap
+REJECT minimize over fibers - maximizing fiber
+REJECT inflate decay rate - Dirichlet dissipation
+REJECT omit likelihood denominator - tilted output law
+REJECT inverse in forward order - bidirectional decoding
+REJECT overlap comparison pairs - unmarked comparison law
+REJECT ignore single touches - unmarked comparison law
+PASS all checks | 11 negative controls rejected

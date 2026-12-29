@@ -1,0 +1,16 @@
+PC-11611 | exact finite audits | no sampling
+PASS  255 parameter scales, graph with 512 pins, capped weights
+PASS  238 joint fibers in both directions, 8 active norm cases
+PASS  16 clock subsets with rational Poisson tails, 251 decoded cells
+PASS  256 schedules in both directions, 6561 Boolean patterns
+PASS  720 permutations, 26654 forward and inverse partial assignments
+REJECTED  undersized clock prefix  [count rounding]
+REJECTED  exceptional vertex with too few neighbors  [special vertex cut]
+REJECTED  late saturation  [saturated weight]
+REJECTED  biased two-position marginal  [joint cylinder]
+REJECTED  omit prescribed swaps  [prescribed parity]
+REJECTED  reverse both traces  [inverse trace]
+REJECTED  tilt by a single bit  [stream cylinder]
+REJECTED  force all orientations  [orientation cylinder]
+PASS  8/8 negative controls rejected for the specified reasons
+All finite audits passed. The general implication uses the proof in proof.md.
