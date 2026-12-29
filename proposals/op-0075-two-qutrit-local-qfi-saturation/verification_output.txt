@@ -1,0 +1,47 @@
+A. Criterion and finite form
+[PASS] 01 Im(conj(C)D) = <f'|L(|e><e|)|f'> on 20 random exact cases
+[PASS] 02 L(1) = M_B, Tr L(X) = Tr(X M_A), both marginals traceless (10 cases)
+[PASS] 03 real 2x2 mixing of (A,B) multiplies L by its determinant (10 cases)
+B. Two-qutrit example of Zhou, Zou and Jiang
+[PASS] 04 states are orthogonal with equal norm
+[PASS] 05 Alice: 3 orthonormal outcomes; Bob: 4 outcomes; both complete
+[PASS] 06 all 12 conditions hold exactly: 3+4 outcomes reach the bound
+[PASS] 07 no outcome has C = 0 and D != 0, so the strict rule of [1] holds as well
+[PASS] 08 rank L = 5, so this state is not generic
+[PASS] 09 both marginals are nonzero; no real combination is singular (K has eigenvalues i, -i, -i)
+[PASS] 10 no-go step 1: L(|e><e|) = 2|e_1|^2 |1><1| - |u><u| with u = (e_2,e_3)
+[PASS] 11 no-go step 2: trine directions sum to zero and span a plane; three unit vectors on its normal cannot sum to zero
+C. Explicit generic state
+[PASS] 12 state is valid; Alice 3 and Bob 4 outcomes are complete
+[PASS] 13 all 12 conditions hold exactly
+[PASS] 14 rank L = 9: generic, so k + l <= 9 applies (here 3 + 4)
+[PASS] 15 outside the solved classes: marginals nonzero, no singular real combination
+D. Fisher information at finite offset (floating point, quantum value 4)
+     example B: 4.000000 -> 4.000000; example C: 4.000000 -> 4.000000; standard bases on C: 0.187662
+[PASS] 16 both 3+4 measurements tend to 4
+[PASS] 17 standard product basis stays below 4 on example C
+E. Solved cases
+[PASS] 18 two-qubit state of [1]: strict rule fails but the limit condition holds
+[PASS] 19 its Fisher information at finite offset is 4
+[PASS] 20 two-qubit construction works on 300 random states (worst error 3e-15)
+[PASS] 21 maximally entangled psi: standard bases work for a zero-diagonal K
+[PASS] 22 singular psi: L(|x><x|) = 0 and <x|M_A|x> = 0 for x in the left kernel (10 cases)
+[PASS] 23 example with zero marginals is recognised
+[PASS] 24 singular real combination is recognised (K has a real eigenvalue)
+[PASS] 25 complex-conjugate eigenvalues are not mistaken for a real one
+F. Negative controls (each must be rejected)
+[PASS] 26 standard product basis on example B
+[PASS] 27 Alice basis of example B used by both sides
+[PASS] 28 one Bob outcome removed
+[PASS] 29 one Bob weight changed
+[PASS] 30 negative weight
+[PASS] 31 phi replaced by i*phi in example C
+[PASS] 32 example C with one entry shifted by 1e-12
+[PASS] 33 measurement of example B used on state C
+[PASS] 34 non-orthogonal pair
+[PASS] 35 JSON format: a valid file is accepted
+[PASS] 36 JSON format: decimals are rejected
+[PASS] 37 JSON format: non-orthogonal state is rejected
+
+37 checks, 0 failed
+The question for all two-qutrit states is NOT decided by this program.
