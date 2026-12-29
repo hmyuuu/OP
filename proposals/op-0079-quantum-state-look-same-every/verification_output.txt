@@ -1,0 +1,36 @@
+A. Known states, primes p = 3 mod 4 (exact)
+[PASS]  1. published state is balanced in all 4 bases, p = 3: (0.00000, 0.50000, 0.50000)
+[PASS]  2. published state is balanced in all 8 bases, p = 7: (0.00000, 0.06576, 0.06576, 0.10225, 0.10225, 0.33200, 0.33200)
+[PASS]  3. published state is balanced in all 12 bases, p = 11
+[PASS]  4. published state is balanced in all 20 bases, p = 19
+B. New state in dimension 9 = 1 mod 4 (exact)
+[PASS]  5. the ten bases in dimension 9 are orthonormal and mutually unbiased
+[PASS]  6. |0> - w(|1>+|-1>) - w^2(|i>+|-i>) has probabilities (0^4, (1/5)^5) in all ten bases
+[PASS]  7. its stabilizer in SL(2,9) is transitive on the ten bases: order 120 of 720, orbit 10
+C. Known candidates fail for p = 1 mod 4 (exact)
+[PASS]  8. fixed vector of an order-6 Clifford unitary, p = 5: two different lists occur: bases per list [3, 3]
+[PASS]  9. fixed vector of an order-14 Clifford unitary, p = 13: two different lists occur: bases per list [7, 7]
+[PASS] 10. fixed vector of an order-18 Clifford unitary, p = 17: two different lists occur: bases per list [9, 9]
+D. Arithmetic used in the symmetry theorem
+[PASS] 11. Weil matrices multiply correctly, p = 5, all 14400 pairs (floating point)
+[PASS] 12. Weil matrices multiply correctly, p = 29, 12 random pairs (floating point)
+[PASS] 13. trace of the Weil matrix is the Legendre symbol of 2 - tr G (floating point)
+[PASS] 14. primes p = 1 mod 4 with p+1 dividing 12, 24, 60: {12: [5], 24: [5], 60: [5, 29]}
+[PASS] 15. no vector is fixed by Q8 in SL(2,5): character sum 0
+[PASS] 16. no vector is fixed by SL(2,5) in SL(2,29): character sum 0
+E. Candidate checker rejects wrong input
+[PASS] 17. rejected: correct state for p = 7, submitted as an answer: p is not 1 modulo 4
+[PASS] 18. rejected: p = 7 state with one entry changed by 1e-6: basis number 1 has a different probability list
+[PASS] 19. rejected: p = 5 fixed vector of an order-6 Clifford unitary: basis number 1 has a different probability list
+[PASS] 20. rejected: p = 5 basis vector: basis number 1 has a different probability list
+[PASS] 21. rejected: p = 5 zero vector: psi is zero at the given root
+[PASS] 22. rejected: p = 5 with omega = 1: omega is not a primitive p-th root of unity
+[PASS] 23. rejected: p = 5 with the identity in place of conjugation: conjugate does not invert omega
+[PASS] 24. rejected: p = 7 with a ring map that is not conjugation: conjugate is not an involution
+[PASS] 25. rejected: dimension 9 submitted as a prime: p must be an odd prime
+[PASS] 26. rejected: dimension 9 state with one phase changed
+F. Small numerical search (floating point, evidence only)
+[PASS] 27. control p = 7, odd vectors: search finds balanced states: 4 of 24 starts
+[PASS] 28. p = 5, all vectors: no start finds one: 0 of 40 starts, smallest residual 0.003928
+
+All 28 checks passed. The question for primes p = 1 mod 4 is not decided here.
