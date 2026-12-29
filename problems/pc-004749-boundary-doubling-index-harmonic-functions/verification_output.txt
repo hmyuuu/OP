@@ -1,0 +1,23 @@
+PC-4749 | Partial Result | exact arithmetic audit
+PASS  spherical multiplier, gap and dual norm bounds
+PASS  coefficient absorption, cutoff errors and physical radii
+PASS  radial frequency, shifted secants and inverse-log exponent
+PASS  vertical propagation and 2048 mixed scale histories
+PASS  crease and vertex estimates, infinite geometric majorants
+PASS  54 exact weighted model integrals and 10 mixture comparisons
+PASS  planar annular identity and ball conversion
+REJECT integer resonance - spectral gap
+REJECT wrong Laplacian sign - spherical factorization
+REJECT loose slope threshold - coefficient absorption
+REJECT small cutoff budget - cutoff energy budget
+REJECT no weight margin - outer absorption
+REJECT short outer radius - numerator ball inclusion
+REJECT lost factor in shift - secant loss
+REJECT excess amplitude - inverse-log example
+REJECT short vertical chain - segment coverage
+REJECT undercounted crease - hinge series
+REJECT undercounted vertex - cone series
+REJECT corrupted cubic - harmonic polynomial
+REJECT missing area factor - planar ball factor
+PASS  13 negative controls rejected at their intended checks
+Scope | algebra and examples only; the analytic proof requires expert review.

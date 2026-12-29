@@ -1,0 +1,24 @@
+PC-000607 | finite exact certificates
+PASS  cone inclusion and strict graph contradiction
+PASS  transverse symbol Jacobian, Gram norm, trace cancellation
+PASS  zero-sum factorization for four planar unit vectors
+PASS  squared tangent determinant for the three-point transfer
+PASS  26 rational directions, 1950 ordered resonances, flat endpoints
+PASS  paired and collinear terms, variance bounds, semicircle estimate
+PASS  radial moments k=0..40, PDE multiplier, endpoint masses
+PASS  spectral mass on [6/5,8/5] in [0.3613378824069323, 0.3613378824069324]
+REJECT  wide graph cone -> cone containment
+REJECT  nonstrict graph mass -> cone mass contradiction
+REJECT  reversed Jacobian -> normal Jacobian
+REJECT  wrong adjoint sign -> self-adjoint trace cancellation
+REJECT  wrong Gram factor -> four-vector factorization
+REJECT  collinear triple -> equilateral tangent rank
+REJECT  one ordered branch -> ordered branch multiplicity
+REJECT  halved mixed count -> balanced monomial coefficient
+REJECT  double collinear weight -> pairing normalization
+REJECT  omit diagonal correction -> semicircle fourth powers
+REJECT  wrong PDE constant -> PDE multiplier
+REJECT  wrong upper endpoint -> upper endpoint law
+REJECT  half spectral mass -> two interval derivations
+PASS  13/13 negative controls rejected as specified
+Scope: finite identities and interval checks only. See proof.md for analysis.

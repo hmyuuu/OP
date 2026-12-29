@@ -1,0 +1,20 @@
+PASS Sobolev, energy, smoothing and spectral exponents on all 3 vertices
+PASS unstable example gamma=1/4, deficit=2^-1027, L=981, q<=1/32
+PASS d=0 symbolic width 2^-2147483825, log2(T)=2147483712
+PASS elementary sieve constants and 1000 Bonferroni patterns
+PASS CRT T=48, triples=832, largest prime=13099, cut bits=20018
+PASS 7150 singular Gram pairs lifted modulo prime squares
+PASS 100 planar annuli and 64080 weighted summands
+PASS 2640 spectral multipliers and 144 projection comparisons
+PASS 258 projected links and uniform instability margin 211163/170000
+PASS 4081 consecutive cuts for the shear cone test
+REJECT offset deletion - missing triple
+REJECT cut shifted by one - determinant residue
+REJECT split prime for m=1 - non-inert modulus
+REJECT reuse modulus - repeated prime
+REJECT double deficit - deficit exceeds certified width
+REJECT halve M - insufficient radius
+REJECT boundary overreach - boundary width
+REJECT weaken shear - insufficient instability margin
+REJECT wrong low mode - pair misses cut
+PASS all finite exact checks; 9 negative controls rejected
