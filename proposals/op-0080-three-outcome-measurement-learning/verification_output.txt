@@ -1,0 +1,52 @@
+A. Closed form for each total-spin block (Section 2)
+[01] ok  block trace norm identity, 300 exact rational cases
+B. Brute-force Haar average against the closed form
+[02] ok  N=1, weights {1: 1.0}  (0.7500000000)
+[03] ok  N=2, weights {0: 0.3, 2: 0.7}  (0.8083080787)
+[04] ok  N=2, weights {0: 0.05, 2: 0.95}  (0.7837594268)
+C. Exact parallel optimum against the published qubit table
+[05] ok  N=1 parallel optimum certified and equal to 0.7499 within 2e-4  (0.750000000)
+[06] ok  N=1 published adaptive 0.7499 and indefinite-order 0.7500 lie below the unitary-box bound  (box 0.750000000)
+[07] ok  N=2 parallel optimum certified and equal to 0.8114 within 2e-4  (0.811419515)
+[08] ok  N=2 published adaptive 0.8114 and indefinite-order 0.8114 lie below the unitary-box bound  (box 0.833333333)
+[09] ok  N=3 parallel optimum certified and equal to 0.8676 within 2e-4  (0.867647059)
+[10] ok  N=3 published adaptive 0.8684 and indefinite-order 0.8698 lie below the unitary-box bound  (box 0.875000000)
+[11] ok  N=4 parallel optimum certified and equal to 0.8955 within 2e-4  (0.895647441)
+[12] ok  N=4 published adaptive 0.8968 and indefinite-order 0.8981 lie below the unitary-box bound  (box 0.900430683)
+[13] ok  N=5 parallel optimum certified and equal to 0.9187 within 2e-4  (0.918809688)
+[14] ok  N=5 published adaptive 0.9189 and indefinite-order 0.9204 lie below the unitary-box bound  (box 0.921278906)
+[15] ok  adaptive beats parallel at N=3 in the table
+D. Qubit constants (Sections 3 and 4)
+[16] ok  2 pi^2/3 exceeds j_0^2  (6.579736 > 5.783186)
+[17] ok  N=40: two-sided (N+2)^2(1-F_par)  ([4.4871, 6.0837])
+[18] ok  N=1600: two-sided (N+2)^2(1-F_par)  ([6.0397, 6.5667])
+[19] ok  parallel bracket closes in on 2 pi^2/3  (distance 2.093 -> 0.540)
+[20] ok  N=40: two-sided unitary-box value, all weights m  ([4.7164, 5.7761])
+[21] ok  N=1600: two-sided unitary-box value, all weights m  ([5.5484, 5.7832])
+[22] ok  unitary-box bracket closes in on j_0^2  (distance 1.067 -> 0.235)
+[23] ok  published port-based scheme never beats the parallel optimum, N=1..5
+E. Pair reduction (Section 5)
+[24] ok  sum of pair errors = (d/4) x total error, 150 exact cases
+[25] ok  factor (d(d-1)/2) / (d^2/4) is 4/3 at d=3
+F. Upper bound from port-based teleportation (Section 6)
+[26] ok  explicit wave is nonzero and odd under all three wall reflections
+[27] ok  its Laplace eigenvalue is 56 pi^2/3
+[28] ok  same recipe at d=2 gives the known pi^2/N^2
+[29] ok  C_3 bracket [4 j_0^2/3, 14 pi^2/3]  ([7.710915, 46.058154])
+[30] ok  3/4 of 56/9 is 14/3
+G. Candidate screening and negative controls
+[31] ok  a consistent improving bracket passes the screen
+[32] ok  negative control rejected: lower above upper  (lower exceeds upper)
+[33] ok  negative control rejected: bracket below 4 j_0^2/3  (contradicts the known bracket)
+[34] ok  negative control rejected: bracket above 14 pi^2/3  (contradicts the known bracket)
+[35] ok  negative control rejected: no improvement  (no improvement on the known bracket)
+[36] ok  negative control rejected: missing proof  (no proof reference)
+[37] ok  negative control rejected: malformed number  (need string fields 'lower' and 'upper' holding rationals)
+[38] ok  negative control rejected: parallel optimum at N=3 reaches the adaptive value 0.8684
+[39] ok  negative control rejected: parallel optimum at N=2 equals the unitary-box value 5/6
+[40] ok  the N=2 closed form written out by hand agrees
+[41] ok  negative control rejected: closed form without its m-dependent part matches brute force at N=2
+[42] ok  negative control rejected: lower wave (0,1,2) gives a valid eigenfunction
+[43] ok  negative control rejected: an unsymmetrised plane wave vanishes on the walls
+
+All 43 checks passed. C_3 itself is not determined.
