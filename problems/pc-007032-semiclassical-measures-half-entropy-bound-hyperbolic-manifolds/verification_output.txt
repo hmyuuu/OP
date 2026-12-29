@@ -1,0 +1,21 @@
+PC-7032 | finite certificates | integers and rationals
+PASS tree walks | 5 primes, 320 Gram entries, depths through 28
+PASS tensor Parseval | 125 coefficients, squared norm 56530571481873/18748788531200
+PASS compression | 32 restrictions on 53 vertices
+PASS quaternion example, ideal counts and determinant majorant
+PASS tube and divisor exponents | moment -5/8 | squared shell -1/4
+PASS shear, annulus and time selection | free fraction before fixed loss 23/50
+PASS wave conjugation, paired laws (TV > 99/100 at 128 pairs), entropy
+REJECT root count p - root Gram identity
+REJECT wrong sphere denominator - sphere degree divided by p^k
+REJECT unit Gram weights - root Gram identity
+REJECT split example at 13 - unramified quadratic obstruction
+REJECT critical tube width - integral commutator tends to zero
+REJECT too many names - dyadic shell contraction
+REJECT reversed quadratic sign - shear identity
+REJECT large bad-time fraction - positive time budget before bounded exclusion
+REJECT wrong wave amplitude - wave conjugation
+REJECT independent signs - pair correlation
+REJECT doubled entropy gain - affine entropy gain
+PASS all positive certificates and 11 expected failures
+Scope: finite checks only. Analytic arguments require expert review.

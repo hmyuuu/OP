@@ -1,0 +1,45 @@
+# PC-7032 · Joint Hecke spectral laws and the half-entropy threshold
+
+**Partial Result** · Mathematical physics · Spectral theory and quantum chaos
+
+Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
+
+## Main result
+
+On a closed hyperbolic surface from a torsion-free projective norm-one group of a maximal order in an indefinite rational quaternion division algebra, take **arbitrary Laplace eigenfunctions** with frequencies tending to infinity. Along a subsequence giving a semiclassical measure $\mu$, pass to any simultaneous weak limit of the joint even Hecke spectral laws.
+
+Let $s$ be the mass of the singular part of this **limiting** law relative to the product of the local tree spectral measures. Theorem 1 of [proof.md](proof.md) gives
+
+$$
+ h_{\mathrm{KS}}(\mu)\ge \frac{1+s}{2}.
+$$
+
+Thus any $s>0$ excludes equality on these surfaces, and $s=1$ forces Liouville measure. The distribution of squared coefficients within a Laplace eigenspace defines the Hecke law even for vectors with no individual Hecke eigenvalue. Each finite-frequency law is atomic. The theorem uses the mass that remains singular after taking the weak limit.
+
+The result applies to a fixed prime, any finite set, or all split primes together. Equality requires absolute continuity on the full countable product. In particular the total variation distance between the limiting tail law and the reference tail law must tend to zero. Section 7 gives a test using bounded functions of individual Hecke operators. It also shows that if equality occurs, every fixed continuous Hecke filter retaining a positive fraction of the norm must preserve half entropy after normalization.
+
+## Why the joint law matters
+
+Earlier [joint quasimode equidistribution](https://arxiv.org/abs/1112.5311) treats approximate eigenvectors of a single Hecke operator. The criterion here can detect correlations even when all single-prime marginals match the reference and all finite projections are absolutely continuous. Section 8 exhibits such a law and realizes it with shrinking-window Laplace quasimodes.
+
+The central argument in §§3–5 uses two spectral resolutions to compare a phase-space restriction with a joint spectral projection. A single positive-mass set with uniformly few orbit names at all large scales gives square-summable Hecke moments. This would force an absolutely continuous law for the restricted vector, contradicting the original singular law. For a finite set of primes the remaining rigidity input is [Theorem 1.1 in the Annals paper](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p03.pdf). Section 6 proves the countable extension separately. Section 7 combines spectral filtering with the [known half-entropy estimate](https://arxiv.org/abs/math-ph/0610019).
+
+## Limits of the claim
+
+The general question remains open. The proof gives no strict improvement when every limiting law is absolutely continuous. It neither constructs an equality example nor proves that the continuous laws in §8 occur for exact Laplace eigenfunctions. The new arguments, in particular the countable extension, require expert review. The finite-place result is independent of that extension.
+
+## Reproduction
+
+Run from the directory containing these files with Python 3.8 or later.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
+```
+
+[verify_all.py](verify_all.py) uses only standard-library integers and rational numbers. It runs in one process and one thread without network access, external data, randomness or third-party packages. Its standard output is recorded in [verification_output.txt](verification_output.txt). A successful run exits with code zero. Each of the 11 negative controls must fail at its specified mathematical check. Unexpected exceptions or accepted mutations terminate the run with an error.
+
+The checks cover tree walk moments and normalization, a tensor Parseval calculation, finite sphere restrictions, the explicit quaternion example, commutator and divisor estimates, summability, the shear matrix and time budget, wave conjugation, the paired-prime example and affine entropy algebra. These finite certificates complement the analytic proof. They do not certify the external theorems or their application.
+
+## Public status check
+
+On 2026-12-30 the [live card](https://openrsi.foundation/openrsi-physics/commons/p/PC-007032/) displayed open status with expert review and a last-checked date of 2026-12-02. A search of [Physics Commons](https://github.com/OpenRSI-Foundation/physics-commons) issues and pull requests, including closed records, returned no matches for [PC-7032](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22PC-7032%22), [PC-007032](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22PC-007032%22), [PC-0007032](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22PC-0007032%22) or the title phrase “semiclassical measures attain”. These searches cannot establish priority.
