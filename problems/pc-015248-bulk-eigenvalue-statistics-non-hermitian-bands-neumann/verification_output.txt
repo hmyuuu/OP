@@ -1,0 +1,23 @@
+PC-15248 | exact finite checks over Q and Q[i]
+PASS 12 reflected kernels, row sums and variance floors
+PASS Dyson equation, mode splitting and constant response
+PASS Gaussian contractions in both orientations
+PASS Ward, shift, cubic and compression identities
+PASS independent Wick expansions for (m,k)=(1,3),(3,1),(2,2),(2,3)
+PASS polar rotation, Fischer bound and angular coefficient
+PASS sphere tilt and size biased exponential convolution
+PASS symbolic prefactor cancellation and seven scale margins
+REJECT endpoint | Neumann inverse
+REJECT floor | residual variance
+REJECT mode | mode splitting
+REJECT prefix | two resolvent contraction
+REJECT ward | Hilbert-Schmidt identity
+REJECT minor | complementary minor
+REJECT dual_sign | complex Wick duality
+REJECT adjoint | complex Wick duality
+REJECT polar | polar rotation
+REJECT tilt | tilted precision
+REJECT bias | size biased exponential
+REJECT flag | flag multiplicity
+PASS 8 audit groups and 12 expected rejections
+The analytic limits are proved in proof.md.
