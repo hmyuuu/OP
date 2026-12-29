@@ -1,0 +1,26 @@
+PC-004399 | exact quantitative checks
+PASS time fraction with V norm <= 4F at least 7/8
+PASS mild beta 1/8 image/r <= 3/2 Lipschitz <= 1/2
+PASS normalized lower tail constant nu^3/((32*C)^4*W)
+PASS singular interval fourth moment per dyadic shell >= 5/27 * nu^3/(32*C)^4
+PASS binomial induction and coordinate variance remainder
+PASS G <= 1/16 E mean >= 105/128 stationary gap >= 97/128
+PASS restart gap >= 89/128
+PASS rational box example - grid 16641 selected 12364
+PASS example sup p on G-box <= 21178/10^12
+PASS example sup (1-p) on E-box <= 17/10^12
+REJECT omit force cost - Young remainder
+REJECT lower norm cutoff - bad-time budget
+REJECT oversize lifespan - mild ball
+REJECT wrong smoothing power - kernel power
+REJECT erase extra window - window denominator
+REJECT replace fourth moment by third - fourth-power shell
+REJECT overstate singular shell - singular shell bound
+REJECT lose binomial cross term - binomial second moment
+REJECT weaken degree condition - detector risk
+REJECT move labeling threshold - detector risk
+REJECT overstate window mean - observable lower bound
+REJECT mislabel G quadrant - G-box upper bound
+REJECT mislabel E quadrant - E-box lower bound
+PASS 13 of 13 negative controls rejected
+PASS quantitative certificates only. See proof.md for PDE arguments.

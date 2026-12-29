@@ -1,0 +1,25 @@
+PC-7501 | exact arithmetic audit of the partial result
+PASS  pentagrid, incidence, norm and Fibonacci identities
+PASS  cutoff, sampling and affine iteration
+PASS  two-sided operator inverse and column correction
+PASS  diagonal variational and local row exponents
+PASS  angular transversality and tangency bounds
+PASS  dyadic shells and infinite logarithmic tail
+PASS  short-interval projection and angular moments
+REJECT  wrong=1  (grid linear forms)
+REJECT  cutoff_sign=1  (edge cutoff identity)
+REJECT  exponent=1/3  (truncation rate)
+REJECT  contraction=3/4  (affine iteration)
+REJECT  inverse_sign=-1  (penalty inverse)
+REJECT  correction=1  (column cancellation)
+REJECT  tail=3/4  (diagonal remainder)
+REJECT  transverse_limit=2  (transverse derivative)
+REJECT  trace_gain=1/2  (shell mass)
+REJECT  width=2/5  (discarded arcs)
+REJECT  peak=9/5  (claimed final rate)
+REJECT  log_cost=2  (claimed final rate)
+REJECT  tangent=1/3  (inner angular moment)
+REJECT  jacobian=1  (short interval remainder)
+REJECT  atom=15/8  (short interval remainder)
+PASS  7 certificate groups, 15 rejected negative controls
+Finite identities and inequalities checked. Analytic proof requires review.
