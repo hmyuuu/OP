@@ -1,0 +1,20 @@
+PC-14882 | exact finite certificate
+subgroup generators = 20
+reduced blocks = 78732 | distinct squared norms = 4242
+boundary and height classes = 612
+states = 44 | nonzero transitions = 1280
+PASS independent Gram recurrence agrees in all 1936 matrix entries
+loop weight in [1210805, 1210806) / 1000000
+PASS strict mass > 1 at s = 5/6
+PASS pair identities, repeated sum, energy map, exponent budgets
+REJECTED  character of B changed to +1  [peripheral character]
+REJECTED  generator shift 1 changed to 0  [generator height]
+REJECTED  height bound reduced to 2  [loop mass]
+REJECTED  one block instead of sixteen  [loop mass]
+REJECTED  pair product offset 4 changed to 3  [pair product]
+REJECTED  incoming branch  [outgoing sign]
+REJECTED  insufficient broad depth  [broad depth]
+REJECTED  excessive convolution width  [pair spacing budget]
+REJECTED  decrement one transition numerator  [independent transfer]
+PASS 9 negative controls rejected
+Analytic estimates and external theorems require mathematical review.
