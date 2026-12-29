@@ -1,0 +1,36 @@
+== 1. The first conversion
+   500 kcounts/s at 80 MHz = 1/160 counts per pulse = 0.625%; card: 4%
+[PASS] counts per pulse is exactly 1/160 = 0.625%
+[PASS] the card's 4% is too large by exactly 32/5 = 6.4
+   with +-10% on the counts and +-2% on 80 MHz: 0.551% to 0.702%
+[PASS] rounding cannot reconcile the numbers (a printed 4% means 3.5% to 4.5%)
+== 2. The later steps are consistent with 4%, so the error enters only at step 1
+[PASS] 0.04/0.30 rounds to the card's 13%
+[PASS] 0.45/(0.04/0.30) = 27/8 rounds to the card's 3
+[PASS] (45-13)/13 rounds to the card's alternative 2.5
+== 3. Corrected chain, with the source's own method
+   luminescence efficiency 1/48 = 2.08%; R/PL = 21.6; remainder ratio = 20.6
+   luminescence share of the 45% dipole emission: 4.6% (card's numbers: 28.9%)
+[PASS] luminescence efficiency is exactly 1/48 = 2.08%
+[PASS] 45%/PL is exactly 108/5 = 21.6
+[PASS] (45%-PL)/PL is exactly 103/5 = 20.6
+   smallest R/PL inside the allowance of step 1: 19.2
+[PASS] R/PL stays above 19 inside the allowance
+== 4. Could the count rate be the misprint? Compare with Fig. 2d of the source
+   4% needs 3200 kcounts/s; plotted range, background included, is below 1600 kcounts/s
+[PASS] 4% needs 3200 kcounts/s
+[PASS] 4% needs at least twice the largest rate in the plot
+[PASS] even the top of the plot gives at most 2% per pulse
+[PASS] 4% needs 12.5 MHz instead of the stated 80 MHz
+== 5. Negative controls: each line must be rejected
+[PASS] rejected: a card with 3200 kcounts/s is flagged
+[PASS] rejected: a card with 12.5 MHz is flagged
+[PASS] rejected: a card with 0.6% is flagged
+[PASS] rejected: 0.625% is the 4% before rounding
+[PASS] rejected: applying the 30% correction once turns 0.625% into 4%
+[PASS] rejected: applying the 45% correction once turns 0.625% into 4%
+   both corrections together give 4.63%; the card then applies the same 30% and 45% again
+[PASS] rejected: 4% with both corrections already inside leaves 13% valid
+[PASS] rejected: the corrected R/PL still rounds to 3
+
+RESULT: CHALLENGE CONFIRMED
