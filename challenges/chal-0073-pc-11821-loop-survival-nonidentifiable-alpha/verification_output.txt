@@ -1,0 +1,16 @@
+PC-11821 | exact rational certificates, no input files
+Qutrit | orthogonal basis, nonzero commutator, pass s = 1/96059601, exact return
+Discrete | P f = r f for both outcomes; row 00 = pi; S_m = s^m before mirror loss
+1-x = 99999/100000 < exp(-x) < 100000/100001 < 1-s = 96059600/96059601
+Same first-exit records at fixed spacing: alpha = 0 vs 1
+Poisson extension | same first-exit records at every spacing: alpha = 1/100000 vs 1
+X then Z on Z+ | pass 1/4, exit at A 1/2, exit at B 1/4, state restored on pass
+Marked process | identical stopped law for all rho; C(k) = rho^k/2 for k >= 1
+rho = 99999/100000 | 99999/100000 < alpha_tail < 1
+rho = 200000/200001 | alpha_int = 1 (positive-lag sum times dt/thermal)
+Both alpha_int and alpha_tail are unbounded as rho -> 1
+REJECTED [commuting] commuting Z,Z has X,Z pass probability: got 1, expected 1/4
+REJECTED [equal-correlation] geometric survival implies zero lag-one correlation: got 99999/100000, expected 0
+REJECTED [unit-amplitude] marked tail has unit amplitude: got 99999/200000, expected 99999/100000
+REJECTED [sticky-pass] same autocorrelation forces same survival: got 24014660101/24014900250, expected 1/96059601
+RESULT: CHALLENGE CONFIRMED
