@@ -1,0 +1,11 @@
+PC-3286 | exact rational arithmetic | 4 paths x 9 joint spectral bins
+Isometry verified. 00/11 coherence multiplier = -1/9 (phase pi)
+Path Haar fidelity = 11/15, squared = 121/225 > 1/2: PASS
+Input-pulse Haar fidelity = 257/405: FAIL
+Every common pulse: fidelity squared <= Tr(K^2) = 313/675 < 1/2: FAIL
+Path Choi overlap = 2/3. Haar relation verified.
+Negative control ideal: REJECTED (strict common-mode failure is not certified)
+Negative control wrong-phase: REJECTED (no nonzero pi-phase coherence)
+Negative control orthogonal: REJECTED (no nonzero pi-phase coherence)
+Negative control bad-norm: REJECTED (output map is not an isometry)
+RESULT: CHALLENGE CONFIRMED
