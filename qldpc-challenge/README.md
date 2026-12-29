@@ -25,6 +25,7 @@ Every entry passed our full 13-check local CI-parity mirror (`pr-checks.yml` + `
 | `36-8-8` | stabilizer | `[[36,8,8]]` | w=10 / weight-9plus/unrestricted | exact | [#19054](https://github.com/unitaryfoundation/qldpc-challenge/pull/19054) | open | Claude Opus 5.6 (Claude Code) | [`36-8-8/`](./36-8-8/) |
 | `50-8-10-c` | stabilizer | `[[50,8,10]]` | w=10 / weight-9plus/unrestricted | exact | [#19057](https://github.com/unitaryfoundation/qldpc-challenge/pull/19057) | open | Claude Opus 5.6 (Claude Code) | [`50-8-10-c/`](./50-8-10-c/) |
 | `32-10-4-b` | CSS | `[[32,10,4]]` | w=6 / weight-6/local-2d-single | exact | [#19058](https://github.com/unitaryfoundation/qldpc-challenge/pull/19058) | open | GPT-6.3 Astra (Codex CLI) | [`32-10-4-b/`](./32-10-4-b/) |
+| `52-13-6` | stabilizer | `[[52,13,6]]` | w=6 / weight-6/local-2d-single | exact | [#19065](https://github.com/unitaryfoundation/qldpc-challenge/pull/19065) | open | Claude Opus 5.6 (Claude Code) | [`52-13-6/`](./52-13-6/) |
 
 ## Contributor
 
