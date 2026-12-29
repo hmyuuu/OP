@@ -1,0 +1,14 @@
+PASS 2352 line-probe tests and five-label bound
+PASS representative 6 of 60 (zero based), shear, 30 differences, 14 directions
+S = ((0, 0), (1, 0), (0, 1), (1, 3), (4, 11), (8, 2))
+PASS all 7 rational cosine enclosures at scale 100000000
+PASS direct overlap expansion agrees for all seven formal cosine coefficients
+PASS 9 integer tables of size 35 x 35, total error bound 22208940
+PASS 140 positive leading minors after subtracting the error bound
+Determinant bit length 4640 and residue modulo 1000000007 64187180
+REJECT changed label - required signed difference missing
+REJECT bad cosine - cosine enclosure
+REJECT negated weights - nonpositive leading minor of order 1
+REJECT omitted first block - nonpositive leading minor of order 2
+REJECT singular matrix - nonpositive leading minor of order 2
+VERIFIED f_GBS(13) = 6
