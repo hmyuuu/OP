@@ -1,0 +1,73 @@
+A. Geometry and the card's velocity parameter
+[PASS] pi enclosed to better than 1e-40
+[PASS] silicon density from the lattice constant is 2329 kg/m^3
+         8 atoms x 28.085 u / a^3 = 2329.0
+[PASS] rim speed at 7000 rev/s is 2639 m/s
+         pi*D*f = 2638.9 m/s
+[PASS] full rim speed and the smallest gap give the card's u for n-Si
+         u = 0.0025133 (card 0.0025)
+[PASS] the same speed and gap give the card's u for gold
+         u = 6.4208e-05 (card 6.4e-5)
+[PASS] u = 0.0025 (rounded) needs v > 2570 m/s anywhere in the 3-10 nm gap range
+         least v = 2572.5 m/s, with no use of the rotation rate
+
+B. Tension in the spinning disk, from force balance only
+[PASS] half-disk balance: mean tension across a diameter = rho*v^2/3
+         centrifugal force (2/3)*rho*w^2*R^3*h over the cut area 2*R*h
+[PASS] mean is exactly 1/3 for 200 arbitrary equilibrium stress fields with a free rim
+         so it does not depend on elasticity, anisotropy or residual stress
+[PASS] the textbook isotropic disk solution obeys the same balance
+[PASS] a free central hole only raises the mean tension
+[PASS] mean tension at 7000 rev/s exceeds 5.4 GPa
+         5.4064 GPa
+[PASS] isotropic centre tension exceeds 6 GPa for every Poisson ratio >= 0
+         at least 6.0822 GPa in all in-plane directions
+[PASS] u = 0.0025 alone (rounded down, any stated gap) needs a mean tension above 5.1 GPa
+         5.138 GPa
+
+C. Comparison with measured silicon
+[PASS] the MEAN tension is over 1.9 times Hu's mean strength for polished silicon
+         1.931 x 2.8 GPa
+[PASS] it is more than two standard deviations above that mean
+         2.17 standard deviations
+[PASS] it is over 13 times the strength of lapped silicon
+         13.52 x 0.4 GPa
+[PASS] the load is over 75 times that of a 303 m/s silicon rotor
+         75.85 x
+[PASS] the load is over 27 times that at 500 m/s
+         27.86 x
+[PASS] at 3 nm, 303 m/s gives u < 3e-4 and 500 m/s gives u < 5e-4
+         u = 0.000289 and 0.000476
+[PASS] a mean tension of 2.8 GPa is already reached below 1900 m/s (u < 0.0019)
+         v = 1899 m/s
+
+D. The 2021 follow-up does not repair the operating point
+[PASS] its '~5300 m/s' uses the diameter in place of the radius
+         2*pi*f*D = 5277.9 m/s; the rim moves at 2638.9 m/s
+[PASS] its pair (30 m/s, u = 1.5e-4) needs a gap below 0.9 nm
+         gap = 0.810 nm; the stated range is 3 to 10 nm
+[PASS] at 3 and 10 nm, 30 m/s gives u about 4.0e-5 and 1.2e-5
+[PASS] its level spacing 4e-4 is 15.7 GHz, over 5 times the 2.88 GHz it quotes for the NV
+         15.725 GHz
+[PASS] its own time scale (N = 100 is 6.36 ns) confirms this reading
+         6.3595 ns
+
+E. Negative controls: false claims that must be rejected
+[PASS] control 1: rejected: 7000 rev/min also gives u = 0.0025
+         it gives v = 43.98 m/s, u = 4.19e-05
+[PASS] control 2: rejected: 7000 rev/min on n-Si beats the gold case that the card excludes
+[PASS] control 3: rejected: a wider gap reaches u = 0.0025 at lower speed
+         10 nm needs 8750 m/s
+[PASS] control 4: rejected: a smaller disk at the same rim speed has less tension
+[PASS] control 5: rejected: the tension is only a peak value and the mean is below 2.8 GPa
+[PASS] control 6: rejected: the 5300 m/s of the follow-up is the rim speed
+[PASS] control 7: rejected: this test would also forbid the 303 m/s rotor that really ran
+         its mean tension is 71 MPa, so the test allows it
+[PASS] control 8: rejected: this test would also forbid the 12 cm disk at 7000 rev/min
+         its mean tension is 1.5 MPa
+[PASS] control 9: rejected: the 1/3 result holds without a free rim
+[PASS] control 10: rejected: 5.4 GPa exceeds every strength value ever measured on silicon
+         Hu's best single value is 6.9 GPa; the challenge does not claim more
+
+Checks passed: 35/35 (including 10 negative controls)
+RESULT: CHALLENGE CONFIRMED
