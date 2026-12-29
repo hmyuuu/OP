@@ -1,0 +1,23 @@
+PASS: bar contraction in degrees 1,2,3 on formal associative words
+REJECT: averaging contraction
+PASS: nonintegral fusion weights and symbolic source/target basis changes
+REJECT: tree gauge sign
+PASS: crossed tags, inverses, braid relation and neutral cabling on S3
+REJECT: tag inverse
+PASS: graded odd absorbers: right versus left action and full-rank commutator
+REJECT: odd intertwining sign
+PASS: transfer by bending both outer inputs on every two-bit matrix unit
+REJECT: bending order
+PASS: noncommuting projections, partial trace, intersection and bent support
+REJECT: bent spectator exclusion
+PASS: two normalized cups, conditional crossing, compression and mixed bracket
+REJECT: double-crossing coefficient
+PASS: noncommuting coefficients: averaging before fixing the catalyst
+REJECT: catalyst leakage
+PASS: two-qubit complexified Lie rank 15 by rational elimination
+REJECT: two-qubit Lie span
+PASS: period-two multiplicities and global anchor on every sector matrix unit
+REJECT: anchor intertwining
+PASS: routing on every matrix unit, spare restoration and exponent inequality
+REJECT: swap routing
+All exact finite checks passed; all 11 mutations rejected.

@@ -1,0 +1,20 @@
+PC-12907 | exact rational and polynomial certificates
+PASS  divergence numerator, jump/flux signs, Green identity
+PASS  shifted Hermite coefficients, centered Wick and conditional norm
+PASS  planar constant and oscillation in units 1/(pi*t): -1/32, 15/32
+PASS  square-root window in units S*log(k*ell)/(pi*V*k): -1/64
+PASS  dimension identity and positivity for s >= 3, Q3/pi = 1/200
+PASS  collar powers, signed reaveraging algebra, limsup constant 1/256
+PASS  square doublet: empirical 429/40000, rotated 201021/25000000, paired 1483/80000
+EXPECTED FAIL  Hessian -> closed-form numerator
+EXPECTED FAIL  flux -> wall cancellation
+EXPECTED FAIL  raw -> Hermite shift
+EXPECTED FAIL  Green -> integrated quartic
+EXPECTED FAIL  pairings -> Wick centering
+EXPECTED FAIL  coherence -> square-root logarithm
+EXPECTED FAIL  beta -> all-dimension pairing
+EXPECTED FAIL  dilation -> Plancherel scale
+EXPECTED FAIL  transfer -> two-width shift
+EXPECTED FAIL  rotation -> orthonormality
+PASS  10/10 invalid variants rejected
+Scope: finite identities only. Analytic arguments are in proof.md.
