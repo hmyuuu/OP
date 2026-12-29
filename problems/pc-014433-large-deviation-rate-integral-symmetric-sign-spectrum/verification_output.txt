@@ -1,0 +1,27 @@
+PC-14433 | finite exact verification
+Gram elimination: 4096 cases, 80 fractional, ranks 0..4
+Affine sign-cube maps: 697 passed
+Lattice potential: 124 spaces, 11772 chains, 1932 multiple drops, 3 flags
+n=1: 2/2 integral, 2 exposure records
+n=2: 4/8 integral, 2 exposure records
+n=3: 40/64 integral, 6 exposure records
+n=4: 80/1024 integral, 5 exposure records
+n=5: 2464/32768 integral, 24 exposure records
+Inequivalent cospectral pair: n=41, array=4x16, m(+2)=22, m(-2)=0, outside=19
+Inequivalent cospectral pair: n=61, array=14x16, m(+2)=4, m(-2)=12, outside=45
+Inequivalent cospectral pair: n=62, array=14x16, m(+2)=16, m(-2)=1, outside=45
+Inequivalent cospectral pair: n=166, array=16x64, m(+2)=48, m(-2)=45, outside=73
+Inequivalent cospectral pair: n=354, array=26x144, m(+2)=121, m(-2)=121, outside=112
+Parameter rounding and quotient: 77 exact powers of two
+Semicircle constant: 0.2701898 < 8/(3*pi^2) < 0.2701899
+REJECT damaged array [partial Gram]
+REJECT damaged embedding [eigenspace dimension]
+REJECT one-sided edit [symmetry]
+REJECT wrong pair correction [alphabet]
+REJECT nonsquare width [square width]
+REJECT wrong pivot coefficient [eliminated Gram identity]
+REJECT singular pivot [principal pivot]
+REJECT dependent flag [independent flag]
+REJECT two odd roots [root parity]
+REJECT overweight record [record bound]
+PASS | all finite checks passed and 10 negative controls rejected
