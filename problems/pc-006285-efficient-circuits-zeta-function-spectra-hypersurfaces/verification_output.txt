@@ -1,0 +1,33 @@
+PC-6285 | exact finite checks
+PASS local unranking and suffix counts | labels 69262
+PASS quartic factors | explicit cycles N=3..10 | interval sizes through N=512
+PASS reference marking D=2..512 | norm compatibility arithmetic h=1..40
+PASS long periods | order of 2 modulo 3^256 is 2*3^255
+PASS binary cubic swap | dimension 2 | cycles {2: 1} | N_r {1: 3, 2: 9, 3: 9, 6: 81}
+PASS degree seven | dimension 30 | cycles {3: 10} | N_r {1: 3, 3: 21, 6: 119}
+PASS degree seven twist | dimension 30 | cycles {1: 6, 3: 8} | N_r {1: 0, 3: 0, 6: 0}
+PASS degree nine digits | dimension 56 | cycles {2: 1, 6: 9} | N_r {1: 3, 2: 9, 3: 9, 6: 81}
+PASS quartic chain | dimension 6 | cycles {6: 1} | N_r {1: 3, 2: 5, 3: 9, 4: 17, 5: 33, 6: 113}
+PASS quartic rotated triangle | dimension 6 | cycles {3: 2} | N_r {1: 3, 3: 24, 6: 38}
+PASS odd rotation | dimension 6 | cycles {2: 3} | N_r {1: 7, 2: 45, 4: 369}
+PASS even rotation | dimension 6 | cycles {1: 2, 4: 1} | N_r {1: 11, 2: 29, 4: 369}
+PASS two loops exchanged | dimension 6 | cycles {1: 2, 4: 1} | N_r {1: 9, 2: 17, 4: 321}
+PASS chain and singleton | dimension 2 | cycles {2: 1} | N_r {1: 6, 2: 36}
+PASS two chains exchanged | dimension 6 | cycles {1: 4, 2: 1} | N_r {1: 51, 2: 801}
+PASS empty chain suffix | dimension 6 | cycles {1: 2, 2: 2} | N_r {1: 41, 2: 601}
+PASS odd prime loop | dimension 6 | cycles {6: 1} | N_r {1: 4, 2: 10, 3: 28}
+PASS quartic over three | dimension 6 | cycles {2: 3} | N_r {1: 4, 2: 28, 4: 28}
+PASS quartic over seven | dimension 6 | cycles {2: 3} | N_r {1: 8, 2: 92}
+PASS nonprime base | dimension 2 | cycles {1: 2} | N_r {1: 1, 2: 9}
+PASS short twisted return | dimension 30 | cycles {1: 6, 3: 8} | N_r {1: 0, 3: 0}
+PASS direct counts 50 | shortcut comparisons 37 | cutoff moments 143
+REJECT freeze-colors | odd rotation | r 1 | mutated 3 | direct 7
+REJECT no-permutation-sign | two loops exchanged | r 1 | mutated 5 | direct 9
+REJECT drop-coefficients | degree seven twist | r 3 | mutated 21 | direct 0
+REJECT unsigned-gauss | quartic chain | r 6 | mutated 17 | direct 113
+REJECT round-digit-up | chain and singleton | r 2 | mutated 16 | direct 36
+REJECT lose-chain-boundary | empty chain suffix | r 1 | mutated 36 | direct 41
+REJECT every-edge | degree seven | r 3 | mutated 231/4 | direct 21
+REJECT erase-dyadic-phase | quartic chain | r 6 | mutated 17 | direct 113
+REJECT ignore-variable-period | short twisted return | r 1 | mutated 7 | direct 0
+PASS all checks | rejected 9 negative controls
