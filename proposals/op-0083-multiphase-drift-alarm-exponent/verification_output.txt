@@ -1,0 +1,38 @@
+1. Two phases, exact arithmetic in Q(sqrt5)
+   PASS lower and upper bound coincide: kappa_2 = 2 phi^(-5/2) = 0.60056621
+2. Lower bounds from ellipsoids (exact rational certificates)
+   PASS kappa_1 >= 1
+   PASS kappa_3 >= 0.4377   (separate probes: 0.3333)
+   PASS kappa_4 >= 0.3470   (separate probes: 0.2500)
+   PASS kappa_5 >= 0.2886   (separate probes: 0.2000)
+   PASS kappa_10 >= 0.1594   (separate probes: 0.1000)
+3. Upper bounds from the regular curve (exact rational certificates)
+   PASS kappa_1 <= 1.0000
+   PASS kappa_3 <= 0.4502
+   PASS kappa_4 <= 0.3662
+   PASS kappa_5 <= 0.3112
+   PASS kappa_10 <= 0.1842
+4. General curve checker (the --candidate routine)
+   PASS straight line, two poles, d = 2: kappa_2 <= 1
+   PASS rounded regular curve, d = 2: kappa_2 <= 0.6008
+   PASS rounded regular curve, d = 3: kappa_3 <= 0.4504
+   PASS rounded regular curve, d = 4: kappa_4 <= 0.3664
+5. Curve inequality tested on explicit functions, X = 12 (floating point)
+   PASS d = 2, ellipsoid function: inequality holds within 0.01
+   PASS d = 3, ellipsoid function: inequality holds within 0.01
+   PASS d = 3, eight-term exponential sum: slack 3.48
+6. Estimation version, smallest failure probability at finite N (floating point)
+   PASS d = 1, N = 20, delta = 1.0: 7.26110e-09
+   PASS d = 2, N = 10, delta = 1.0: 1.61748e-02
+   PASS d = 3, N =  8, delta = 1.0: 1.78903e-01
+   PASS d = 3, N = 12, delta = 1.0: 4.44188e-02
+7. Negative controls (each must be rejected)
+   PASS rejected: d = 2 ellipse with a shifted tilt (ellipse does not touch the third side of the triangle)
+   PASS rejected: claim kappa_3 >= 0.4378 from the ellipsoid (claimed rate is too large)
+   PASS rejected: ellipsoid that leaves the simplex (ellipsoid leaves the simplex)
+   PASS rejected: claim kappa_3 <= 0.4501 from the regular curve (curve enters the window)
+   PASS rejected: claim kappa_4 <= 0.3661 from the regular curve (curve enters the window)
+   PASS rejected: regular curve d = 3 shrunk by 0.2 percent (curve enters the window)
+   PASS rejected: curve with one pole moved (curve enters the window)
+   PASS rejected: curve whose vectors do not sum to zero (vectors do not sum to zero)
+ALL CHECKS PASSED

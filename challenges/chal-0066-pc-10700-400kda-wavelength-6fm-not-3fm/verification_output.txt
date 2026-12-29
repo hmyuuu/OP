@@ -1,0 +1,64 @@
+PC-10700: 'at most about 3 fm' for 0.4-1 MDa sodium clusters
+
+1. De Broglie wavelength h/(m v), exact rationals (fm)
+     mass      120 m/s  160 m/s  170 m/s
+    172 kDa    19.33    14.50    13.65
+    400 kDa     8.31     6.23     5.87
+    600 kDa     5.54     4.16     3.91
+    800 kDa     4.16     3.12     2.93
+   1000 kDa     3.33     2.49     2.35
+  [PASS] 400 kDa: 5.8 fm < lambda < 8.4 fm at every speed in 120-170 m/s
+  [PASS] 400 kDa at the measured mean speed 160 m/s: lambda > 2 x 3 fm
+  lightest mass with lambda <= 3 fm: 1108 kDa at 120 m/s, 831 kDa at 160 m/s, 782 kDa at 170 m/s
+  [PASS] at 160 m/s, lambda <= 3 fm needs more than 830 kDa
+  [PASS] at 120 m/s, no mass in 0.4-1 MDa has lambda <= 3 fm
+  [PASS] 400 kDa needs v = 333 m/s for 3 fm, above the 170 m/s maximum
+
+2. The formulas reproduce the source
+  [PASS] 143-197 kDa at 160 m/s lies inside the quoted 10-22 fm
+  mass with L_T = L: 139 kDa at 160 m/s, 887 kDa at 25 m/s
+  [PASS] these match the solid lines of Fig. 3a (100-200 kDa) and Fig. 3c (0.8-1 MDa)
+
+3. Quantum and classical visibility at 400 kDa, 160 m/s
+  L/L_T = 0.346;  sin(pi xi)/(pi xi) = 0.814;  cos(pi xi) = 0.464  (classical limit: 1, 1)
+  P2 (mW)   quantum  classical
+       4    0.473    0.645
+       6    0.677    0.691
+       8    0.560    0.232
+    8.75    0.434    0.006
+      10    0.168    0.308
+      12    0.240    0.424
+  [PASS] at P2 = 8.75 mW: quantum > 0.43 and classical < 0.01
+  [PASS] the gap exceeds 3 x 0.09 (three reported error bars)
+  [PASS] same for polarizability 4.0 A^3 per atom, P2 = 9.875 mW
+  [PASS] same for polarizability 5.0 A^3 per atom, P2 = 7.875 mW
+  [PASS] same for 120 m/s, P2 = 4.875 mW
+  [PASS] same for 170 m/s, P2 = 9.875 mW
+
+4. Finite resolution: mass window +-16% (dm/m = 0.32), speed 160 m/s, sigma 10 m/s
+  P2 = 8.75 mW: quantum 0.422, classical 0.027
+  [PASS] the averaged gap still exceeds 3 x 0.09
+  [PASS] also after the source's global contrast factor 0.78
+
+5. The visibility minimum moves with mass only in the quantum model (160 m/s)
+  4.0 A^3: quantum 12.0-12.15 mW (400 kDa), 10.3-10.45 mW (1 MDa); classical 9.8-9.9, 10.05-10.15 mW
+  [PASS] P_min(400 kDa)/P_min(1 MDa) > 1.14 quantum, < 1 classical
+  4.5 A^3: quantum 10.7-10.8 mW (400 kDa), 9.15-9.25 mW (1 MDa); classical 8.7-8.8, 8.9-9.0 mW
+  [PASS] P_min(400 kDa)/P_min(1 MDa) > 1.14 quantum, < 1 classical
+  5.0 A^3: quantum 9.6-9.75 mW (400 kDa), 8.2-8.3 mW (1 MDa); classical 7.8-7.9, 7.95-8.05 mW
+  [PASS] P_min(400 kDa)/P_min(1 MDa) > 1.14 quantum, < 1 classical
+
+6. Negative controls (the same tests must NOT fire)
+  [PASS] 1 MDa at 160 m/s: lambda is really below 3 fm
+  1 MDa, 160 m/s, largest gap for P2 = 1..20 mW: 0.090
+  [PASS] 1 MDa: not distinguishable at any of the 20 powers
+  400 kDa with lambda forced to 3 fm, largest gap: 0.110
+  [PASS] a true 3 fm would make the card's sentence acceptable
+  [PASS] lambda -> 0: the quantum model becomes the classical model
+  [PASS] 172 kDa: the card's 'quantum' data point has lambda > 3 fm
+
+7. No upper mass is given for the 25 m/s target
+  lambda falls to 3 fm again at 5.32 MDa
+  [PASS] at 25 m/s the 3 fm limit returns between 5.3 and 5.4 MDa
+
+RESULT: CHALLENGE CONFIRMED
