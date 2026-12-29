@@ -1,0 +1,32 @@
+1. GHZ-type matrices
+PASS  Lemma 1: Q is rank 2 and traceless; only the full correlation survives, = 2^n Re prod a_j.w_j
+PASS  Mechanism: planted sets of 5, 6 (two shared axes), 7 (three shared axes) have an exact ambiguous Q
+PASS  control: the same Q is rejected after one axis is changed
+2. Reduced quadratic forms
+PASS  control: Lemma 2 is false for 2 variables (x^2-y^2, 2xy: no common zero, exact non-definiteness)
+      5 settings, 12 random rational sets x 120 choices: zero 1218, definite 211, undecided 3, degenerate 8; zero choices per set: min 88
+PASS  Theorem 1, n=3: every random set of 5 has an exactly certified failing choice
+PASS  Lemma 3: every exactly definite form obeys sin^2(phase difference) < sin^2(u) for all pairs
+      6 settings with 2 equal axes on one qubit: failing choices per set (of 16): [12, 14, 14, 13, 14, 14, 16, 15, 15, 16, 9, 16]; definite 24
+PASS  Theorem 2: every random set of 6 with 2 shared axes has an exactly certified failing choice
+      7 settings with 3 equal axes on one qubit: failing choices per set (of 16): [11, 14, 13, 15, 14, 12, 15, 13, 14, 15, 11, 12]; definite 32
+PASS  Theorem 2: every random set of 7 with 3 shared axes has an exactly certified failing choice
+PASS  control: equal phases (D = identity) give 'definite'; a forged zero certificate is rejected
+PASS  control: phases 0, 120, 240 degrees (approx.) give 'zero' and block_bound rejects them
+3. Angle inequalities
+PASS  Lemma 4 (n=3): the two sign-pairs of inequalities force u1+u2+u3 > pi (all 6859 grid points, step 5 deg)
+PASS  control: with only one of the two inequality pairs the conclusion fails
+PASS  control: one pair {l,m} alone is satisfiable (all u = pi/2), so the averaging step is needed
+PASS  Lemma 5: folded angles of m lines in a plane sum to at most pi*floor(m^2/4)/2 (grid, m=3..6; equality for m=3,4,6)
+PASS  Theorem 2 count: 12 pi < 2*2 pi + 4*pi + 4*pi = 12 pi is the contradiction (each angle used 2,1,1 times)
+PASS  Lemma 6, n = 2 and 4: the inequalities are contradictory (grid)
+PASS  Lemma 6, n = 3 and 5: the inequalities force sum(pi/2 - u) < pi/2 (grid, not vacuous)
+PASS  Theorem 1 count: contradiction for every odd n from 3 to 999; equality at n=3; control: n=1 gives none
+4. Other checks
+PASS  Proposition 3: nine settings with coplanar axes on qubit 1 have the exact ambiguous Q = (nu.sigma) x |v><v|
+PASS  control: the same Q is rejected when one axis leaves the plane
+      seven identifying settings of the problem statement: largest number of equal axes on a qubit = 1
+PASS  consistency: the known identifying set of seven does not meet the hypothesis of Theorem 2
+
+RESULT: 21 checks passed, 0 failed.
+Proved in proof.md: N(3) >= 6, and N(n) >= n+3 for all n >= 2. PARTIAL RESULT: N(3) is 6 or 7; the six-setting question stays open.
