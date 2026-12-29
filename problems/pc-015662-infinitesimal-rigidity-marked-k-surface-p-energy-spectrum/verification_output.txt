@@ -1,0 +1,27 @@
+PC-15662 | exact supplementary identities over Q
+PASS  determinant and trace variation
+PASS  integrated conformal cancellation
+PASS  one-line Jacobi solution and tail
+PASS  barrier margins and disk comparison
+PASS  normal graph mean curvature jet
+PASS  mixed height equation and slow term
+PASS  area and energy density polarization
+PASS  ambient Laplace substitution
+PASS  radial filter roots and threshold
+PASS  exact truncated radial mass
+PASS  mass ODE and Wronskian
+PASS  angular kernel factorization
+REJECT  replace 1-k by 1+k in normal determinant
+REJECT  replace 1+k by 1-k in the shear correction
+REJECT  change Jacobi eigenvalue to 3
+REJECT  shrink comparison disk to radius 60D
+REJECT  insert spurious gradient square
+REJECT  reverse mixed height sign
+REJECT  use F instead of f in area gradient term
+REJECT  reverse tangential Laplacian scaling derivative
+REJECT  reverse sign of filter constant
+REJECT  drop lower endpoint of radial integral
+REJECT  omit lambda in Wronskian
+REJECT  shift geometric-series remainder by one
+12 checks passed | 12 defective controls rejected
+Scope: algebra only. Geometric and analytic arguments require proof.md.
