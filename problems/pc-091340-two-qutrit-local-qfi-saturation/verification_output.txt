@@ -1,0 +1,48 @@
+A. Identities (exact, random Gaussian-rational inputs)
+[PASS] 01 Im(conj(C) D) = <f|L(|e><e|)|f>
+[PASS] 02 tr L(|e><e|) = <e|M_A|e>, tr M_A = Im tr(A^+ B)
+[PASS] 03 L is the partial expectation of one Hermitian operator W on C^3 x C^3
+[PASS] 04 change of basis g of H multiplies the sign determinant by |det g|^4: sign is well defined
+[PASS] 05 swapping two of Alice's outcomes flips the sign; a cyclic permutation does not
+[PASS] 06 rank bound: r^2 <= 1+3+2 = 6 forces r <= 2;  r^2 <= 1+2 = 3 forces r = 1
+B. Swap path of Alice's basis
+[PASS] 07 path stays orthonormal with zero diagonal of M_A (9 points > degree 4, 5 matrices)
+[PASS] 08 end point of the path swaps L_2 and L_3 exactly (all 16 instances)
+C. The obstruction and its sign
+[PASS] 09 triple 0+sigma_k/2: |(L_1,L_2,L_3)(f)| = |u|^2/2, so the only zero is f = (1,0,0) and Q < 0 there
+[PASS] 10 this triple has no Bob POVM; its rank-two state diag(0,1/2,1/2) has sign +1
+[PASS] 11 6 perturbed states: both end points of the path provably have no Bob POVM (sum |R_i|^2 < 1/9)
+[PASS] 12 random H with Q(rho_H) >= 0: sign is always +1 at the start (83 hits) and -1 at the end (83 hits)
+[PASS] 13 at a solvable basis both signs occur, so constancy is a real property of the obstructed case
+D. Certified exact optimal LMs for fixed rational inputs
+[PASS] 14 state near the obstruction, C^3 x C^3, t = 485/2048, type (3,6): certified (min weight 0.0137, error < 1e-22)
+[PASS] 15 state near the obstruction, C^3 x C^3, t = 537/2048, type (3,6): certified (min weight 0.1556, error < 6e-23)
+[PASS] 16 state near the obstruction, C^3 x C^3, t = 1/4, type (3,6): certified (min weight 0.0562, error < 4e-23)
+[PASS] 17 state near the obstruction, C^3 x C^3, t = 29/128, type (3,6): certified (min weight 0.1693, error < 2e-23)
+[PASS] 18 state near the obstruction, C^3 x C^3, t = 127/512, type (3,6): certified (min weight 0.0618, error < 4e-23)
+[PASS] 19 state near the obstruction, C^3 x C^3, t = 249/1024, type (3,6): certified (min weight 0.1393, error < 2e-23)
+[PASS] 20 random state, C^3 x C^3, t = 7/16, type (3,6): certified (min weight 0.3702, error < 3e-24)
+[PASS] 21 random state, C^3 x C^3, t = 2/16, type (3,6): certified (min weight 0.3719, error < 5e-24)
+[PASS] 22 random state, C^3 x C^3, t = 5/16, type (3,6): certified (min weight 0.3820, error < 3e-24)
+[PASS] 23 random state, C^3 x C^3, t = 13/16, type (3,6): certified (min weight 0.3570, error < 3e-24)
+[PASS] 24 random state, C^3 x C^3, t = 14/16, type (3,6): certified (min weight 0.3541, error < 5e-24)
+[PASS] 25 random state, C^3 x C^3, t = 12/16, type (3,6): certified (min weight 0.4227, error < 4e-24)
+[PASS] 26 random operator W, C^3 x C^3, t = 5/16, type (3,6): certified (min weight 0.4186, error < 3e-24)
+[PASS] 27 random operator W, C^3 x C^3, t = 6/16, type (3,6): certified (min weight 0.4121, error < 3e-24)
+[PASS] 28 random operator W, C^3 x C^4, t = 15/16, type (3,13): certified (min weight 0.1828, error < 7e-24)
+[PASS] 29 random operator W, C^3 x C^4, t = 11/16, type (3,13): certified (min weight 0.1572, error < 1e-23)
+     float: F_C/F_Q at offset 1e-4 = 1.0000000 with the certified LM, 0.8656 with standard bases
+[PASS] 30 float: the certified LM reaches F_Q, the standard bases do not
+E. Negative controls (each must be rejected)
+[PASS] 31 one Bob outcome removed
+[PASS] 32 one Bob outcome duplicated
+[PASS] 33 Bob vectors of another state
+[PASS] 34 certified weights replaced: no positive solution for the obstructed triple 0+sigma_k/2
+[PASS] 35 near-obstruction LM used at the start of its path (provably unsolvable basis)
+[PASS] 36 phi shifted by 1e-3 without the zero-diagonal condition
+[PASS] 37 path with the wrong phase (Re M_23 != 0) leaves the zero-diagonal set
+[PASS] 38 a sign test with a rank-deficient H is refused
+[PASS] 39 floats are refused by the exact arithmetic
+
+39 checks, 0 failed (16 certified exact LMs, 9 negative controls)
+The theorem for ALL states is proved in proof.md; this program checks its ingredients and instances.

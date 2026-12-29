@@ -1,0 +1,70 @@
+1. Kernel, moments and sum rules (Sections 2, 4)
+PASS  reproducing kernel of cubic forms: 2U_1 + 4U_3 = 32x^3 - 12x, value 20 at x = 1
+PASS  averages of s, s^2, s^3 over S^3 are 1/4, 1/8, 5/64
+PASS  K has mean square 20: 1024 m6 - 768 m4 + 144 m2
+PASS  positive control: the two- and three-point sum rules hold exactly on the 24 Clifford gates (6 triples)
+PASS  negative control rejected: the same sum rules with N = 23 on the Clifford gates
+2. N <= 20 and N = 21 (Sections 2, 3)
+PASS  rank bound gives N >= 20; N = 20 needs 32/3 neighbours, impossible
+PASS  N = 21: 4y^3-6y+1 is irreducible and 20*(3/4) = 15 differs from 3*(17/4) = 51/4
+PASS  negative control rejected: the N = 20, 21 argument applied to N = 24
+3. Tables for N = 22 (Section 5)
+PASS  3 x 11521 roots of 32x^3-12x = -2cos(w) isolated by exact sign changes to 2^-28
+PASS  |rho'| <= 1/6: K'^2/36 - (4-K^2) = 16s((8s-2)^2+1)
+PASS  |rho'| <= 3/32 on the outer branches (s in [1/4, 0.467])
+PASS  closest pair has s >= 23/56 (ratio of third to second moment)
+4. N = 22: exhaustive certificate (Sections 6, 7)
+PASS  slices cover the closest-pair angle from below the forced value to 180 degrees
+PASS  closest-pair angle 111-112 deg excluded (0 triple certificates, 406 boxes)
+PASS  closest-pair angle 112-114 deg excluded (0 triple certificates, 406 boxes)
+PASS  closest-pair angle 114-116 deg excluded (0 triple certificates, 406 boxes)
+PASS  closest-pair angle 116-118 deg excluded (0 triple certificates, 406 boxes)
+PASS  closest-pair angle 118-120 deg excluded (2 triple certificates, 3814 boxes)
+PASS  closest-pair angle 120-122 deg excluded (14 triple certificates, 18451 boxes)
+PASS  closest-pair angle 122-124 deg excluded (17 triple certificates, 23358 boxes)
+PASS  closest-pair angle 124-126 deg excluded (19 triple certificates, 26644 boxes)
+PASS  closest-pair angle 126-128 deg excluded (20 triple certificates, 32052 boxes)
+PASS  closest-pair angle 128-130 deg excluded (21 triple certificates, 33905 boxes)
+PASS  closest-pair angle 130-132 deg excluded (18 triple certificates, 30085 boxes)
+PASS  closest-pair angle 132-134 deg excluded (22 triple certificates, 38861 boxes)
+PASS  closest-pair angle 134-136 deg excluded (26 triple certificates, 47774 boxes)
+PASS  closest-pair angle 136-138 deg excluded (24 triple certificates, 44144 boxes)
+PASS  closest-pair angle 138-140 deg excluded (27 triple certificates, 47650 boxes)
+PASS  closest-pair angle 140-142 deg excluded (27 triple certificates, 49467 boxes)
+PASS  closest-pair angle 142-144 deg excluded (34 triple certificates, 62393 boxes)
+PASS  closest-pair angle 144-145 deg excluded (27 triple certificates, 45274 boxes)
+PASS  closest-pair angle 145-146 deg excluded (34 triple certificates, 62175 boxes)
+PASS  closest-pair angle 146-147 deg excluded (32 triple certificates, 66929 boxes)
+PASS  closest-pair angle 147-148 deg excluded (35 triple certificates, 70591 boxes)
+PASS  closest-pair angle 148-149 deg excluded (35 triple certificates, 74382 boxes)
+PASS  closest-pair angle 149-150 deg excluded (30 triple certificates, 75951 boxes)
+PASS  closest-pair angle 150-152 deg excluded (42 triple certificates, 96569 boxes)
+PASS  closest-pair angle 152-154 deg excluded (37 triple certificates, 80620 boxes)
+PASS  closest-pair angle 154-156 deg excluded (33 triple certificates, 86937 boxes)
+PASS  closest-pair angle 156-160 deg excluded (50 triple certificates, 149562 boxes)
+PASS  closest-pair angle 160-162 deg excluded (29 triple certificates, 79091 boxes)
+PASS  closest-pair angle 162-164 deg excluded (25 triple certificates, 65950 boxes)
+PASS  closest-pair angle 164-168 deg excluded (39 triple certificates, 110322 boxes)
+PASS  closest-pair angle 168-172 deg excluded (31 triple certificates, 83311 boxes)
+PASS  closest-pair angle 172-176 deg excluded (0 triple certificates, 1854 boxes)
+PASS  closest-pair angle 176-178 deg excluded (0 triple certificates, 1292 boxes)
+PASS  closest-pair angle 178-180 deg excluded (0 triple certificates, 1500 boxes)
+      total: 34 slices, 750 triple certificates, 1612532 interval boxes
+5. Floating cross-check (no proof weight)
+PASS  random admissible fourth points exist (14407) and all give p > 0
+6. Negative controls
+PASS  negative control rejected: a slice is removed
+PASS  negative control rejected: first slices removed (start above the forced angle)
+PASS  negative control rejected: one triple box is removed
+PASS  negative control rejected: a triple polynomial changes sign
+PASS  negative control rejected: a triple polynomial is zero
+PASS  negative control rejected: the largest coefficient of a triple polynomial is erased
+PASS  negative control rejected: a pair polynomial changes sign
+PASS  negative control rejected: a slice that needs triples is claimed from the pair polynomial alone
+PASS  negative control rejected: the same certificate with sum rules for N = 23
+PASS  negative control rejected: the same certificate with sum rules for N = 24
+7. N = 23: necessary conditions only (Section 8)
+PASS  closest pair of a 23-gate design has 17/40 <= s < (717/1000)^2
+      N = 23 is NOT decided here.
+SUMMARY: 59 checks passed, 0 failed.
+RESULT: PROVED  N >= 23 for exact equal-weight qubit 3-designs (N = 21 and N = 22 excluded). PARTIAL RESULT: N = 23 stays open.
