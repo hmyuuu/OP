@@ -1,0 +1,21 @@
+PC-1619 | exact finite checks over Q
+PASS  smooth momentum balance and massive subtraction
+PASS  Bessel coefficient recurrence and light-cone limit
+PASS  cone, speed bound, boost and normalized Jacobian
+PASS  Maxwell trace plane and transverse projection
+PASS  indicial pairing, input span and log-time system
+PASS  uniform coefficient bounds for terminal absorption
+PASS  similarity energy, pair weights and radial work
+REJECT  massive stress
+REJECT  tail derivative
+REJECT  speed bound
+REJECT  magnetic sign
+REJECT  polarization
+REJECT  indicial diagonal
+REJECT  control inverse
+REJECT  absorption scale
+REJECT  similarity damping
+REJECT  energy correction
+REJECT  pair reaction
+OK  7 groups passed, 11 negative controls rejected
+Scope: algebraic certificates only. Analytic arguments are in proof.md.

@@ -1,0 +1,19 @@
+PC-14430 | finite verification | integer and rational arithmetic
+PASS  614 sign representatives, 59 kernel projections
+PASS  295 principal deletions, 60 weighted bounds
+PASS  row moments through order 8, spherical pairings, (7)-(10), (19)
+PASS  weighted draws, 24 insertion identities, 11 two-sided bounds
+PASS  174 full-rank orbits at n=4, 696 cube bounds
+PASS  n=5 absolute determinant counts 0=42976 16=20040 32=2400 48=120
+PASS  rational log bounds, finite tail for n>=64, 8 exact Markov tests
+PASS  attainable at n=256, -0.097 < b_* < -0.096, 7 saddle checks
+REJECT  wrong kernel rank
+REJECT  omitted deletion factor
+REJECT  independent pivots
+REJECT  unpenalized double draw
+REJECT  changed Gaussian spacing
+REJECT  flipped cofactor
+REJECT  missing sign correction
+REJECT  incorrect finite margin
+PASS  8 negative controls rejected as expected
+PASS  all finite checks completed
