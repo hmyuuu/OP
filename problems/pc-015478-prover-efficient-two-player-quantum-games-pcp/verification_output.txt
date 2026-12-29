@@ -1,0 +1,24 @@
+PC-15478 | exact finite checks | integers and rationals
+PASS 01  EPR contraction, operator Parseval, 256 sign tables, max mass = 1
+PASS 02  square-root alphabet bound attained for 1 through 5 pairs
+PASS 03  five-qubit Gram spectrum 1 and 5/8, common pass and double failure
+PASS 04  1024 Pauli words per vector, 8 replica counts, good projector mass = 45/16
+PASS 05  one-defect derivatives and tail estimates for b = 0 through 512
+PASS 06  filters m = 2 through 64, m=5 d=3 exact mass = 34758479077/169869312
+PASS 07  spectral sectors, noncommuting word restrictions, amplified overlap
+         two-layer scores, bound at b=16 and m=65536 = 1805/8192
+PASS 08  all 256 three-bit subsets, affine and nonaffine counts = (52, 204)
+PASS 09  INDEX and repeated Fourier masses t = 1 through 7, two-copy masks
+PASS 10  all 64 seed pairs and all syndromes of length 1 through 4
+Negative controls (each altered claim must fail its specified check)
+REJECT swap two key characters [conjugation identity]
+REJECT flip one bent sign [flat Walsh spectrum]
+REJECT forbid X weight 2 [good X support]
+REJECT replace minus by plus [defect X support]
+REJECT change 5/8 to 3/8 [residual singular square]
+REJECT claim q = 1/2 [Pauli attenuation]
+REJECT use d = b + 6 [tail budget]
+REJECT omit the data coupling [scalar sector]
+REJECT read adjacent INDEX bit [INDEX bit]
+REJECT zero the second seed [syndrome detection]
+PASS | 10 positive groups | 10 negative controls rejected

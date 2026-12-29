@@ -1,0 +1,21 @@
+PC-15480 | exact finite checks | partial result
+PASS Pauli POVM and dual on four matrix units including imaginary entries
+PASS conditional star | observations 18 | untouched distance 131072/387420489
+PASS 750 degree grids | compressed three-band width 168 shift 1
+PASS 1024 toy tapes | exact mean fraction rerouted 127/640
+PASS coherent decoder | 25 qubits | 64 joint selections
+PASS 105 word counts | anticommuting moments through order 12
+PASS Bell star PSD and tightness | ranks [3, 6, 13, 28, 59] | 105 shifts
+PASS 60 parameter sets | both sample counts | composition risk 1/4
+PASS 480 parity identities | noncommuting mediator sector dimension 64
+REJECT wrong dual coefficient | IC reconstruction
+REJECT stop one observation early | conditional stopping rule
+REJECT use occupied minimum as cut | first-charge summation
+REJECT separate Bell endpoints | within-band Bell fidelity
+REJECT correlate different bands | common decoder marginal
+REJECT skip rerouting | final maximum degree
+REJECT reuse one random sign | singleton cancellation
+REJECT halve sample count | matrix tail base
+REJECT remove Bell overlap correction | Bell star PSD
+REJECT reverse parity sign | parity sum
+PASS all checks | 10 negative controls rejected as expected
