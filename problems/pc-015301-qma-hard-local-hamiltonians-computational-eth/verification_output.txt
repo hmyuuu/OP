@@ -1,0 +1,18 @@
+PASS  scalar margins, exponential intervals, signed trace extremizers
+PASS  231 rational cosine enclosures for diagonal matching
+PASS  sign lemma: 256 binomial bounds and 140 short intervals
+PASS  16 tensor norms, 4 paired swaps, exact leakage and realignment
+PASS  rank test on 8 states and 2 observables, all shift characters
+PASS  unary transitions through 10 bits and 30 exact shifted path forms
+PASS  160 history scales, dyadic windows and rounding margins
+REJECTED  Taylor budget too small
+REJECTED  excessive interpolation slack
+REJECTED  missing conjugation
+REJECTED  wrong swap sign
+REJECTED  discarded leakage
+REJECTED  amplitude used as probability
+REJECTED  clock sentinel
+REJECTED  path form not positive
+REJECTED  rounding margin
+REJECTED  filter grid
+PASS  all finite checks and 10 failing negative controls

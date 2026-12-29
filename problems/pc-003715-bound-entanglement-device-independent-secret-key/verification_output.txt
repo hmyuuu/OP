@@ -1,0 +1,51 @@
+PC-3715 | rational, multiquadratic and interval checks
+Noncommuting projector identity (9) and centering: PASS
+48 deterministic assignments: maximum 0
+
+A: k=79999999999 v=1/200000 noise=0 radius=0
+  Base rank 4, trace, partial transpose, projectors, Born sums: PASS
+  Bell score: [1.562458, 1.562459] x 10^-17
+  G/2 (nats): [20.439238, 20.439239] x 10^-24
+  loss (nats): [13.618610, 13.618611] x 10^-24
+  stability K: 1194/25
+  disclosure (nats): [3.423347, 3.423348] x 10^-24
+  integer scores at scale 10^32 (pass, threshold, coding): 69314718055994530941723212145817 346572290650137761353846 499998125030481224006064
+  achievable supremum lower bound (bits/pair): [1.078273, 1.078274] x 10^-49
+  certified target (bits/pair): 1/10000000000000000000000000000000000000000000000000 PASS
+
+B: k=2000000000 v=1/30000 noise=0 radius=0
+  Base rank 4, trace, partial transpose, projectors, Born sums: PASS
+  Bell score: [4.165965, 4.165966] x 10^-15
+  G/2 (nats): [30.042845, 30.042846] x 10^-22
+  loss (nats): [26.745682, 26.745683] x 10^-22
+  stability K: 52819/500
+  disclosure (nats): [1.720894, 1.720895] x 10^-22
+  integer scores at scale 10^32 (pass, threshold, coding): 69314718055994530941723212145817 5198473896478631814994612 7499812510640401085554736
+  achievable supremum lower bound (bits/pair): [11.370378, 11.370379] x 10^-47
+  certified target (bits/pair): 1/10000000000000000000000000000000000000000000000 PASS
+
+C: k=2000000000 v=1/30000 noise=1/1000000000000000000000 radius=1/100000000000000000000000
+  Base rank 4, trace, partial transpose, projectors, Born sums: PASS
+  minimum eigenvalue lower bound for state and PT: 41/450000000000000000000000
+  Bell score: [4.165964, 4.165965] x 10^-15
+  G/2 (nats): [30.010031, 30.030305] x 10^-22
+  loss (nats): [27.350710, 27.469310] x 10^-22
+  stability K: 52819/500
+  disclosure (nats): [1.376715, 1.376716] x 10^-22
+  integer scores at scale 10^32 (pass, threshold, coding): 69314718055994530941723212145817 5198473896478631933830246 7499812510640413170160354
+  achievable supremum lower bound (bits/pair): [6.317218, 6.317219] x 10^-47
+  certified target (bits/pair): 1/25000000000000000000000000000000000000000000000 PASS
+
+Negative controls (each must fail at the indicated check)
+  REJECT transposed outer product -> projector order
+  REJECT negative weight -> Gram weights
+  REJECT filter sign -> partial transpose
+  REJECT trit basis -> trit basis
+  REJECT wrong click -> forbidden events
+  REJECT oversize neighborhood -> PPT ball
+  REJECT white source -> Bell separation
+  REJECT unbiased predictor -> rate margin
+  REJECT excess sampling -> rate margin
+  REJECT inflated target -> rate margin
+
+PASS: 3 positive certificates, 10 required rejections.
