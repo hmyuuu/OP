@@ -1,0 +1,41 @@
+PC-12918 | exact finite checks | rational arithmetic
+PASS  band conditions          minimum exponent margin 1/15
+PASS  circular charge          minimum exponent margin 1/50
+PASS  deep applicability       minimum exponent margin 1/50
+PASS  deep layer               minimum exponent margin 1/25
+PASS  deep outer               minimum exponent margin 1/25
+PASS  deep smooth              minimum exponent margin 7/50
+PASS  exchange tails           minimum exponent margin 1/30
+PASS  kernel cost              minimum exponent margin 1/2
+PASS  layer conditions         minimum exponent margin 4/75
+PASS  middle charge            minimum exponent margin 3/100
+PASS  middle mass              minimum exponent margin 11/60
+PASS  outer charge             minimum exponent margin 1/100
+PASS  outer mass               minimum exponent margin 1/10
+PASS  phase precision          minimum exponent margin 1/2
+PASS  probe omissions          minimum exponent margin 1/30
+PASS  shallow applicability    minimum exponent margin 1/5
+PASS  shallow trace            minimum exponent margin 1/10
+PASS  trial cost               minimum exponent margin 4/25
+PASS  variance cost            minimum exponent margin 1/6
+PASS  exact staircase integrals: 537
+PASS  solvable spectra: 40 comparisons (52 oscillator threshold ties)
+PASS  Airy and Weber monomial degrees tested: 45
+PASS  unit-ball overlap integral / pi: 1
+PASS  exterior-square states and probes: 54 (40 nonzero pair norms)
+REJECT early switch           failed deep applicability
+REJECT deep omission          failed deep layer
+REJECT angular omission       failed shallow trace
+REJECT first order            failed phase precision
+REJECT tail equality          failed exchange tails
+REJECT Maslov                 failed endpoint primitive
+REJECT shell sign             failed endpoint primitive
+REJECT lost bottom            failed oscillator trace
+REJECT Airy slope             failed Airy pullback
+REJECT Morse flow             failed Morse transport
+REJECT Weber drift            failed Weber pullback
+REJECT double exchange        failed Dirac coefficient
+REJECT CAR parity             failed CAR bracket
+REJECT missing holes          failed commutator defect
+PASS  14/14 deliberate mutations rejected
+Scope: finite algebra and error bookkeeping. Analytic proof requires review.

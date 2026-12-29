@@ -1,0 +1,27 @@
+PC-11716 | Partial Result | exact finite checks
+PASS geometry - strict horizon inequalities, interior segment, length gap 3/10
+PASS symmetry - eight images, sector Gram matrix 4 I, quarter-turn identity
+PASS poisson - formal Laplacian and outward derivative, log coefficient +lambda/(2 pi)
+PASS bracket - jet coefficients 0, 0, -f' det(A,A')
+PASS semicircle - shift 5 correlation in [-51693524966291/394509926006784, -5025335516471/38355131695104]
+PASS mergers - 539 noncrossing words of lengths 1..9, 103067 edge orientations
+PASS phase_choices - 16384 phase and fixed-background choices, separation factors 1/2 and 1/4
+PASS thinning - 80608 consecutive index blocks, marked weight >= b times count / 2
+PASS inverse_moments - 135 exact shift tests through polynomial degree 14
+PASS quartic_test - 150 translated and dilated polynomial pairings, degrees 0..4
+PASS random_signs - 128 sign patterns with a fixed mean, moments and probability bound
+REJECT 01 geometry - diagonal row coverage
+REJECT 02 geometry - axial row coverage
+REJECT 03 geometry - mixed obstacle gap
+REJECT 04 symmetry - quarter-turn partner
+REJECT 05 poisson - Helmholtz pole cancellation
+REJECT 06 bracket - second variation determinant
+REJECT 07 semicircle - negative translated correlation
+REJECT 08 mergers - independent mergers
+REJECT 09 phase_choices - phase separation
+REJECT 10 thinning - sparse plateau mass
+REJECT 11 inverse_moments - adjoint Taylor inverse
+REJECT 12 quartic_test - quartic annihilation
+REJECT 13 random_signs - sign fourth moment
+PASS | 11 positive groups | 13 rejected mutations
+Scope: finite identities and bounds only. Analytic proof in proof.md.
