@@ -1,0 +1,23 @@
+PC-005175 | exact offline checks
+PASS local action, radial and phase Hessians, gauge and metric directions
+PASS triangular jet example (256 columns), Hessian line interpolation
+PASS mass, Casimir, weighted skewness, boost and moment polynomials
+PASS independent spin-2 Bochner projection (symbolic, including bottom)
+PASS scalar quotient, factorial weights and 9000 rotation edges
+PASS smoothing commutator and 520 dimension/tail cases
+PASS first odd coefficient under phase rotation
+REJECT detune trace square -> angular second order
+REJECT omit Ricci contraction -> angular second order
+REJECT change radial curvature -> radial Hessian
+REJECT flip metric gauge term -> gauge jet
+REJECT offset jet weight -> nilpotent inverse
+REJECT shift PM threshold -> mass gap
+REJECT shift vertical Casimir -> Casimir gap
+REJECT reverse adjoint sign -> weighted skew
+REJECT shift crossing denominator -> crossing denominator
+REJECT alter trace subtraction -> missing harmonic
+REJECT shift scalar factorial -> scalar norm
+REJECT omit projector in smoothing -> smoothed multiplier
+REJECT keep reversed phase unchanged -> odd coefficient
+PASS 13 of 13 mutations rejected as expected
+PASS all algebra checks | analytic proofs are in proof.md
