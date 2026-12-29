@@ -1,0 +1,11 @@
+Disk gaps [upper, edge] x 5, floored in millionths: [212, 153, 152, 121, 232, 124, 215, 130, 228, 124]
+Circle Fourier moments, adaptive prefix identities, phase twirls and cuts OK
+All word coefficients and dual identities OK for k=1..10, equal and unequal
+K=1 | 281515/10^6 < e_K < 281516/10^6
+K=2 | 142571/10^6 < e_K < 142572/10^6
+H two-copy check e = 138/1915 | joint projector probability = 1882597/99015075
+H two-copy check e = 309/2182 | joint projector probability = 1230281/64275174
+Symbolic determinant, Choi limit, pair orbit, boundary, H and ball checks OK
+H and center matrices checked at k=1..100, 1000, 10^6, 10^30
+Rejected 19 negative controls: omitted correction at rim, rotation reversed, gain 1.116, plane 1 raised, plane 2 raised, plane 3 raised, plane 4 raised, plane 5 raised, wrong Bob phase, first harmonic correction, future-dependent parent, binary twirl, budget exceeded, one weight halved, cut classes exchanged, wrong witness slope, NPT input, separable endpoint, inflated ball
+PASS | PC-11624 partial result | exact arithmetic

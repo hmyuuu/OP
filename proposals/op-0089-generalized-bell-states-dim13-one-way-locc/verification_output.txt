@@ -1,0 +1,14 @@
+PASS 14 directions, 168 nonidentity shifts, 2352 exact line-probe tests
+PASS Fourier orthogonality and Weyl twirl. C(5,2) = 10 < 14, so f >= 6
+PASS Yuan et al. size 8 at d = 13, r = 1
+PASS size 7 at d = 13, r = 6. D_0, D_1, D_2:
+  D_0 = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12]
+  D_1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  D_2 = [0, 1, 11]
+PASS each upper test: 286 exact minors, 8192 support masks, shift-2 obstruction
+PASS 29581203652 six-sets, 4491960 normalized frames, 5040 with all directions (840 per area)
+PASS 60 orbits (24 stabilizers of size 1, 36 of size 2), covering 31004064 sets
+PASS first representative: ((0, 0), (1, 0), (0, 1), (1, 2), (2, 8), (8, 11))
+PASS 7 distinguishable deletions. Controls reject wrong frequency, duplicate and insufficient rows
+PASS algebraic probe and polynomial identity fixtures; 6 invalid certificates rejected
+VERIFIED 6 <= f_GBS(13) <= 7. No claim that the six-state question is settled.
