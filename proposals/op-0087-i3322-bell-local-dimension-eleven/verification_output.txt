@@ -1,0 +1,17 @@
+Local maximum = 0. All 64 assignments and the bilinear identity checked.
+Two-qubit construction = 1/4. Same score verified at dimensions 6 and 11.
+Twelve-dimensional construction = 168537926881665035081795643221209/673986236299034595853419863330360 > 0.25006.
+Complex local rephasing preserved the score.
+  rejected tie as strict improvement - score does not exceed 1/4
+  rejected twelve as eleven - dimension cap
+  rejected null amplitudes - zero state
+  rejected complex typo - Hermiticity
+  rejected perturbed projector - idempotence
+Universal upper bound = 62719/250000 = 0.250876. 2048 products and 4194304 exact cells checked.
+  rejected erased vertex weight - weight product
+  rejected same table at 1/4 - cell bound
+Open chains, lengths 1 through 11, upper bound = 0.2499.
+Falconi v2, Theorem 15 and Lemma 25: 1003 leaves, 31845 certified subintervals. Arithmetic for beta_6 <= 1/4 passed.
+  rejected missing subtree - coverage hole
+PASS. 1/4 <= beta_11 <= 0.250876. First crossing dimension in [7, 12].
+The strict crossing question at dimension 11 remains undecided by these checks.

@@ -1,0 +1,27 @@
+PASS  m >= 16, target rank 20, 120 pairs, <= 800 hyperplane seeds
+PASS  degrees (4,4,7) force an edge partition with sizes (32,32,56)
+PASS  vertex connectivity lower bounds (4,4,7), 192 size splits excluded
+REJECT  graph partition with correct degrees but separated even/odd vertices
+PASS  14 qutrit rows, edges [32, 32, 31], (hyperplanes, largest size) [(23, 5), (23, 5), (27, 5)]
+PASS  complex phase on each middle coordinate preserves all three checks
+PASS  neighboring 4 x 4 x 4 minimum 24, 1394 rank tests [(448, 8), (166, 8), (780, 7)]
+PASS  23 mixed rows, edges [104, 104, 157], (hyperplanes, largest size) [(23, 11), (23, 11), (28, 14)]
+PASS  padded complement has rank 13 and is invariant under all three partial transposes
+REJECT  padding mislabelled as target (wrong number of states)
+REJECT  one missing shell row (A|BC hyperplane rows [2, 4, 6, 13, 14, 15, 16, 17, 18, 19, 20] leave rank 11 of 12)
+REJECT  full 16-row grid (A|BC hyperplane rows [1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16] leave rank 4 of 12)
+REJECT  16 orthogonal rows with full marginal spans (A|BC hyperplane rows [1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16] leave rank 4 of 12)
+REJECT  16 orthogonal rows with full marginal spans (B|AC hyperplane rows [1, 2, 4, 5, 7, 8, 10, 11, 13, 15, 16] leave rank 5 of 12)
+REJECT  16 orthogonal rows with full marginal spans (C|AB hyperplane rows [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15] leave rank 4 of 9)
+REJECT  duplicate product row (nonorthogonal rows 1 and 16)
+REJECT  zero factor (zero local vector at row 1)
+REJECT  swapped dimensions (wrong local dimension at row 1)
+REJECT  invalid coordinate True (coordinate must be an integer or [real, imaginary] integers)
+REJECT  invalid coordinate 0.5 (coordinate must be an integer or [real, imaginary] integers)
+REJECT  invalid coordinate [1, False] (coordinate must be an integer or [real, imaginary] integers)
+REJECT  invalid coordinate [1] (coordinate must be an integer or [real, imaginary] integers)
+REJECT  invalid coordinate '1' (coordinate must be an integer or [real, imaginary] integers)
+REJECT  two cuts pass, third fails (C|AB hyperplane rows [1, 2, 4, 5, 7, 8, 10, 11, 13, 14] leave rank 5 of 9)
+REJECT  two cuts pass, third fails (B|AC hyperplane rows [1, 2, 4, 5, 7, 8, 10, 11, 13, 14] leave rank 5 of 9)
+REJECT  two cuts pass, third fails (A|BC hyperplane rows [1, 2, 4, 5, 7, 8, 10, 11, 13, 14] leave rank 5 of 9)
+PASS  baseline 16 <= minimum <= 23. Existence at 16 remains undecided.
