@@ -1,0 +1,46 @@
+A. The card's own numbers
+[ok 01] v0 = 13749/20000 = 0.68745
+[ok 02] v0 is below 0.6874583, the projective-local visibility in Problem 104's record line
+[ok 03] v0 < 1/1.4546, from K_G(3) <= 1.4546 as quoted in arXiv:2612.41286
+[ok 04] v0 < 1/1.445215237167, the unrefereed upper bound listed on PC-1740
+[ok 05] control: at v = 0.69505 (projective witness) the projective premise is not available
+[ok 06] control: CHSH (value 2*sqrt(2)*v) is violated at v = 3/4 but not at v0
+B. One-sided lifting (Theorem 1, Proposition 1), exact examples
+[ok 07] the decoding map of Theorem 1 is a probability distribution for a rank-one test POVM
+[ok 08] lifted statistics equal the Born rule at the same visibility
+[ok 09] frame 7 simulates a pseudo-POVM whose Bloch vectors are longer than its weights
+[ok 10] control: a cubic decoding term breaks the identity
+[ok 11] control: a wrong Bloch vector breaks the identity
+C. Three-branch identity (Lemma 1)
+[ok 12] N x M = 4/9 B x P' + 4/9 P' x B + 1/9 P x P for N = (2B+P)/3
+[ok 13] control: equal branch weights fail
+D. Encoding frames (Lemma S1) and nearly collinear POVMs (Lemma 3)
+[ok 14] outcome weight bounds re-derived from Lemma S1 equal Table III
+[ok 15] 0.65 < kappa = 10 cos(pi/12) - 9 < 2/3
+[ok 16] average cap spread h < 1/48
+[ok 17] P and P' are projective-simulable
+[ok 18] decoding map of T1 is nonnegative
+[ok 19] target weights of T2 exceed their model-independent bounds
+[ok 20] control: with kappa = 1 the T2 weight test fails
+E. Finite certificate (Lemma 4)
+[ok 21] certificate holds integers only
+[ok 22] all 2645 stored decompositions K = (2B+P)/3 are valid
+[ok 23] all 10455 boxes pass: 5044 empty, 563 nearly collinear, 4848 covered
+F. Direct sampling of the partition, exact rational tetrahedra
+[ok 24] 3000 random admissible tetrahedra are covered (0 in cap boxes, 3000 in cover boxes)
+[ok 25] 2579 admissible tetrahedra drawn inside 360 of the 563 cap boxes satisfy Lemma 3
+G. Negative controls on the certificate
+[ok 26] control rejected: 10 % of one B weight moved to another outcome (B weight bound)
+[ok 27] control rejected: one projective pair vector doubled (P not simulable)
+[ok 28] control rejected: frame 7 alone, midpoint without inner pairs (midpoint not simulable)
+[ok 29] control rejected: wrong pseudo-POVM assigned to a box (contact at p2)
+[ok 30] control rejected: covered box declared empty (box not shown empty)
+[ok 31] control rejected: nearly collinear box declared empty (box not shown empty)
+[ok 32] control rejected: permuted cap axis (cap projection)
+[ok 33] control rejected: one covered leaf of the full partition erased (box not shown empty)
+[ok 34] control rejected: whole parameter domain declared empty (box not shown empty)
+Conclusion: given the projective local model that Problem 104 itself cites, every table of
+qubit POVMs on the Werner state at v0 is Bell local.  No strict violation exists at v0, so the
+only scoring outcome (100 points) cannot be reached.
+CHECKS PASSED: 34
+RESULT: CHALLENGE CONFIRMED

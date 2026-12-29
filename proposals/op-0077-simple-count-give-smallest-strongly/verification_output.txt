@@ -1,0 +1,42 @@
+== arithmetic ==
+[01] PASS  P = 2147483629 is prime, P = 1 mod 4, and i maps to a square root of -1
+== counting bound L(d): least n with n(n-1) >= 3*ceil((d^4-1)/2) ==
+[02] PASS  L(3), L(4), L(5), L(6) = 12, 21, 32, 45
+[03] PASS  unequal dimensions: 15 for 3x3x4, 17 for 3x3x5, 17 for 3x4x4
+[04] PASS  sqrt(3/2)*sqrt(d^4-1) <= L(d) < sqrt(3/2)*d^2 + 2 for 3 <= d < 200
+[05] PASS  L(d) is larger than d^2+1, the exact minimum with entangled states
+[06] PASS  published product sets have 6d^2-18d+24 states: 48 for d=4, 84 for d=5
+[07] PASS  real amplitudes need at least 18 states in 3x3x5, and at least 12 in 3x3x3
+== parity step for 3x4x4 with 17 states ==
+[08] PASS  17 states force exactly 8 A-orthogonal pairs, so one state has no A-orthogonal partner
+[09] PASS  that state costs two dimensions: rank <= 254 < 255, so 17 is impossible and 18 is the bound
+== new explicit sets (exact) ==
+[10] PASS  3x3x3: 12 orthogonal product states, ranks 80/80/80, useful pairs 44/44/44
+[11] PASS  3x3x4: 15 orthogonal product states, ranks 143/143/80, useful pairs 79/72/46
+[12] PASS  3x3x5: 17 orthogonal product states, ranks 224/224/80, useful pairs 114/115/42
+[13] PASS  3x4x4: 18 orthogonal product states, ranks 255/143/143, useful pairs 131/95/75
+[14] PASS  4x4x4: 21 orthogonal product states, ranks 255/255/255, useful pairs 129/129/135
+[15] PASS  the 12-state set for 3x3x3 is real
+[16] PASS  the 17-state set for 3x3x5 is complex and beats every real set
+[17] PASS  5x5x5: 69 orthogonal product states, ranks 624/624/624, so 32 <= N(5) <= 69
+[18] PASS  slack of the bound for d = 3..10: 12 36 56 36 60 18 60 6
+== published sets (exact) ==
+[19] PASS  19-state set of Quantum 6, 619 is accepted
+[20] PASS  48-state set of PRA 106, 052209 is accepted
+[21] PASS  14-state set of arXiv:2608.12785 is accepted
+[22] PASS  the same set without state 14 is accepted, so 14 is not the smallest size
+== negative controls (all must be rejected) ==
+[23] PASS  3x3x3: every 11-state subset of the 12-state set is rejected
+[24] PASS  3x3x4: 14 of the 15 states are rejected
+[25] PASS  3x3x5: 16 of the 17 states are rejected
+[26] PASS  3x4x4: 17 of the 18 states are rejected
+[27] PASS  4x4x4: 20 of the 21 states are rejected
+[28] PASS  adding 1 to one amplitude of state 6 breaks orthogonality
+[29] PASS  a repeated state is rejected
+[30] PASS  the computational basis has 27 states but rank 72, not 80
+[31] PASS  for that basis |00><00| on BC preserves orthogonality and is not proportional to 1
+[32] PASS  the 13 states of arXiv:2106.08699 Eq. (3) have exact rank 73, so a nontrivial measurement exists
+[33] PASS  padding the 14-state set to 4x4x4 gives 51 orthogonal states and is rejected
+[34] PASS  five malformed inputs are refused
+ALL 34 CHECKS PASSED
+The question for all d is not decided by this program. The first open case is d = 5.
