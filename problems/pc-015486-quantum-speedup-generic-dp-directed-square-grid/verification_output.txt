@@ -1,0 +1,21 @@
+PC-15486 | finite exact checks | square-root scale 2^-96
+PASS tent splits, all adjacent labels, B from 1 through 32
+PASS 16-bit enumeration, supported words 44100 adjacent edges 285376
+PASS direct and recursive incidence forms, 4 intersecting interval pairs
+PASS OR and parity matrices, directed entries 8020
+PASS Cartesian reachability and frontier, grids 1033
+PASS weighted grids including optional diagonals, cases 13696
+PASS local probe cases 45000
+PASS sparse descents at depth 1024 130
+PASS dyadic parameter cases 765 and 243 grid sizes
+PASS irregular prefix witnesses 36736
+PASS exact quantum search cases 1224 and classical stopping bound through length 64
+REJECT floor on both split halves
+REJECT drop shifted tent products
+REJECT open every entry
+REJECT open every exit
+REJECT underprice track changes
+REJECT free diagonal shortcuts
+REJECT equal probe signs
+REJECT omit success phase flip
+PASS all finite checks and 8 expected rejections
