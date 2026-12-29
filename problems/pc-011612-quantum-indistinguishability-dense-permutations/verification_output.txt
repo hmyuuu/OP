@@ -1,0 +1,23 @@
+PC-11612 | exact finite checks
+Coefficient and dyadic checks | 84 parameter pairs
+N=2^1024, d=3, T=6, delta=2^-1024 | bound (2) below 2^-64
+S4 parity | atoms 418 | paths 32 | Poincare fibers 1
+  prefix counts 1,1,1,8 | expected edits 0,0,0,3
+  masks 1 | positive gradients 272 | active hits 48 | diagonal advantage 2/3
+S4 tilt | atoms 418 | paths 90 | Poincare fibers 19
+  prefix counts 18,18,18,24 | expected edits 91/132,0,0,8/33
+  masks 0 | positive gradients 196 | active hits 225 | diagonal advantage 0
+S2 x S2 | atoms 98 | paths 6 | Poincare fibers 3
+  prefix counts 1,2,2,4 | expected edits 0,0,0,1
+  masks 0 | positive gradients 56 | active hits 4 | diagonal advantage 1/4
+S4 small tilt | atoms 418 | paths 52 | Poincare fibers 5
+  prefix counts 4,4,4,24 | expected edits 0,0,0,9763/1187340
+  masks 0 | positive gradients 216 | active hits 56 | diagonal advantage 2/1155
+Mask witness | uniform 17/24 | dense 1/8 | threshold 1/2
+REJECTED | density cap violated
+REJECTED | nonmaximal coupling
+REJECTED | stale inverse after swap
+REJECTED | missing changed endpoint
+REJECTED | Poincare form has a negative direction
+REJECTED | active mean exceeds threshold
+PASS | all positive checks and 6 expected rejections

@@ -1,0 +1,23 @@
+PC-13357 | exact finite checks
+PASS | 16 masks, trine compression, estimators, single-bit rank changes
+PASS | isolated support contractions = 128
+PASS | Fourier covariance, 256 tables, 4096 matrix entries
+PASS | scalar phase mixture, 64 weighted tables
+PASS | GF(512) column patterns = 624
+PASS | perturbed syndrome recoveries = 27
+PASS | GF(8) scalar redundancy, 4 fresh triples, 512 centers each
+PASS | recording swap and restricted norms, 4 and 16 labels
+PASS | newly successful collision-free path transitions = 6336
+PASS | analytic margins, 4 scales, 12 parameter cases
+EXPECTED FAIL | replace the sum address | compressed rank
+EXPECTED FAIL | reverse one X sign | X readout
+EXPECTED FAIL | reuse the repeated address domain | Fourier covariance
+EXPECTED FAIL | use p instead of 2p-p^2 | sparse phase law
+EXPECTED FAIL | repeat a representative | linearized column rank
+EXPECTED FAIL | shift by two | shifted support dimension
+EXPECTED FAIL | allow a full-vector change | one-record volume
+EXPECTED FAIL | omit swap diagonal correction | swap involution
+EXPECTED FAIL | increase cutoff slack | overlap slack
+EXPECTED FAIL | underfold segments | folded interpolation
+PASS | 10 negative controls rejected for intended reasons
+Scope | finite identities and bounds only. The general argument is in proof.md.
