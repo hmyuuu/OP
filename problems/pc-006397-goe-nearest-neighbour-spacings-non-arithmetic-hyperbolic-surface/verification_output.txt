@@ -1,0 +1,30 @@
+PC-6397 | finite certificates | exact arithmetic
+orbifold: delta=13/100 contraction=165997/500000 area/(4pi)=13/7
+genus 3: delta=27/100 contraction=435483/500000 area/(4pi)=2
+Inclusive endpoints, exterior successor and merged packets: PASS
+order 21: n=7 g=14 rank=3 D=4 max_s=2
+  Z1>=3/7 Z2>=0 Z10>=0 (liminf)
+  skew Gram matrix = 7I-J, matrix_rank=6
+affine 729: n=88452 g=164269 rank=15005 D=911 max_s=121
+  Z1>=87541/88452 Z2>=238/243 Z10>=74/81 (liminf)
+S_11: n=362880 g=673921 rank=3347 D=35542 max_s=21
+  Z1>=163669/181440 Z2>=13937/17280 Z10>=74503/362880 (liminf)
+S_13: n=39916800 g=74131201 rank=256265 D=568282 max_s=136
+  Z1>=1788569/1814400 Z2>=1762741/1814400 Z10>=2450123/2851200 (liminf)
+S_17: n=1307674368000 g=2428538112001 rank=4807666781 D=211798920 max_s=17911
+  Z1>=10895521409/10897286400 Z2>=119711609/119750400 Z10>=435185474593/435891456000 (liminf)
+S_19: n=355687428096000 g=660562366464001 rank=1040022299535 D=4809700946 max_s=189126
+  Z1>=177841309197527/177843714048000 Z2>=59279634782377/59281238016000 Z10>=29636610928849/29640619008000 (liminf)
+S_23: n=51090942171709440000 g=94883178318888960001 rank=100970241614970287 D=3257843881888 max_s=56407428
+  Z1>=1596591841058298691/1596591942865920000 Z2>=6386366957002709557/6386367771463680000 Z10>=333927513681507761/333927726612480000 (liminf)
+REJECT repeat a cuff (cuff labels)
+REJECT half twist (reflection compatibility)
+REJECT long cuff (commutator contraction)
+REJECT wrong cone inverse (cone relation)
+REJECT ignore conjugation (complex pairing)
+REJECT reducible polynomial (primitive polynomial)
+REJECT drop minus identity (normalizer)
+REJECT miscopy class size (class counts)
+REJECT flip sign character (column orthogonality)
+REJECT omit upper endpoint (inclusive window)
+PASS | 10/10 mutations rejected | analytic arguments in proof.md
