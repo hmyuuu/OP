@@ -1,0 +1,17 @@
+PC-13572 | exact finite certificates
+PASS phase | 21 phase polarizations, 7 coordinate tests and 3 covariance tests
+PASS beta | 2 balanced beta substitutions, 3 decay rates, cyclic shift and reversal
+PASS compact | 8 affine corners, both frequency signs, 16407 pole multiplicity cases
+PASS envelope | 6 vertices and 6 oriented rays as identities in 4 parameters
+PASS stationary | 168 sign/face cones, 56 nonzero, 68 ray incidences
+EXPECTED FAIL phase/ratio | phase identity (23)
+EXPECTED FAIL phase/mixed | phase identity (23)
+EXPECTED FAIL beta/pairing | beta pairing
+EXPECTED FAIL beta/reflection | beta reflection
+EXPECTED FAIL beta/kms | cyclic shift
+EXPECTED FAIL compact/endpoint | frequency cancellation
+EXPECTED FAIL envelope/height | vertex weights
+EXPECTED FAIL stationary/carrier | stationary graph inclusion
+EXPECTED FAIL stationary/third | stationary graph inclusion
+PASS | 9 of 9 negative controls rejected
+Scope | finite identities and polyhedral cases only
