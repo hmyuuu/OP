@@ -1,0 +1,21 @@
+PC-12199 | finite proof checks | rational and 160-bit interval arithmetic
+PASS comparison | rotated matrix cases 432 | lost-head example 21/25
+PASS rational compression | rotations 57 | nonzero center loss
+PASS budgets and path schedules | 17 strides | 84 incidences each
+PASS sparse trajectories | 15 runs | nonzero deletions 36
+PASS elementary gates | 8 control sectors | 6 clean phase errors
+PASS symbolic commutator | both signs through degree 2 | cubic and gap bounds
+PASS interval cycle | m 4096 | cycles 12582912 | yes [994996184,994996185]e-9
+PASS interval cycle | m 8192 | cycles 50331648 | yes [994996232,994996233]e-9
+PASS interval cycle | m 65536 | cycles 3221225472 | yes [994996248,994996249]e-9
+PASS paired-wire example | widths 2 through 32 pairs | adjacent swaps 5456
+PASS batch hybrid | 512 trials | exact full agreement 27/64
+REJECT renormalize retained state | orthogonal split
+REJECT erase rank-one center at cap 16 | residual operator bound
+REJECT zero rotation sine | unitary rotation
+REJECT drop one edge crossing | incidence partition
+REJECT replace controlled inverse | five-gate truth table
+REJECT reverse last pulse sign | commutator coefficients
+REJECT remove conditional phase | coherent output gap
+REJECT ignore all other labels | hybrid increment
+PASS | all finite checks passed | 8 of 8 negative controls rejected
