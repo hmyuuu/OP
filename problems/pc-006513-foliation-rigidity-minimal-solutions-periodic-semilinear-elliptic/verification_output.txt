@@ -1,0 +1,24 @@
+PC-6513 | exact algebra audit
+PASS potential
+PASS differential
+PASS calibration
+PASS flow
+PASS deck
+PASS inverse_map
+PASS resonances | 300 denominators | 18900 character tests
+PASS spectrum | B = 2 | S = 5/8 | S/2 = 5/16
+REJECT potential sign | negative potential derivative
+REJECT double Laplacian | PDE residual
+REJECT missing shear | pointwise square and divergence
+REJECT constant sign | pointwise square and divergence
+REJECT return sign | flow direction
+REJECT deck time sign | translated flow time
+REJECT lost deck shift | translated height
+REJECT period factor | periodic drift
+REJECT parts sign | inverse Jacobian integration by parts
+REJECT Fourier factor | Fourier square completion
+REJECT unreduced period | least denominator
+REJECT resonance sign | resonant character selection
+REJECT Parseval weight | threshold example
+PASS | 13 of 13 negative controls rejected
+Scope: exact identities and finite checks. See proof.md for analysis.

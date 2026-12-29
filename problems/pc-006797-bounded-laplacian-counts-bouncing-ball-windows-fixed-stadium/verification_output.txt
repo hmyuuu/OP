@@ -1,0 +1,26 @@
+PC-6797 | Partial Result | exact finite checks
+PASS impedance values 264
+PASS coupled form solves 18
+PASS scalar estimate groups 7
+PASS outward-rounded channel terms 5419
+PASS shifted pairs of channel gaps 1324
+PASS spectral weights plus clipped flows 32
+PASS exact stadium counts at n=1 plus parity lists 3
+PASS adaptive tree leaves plus gauge tests 16384
+PASS wall directions plus projected commutators 384
+PASS guide matrix entries plus endpoint cancellation 144
+REJECT N-as-D | impedance identity
+REJECT lost-channel | form dissipation
+REJECT weak-sinh | sinh evanescent minorant
+REJECT wrong-image | diameter minorant
+REJECT wrong-gap | transverse gap
+REJECT too-wide-centers | shifted channel gaps
+REJECT half-window-weight | closed-window Poisson bound
+REJECT enlarged-outer | one-mode bracket
+REJECT duplicate-parity | parity ladder
+REJECT no-parent-decay | squared gauge ratio
+REJECT reverse-wall | wall sign
+REJECT sylvester-sign | projected anticommutator
+REJECT same-endpoint-sign | arc endpoint cancellation
+PASS 10 suites and 13 negative controls
+The checks are finite. The analytic proof requires review.
