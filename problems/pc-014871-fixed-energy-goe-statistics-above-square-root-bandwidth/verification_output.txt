@@ -1,0 +1,21 @@
+PC-14871 | exact finite checks
+PASS  reflected stochastic closure on a rough band
+PASS  full block form, coercivity and negative spectral gap
+PASS  Green kernel, mean, block flux and projection
+PASS  restricted resolvent identity and seam support
+PASS  diagonal integration on two skew atomic laws
+PASS  factorial traces with repeated eigenvalues
+PASS  all multiplicity patterns through order 16
+PASS  signed dilation moments through order 32
+PASS  short-ring margins, smoothing and rate
+REJECTED  corrupted seam normalization
+REJECTED  corrupted block path factorization
+REJECTED  corrupted flux divergence
+REJECTED  corrupted restricted resolvent sign
+REJECTED  corrupted diagonal integral remainder
+REJECTED  corrupted distinct-index partition coefficients
+REJECTED  corrupted singleton cancellation
+REJECTED  corrupted signed kernel moments
+REJECTED  corrupted small-scale Taylor margin
+9 groups passed | 9 negative controls rejected
+Scope: finite algebra only. Analytic and probabilistic arguments require review.
