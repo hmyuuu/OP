@@ -1,0 +1,41 @@
+PC-16190 | exact checks | Partial Result
+Geometry: 12/12 hard templates L=6; M L=12; simple, triangle-free.
+M diamond hexagons: 1728, density 1/4.
+T unique ground, 4E [-22.80365325170, -22.80365325169] next 4E > -21
+R unique ground, 4E [-11.21110255093, -11.21110255092] next 4E > -9
+RR cross-check: four explicit bonds, all four finite-polynomial contractions identical.
+Per site: variance, positive chi, metric, signed cubic
+RR [0.05334389881, 0.05334389882] [0.01621190132, 0.01621190133] [0.00494515473, 0.00494515474] [-0.00246358258, -0.00246358257]
+TT [0.00677368156, 0.00677368157] [0.00157163125, 0.00157163126] [0.00037489484, 0.00037489485] [-0.00018534193, -0.00018534192]
+TQ [0.07223306689, 0.07223306690] [0.02909547046, 0.02909547047] [0.01184668059, 0.01184668060] [-0.00591414762, -0.00591414761]
+M  [0.07900674846, 0.07900674847] [0.03066710172, 0.03066710173] [0.01222157543, 0.01222157544] [-0.00609948954, -0.00609948953]
+R bare [-0.46712927296, -0.46712927295]
+M bare [-0.45005708206, -0.45005708205]
+M-R bare [0.01707219089, 0.01707219091]
+M-R quadratic at one [0.00261699049, 0.00261699051]
+R cubic polynomial at one [-0.48580475686, -0.48580475685]
+M cubic polynomial at one [-0.48682367333, -0.48682367331]
+M-R cubic at one [-0.00101891647, -0.00101891646]
+R external gain polynomial [0.03981455036, 0.03981455038]
+M external gain polynomial [0.07963267205, 0.07963267207]
+M minus twice R external polynomial [0.00000357131, 0.00000357133]
+TQ fraction of M cubic gain [0.95221278000, 0.95221278021]
+Triangle spectral mass, first, inverse
+[0.38524302346, 0.38524302347] [0.58539524228, 0.58539524229] [0.26259538888, 0.26259538889]
+Three-Q coefficient K in (0.0006292, 0.0006952); norm density < 0.00002173.
+Ring field: all 455 fixed-magnetization blocks positive; dimer field: both spins pass.
+Illustrative figure centers only (R,M): -9699/20000 -4849/10000
+Internal cost at centers, R and M: [0.02347927295, 0.02347927296] [0.04608208205, 0.04608208206]
+Up-contact witness margins R 0.0230025, M 0.0652108.
+Box +/-0.001 including pink: entangled up-contact fractions R > 0.0071, M > 0.0758.
+R separable floor at centers -.479199375 box +/-0.001 -.480380625
+M separable floor at centers -.468597300 box +/-0.001 -.470608300
+REJECT delete one ring orbit
+REJECT double one ring orbit
+REJECT false R spectral threshold
+REJECT one-step inverse
+REJECT raise field floor
+REJECT inflate polarization price
+REJECT lower spin-3/2 allowance
+REJECT suppress cycle mass
+PASS | 8 negative controls rejected | no unit-coupling series remainder claimed
