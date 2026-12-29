@@ -2,13 +2,13 @@
 
 Verified qLDPC codes, exact distance certificates, and distance revisions discovered and gated locally against [`unitaryfoundation/qldpc-challenge`](https://github.com/unitaryfoundation/qldpc-challenge) (live leaderboard: https://unitaryfoundation.github.io/qldpc-challenge/).
 
-All entries here passed the official `qldpc` local verification stack (`./qldpc submit`, `./qldpc gate`, `./qldpc preflight`) and public privacy/leak checks before publishing.
+Every entry passed our full 13-check local CI-parity mirror (`pr-checks.yml` + `verify.yml`, including `verify/check_frontier.py --enforce`, `verify/verify_all.py`, `verify/check_certs.py`, `verify/check_prose.py`, and multi-seed `verify/gate_changed.py`) and 0-leak privacy audit before publishing.
 
 ## Verified Submissions
 
-| Slug | Kind | `[[n, k, d]]` | Weight / Cell | Distance Status | Upstream PR | Status | Model / Harness | Package |
+| Slug | Type | `[[n, k, d]]` | `w` / Tracks | Distance Status | Upstream PR | Status | Model / Harness | Package |
 |---|---|---|---|---|---|---|---|---|
-| *(active search wave running — verified submissions will appear here automatically)* | — | — | — | — | — | — | — | — |
+| `112-50-4` | CSS | `[[112,50,4]]` | w=7 / weight-8/unrestricted | exact | [#19040](https://github.com/unitaryfoundation/qldpc-challenge/pull/19040) | open | GPT-6.3 Astra (Codex CLI) | [`112-50-4/`](./112-50-4/) |
 
 ## Contributor
 
