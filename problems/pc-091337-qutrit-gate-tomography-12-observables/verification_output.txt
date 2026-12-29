@@ -1,0 +1,55 @@
+Part A. The observables (Section 2)
+ok  1  twelve explicit Hermitian 9x9 matrices
+ok  2  16 exact rational unitary test gates
+ok  3  <U|H_k|U> are the real and imaginary parts of v and q
+ok  4  the twelve functions and the constant 1 are linearly independent
+ok  5  a global phase changes nothing
+Part B. Normal form (Section 3)
+ok  6  v(U) = z* g v_c h with v_c = [[-10c^2, -s^2], [0, 10c]]
+ok  7  |v|^2 = 100c^4 + s^4 + 100c^2, increasing in c because 100 > 2
+ok  8  q(U) = -s g W(a, b*), W(p,t) = (c p t + mu p^2, t^2 + mu c p t), |mu| = 1
+Part C. The strata |U_33| = 1 and U_33 = 0 (Section 4)
+ok  9  |U_33| = 1: v = 10 (upper-left block), so v gives the gate
+ok 10  U_33 = 0: the gates with equal v form the family K = diag(l, n), L = diag(l, l*)
+ok 11  U_33 = 0: q is equal only for n = l^2, and then the gates are equal
+Part D. The residual circle for 0 < |U_33| < 1 (Section 5)
+ok 12  v_c^+ v_c and v_c v_c^+ have the axes n and m of Section 5
+ok 13  K v_c L = v_c on the circle (30 exact points)
+ok 14  30 exact pairs on the circle: equal v, q transforms by Lambda, q differs
+Part E. The resultant (Section 6), exact polynomial algebra
+ok 15  the resultant is divisible by 1 - c^2
+ok 16  R/(1-c^2) = a4 (mu^4 + 1) + a3 (mu^3 - mu) + a2 mu^2
+ok 17  the two quadratics are 2 tau W(y, X y) - M(tau W(y) - W(X y)) (20 exact points)
+ok 18  the half-angle form of the condition on q (20 exact points)
+Part F. Positivity certificate (Section 7)
+ok 19  a2 + 2 a4 and a2 - 2 a4 are even in c
+ok 20  after removal of (26k^2+50k+25)^3 they are the tables G_+ and G_- of proof.md
+ok 21  a2 +- 2 a4 = 2^24 5^12 (26k^2+50k+25)^3 G_+- / (100+k)^13 (24 exact points)
+ok 22  G_+: leading and constant coefficient in u are positive for k > 0
+ok 23  G_+: all coefficients in (k-10, u) are positive, so G > 0 for k >= 10
+ok 24  G_+: Sturm: the discriminant k^6 * (degree 30) has no zero for 0 < k <= 10
+ok 25  G_+: Sturm: no real root in u at k = 1
+ok 26  G_+ > 0 for all k > 0, u >= 0
+ok 27  G_-: leading and constant coefficient in u are positive for k > 0
+ok 28  G_-: all coefficients in (k-10, u) are positive, so G > 0 for k >= 10
+ok 29  G_-: Sturm: the discriminant k^6 * (degree 30) has no zero for 0 < k <= 10
+ok 30  G_-: Sturm: no real root in u at k = 1
+ok 31  G_- > 0 for all k > 0, u >= 0
+ok 32  cross-check: both are positive at 4720 exact points
+Part G. Exact pairs
+ok 33  60 random exact pairs of different gates are told apart
+Part H. Negative controls (each bad input must be rejected)
+ok 34  v alone (8 observables) confuses an explicit pair; q separates it
+ok 35  the control set of check 36 is independent; the true set separates a first pair with U_33 = 0
+ok 36  q without its second term (still 12 observables) confuses an explicit pair
+ok 37  v with the four numbers U_31 U*_33, U_32 U*_33 (12 observables) confuses the same pair
+ok 38  the certificate rejects the weights (2,1) in place of (10,1)
+ok 39  for the weights (2,1) the polynomial is indeed negative at an exact point
+ok 40  the certificate rejects a table with one changed sign
+ok 41  Sturm counter: known root counts are reproduced
+Part I. Finite algebra in the lower bound N(3) >= 10 (Section 9)
+ok 42  no splitting of {x3, x5} is closed under Sq^2 and has no product in degree 8
+42 checks
+THEOREM CHECKED: the twelve observables identify every qutrit gate, so N(3) <= 12.
+The argument that joins the checks is in proof.md. The lower bound 10 is a topological proof there.
+RESULT: ALL CHECKS PASSED
