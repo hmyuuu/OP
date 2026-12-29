@@ -1,0 +1,40 @@
+A. The Pauli-string formula against the definition of F_Q (exact)
+PASS  1  F_Q/8 equals g+ or g- for every Pauli string on 1 and 2 copies (two states)
+PASS  2  random Hermitian A, B never beat the best Pauli string (12 exact tests)
+B. Two-qubit Werner states (exact brackets)
+PASS  3  1 copy: threshold (1+sqrt17)/8 lies in (0.64038, 0.64039)
+PASS  4  2 copies: threshold lies in (0.63255, 0.63256)
+PASS  5  3 copies: threshold lies in (0.61021, 0.61022)
+PASS  6  strings of length 4..9 are useless at p = 0.61022
+PASS  7  tail bound s_m >= p^m for m = 10..19, hence all m >= 10 are useless
+PASS  8  harmonic inequality h(ux,vy)+h(vx,uy) >= 4uv/(u+v) h(x,y) on 500 samples
+C. Two and three copies are really needed (exact)
+PASS  9  Werner p = 0.635: useless with 1 copy, useful with 2
+PASS 10  Werner p = 0.62: useless with 1 and 2 copies, useful with 3
+         gains of q = (0.68,0.15,0.10,0.07), length 1..6: ['0.99227', '0.90907', '0.95730', '0.94084', '0.96405', '0.96713']
+PASS 11  that state is useless with 1 to 6 copies but entangled
+D. General two-qubit states: no finite number is enough (exact examples)
+PASS 12  block formula for N - F_Q/4 agrees with the definition (1 and 2 copies)
+PASS 13  t = 31/5000: no A, B (even with ancillas) is useful with 1, 2 or 3 copies
+PASS 14  t = 31/5000: 4 copies are useful (with ancilla qubits)
+PASS 15  t = 3/500: useless with 4 copies, hence with 1 to 4
+PASS 16  t = 3/500: 5 copies are useful (with ancilla qubits)
+PASS 17  sufficient condition c^2 > 16^(1/N)(P01+P11)(P10+P11) met at x = 1.1, 1.02, 1.005
+E. Numerical scan (floating point, not a proof)
+         83 entangled grid states; best gain when 3 copies fail, n = 4,5,6: ['0.96273', '0.98282', '0.98976']
+PASS 18  no grid state needs 4, 5 or 6 copies
+F. Negative controls (all must be rejected)
+PASS 19  rejected: float data (decimals are not exact)
+PASS 20  rejected: sum is not 1 (q is not a probability vector)
+PASS 21  rejected: negative weight (q is not a probability vector)
+PASS 22  rejected: string of length 3 (string has length <= 3)
+PASS 23  rejected: negative string entry (bad string)
+PASS 24  rejected: string too long (bad string)
+PASS 25  rejected: useful with 1 copy (usefulness with 1 copy is not excluded)
+PASS 26  rejected: Werner p=0.62, useful with 3 (usefulness with 3 copies is not excluded)
+PASS 27  rejected: Werner p=0.61, 5 copies (the string is not useful)
+PASS 28  rejected: near-tie rank-3 state (the string is not useful)
+PASS 29  rejected: separable state (the string is not useful)
+PASS 30  rejected: t = 3/500 is not certified useless with 5 copies
+PASS 31  rejected: indefinite matrix fails the positivity test
+ALL 31 CHECKS PASSED. The open question is not decided by this run.
