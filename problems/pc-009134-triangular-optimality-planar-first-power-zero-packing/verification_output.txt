@@ -1,0 +1,27 @@
+PC-009134 | Partial Result | exact rational and integer checks
+PASS  three polynomial identities in the covariant jets
+PASS  h | leaves 2 | max depth 1 | minimum Bernstein coefficient >= 9.82355192000000
+PASS  gap numerator | leaves 6 | max depth 3 | minimum Bernstein coefficient >= 0.00000511038182
+PASS  universal lower certificate at 0.060657
+PASS  radial disk obstruction in [0.060741371952, 0.060741371953]
+PASS  shear gain > 0.381557714671
+PASS  curvature base > 0.121026444070
+      costs bounded above by 0.050972510763 0.046640983169 0.003269203090 0.002849345916 0.002860367471
+PASS  curvature gain > 0.014434033664
+PASS  cusp gain > 0.035810874917
+PASS  coarse | Q and j tail budgets <= 0.0000000000000299004 0.0000000000292197440
+      triangle in [0.06120349902376, 0.06120349908889]
+PASS  fine | Q and j tail budgets <= 0.0000000000000000023 0.0000000000010758600
+      triangle in [0.06120349908143, 0.06120349908383]
+PASS  width < 0.000547 | lower bound > 99.1% of trial
+REJECTED  change the connection curvature | Laplacian of F
+REJECTED  increase lower target to 0.061 | Bernstein positivity
+REJECTED  double the multiplier | Bernstein positivity
+REJECTED  alter A constant | Bernstein positivity
+REJECTED  negate B constant | Bernstein positivity
+REJECTED  claim shear gain 0.39 | shear derivative
+REJECTED  claim curvature gain 0.015 | height curvature
+REJECTED  claim cusp gain 0.04 | cusp derivative
+REJECTED  truncate Laurent sum at 16 | triangle precision
+PASS  9 of 9 negative controls rejected
+Analytic arguments require review. Unrestricted equality remains open.

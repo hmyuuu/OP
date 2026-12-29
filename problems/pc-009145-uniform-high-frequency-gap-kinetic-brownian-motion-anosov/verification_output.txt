@@ -1,0 +1,21 @@
+PC-9145 | deterministic finite checks | exact arithmetic
+PASS frame rotation and Casimir coefficients: 4619
+PASS bootstrap powers, noise scale and cone derivative
+PASS free algebra for (7), (25) and the dissipative square
+PASS Weyl phase from two realizations and cocycle law
+PASS independent heat factors through degree 6 in time
+PASS symbolic dual block and Gaussian squeeze cases: 363
+PASS variance polynomial and rational partial sums: 900
+REJECT rotation | rotation signs
+REJECT bootstrap | subquadratic bound
+REJECT drift | real identity
+REJECT imaginary | imaginary identity
+REJECT square | dissipative square
+REJECT midpoint | Weyl midpoint
+REJECT variance | heat anticommutator
+REJECT shared | heat anticommutator
+REJECT transpose | dual block
+REJECT determinant | half density
+REJECT direction | modulation variance
+PASS negative controls: 11 of 11
+Scope: algebra and finite bounds only. The analytic proof requires review.
