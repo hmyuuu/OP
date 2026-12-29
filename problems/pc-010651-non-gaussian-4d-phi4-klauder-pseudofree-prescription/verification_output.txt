@@ -1,0 +1,23 @@
+PC-10651 | exact rational checks
+PASS symbolic second derivative (42 monomials), square identity, sign
+PASS radial coefficient alpha*(alpha-5), r^6 times r^-8 = r^-2
+PASS isolated star residue and 42 regular-singular cross terms
+PASS constant-field endpoint -3/28, action factor hbar/(2*a^2)
+PASS periodic 3^3, 4^3, 5^3 | 63 raw and 9 shifted traces
+PASS shifted error, tail squares, plateau constant 1/32, variance 28/25
+PASS sign expansion | 32 sign choices, 256 edge subsets, 16 even boundaries
+REJECT reverse log trace | Taylor product vs log derivatives
+REJECT halve curvature | Taylor product vs log derivatives
+REJECT drop gradient square | Taylor product vs log derivatives
+REJECT reverse square remainder | seven-term square identity
+REJECT delete one neighbor | seven distinct neighbors
+REJECT use six radial dimensions | radial Laplacian
+REJECT insufficient exponential order | nonintegrable Taylor lower bound
+REJECT flip action sign | Boltzmann exponent sign
+REJECT drop mixed star terms | regular-singular cross term
+REJECT lose shifted factor of seven | shifted Taylor trace vs increment
+REJECT omit value at zero | shifted Taylor trace vs increment
+REJECT double plateau lower bound | plateau lower bound
+REJECT allow only direct paths | edge-disjoint path bound
+PASS all positive checks and 13 expected rejections
+Checks cover algebra and finite witnesses. See proof.md for the theorems.
