@@ -1,0 +1,48 @@
+== A. Exact process matrices (r = 7/10 < 1/sqrt 2) ==
+PASS  the four process matrices are valid: psd, trace 4, correct linear constraints
+PASS  all menu instruments are valid (2 and 3 outcomes)
+== B. Every nontrivial facet of 14 bipartite causal polytopes is violated ==
+PASS  two binary settings each: dimension 12, 112 vertices, 48 facets, 32 nontrivial
+PASS     all 32 nontrivial facets are violated exactly   violations: 1/8 (x32)  [0.2s]
+PASS  one binary + 1 silent setting each: dimension 5, 12 vertices, 12 facets, 4 nontrivial
+PASS     all 4 nontrivial facets are violated exactly   violations: 1/8 (x4)  [0.0s]
+PASS  one binary + 2 silent settings each: dimension 7, 28 vertices, 48 facets, 36 nontrivial
+PASS     all 36 nontrivial facets are violated exactly   violations: 1/8 (x16), 1/20 (x20)  [0.0s]
+PASS  one binary + 3 silent settings each: dimension 9, 60 vertices, 160 facets, 144 nontrivial
+PASS     all 144 nontrivial facets are violated exactly   violations: 1/8 (x36), 1/20 (x108)  [1.0s]
+PASS  one ternary + 1 silent setting each: dimension 12, 45 vertices, 51 facets, 36 nontrivial
+PASS     all 36 nontrivial facets are violated exactly   violations: 1/8 (x36)  [0.4s]
+PASS  outcomes 2,2 | 2,1: dimension 8, 40 vertices, 20 facets, 8 nontrivial
+PASS     all 8 nontrivial facets are violated exactly   violations: 1/8 (x8)  [0.1s]
+PASS  outcomes 2,2 | 2,1,1: dimension 10, 136 vertices, 40 facets, 24 nontrivial
+PASS     all 24 nontrivial facets are violated exactly   violations: 1/8 (x16), 1/20 (x8)  [0.1s]
+PASS  outcomes 2,2 | 3,1: dimension 12, 72 vertices, 40 facets, 24 nontrivial
+PASS     all 24 nontrivial facets are violated exactly   violations: 1/8 (x24)  [0.2s]
+PASS  outcomes 2,2 | 2,2,1: dimension 14, 304 vertices, 180 facets, 160 nontrivial
+PASS     all 160 nontrivial facets are violated exactly   violations: 1/8 (x80), 1/20 (x80)  [2.0s]
+PASS  outcomes 2,2 | 3,2: dimension 16, 216 vertices, 100 facets, 80 nontrivial
+PASS     all 80 nontrivial facets are violated exactly   violations: 1/8 (x80)  [1.1s]
+PASS  outcomes 3,1 | 2,2,1: dimension 14, 144 vertices, 115 facets, 96 nontrivial
+PASS     all 96 nontrivial facets are violated exactly   violations: 1/8 (x72), 1/20 (x24)  [0.5s]
+PASS  outcomes 2,1,1 | 3,1,1: dimension 11, 72 vertices, 160 facets, 144 nontrivial
+PASS     all 144 nontrivial facets are violated exactly   violations: 1/8 (x72), 1/20 (x72)  [0.4s]
+PASS  outcomes 3,1 | 3,1,1: dimension 14, 99 vertices, 162 facets, 144 nontrivial
+PASS     all 144 nontrivial facets are violated exactly   violations: 1/8 (x108), 1/20 (x36)  [0.5s]
+PASS  outcomes 2,1,1,1,1 | 2,1,1,1,1: dimension 11, 124 vertices, 420 facets, 400 nontrivial
+PASS     all 400 nontrivial facets are violated exactly   violations: 1/8 (x64), 1/20 (x336)  [4.8s]
+Total: 14 scenarios, 1332 nontrivial facets.  Violations use the primitive integer form of each facet.
+== C. Named inequalities ==
+PASS  GYNI: sum <= 2 is a nontrivial facet
+PASS  a1-a2-b1+b2 <= 1 is a nontrivial facet (3 settings, 2 silent)
+== D. Negative controls ==
+PASS  r = 3/4 > 1/sqrt 2 is rejected (not psd)
+PASS  psd operator with a two-way loop term is rejected
+PASS  GYNI with bound 3/2 is rejected (not valid causally)
+PASS  GYNI with bound 5/2 is valid but not a facet
+PASS  biased LGYNI, alpha=1/10, bound 9/10: valid but not a facet
+PASS  LGYNI, bound 2: nontrivial facet
+PASS  the 16 trivial facets are never violated
+PASS  a definite-order process matrix violates none of the 32
+
+OPEN: whether this holds for every finite bipartite scenario.  This program does not decide that.
+RESULT: ALL CHECKS PASSED

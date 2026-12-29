@@ -1,0 +1,49 @@
+PASS  at 16 rows every row has degrees exactly (4,4,7), and the three graphs partition K_16
+PASS  C-parallel, A-adjacent rows have (alpha,beta) in [(0, 1), (1, 2)]
+PASS  Lemma 8: 25 class graphs for G_A (from 3803 closed labelled graphs), largest class 2
+PASS  second enumeration, rooted at a smallest class, gives the same 25 (from 19210)
+PASS  certificate lists each of the 25 class graphs exactly once
+PASS  graph  0:  0 parallel pairs, symmetry  1, 895677 patterns, none beyond 14 rows
+PASS  graph  1:  1 parallel pairs, symmetry  2, 326235 patterns, none beyond 14 rows
+PASS  graph  2:  1 parallel pairs, symmetry  4, 175147 patterns, none beyond 13 rows
+PASS  graph  3:  1 parallel pairs, symmetry  4, 255269 patterns, none beyond 14 rows
+PASS  graph  4:  1 parallel pairs, symmetry  4, 196557 patterns, none beyond 14 rows
+PASS  graph  5:  3 parallel pairs, symmetry  4, 136269 patterns, none beyond 14 rows
+PASS  graph  6:  3 parallel pairs, symmetry  8,  65517 patterns, none beyond 14 rows
+PASS  graph  7:  3 parallel pairs, symmetry  4, 148101 patterns, none beyond 13 rows
+PASS  graph  8:  3 parallel pairs, symmetry  4, 138030 patterns, none beyond 14 rows
+PASS  graph  9:  3 parallel pairs, symmetry  4, 131653 patterns, none beyond 13 rows
+PASS  graph 10:  3 parallel pairs, symmetry  8, 111319 patterns, none beyond 14 rows
+PASS  graph 11:  3 parallel pairs, symmetry  8,  89212 patterns, none beyond 13 rows
+PASS  graph 12:  3 parallel pairs, symmetry  8, 113720 patterns, none beyond 13 rows
+PASS  graph 13:  4 parallel pairs, symmetry  8,  68151 patterns, none beyond 13 rows
+PASS  graph 14:  4 parallel pairs, symmetry  8,  60594 patterns, none beyond 13 rows
+PASS  graph 15:  4 parallel pairs, symmetry  4,  98011 patterns, none beyond 13 rows
+PASS  graph 16:  4 parallel pairs, symmetry  4, 121062 patterns, none beyond 13 rows
+PASS  graph 17:  4 parallel pairs, symmetry  8,  93363 patterns, none beyond 13 rows
+PASS  graph 18:  4 parallel pairs, symmetry  8, 109254 patterns, none beyond 14 rows
+PASS  graph 19:  4 parallel pairs, symmetry  4, 108347 patterns, none beyond 14 rows
+PASS  graph 20:  4 parallel pairs, symmetry  4, 104050 patterns, none beyond 13 rows
+PASS  graph 21:  5 parallel pairs, symmetry 16,  30544 patterns, none beyond 13 rows
+PASS  graph 22:  6 parallel pairs, symmetry 16,  29084 patterns, none beyond 13 rows
+PASS  graph 23:  6 parallel pairs, symmetry 16,  30150 patterns, none beyond 13 rows
+PASS  graph 24:  8 parallel pairs, symmetry 16,  33384 patterns, none beyond 13 rows
+PASS  Theorem search: 3668700 patterns over 25 graphs, 0 reach 16 rows
+PASS  closure rule accepts 4000 random 16-point sets in C^4 (2254 contain a 4-cycle)
+REJECT  964 of 1000 random 12-point sets in C^5 (the rule is specific to dimension 4)
+PASS  the 16 points of that pool inside C^4 satisfy the rule
+PASS  in C^3 two distinct points share at most one orthogonal point (all 31 points of the pool)
+PASS  graph 0 level 6: search keeps all 4205 patterns allowed by the direct reference (4205 kept)
+PASS  graph 12 level 6: search keeps all 7016 patterns allowed by the direct reference (7016 kept)
+PASS  graph 21 level 6: search keeps all 6744 patterns allowed by the direct reference (6744 kept)
+PASS  graph 24 level 6: search keeps all 7604 patterns allowed by the direct reference (7604 kept)
+PASS  graph 21 without the C^4 rule: search reaches 16 rows, degrees (4,4,7), both C^3 graphs valid
+REJECT  that partition violates the C^4 rule (Lemma 7)
+PASS  graph 24 without the C^4 rule: search reaches 16 rows, degrees (4,4,7), both C^3 graphs valid
+REJECT  that partition violates the C^4 rule (Lemma 7)
+REJECT  certificate with one class graph removed (certificate does not list every class graph exactly once)
+REJECT  certificate with one class graph repeated (certificate does not list every class graph exactly once)
+REJECT  certificate with one edge bit flipped (G_A is not 4-regular)
+REJECT  4-regular graph outside the list (certificate does not list every class graph exactly once)
+REJECT  altered level count (level counts differ from the certificate)
+RESULT  no 16-state GUPB exists in C^3 x C^3 x C^4. Hence 17 <= m_min(3,3,4) <= 23.
