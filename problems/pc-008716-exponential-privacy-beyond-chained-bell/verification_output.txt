@@ -1,0 +1,22 @@
+PC-8716 | exact certificate checks
+PASS state, all projectors and 36 probabilities per behavior
+pure loss = 11/36 -2/27*sqrt(3)
+5% noise loss = 14/45 -19/270*sqrt(3) < 19/100
+REJECTED wrong phase - ideal loss
+REJECTED wrong normalization - basis normalization
+REJECTED over-noisy state - completeness gap
+PASS all ternary cycles by k = [81, 648, 432]  total = 1161
+PASS sharp recurrence vs direct binomial for all budgets through n=48
+PASS cutoff, h_3(1/5)=2/5, smoothing exponent 1/800, binomial exponent > 1/100 bits
+PASS weighted prefix approximation equals feasible bias at all 16 one-round cells
+REJECTED repeated cycle vertex - cycle simplicity
+REJECTED perturbed dual potential - primal dual equality
+REJECTED constant hash - hash orthogonality
+REJECTED future-dependent first output - prefix equality
+PASS two-round local memory, every prefix, adaptive two-parent TV = 107/768
+PASS exact response rank = 3 and pointwise leverage bounds
+REJECTED false response norm - row norm
+REJECTED linear instead of cubic polynomial - four-wise independence
+REJECTED constant sign table - rectangle threshold
+PASS hash identities, fractional routing, GF(16) moments and rectangle check
+PASS all checks with 10 expected rejections

@@ -1,0 +1,19 @@
+PC-014811  |  exact arithmetic
+256 x 256 state and Bob transpose PSD, ranks 172 and 190
+sector probabilities (3,12,7,0)/22, product seeds and ratios OK
+one-bit comparison 13/22, heralded condition number 2
+two-copy Werner transpose equals partial-trace form on all 4096 coordinates
+n=48 bit test power < 984779/1000000 (outward cap 4923890739/5000000000)
+n=55 bit test power < 989843/1000000 (outward cap 2474606751/2500000000)
+k=3: 38152261213/500000000000 < L(k) < 76304522427/1000000000000
+k=453/347: 5829177673/250000000000000 < L(k) < 23316710693/1000000000000000
+4096 x 4096 auxiliary Choi checks, ranks PT(K), J+K, J-K = (4096, 4096, 4032)
+matched t = 53/400, antisymmetric/symmetric ratio 453/347
+Negative controls
+  REJECTED wrong normalization - state trace
+  REJECTED omitted total trace term - rank-two form
+  REJECTED empty cover - dual upper bound
+  REJECTED false rate ceiling - log enclosure
+  REJECTED changed identity coefficient - certificate matching
+  REJECTED omitted input transpose - PSD pivot
+PASS: exact finite checks and all six negative controls

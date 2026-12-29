@@ -1,0 +1,12 @@
+PASS  Werner certificate, all blocks, ranks 4096 4032 4096
+PASS  mode identities, tensor kernel, eta_8 + Werner ceiling < 49/250
+PASS  flagged erasure boundary 1/5
+PASS  Choi marginals, spectra, PPT, matched Bell probability 241/15928
+PASS  QFI witness after round 13, Bell entropy < 113229236419/256000000000
+PASS  retained fraction >= 290433082276750361/10000000000000000000000000000 and rate > 16/10^12
+REJECT matching coefficient +1 - Choi matching failed
+REJECT indefinite block - negative pivot
+REJECT activator swap coefficient - eta spectral expansion
+REJECT erasure p=201/1000 - negative pivot
+REJECT unearned yield - yield or entropy
+ALL CHECKS PASSED (5 negative controls rejected)
