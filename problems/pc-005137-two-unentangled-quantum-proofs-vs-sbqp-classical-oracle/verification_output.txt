@@ -1,0 +1,18 @@
+PC-5137 | exact finite verification
+PASS    5460 highest weights, 340 interlacing counts
+PASS    S3 triple convolution, Fourier tails and 64 oracle assignments
+PASS    256 exterior basis states, 420 pair shuffles and contraction
+PASS    2073600 two-copy terms, 4 traces at 13 positive nodes
+PASS    flag margins, 54 size tuples, 128 threshold exponents
+Negative controls (each must fail its indicated check)
+REJECT  charge a dual as seven ordinary slots (dimension below claimed bound)
+REJECT  reverse Fourier matrix order (convolution inversion)
+REJECT  truncate two-query degree to three (Walsh degree)
+REJECT  omit exterior signs (fermionic anticommutator)
+REJECT  use an odd 1|5 split (cycle parity at -1)
+REJECT  lose alternating signs (YES trace)
+REJECT  omit spare qubit at rank one (target determinant)
+REJECT  allow excess synthesis error (soundness)
+REJECT  shorten Fourier cutoff by one (insufficient Fourier accuracy)
+REJECT  undersample the Markov interval (one-block retention)
+PASS    all finite checks and 10 negative controls

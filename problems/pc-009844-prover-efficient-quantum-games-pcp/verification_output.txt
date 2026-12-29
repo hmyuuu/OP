@@ -1,0 +1,26 @@
+PC-9844 | exact finite verification
+PASS joint Clifford frame, 16 erasure sets, 6 minimal coalitions
+PASS 4096 third differences and all ordered invertible triple maps
+PASS 2825 binary subspaces on two triples and a four-block example
+PASS seven-qubit CSS, dual bases, erasures, mirrors, quadratic decoding
+PASS GF(16) exhaustive masks and 125/512 one-sided bound
+PASS Pauli square and tensor mirror reversal
+PASS nonideal four-outcome measurement, two Parseval identities
+PASS relation, extraction, soundness and amplification constants
+PASS five-row nominal cell counts and switching cancellation
+PASS m=1 histograms=724 switches=0 eta=2911/4860
+PASS m=2 histograms=13256 switches=396 eta=54851531406457/228447523200000
+PASS m=2^512 concentration and signed residual <= 2^-80
+PASS directional normalization and signed measure decomposition
+REJECT broken logical frame
+REJECT omit cube corner
+REJECT skip kernel restriction
+REJECT give a player a logical line
+REJECT drop field multiplier
+REJECT positive final column
+REJECT flip one braiding sign
+REJECT inflated rejection gap
+REJECT wrong switching cell
+REJECT replace m+1 by m
+REJECT insufficient table size
+OK | 11/11 negative controls rejected
