@@ -1,0 +1,24 @@
+PC-004586 | exact finite checks
+PASS | N=4 sector bilinears and 16-channel reflection
+PASS | 48 reflection identities and 117648 nonzero radix differences
+PASS | four-coordinate transformation, cube bounds and a genuine trade
+PASS | N=3 m=4 quadratic=3007/512 permutation=2863/512
+PASS | N=3 m=5 quadratic=359/64 permutation=359/64
+PASS | N=3 m=9 quadratic=15740729/2097152 permutation=15904025/2097152
+PASS | N=3 m=10 quadratic=7680815/1048576 permutation=15167155/2097152
+PASS | m=9 cycles=20160 rank2=45 identifications=108 coefficients=(18,-162)
+PASS | m=10 cycles=181440 rank2=60 identifications=140 coefficients=(20,-200)
+PASS | m=9 exceptional support-cycle cases=2540160 max mass=3/8
+PASS | (4) < D^(-4/3) at N=25*m^2 for m=9,10,20,40
+Negative controls (each must fail its corresponding check)
+REJECTED | drop the interface impedance derivative
+REJECTED | use radix two with digit differences up to three
+REJECTED | erase all Walsh signs
+REJECTED | discard pair occupations
+REJECTED | postulate exact permutation matching
+REJECTED | omit the reversal multiplicity
+REJECTED | omit the K(2,4) reconnections
+REJECTED | give short loops four orientations
+REJECTED | keep duplicate partners at a collision
+REJECTED | improve the exceptional mass bound to one third
+PASS | all positive checks passed and 10 negative controls rejected
