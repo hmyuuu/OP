@@ -1,0 +1,51 @@
+OP-0081 verifier: Bell-pair measurements on a spin chain
+
+-- Definitions
+[PASS] group enumeration equals amplitudes on random 5-qubit stabilizer states
+[PASS] randomised Bell scheme, k=2: every string has Fisher information 1/6 : 432 settings
+
+-- Explicit states: lower bounds on E_k
+[PASS] Bell pairs, k=2 : average 3/2 = 3^1/2
+[PASS] Bell pairs, k=4 : average 9/2 = 3^2/2
+[PASS] Bell pairs, k=6 : average 27/2 = 3^3/2
+[PASS] Bell pairs, k=8 : average 81/2 = 3^4/2
+[PASS] Bell pairs, k=10 : average 243/2 = 3^5/2
+[PASS] Bell pairs, k=12 : average 729/2 = 3^6/2
+[PASS] Bell pairs, k=14 : average 2187/2 = 3^7/2
+[PASS] Bell pairs, k=16 : average 6561/2 = 3^8/2
+[PASS] k=16: blocks Bell,Bell,GHZ10,Bell beat Bell pairs : 3469.5 > 3280.5, ratio 1.0576
+[PASS] k=16: blocks Bell,Bell,GHZ12 also beat Bell pairs : 3460.5
+[PASS] k=16: GHZ16 blocks alone do not : 2048.5
+[PASS] closed form for GHZ products agrees with group enumeration
+[PASS] k=10: every other GHZ-block pattern of period <= 10 is below Bell pairs : best 99.9000 < 121.5 (this family only)
+[PASS] k=12: every other GHZ-block pattern of period <= 12 is below Bell pairs : best 310.5000 < 364.5 (this family only)
+[PASS] k=14: every other GHZ-block pattern of period <= 14 is below Bell pairs : best 1000.9286 < 1093.5 (this family only)
+
+-- Upper bounds on E_k: exact certificates
+[PASS] k=2: windows inside 3 sites sum to at most 3, so E_2 = 3/2
+[PASS] k=4: windows inside 5 sites sum to at most 9, so E_4 = 9/2
+[PASS] k=6: 6 windows inside 11 sites sum to at most 81, so E_6 = 27/2 : 164 parameters, denominator 9072
+[PASS] k=8: 8 windows inside 15 sites sum to at most 324, so E_8 = 81/2 : 904 parameters, denominator 20901888
+[PASS] k=10: 10 windows inside 19 sites sum to at most 1250, so 121.5 <= E_10 <= 125 : 4624 parameters, denominator 16384
+[PASS] k=10: this certificate does not prove that Bell pairs are optimal
+[PASS] block formula equals the full 3^k-word matrix action (k=2, 4, random parameters)
+[PASS] 265 random stabilizer states respect the certified window sums
+
+-- Negative controls: each of these must be rejected
+[PASS] rejects: k=6 certificate with one parameter changed
+[PASS] rejects: k=6 certificate with the bound 81 lowered to 80
+[PASS] rejects: k=6 certificate with all parameters zero
+[PASS] rejects: k=6 certificate with one parameter missing
+[PASS] rejects: k=4 certificate with the bound 9 lowered to 8.9
+[PASS] rejects: k=4 certificate with a negative multiplier
+[PASS] rejects: generators that do not commute
+[PASS] rejects: generators that are not independent
+[PASS] rejects: claim that GHZ10 blocks beat Bell pairs at k=10
+[PASS] rejects: claim that Bell pairs beat themselves at k=10
+[PASS] rejects: claim that Bell,Bell,GHZ10 beats Bell pairs at k=14
+[PASS] rejects: zero certificate that Bell pairs are optimal at k=10
+[PASS] the same candidate reader accepts the known k=16 state and the k=6 certificate
+
+38/38 checks passed
+Conclusion: Bell pairs are optimal at k = 2, 4, 6, 8 and are beaten at k = 16.
+Open: k = 10 (121.5 <= E_10 <= 125), 12 and 14. This program does not decide them.
