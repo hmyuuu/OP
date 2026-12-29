@@ -1,0 +1,23 @@
+PC-15847 | Partial Result | exact finite verification
+PASS | polar forms, resonance, symplectic twist, directional jets, collar
+PASS | complex shear, real cutoff and pullback order
+PASS | inverse box vertices and nesting | cases = 1728
+PASS | five arithmetic updates and clock prefixes | final denominator bits = 6007
+PASS | angular occupation and block bounds | cases = 192
+PASS | mark retention, flow tails, confinement
+PASS | independent signs through degree eight | monomials = 495
+REJECTED | wrong polar action divisor | polar form
+REJECTED | reversed polar orientation | polar form
+REJECTED | nonresonant kick | resonance
+REJECTED | nonsymmetric twist | twist symmetry
+REJECTED | overlapping Gaussian ranges | Gaussian separation
+REJECTED | output-side cutoff | input cutoff order
+REJECTED | frozen nesting factor | strict nesting
+REJECTED | undersized second bound | inverse box
+REJECTED | wrong rational increment | detuning
+REJECTED | missing double angle | phase winding
+REJECTED | partial turn | whole turns
+REJECTED | overspent flow budget | flow tail
+REJECTED | only simultaneous sign | pair parity
+PASS | negative controls rejected = 13
+Scope | continuous existence, limits and analytic realization use proof.md
