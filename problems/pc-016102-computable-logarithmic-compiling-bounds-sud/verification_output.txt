@@ -1,0 +1,29 @@
+PC-16102 | exact integer and rational certificate checks
+PASS p=29 n=30 T=102 | raw HS^2 ceilings (5, 41, 213)
+     odd tail D>=10 | other raw norms < 94/5 | extras 0..0
+     identical balanced moments | 2T=204 > 4p=116
+PASS p=61 n=62 T=278 | raw HS^2 ceilings (127, 86, 297)
+     odd tail D>=10 | other raw norms < 67/2 | extras 0..1
+     identical balanced moments | 2T=556 > 4p=244
+PASS p=157 n=158 T=1082 | raw HS^2 ceilings (405, 274, 790, 733, 908, 1169, 2621, 2921, 3680, 4146, 1871)
+     odd tail D>=26 | other raw norms < 661/10 | extras 0..10
+     identical balanced moments | 2T=2164 > 4p=628
+PASS direct symmetric powers agree with all tested odd character sums
+PASS full norm < 13/20 | (13/20)^22 < 1/10000 | q=22 for every M>=1
+PASS b<=1/20 | nondefining squared bound <= 27/160 < (14/33)^2
+PASS rational norm construction | c_12=28250402236875/70368744177664 > 2/5
+Negative controls (each must fail at its indicated check)
+REJECT composite shell | LPS prime hypothesis
+REJECT deleted point | shell cardinality
+REJECT one antipodal lift | positive-real lift and parity
+REJECT wrong scalar sum | defining block
+REJECT missing k=7 | coverage of low odd degrees
+REJECT k=7 HS^2 < 212 | low odd Hilbert-Schmidt bound
+REJECT tail starts at D=8 | infinite odd tail
+REJECT eleventh extra at p=157 | strict sector separation
+REJECT norm < 16/25 at p=29 | full norm ceiling
+REJECT q=21 with same volume test | small-ball length certificate
+REJECT m=11 for alpha=2/5 | strict density margin
+REJECT altered character sum | symmetric-power trace
+PASS 3 shells and 12 expected rejections
+Scope: finite arithmetic only. See proof.md for analytic inputs and reductions.
