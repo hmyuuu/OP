@@ -1,0 +1,24 @@
+PC-11435 | exact algebraic checks | Partial Result
+PASS symmetry - 4 deck maps, 3 conjugacies, 12 disk centers, gap = 3/5 in units pi/2
+PASS cuts - 215 admissible edge deletions
+PASS cap - profile equation, curvature numerator, both collar matches
+PASS conic - complex square, discriminant, connection disk identity
+PASS cartan - 4 torsion and 6 curvature forms, one singular block
+PASS radial - fiber slope in [1/2,1], angular virial in [1/2,2]
+PASS moments - harmonic dimension polynomial, uniform projection law, dyadic tail
+PASS hamiltonian - dual pairing, 2 brackets, strict trapped-shell witness
+REJECT broken reversal - involution
+REJECT unshifted reversal - generator conjugacy
+REJECT unequal end orders - equal cap orders
+REJECT touching tubes - separated incident tubes
+REJECT wrong sine scaling - inner cap equation
+REJECT wrong square sign - square norm
+REJECT wrong connection sign - zero torsion
+REJECT residual axis cone - axis smoothness
+REJECT overstated bound - angular virial
+REJECT too few modes - dimension majorant
+REJECT nonintegrable kernel - Schur radial exponent
+REJECT momentum sign - horizontal duality
+REJECT no warp - strict trapping
+PASS 13 of 13 negative controls rejected as designed
+Scope: finite checks only. Analytic and dynamical arguments are in proof.md.
