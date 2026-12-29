@@ -1,0 +1,49 @@
+PC-425: closed milestone and stale record line. Exact arithmetic in Q(kappa, i).
+
+1. Record line of the task
+[01] PASS  kappa^2 = (n1/n2)^2 sin^2(theta) - 1 = 3168/20857
+[02] PASS  published TE/TM pair is valid and scores 6336/20857  = 0.303782902622
+[03] PASS  published pair does not improve the record
+
+2. Re-implemented rules against published verdicts of the registered checker
+[04] PASS  #466 witness: exact score equals the published objective_exact  2.192515011213469202
+[05] PASS  #4182 witness: exact score equals the published objective_exact  2.192515011213478779
+[06] PASS  #4182 exceeds #466 by less than 1e-14  9.578e-15
+
+3. The global maximum of the scoped problem
+[07] PASS  zero-flux family E = lambda G*: field, power and force identities  (441 exact points, more than the degree)
+[08] PASS  magnetic-node pair has G = 0 and signed score R(c)
+[09] PASS  branch |lambda| = 1, c > 0: (2 m c(1-c^2))^2 <= 16 m^2/27 < 4
+[10] PASS  branch |lambda| = 1, c = 0: bound 2 kappa^2 equals the record line  (best value for opposite beams)
+[11] PASS  rho <= 2,          0 <= c^2 <= 1/16, r in [0,1): coefficients (+,0,-) = (36, 6, 0)
+[12] PASS  rho <= 2,          0 <= c^2 <= 1/16, r in [1,inf): coefficients (+,0,-) = (36, 6, 0)
+[13] PASS  rho <= R(c), 1/16 <= c^2 <  1   , r in [0,1): coefficients (+,0,-) = (30, 0, 0)
+[14] PASS  rho <= R(c), 1/16 <= c^2 <  1   , r in [1,inf): coefficients (+,0,-) = (30, 0, 0)
+[15] PASS  R(3/5) > 2, so the maximum is on the magnetic-node branch
+[16] PASS  R'(c) has the sign of -1274934675u^3 - 11616527u^2 + 142186176u + 10036224
+[17] PASS  the cubic has exactly one root u* in (0,1)
+[18] PASS  maximum rho* lies in #466's interval [2.19251501121347877, 2.19251501121347878]  2.192515011213478779698499
+[19] PASS  #466 is below rho* by less than 1e-14  9.578e-15
+[20] PASS  #4182 is below rho* by less than 1e-30  8.421e-64
+
+4. The scoring rule still gives L3 below the known maximum
+[21] PASS  (3/5, +-4/5) pair: L3 and improves_record, but below #466  2.192511814789
+[22] PASS  weak pair c = 60/901: L3 and improves_record  0.308113263969
+[23] PASS  weak pair is more than 7 times below rho*  ratio 7.116
+[24] PASS  all pairs c = 2k/(k^2+1), k = 3 to the weak pair: L3, below #466  28 pairs
+[25] PASS  record raised to #466's score: #4182 still gets L3
+[26] PASS  record set to the certified cap 2.1925150112134788: above rho*, so L3 is closed
+
+5. Negative controls (each must be rejected)
+[27] PASS  rejected: TE amplitude changed by 1e-30  (complex Poynting vector is not zero)
+[28] PASS  rejected: TM sign flipped  (complex Poynting vector is not zero)
+[29] PASS  rejected: direction (3/5, 4/5 + 1e-30)  (direction is not a unit vector)
+[30] PASS  rejected: equal directions  (directions are equal)
+[31] PASS  rejected: one empty beam  (beam has zero amplitude)
+[32] PASS  rejected: zero-flux pair with an x intensity gradient  (x intensity gradient is not zero)
+[33] PASS  false bound rho <= 1.9 on 1/16 <= c^2 < 1 is refuted by R(3/5)
+[34] PASS  false bound rho^2 <= 0.99 R(c)^2 fails the coefficient test  (5 negative)
+[35] PASS  cubic with a wrong linear sign does not bracket u*
+
+Checks passed: 35
+RESULT: CHALLENGE CONFIRMED
