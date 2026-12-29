@@ -1,0 +1,19 @@
+PC-15658 | exact polynomial and rational certificates
+PASS | symbolic Jacobians, determinant identities, squares
+PASS | six noncommuting Cayley and volume transformations
+PASS | rank-two absorption, two-energy roots and areas
+PASS | case constants, cone mass and bound 10^46 in (17)
+PASS | one-pole cancellation, inertia count 1 -> 2
+PASS | nine periodic graphs, normalization, path cofactors
+EXPECTED FAIL | real | complex volume element
+EXPECTED FAIL | conjugate | complex completion of squares
+EXPECTED FAIL | sign | Cayley relative phase
+EXPECTED FAIL | power | matrix Cauchy volume
+EXPECTED FAIL | derivative | rank-two absorption
+EXPECTED FAIL | box | reference box mass
+EXPECTED FAIL | segment | integration segment fits
+EXPECTED FAIL | cone | inertia cone interval
+EXPECTED FAIL | inertia | augmented inertia identity
+EXPECTED FAIL | ordered | Haar area normalization
+PASS | 6 certificate groups, 10 negative controls rejected
+Scope | finite algebra and constants, analytic arguments in proof.md

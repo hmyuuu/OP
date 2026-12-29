@@ -1,0 +1,22 @@
+PC-011938 | exact finite verification | rational arithmetic
+PASS canonical primitive, signed square completion and twist correction
+PASS split integral, endpoint jump, action kick and compatibility
+PASS translated graph transport and projected energy residual
+PASS Fourier primitive and stationary trace for symbolic frequency
+PASS ranks 6, 7, 7, 3 for triple jets, four visits, harmonics and shifted leaves
+PASS leaf primitive, telescoping and 605 resonant Fourier indices
+PASS projected energy sign, divided difference and both twist orientations
+PASS quarter-turn example | amplitude >= 179/3136 | normalized reduced curvature magnitude >= 32041/4917248
+REJECT reverse the momentum shear (shear)
+REJECT omit the endpoint jump (endpoint jump)
+REJECT reverse the action kick (kick)
+REJECT reverse the forcing difference (transport)
+REJECT omit the shear in the closed form (closed form x)
+REJECT coalesce the last two visits (four hits)
+REJECT omit the final translation (telescope)
+REJECT reverse the primitive (leaf primitive)
+REJECT reverse the averaged energy difference (shifted energy)
+REJECT weaken the hyperbolic rate to 4 (amplitude bound)
+REJECT drop the mixed derivative (crest Hessian)
+PASS all positive groups and 11 expected rejections
+Scope: finite certificates only. The general proof requires expert review.
