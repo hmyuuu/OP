@@ -1,0 +1,25 @@
+PC-10090 | exact algebra and scale audit | integers and rationals
+PASS  symbolic scale gaps, diameter joining, degree, tail and area exponents
+PASS  threshold parameters in 244 exact cases
+PASS  Gaussian shift and covariance entries for 1022 charge words, 98 neutral
+PASS  two-site log partition vs centered heat recursion through order 8 | 4763 Fourier monomials
+PASS  heat multiplier powers 1..3 and exceptional-area inclusion
+PASS  generator vs expanded defect for N=1,2,3,7,8 | monomials 2,25,66,410,541
+PASS  centering, likelihood, tilted BSDE and entropy signs
+PASS  six noncommuting rational steps with adjoint sources
+REJECT only one neutral gain | neutral gap
+REJECT global area Lipschitz bound | area concentration
+REJECT reverse imaginary shift | complex shift sign
+REJECT skip neutral centering | Fourier neutral subtraction
+REJECT reverse heat trace | Fourier flow
+REJECT lose heat length factor | Cameron-Martin length power
+REJECT drop trace cross term | defect polynomial
+REJECT flip vacuum remainder | defect polynomial
+REJECT omit orders above N | defect polynomial
+REJECT drop multiplier pairing | defect polynomial
+REJECT wrong scalar prefactor | Girsanov factorization
+REJECT double quadratic variation | Girsanov factorization
+REJECT reverse Brownian shift | backward drift
+REJECT omit adjoint transpose | adjoint transpose
+PASS  all 14 negative controls rejected for the intended reason
+Scope limited to algebraic checks. Analytic estimates require review of proof.md.
