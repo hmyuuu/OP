@@ -1,0 +1,21 @@
+PC-13575 exact checks
+PASS rational analytic bounds and chart collar
+PASS two cuts n=1..4 square=72
+PASS change of scale and 462 independent disk entries
+PASS full truncated Gram inequalities d=1,4 four columns each
+PASS d=1 R=128 mass>7/8 low-window-ppm=286431
+PASS d=4 R=1472 mass>7/8 low-window-ppm=52018
+PASS d=9 R=6912 mass>7/8 low-window-ppm=5357
+PASS d=16 R=21248 mass>7/8 low-window-ppm=277
+PASS d=25 R=51200 mass>7/8 low-window-ppm=6
+PASS joint primary spectrum, mixed annulus and three-leg inversion
+REJECT wrong empty-torus sign - four-hole inclusion-exclusion
+REJECT unreflected transfer - orthogonal cut trace mismatch
+REJECT wrong K sign - descendant change of scale
+REJECT missing radial factor - Möbius disk coefficient mismatch
+REJECT missing descendant metric - nonpositive Schur pivot
+REJECT insufficient cutoff - nonpositive Schur pivot
+REJECT misaligned residues - joint primary spectrum outside frame bounds
+REJECT lost multiplicity - rank-deficient probes
+REJECT corrupted trilinear coefficient - three-leg tensor mismatch
+PASS all finite checks with 9 expected rejections
