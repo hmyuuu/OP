@@ -1,0 +1,24 @@
+PC-12945 | exact finite checks | integers and rational numbers
+PASS d=16: 589 supports, all pairs, 3 slab lengths, 105840 descents
+PASS corner balance, 6 shears, 7 shift polynomials, normal averages, periods 2..17
+PASS n=3: both directed support histograms agree at all 256 cell offsets modulo parity
+PASS n=3: 8 words, every proper marginal, 64 shifts, cycle and coordinate counts at L=6,9
+PASS n=3, d=64: density within 1e-20 of 7, contact excess < 1e-20, gap within 1e-20 of 6144/7
+PASS n=4: 16 words, every proper marginal, 64 shifts, cycle and coordinate counts at L=6,9
+PASS n=4, d=64: density within 1e-20 of 9, contact excess < 1e-20, gap within 1e-20 of 65536/9
+PASS n=5: 32 words, every proper marginal, 64 shifts, cycle and coordinate counts at L=6,9
+PASS n=5, d=64: density within 1e-20 of 11, contact excess < 1e-20, gap within 1e-20 of 655360/11
+PASS n=6: 64 words, every proper marginal, 128 shifts, cycle and coordinate counts at L=6,9
+PASS n=6, d=128: density within 1e-20 of 13, contact excess < 1e-20, gap within 1e-20 of 6291456/13
+PASS rooted triangles (6144, 2048, 3072), exceptional fraction < 1e-20, fixed-site cycle contribution < 1e-12
+Negative controls
+REJECT add a forbidden four-set (overlap)
+REJECT narrow four-set slabs (missing adjacent plane)
+REJECT omit one sign corner (corner balance)
+REJECT omit a parity input (nonuniform lower marginal)
+REJECT omit a label translation (unbalanced labels)
+REJECT open the triangle (grid triangles)
+REJECT delete last half-integer (coordinate multiplicity)
+REJECT use too small a cell (contact excess)
+PASS all positive checks and 8 expected rejections
+Scope: finite identities and bounds. General proof and MRJ limitations are in proof.md.
