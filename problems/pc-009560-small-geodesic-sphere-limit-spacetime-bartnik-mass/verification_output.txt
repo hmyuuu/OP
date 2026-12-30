@@ -1,0 +1,23 @@
+PC-9560 | exact polynomial and rational checks
+PASS Hessian and Hamiltonian (5)
+PASS General Taylor data and sphere fluxes (16)
+PASS Spherical constraints and scalar repair (11)
+PASS Compact interpolation and flux balance (64)
+PASS Boosted Schwarzschild and throat (9)
+PASS Gaussian corner formulas (4)
+PASS Mass, area and decay powers (15)
+REJECT scalar trace | graph scalar (residual -2 at B00*B00)
+REJECT mixed factor | third-order scalar polarization (residual 1 at B00*U11)
+REJECT graph sign | order-two energy flux (residual -1/3 at B00*B11)
+REJECT momentum normalization | order-two momentum flux (residual -1/12 at L01_1)
+REJECT angular sign | radial scalar (residual 4 at q*u2)
+REJECT tangent weight | radial divergence (residual 1 at q*v0_)
+REJECT repair source | positive DEC repair (residual 1 at q*q*q*q)
+REJECT trace inverse | trace reversal (residual -1/3 at P00)
+REJECT cyclic sign | symmetrization (residual -1 at B0_01)
+REJECT outer derivative | third-order flux budget (residual -8 at 1)
+REJECT boost momentum | boost longitudinal flux (residual -4 at e*v*v*v*x*x)
+REJECT jump weight | Gaussian scalar curvature (residual 1/2 at g00_2*g00_2)
+REJECT area scaling | physical area exponent (residual -1 at 1)
+PASS 124 identities | 13 of 13 mutations rejected
+Finite algebra only. Geometric arguments and external theorems require review.
