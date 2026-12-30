@@ -1,0 +1,18 @@
+PC-004737 | Partial Result | exact finite checks
+PASS wall, chord gap, endpoint, ray polynomial and triangle identities
+PASS dyadic precision 8192 bits | initial leg plus 672 flights
+PASS first collision at every step | all endpoint radii positive
+PASS 1258 < certified length < 1259
+PASS 215*(3+2*sqrt(2)) < 1258 | analytic flux law implies T < 1/216
+REJECT wrong Hessian constant - chord Hessian gap
+REJECT flipped endpoint term - moving endpoint sign
+REJECT wrong ray coefficient - intersection cubic
+REJECT upward triangle - triangle reflection
+REJECT wrong initial angle - wrong supplementary ray
+REJECT doubled reflection - reflection fails unit speed
+REJECT displaced interval - end signs do not certify a crossing
+REJECT skipped earlier root - cannot exclude earlier collision
+REJECT inflated length - flight length threshold
+REJECT overstated exclusion - claimed scar bound
+PASS all 10 negative controls rejected at their intended checks
+Finite checks complete. The analytic arguments are in proof.md.

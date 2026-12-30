@@ -1,0 +1,26 @@
+PC-004523 | Partial Result | finite exact checks
+  REJECT drop moment growth in (3) - fourth moment too large
+PASS matrix trace moments p=1..5 on 256 signings 22 554 20062 911314 48147622
+PASS tower fields of sizes 2, 4, 16, 256 and absolute traces
+  REJECT 3-wise shifts in place of 4-wise - centered energy moment changed
+PASS 65536 polynomial seeds, 70 four-coordinate marginals, 128 distinct signings, unscaled trace expectations 8 40 24
+  REJECT omit the square root normalization in (5) - energy amplified
+PASS four-label centered matrix shifts, 256 complete shift assignments
+PASS 2880 shift schedules, maximum 20 reductions, grid, coding, sampler and width inequalities
+  REJECT reuse the ket rounding for the bra - biased measurement matrix
+PASS two complex gates, 16 rounded products, 256 ordered pairs
+  REJECT omit adjoint in dilation - wrong positive square
+  REJECT certify using odd trace - large singular value invisible
+  REJECT truncate a negative carry toward zero - Gaussian integer trace changed
+  REJECT compare with too few residue bits - comparison wrapped
+PASS real and Gaussian integer traces reconstructed by columns 35739104 337
+  REJECT ask twice at the same control bit - lost grid bit
+  REJECT exclude the zero direction - nonuniform query marginal
+  REJECT fix the Hadamard row ordering - nonuniform query marginal
+PASS GF(16) decoder, 576 error supports, 64 full reconstructions, 240 uniform slots per side
+  REJECT accept the all-zero seed without testing - toy trace limit violated
+PASS toy mask seed (0, 0, 0, 2) after 2 failures, 25 ordered tests, 15 circuit-state comparisons
+PASS lazy 4 by 4 torus via 16 exact pivots and implicit walk selection
+PASS classical fourth-moment benchmark for all 16 four-sign targets
+PASS all finite checks, 12 negative controls rejected
+Asymptotic arguments require review of proof.md.
