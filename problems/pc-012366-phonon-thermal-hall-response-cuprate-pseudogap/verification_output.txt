@@ -1,0 +1,58 @@
+PASS unitary kernels, reciprocity, balance and spherical first harmonics
+PASS 192 exact matrix solves with circle checks and 5 slope witnesses
+B(T)   T(K)     L       Y     |H|mW   model_mW   error%   control/T
+15   16.768  2.8421  1.1453   14.797    13.972    -5.577    0.00162
+15   19.879  2.9502  1.2383   14.101    14.283     1.287    0.02251
+15   22.984  2.9905  1.3061   14.056    13.873    -1.302    0.02878
+15   26.081  2.9889  1.3522   12.745    13.126     2.989    0.00844
+15   29.171  2.9722  1.3880   12.119    12.319     1.650    0.00694
+15   32.255  2.9395  1.4162   11.243    11.404     1.435    0.00298
+15   37.382  2.8640  1.4527    9.952     9.806    -1.466   -0.00355
+15   42.499  2.7793  1.4824    8.765     8.293    -5.389   -0.00097
+15   47.608  2.7012  1.5098    7.599     7.007    -7.787   -0.00914
+15   52.711  2.6354  1.5377    6.636     5.957   -10.233   -0.00792
+15   57.808  2.5825  1.5671    5.836     5.104   -12.541   -0.00606
+15   62.903  2.5429  1.5997    5.265     4.411   -16.222   -0.00107
+15   69.008  2.5117  1.6451    4.807     3.731   -22.370   -0.00426
+15   75.103  2.4949  1.6978    4.432     3.165   -28.584   -0.00286
+15   83.270  2.3605  1.7789    3.850     1.692   -56.055    0.00207
+15   93.366  2.3385  1.8942    3.490     0.992   -71.562    0.00207
+10   16.774  2.7908  1.1213   10.348    10.132    -2.090    0.02279
+10   19.884  2.9023  1.2175   10.433    10.366    -0.641    0.02118
+10   22.988  2.9502  1.2877   10.191    10.127    -0.626    0.02963
+10   26.084  2.9526  1.3341    9.781     9.619    -1.665    0.00852
+10   29.173  2.9401  1.3714    8.901     9.052     1.700    0.00644
+10   32.235  2.9087  1.4011    8.375     8.372    -0.039    0.00220
+10   37.378  2.8404  1.4399    7.408     7.239    -2.282   -0.00319
+10   42.493  2.7601  1.4714    6.510     6.138    -5.723   -0.00361
+10   47.629  2.6861  1.5003    5.425     5.205    -4.073   -0.00800
+10   52.732  2.6237  1.5292    4.540     4.440    -2.213   -0.00554
+10   57.811  2.5726  1.5598    4.209     3.807    -9.548   -0.00552
+10   62.844  2.5330  1.5933    3.668     3.282   -10.528   -0.00240
+10   68.566  2.4931  1.6371    3.261     2.729   -16.302   -0.00483
+10   74.635  2.4784    -       2.978    no Y bracket
+10   82.791  2.3313    -       2.709    no Y bracket
+10   92.858  2.3258    -       2.302    no Y bracket
+T < 43 K: 16 residuals, max absolute relative % 5.7233
+T < 53 K: 20 residuals, max absolute relative % 10.2335
+T < 100 K: 29 residuals, max absolute relative % 71.5622
+15 T inputs only, 10 T Hall, T < 43 K: max absolute relative % 4.4398
+15 T inputs only, 10 T Hall, T < 100 K: max absolute relative % 66.6543
+Max observed relative longitudinal shift %, p=0.21 1.8131
+Cool window, +/-5% parameter rectangle: max relative % 14.2023
+One channel at 15 T: 23% error bands disjoint in inferred skew rate
+Commuting lower bound on R^2 = 75.1127
+Hot/cool C ratio at 15 T, perturbed boxes: min 2.1056, cap 1.6828
+If g does not rise, necessary k ratio at least 1.2512
+Minimum additional hot Hall share, central / box lower bounds 0.5512 0.2008
+REJECT stretch - unitarity
+REJECT reverse - first harmonic
+REJECT unpaired - first harmonic
+REJECT common - first harmonic
+REJECT bare - inverse circle
+REJECT scalar - rate contrast
+REJECT linear - cool comparison
+REJECT bottom - cool comparison
+REJECT no_field - cool comparison
+REJECT weak - hot obstruction
+PASS all checks, 10 negative controls rejected

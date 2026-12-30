@@ -1,0 +1,38 @@
+PC-011348 | conditional dipole SERTA | interval certificate
+TO THz [0.2640983126, 0.2640983126] polarity^2 [1/u] [0.03274933329, 0.03274933329]
+TO THz [0.7962454209, 0.7962454209] polarity^2 [1/u] [0.01872411840, 0.01872411840]
+TO THz [2.6266114211, 2.6266114211] polarity^2 [1/u] [0.25785409952, 0.25785409952]
+LO THz [0.5640974693, 0.5640974693] polarity^2 [1/u] [0.00153457504, 0.00153457504]
+LO THz [1.0279835156, 1.0279835156] polarity^2 [1/u] [0.00761496150, 0.00761496150]
+LO THz [3.9378500407, 3.9378500407] polarity^2 [1/u] [0.30017801466, 0.30017801466]
+Common 37-temperature fit: gamma1 [0.8932853, 0.8932854] gamma12 [0.9720096, 0.9720097] difference [0.0787243, 0.0787244]
+300 K electron mobilities [cm^2/(V s)]: [41.734083, 41.734084] [37.641813, 37.641814]
+300 K silent variance [A^2]: [0.30698451, 0.30698452]
+Isotropic |a| at eta=0.04 [A^-2]: [0.05319464, 0.05319465]
+Trace-free a at eta=0.04 [A^-2]: [0.07522858, 0.07522859]
+Integration cells excluding two tails: 1546
+300 K x=1: Gamma1 [1/ps] [277.714367, 277.714368] K3/K1 [19.163395, 19.163396] TO1 fraction [0.882874, 0.882875]
+300 K x=1 eta=0.04: Gamma3 [1/ps] [8.515120, 8.515121]
+All 37 linear intervals cover the table. Max relative endpoint error <= 0.0029936
+Uniform C_T upper bound: 2.9828398
+Positive OLS coefficient sum: [1.16804775, 1.16804776]
+All-order test eps=0.005 q=0.01: |delta gamma| <= 0.0575496
+eta  trace sign    R(300 K)    mu(300 K) [cm^2/(V s)]    delta gamma    gamma
+.04 +1 [0.885182, 0.896562] [33.319889, 33.748192] [0.104170, 0.139992] [1.076180, 1.112001]
+.04 +0 [0.971916, 0.975748] [36.584709, 36.728923] [0.040078, 0.052458] [1.012088, 1.024468]
+.04 -1 [1.063986, 1.074051] [40.050397, 40.429196] [-0.048178, -0.025480] [0.923832, 0.946530]
+.06 +0 [0.939000, 0.947045] [35.345688, 35.648463] [0.086896, 0.113157] [1.058905, 1.085166]
+.10 -1 [1.047088, 1.066465] [39.414295, 40.143641] [0.090490, 0.128278] [1.062499, 1.100288]
+Dispersive construction: variance support (0,6] THz
+b [0.08, 0.08] limit R300 [0.857338, 0.869503] limit delta [0.091424, 0.149934] delta allowing q<=0.001 [0.083415, 0.157943]
+b [-0.08, -0.08] limit R300 [1.160818, 1.181475] limit delta [-0.177065, -0.102842] delta allowing q<=0.001 [-0.185074, -0.094833]
+Flat example L=4, |b|=0.08: max J_T/M1 <= 0.0007576708
+REJECT iodine sign by Born neutrality
+REJECT unscreened splitting by LO3 calibration
+REJECT slope sign by slope orientation
+REJECT omit contraction by Wick reconstruction
+REJECT omit permutations by Wick reconstruction
+REJECT drop TO by three-line weight sum
+REJECT negative sideband by detailed balance
+REJECT mixed multiplicity by three-line weight sum
+PASS | 37 temperatures | 5 local cases | 2 dispersive bounds | 8 rejected controls
