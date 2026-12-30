@@ -1,0 +1,35 @@
+PC-11324 | protected vertices and truncated five-brane model
+I0 [0.718049781462, 0.718049781466] b0^2 [0.932660368542, 0.932660368545] c [5.9241162002, 5.9241162004]
+anti pi^2 Gamma2/e^2 = 96 | Gamma4 = 0 | D3 both zero
+E1/disk nonperturbative remainder < 2e-9
+M 16 X 1.051 charged disk [-10.7365, -10.7160] E1 [-10.0634, -10.0435] positivity threshold [9.0435, 9.0634]
+M 16 X 0.913 charged disk [-14.2295, -14.1983] E1 [-13.4545, -13.4242] positivity threshold [12.4242, 12.4545]
+M 18 X 0.796 charged disk [-18.7230, -18.6759] E1 [-17.9328, -17.8867] positivity threshold [16.8867, 16.9328]
+M 20 X 0.808 charged disk [-18.1706, -18.1256] E1 [-17.4700, -17.4259] positivity threshold [16.4259, 16.4700]
+M 16 X 0.746 charged disk [-21.3186, -21.2615] E1 [-20.3701, -20.3142] positivity threshold [19.3142, 19.3701]
+M 13 X 3.449 charged disk [-0.9964, -0.9957] E1 [-0.7440, -0.7434] positivity threshold [-0.2566, -0.2560]
+stationary-locus angular derivative < -38 (512 cells + tail)
+critical p/M [0.080488475, 0.080488476] fold slope [-6.257506, -6.196230]
+13 angles [0.6668888, 0.6668889] [0.8867700, 0.8867701] V [0.8747132, 0.8747133] [0.8814402, 0.8814403] barrier [0.0067269, 0.0067270] H/(2a) [5.132, 5.288] [-14.295, -14.170] slope [-19.582, -19.302]
+16 angles [0.4902016, 0.4902017] [0.9930540, 0.9930541] V [0.9200529, 0.9200530] [1.0133834, 1.0133835] barrier [0.0933304, 0.0933305] H/(2a) [88.687, 89.112] [-30.828, -30.660] slope [-119.940, -119.348]
+18 angles [0.4257568, 0.4257569] [1.0229601, 1.0229602] V [0.9373210, 0.9373211] [1.1079667, 1.1079668] barrier [0.1706456, 0.1706457] H/(2a) [254.442, 255.192] [-39.585, -39.389] slope [-294.777, -293.831]
+20 angles [0.3778601, 0.3778602] [1.0429113, 1.0429114] V [0.9494518, 0.9494519] [1.2048307, 1.2048308] barrier [0.2553788, 0.2553789] H/(2a) [601.264, 602.538] [-47.856, -47.633] slope [-650.393, -648.897]
+part 0 boxes 10
+part 1 boxes 129
+part 2 boxes 1
+part 3 boxes 7
+M 13 first-hemisphere onset X in (41, 41.4) cells 1584
+M 16 first-hemisphere onset X in (17, 17.3) cells 473
+M 18 first-hemisphere onset X in (13.8, 14) cells 434
+M 20 first-hemisphere onset X in (11.9, 12.1) cells 467
+H + X^2 W | slope < -13 to pi/2, convex to 1.8, increasing to pi
+REJECT warp / electric Hessian
+REJECT magnetic / five-form vertex
+REJECT WZ / five-form vertex
+REJECT projector / curvature vertex
+REJECT conjugate / disk ratio
+REJECT tension / disk ratio
+REJECT gradient 40 / gradient core
+REJECT negative c5 / gradient tail
+REJECT b0 fourth power squared / stationary bracket
+PASS | 9 mutations rejected. No bound on physical omitted terms.

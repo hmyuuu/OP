@@ -1,0 +1,62 @@
+PC-11323 | exact relations and outward rational intervals
+Conditional on the data boxes and sector assumptions in proof.md.
+PASS | scalar and mixed two-field Taylor checks
+Example 1 active 150 large [10, 56] index 3 phase order 3 supported after deletion 133
+  forced/local self [8126.9,8127.0] [65388.7,65388.9]
+  D 10 l1 805 loss [181.938,181.939] margin [494.100,494.101]
+  D 56 l1 917/3 loss [69.631,69.633] margin [2841.061,2841.062]
+  finite floors / E0, additive and mixed [0.31785,0.31786] [0.09152,0.09153]
+  negative weights 2 absW [0.010720681,0.010720699] B/H^2 [0.0663319,0.0663575]
+  S P [0.0130714,0.0130715] [0.0685564,0.0685566]
+  R0 R1 R2 [1.557468,1.557471] [0.152590,0.152620] [0.011055,0.011060]
+  pure fourth / joint sufficient radii [2237.44,2238.31] [266.97,266.99]
+Example 2 active 150 large [10, 56] index 3 phase order 3 supported after deletion 133
+  forced/local self [8363.2,8363.3] [66077.9,66078.0]
+  D 10 l1 805 loss [159.175,159.176] margin [655.052,655.053]
+  D 56 l1 917/3 loss [60.905,60.906] margin [3261.467,3261.468]
+  finite floors / E0, additive and mixed [0.03047,0.03049] [0.13072,0.13074]
+  negative weights 2 absW [0.004595948,0.004595956] B/H^2 [0.0464590,0.0464976]
+  S P [0.0126407,0.0126409] [0.0657745,0.0657747]
+  R0 R1 R2 [2.531589,2.531593] [0.162162,0.162230] [0.007743,0.007750]
+  pure fourth / joint sufficient radii [9241.13,9248.81] [831.13,831.21]
+Example 3 active 150 large [10, 56] index 3 phase order 3 supported after deletion 133
+  forced/local self [12239.1,12239.3] [88475.8,88476.0]
+  D 10 l1 805 loss [139.251,139.252] margin [791.744,791.745]
+  D 56 l1 917/3 loss [53.337,53.338] margin [3611.750,3611.751]
+  finite floors / E0, additive and mixed [0.22378,0.22380] [0.16638,0.16639]
+  negative weights 2 absW [0.020949732,0.020949763] B/H^2 [0.0310058,0.0310387]
+  S P [0.0118606,0.0118607] [0.0408833,0.0408834]
+  R0 R1 R2 [2.219534,2.219538] [0.123952,0.124019] [0.005167,0.005174]
+  pure fourth / joint sufficient radii [16558.03,16575.55] [1478.95,1479.10]
+Example 4 active 93 large [8, 10, 30] index 4 phase order 24 supported after deletion 92
+  forced/local self [14568.3,14568.4] [2530.2,2530.3] [77288.4,77288.6]
+  D 8 l1 162 loss [31.200,31.201] margin [1122.374,1122.376]
+  D 10 l1 45 loss [8.778,8.779] margin [483.039,483.040]
+  D 30 l1 267 loss [51.462,51.464] margin [2659.125,2659.126]
+  finite floors / E0, additive and mixed [0.51985,0.51987] [0.55867,0.55869]
+  arbitrary phases, uplift alone [0.25088,0.25090]
+  negative weights 18 absW [0.050784671,0.050784747] B/H^2 [0.0267186,0.0267393]
+  S P [0.0118850,0.0118851] [0.0319637,0.0319638]
+  R0 R1 R2 [1.269896,1.269900] [0.087137,0.087171] [0.004453,0.004457]
+  pure fourth / joint sufficient radii [51176.75,51216.27] [4721.44,4721.80]
+Example 5 active 93 large [13, 49, 74] index 3 phase order 3 supported after deletion 92
+  forced/local self [21568.1,21568.2] [26831.3,26831.5] [7925.6,7925.7]
+  D 13 l1 253 loss [48.615,48.616] margin [1319.603,1319.604]
+  D 49 l1 533/3 loss [33.754,33.755] margin [1692.855,1692.856]
+  D 74 l1 583/3 loss [36.626,36.627] margin [697.493,697.494]
+  finite floors / E0, additive and mixed [0.77152,0.77153] [0.42220,0.42221]
+  arbitrary phases, uplift alone [0.29362,0.29364]
+  negative weights 19 absW [0.028698704,0.028698746] B/H^2 [0.0481736,0.0481839]
+  S P [0.0084197,0.0084198] [0.0264327,0.0264329]
+  R0 R1 R2 [0.528943,0.528945] [0.076383,0.076392] [0.008028,0.008031]
+  pure fourth / joint sufficient radii [3775.51,3776.33] [707.03,707.07]
+REJECT ray - singular divisor complement
+REJECT coxeter - active partition
+REJECT volume - affine Euler identity
+REJECT axion - phase and projected Kahler form
+REJECT basis sign - phase and projected Kahler form
+REJECT tail - tail margin
+REJECT extra uplift scale - auxiliary norm
+REJECT mass - Hessian thresholds
+REJECT double Kahler factor - finite positivity
+PASS | 5 cases | 9 negative controls | no amplitude or vacuum certification
