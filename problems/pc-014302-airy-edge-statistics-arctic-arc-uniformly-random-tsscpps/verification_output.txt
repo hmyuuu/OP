@@ -1,0 +1,22 @@
+PC-14302 | finite exact verification
+Independent cube/path counts n=1..5: 1 2 7 42 429
+Packed endpoints, complements, tilted weights: 1703
+Independent superposition pairs: 243336
+Spectral diagonal entries vs path counts: 88
+Conditional data sets (bridge, free exit): (6553, 858)
+Shifted sorting inequalities: 219805
+Rational smooth arc points: 53
+REJECTED shift starts | cube/path equivalence
+REJECTED allow contacts | cube/path equivalence
+REJECTED shift factorial | packed count
+REJECTED change tilt | tilted probability
+REJECTED keep even slots | decimation support
+REJECTED double ties | decimation weights
+REJECTED linear output | decimation weights
+REJECTED perturb one rate | detailed balance
+REJECTED shift spectrum | Fermi threshold
+REJECTED forbid last free jump | conditional segment law
+REJECTED reverse shear | arc coordinates
+REJECTED halve cubic denominator | Airy units
+PASS | all finite checks | 12 mutations rejected
+Analytic convergence arguments require proof review.
