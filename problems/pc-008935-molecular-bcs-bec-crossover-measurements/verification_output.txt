@@ -1,0 +1,23 @@
+PC-008935 | exact synthetic checks | no experimental data
+PASS path isometry, exterior phase filters: 125 two-port cases + 2 four-port cases
+PASS 8 input modes: 28 pair labels, 15 sectors, 64 ordered within-sector entries
+PASS matrix, channel and sign-test shot bounds, rational log enclosures: (3757810, 2952, 1534)
+PASS difference mask: D=1063993, shifts=1032, W=[-265998,265998], n=132999
+PASS every nonzero difference once; error^2 <= 1132081104049/73089917519616 < 1/64
+PASS synthetic spectral benchmark: lead=66500/132999, runner-up=66499/35377335003, certified lead>1/4, gap>0
+PASS reflected Fourier construction: balls=7,14, matched edges=20, unequal hidden edges=54
+PASS angular mixtures: [144, 4356, 48400] complex entries equal at orders 1,2,3; Re<A^2>/n^2 = +/-2/45
+PASS <J^2>/n^2 real=1/5, chiral=17/45, difference=8/45
+PASS 65536 local reductions and overlapping-template <J^2>/n^2=1/4
+PASS composite projection: 3/5 <= 33/50 <= 15/22 <= 1; sharp PSD tail example
+REJECT phase | exterior harmonic
+REJECT gain | exterior harmonic
+REJECT exchange | exterior harmonic
+REJECT transpose | matrix convention
+REJECT round | shot ceiling
+REJECT shift | difference multiplicity
+REJECT weight | oracle equality
+REJECT Pauli | chiral splitting
+REJECT empty | local pair reduction
+REJECT tail | tail norm
+PASS all checks and 10 negative controls

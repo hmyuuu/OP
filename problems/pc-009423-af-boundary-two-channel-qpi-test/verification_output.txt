@@ -1,0 +1,30 @@
+PC-009423 | exact rational and outward-integer checks
+PASS saddle isolation, geometry, arc exclusion, multiplicities
+PASS BdG site residues, T numerators, two-channel power curve
+PASS signed area and correlated impurity mixture
+PASS binary shifts +/-1, gamma=1: P/pi=3/8, A_second/pi=1/2
+PASS F(16,64) in [0.213275,0.217183] > 3 F(16,0)
+PASS binary mean F(16-X,60) in [0.208184,0.212091] > 3 times center
+t=1, A=1.50, D=0.16 | normal-state holes per site
+M=1.16  p=[0.067612,0.067840]  Es=[0.0656585,0.0656586]  EF-Es=[0.0003111,0.0003112]  r=[0.097474,0.097475]  2alpha/pi=[0.267834,0.267835]  Cstar=[0.016948,0.016949]
+M=1.10  p=[0.079219,0.079485]  Es=[0.0712673,0.0712674]  EF-Es=[0.0002867,0.0002868]  r=[0.089802,0.089803]  2alpha/pi=[0.292613,0.292614]  Cstar=[0.017081,0.017082]
+M=1.00  p=[0.098266,0.098599]  Es=[0.0797435,0.0797436]  EF-Es=[0.0002564,0.0002565]  r=[0.080257,0.080258]  2alpha/pi=[0.330975,0.330976]  Cstar=[0.017307,0.017308]
+M=0.90  p=[0.116869,0.117279]  Es=[0.0874016,0.0874017]  EF-Es=[0.0002340,0.0002341]  r=[0.073225,0.073226]  2alpha/pi=[0.366783,0.366784]  Cstar=[0.017531,0.017532]
+M=0.80  p=[0.134934,0.135432]  Es=[0.0944406,0.0944407]  EF-Es=[0.0002166,0.0002167]  r=[0.067767,0.067768]  2alpha/pi=[0.400875,0.400876]  Cstar=[0.017740,0.017741]
+M=0.70  p=[0.152354,0.152951]  Es=[0.1009902,0.1009903]  EF-Es=[0.0002025,0.0002026]  r=[0.063372,0.063373]  2alpha/pi=[0.433825,0.433826]  Cstar=[0.017918,0.017919]
+M=0.65  p=[0.160779,0.161430]  Es=[0.1041107,0.1041108]  EF-Es=[0.0001965,0.0001966]  r=[0.061473,0.061474]  2alpha/pi=[0.450011,0.450012]  Cstar=[0.017988,0.017989]
+unfolded A=1.60, M=0, D=0.16  p=[0.226706,0.227125]  regular crossing
+reference band A=1.65, D=0.60
+M=1.00  Es=[0.3300000,0.3300001]  EF-Es=[0.0120526,0.0120527]  r=[0.272727,0.272728]  2alpha/pi=[0.354978,0.354979]  Cstar=[0.018758,0.018759]
+M=0.50  Es=[0.4459820,0.4459821]  EF-Es=[0.0089904,0.0089905]  r=[0.201801,0.201802]  2alpha/pi=[0.519110,0.519111]  Cstar=[0.019702,0.019703]
+PASS reference beta*log(50)*0.1 < 0.2 for both bands
+REJECT replace contact by FS value | completed square
+REJECT double normal curvature | saddle metric
+REJECT use inadequate separation | arc exclusion
+REJECT omit folded partner | channel count
+REJECT erase sign change | on-site residue
+REJECT reverse hole denominator | T numerators
+REJECT average powers before amplitudes | variance curvature
+REJECT replace individual power by coherent power | mixture area
+REJECT halve pocket multiplicity | first doping
+PASS all finite checks and 9 negative controls
