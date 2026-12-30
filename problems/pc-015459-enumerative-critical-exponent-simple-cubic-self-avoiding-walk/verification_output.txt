@@ -1,0 +1,18 @@
+Exact powers 7/19 8/19 gain 3/95 scalar bounds OK
+Finite-scale log constant 75000000 converted constant 9600000000
+Dyadic budgets verified at 68 k values, largest 256
+SAW counts n=0..7 1 6 30 150 726 3534 16926 81390
+Bridge counts n=0..7 1 1 5 21 89 369 1553 6573
+Two-arm and padded codec round trips 102763 rooted cycles 3606 erasures 12
+Tail/bridge/connector cases 343872 with erasure 20508 maximum erasures 2
+Four-run stages 216 previous displacements 8 exact mean hits 282
+REJECT first maximum -> strict tail
+REJECT omit pair reflection -> pair displacement
+REJECT forget cyclic offset -> cycle root
+REJECT insert loops forwards -> insertion site
+REJECT flatten displacement box -> translation support
+REJECT reduce scale exponent -> terminal balance
+REJECT raise scale exponent -> stage balance
+REJECT shrink padding -> padding capacity
+REJECT inflate padding -> padding weight
+PASS finite audits and all 9 negative controls
