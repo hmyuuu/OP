@@ -5,7 +5,8 @@ Usage:  python3 -I -B verify_proposal.py                 run all default checks
         python3 -I -B verify_proposal.py --candidate F   check a "yes" certificate (JSON)
 
 Python 3 standard library only.  Units: gamma = 1.
-Scope: checks the stated bounds, examples and controls.  It does NOT decide D = 9.
+Scope: sample dynamics, exact finite certificates, a rank comparison and controls.
+The general proofs are in sources.md. This program does not decide D = 9.
 """
 import cmath
 import json
@@ -382,6 +383,67 @@ def run_candidate(path):
     return 0
 
 
+def minor_step(lam, w, m):
+    """Return e_m and its drift from the principal minors of the SME (gamma=1).
+
+    Work before cancellations. The diagonal drift changes one factor of a
+    minor and an off-diagonal noise pair replaces two factors. No division by
+    eigenvalues or gaps is needed, including at zero or repeated eigenvalues.
+    """
+    indices = range(len(lam))
+    diag = [-2 * sum(w[i][j] * (a - b) for j, b in enumerate(lam))
+            for i, a in enumerate(lam)]
+    value = drift = Fr(0)
+    for subset in combinations(indices, m):
+        value += math.prod(lam[i] for i in subset)
+        for i in subset:
+            drift += diag[i] * math.prod(lam[k] for k in subset if k != i)
+        for i, j in combinations(subset, 2):
+            rest = math.prod(lam[k] for k in subset if k != i and k != j)
+            drift -= 2 * w[i][j] * (lam[i] + lam[j]) ** 2 * rest
+    return value, drift
+
+
+def rank_checks():
+    """Use exact rational weights from genuine UBB examples in D=4 and D=9."""
+    F, items = example(4)
+    _, H, levels, order = items[0]
+    edges = weights(F, H, levels)
+    w4 = [[edges[i][j][0] for j in order] for i in order]
+    binary = [Fr(3, 4), Fr(1, 4), Fr(0), Fr(0)]
+    e2, de2 = minor_step(binary, w4, 2)
+    e3, de3 = minor_step(binary, w4, 3)
+    check("D=4: binary rate 8 on an edge of weight 1 (PRX Sec. VI)",
+          w4[0][1] == 1 and e2 == Fr(3, 16) and -de2 / e2 == 8 and e3 == de3 == 0)
+    e3, de3 = minor_step([Fr(i, 10) for i in (4, 3, 2, 1)], w4, 3)
+    check("D=4: same basis, full-rank e3 rate 10 gives ceiling 5",
+          e3 > 0 and -de3 / e3 == 10 and -de3 / (2 * e3) == 8 * A_of(4))
+
+    F = Field(3)
+    T = fourier(F, 3)
+    edges = weights(F, tensor(F, T, T), list(range(-4, 5)))
+    w = [[z[0] for z in row] for row in edges]
+    inside = [sum(w[i][j] for i, j in combinations(subset, 2))
+              for subset in combinations(range(9), 8)]
+    check("D=9: all nine eight-column subsets have weight 70/3",
+          all(z == F.rational(z[0]) for row in edges for z in row)
+          and all(s == Fr(70, 3) for s in inside))
+    rate = Fr(560, 3)
+    for label, nums in (("distinct", range(9, 0, -1)), ("tied", [1] * 9),
+                        ("near rank two", [10**8, 10**6, 7, 6, 5, 4, 3, 2, 1])):
+        lam = [Fr(i, sum(nums)) for i in nums]
+        e8, de8 = minor_step(lam, w, 8)
+        impurity = 1 - sum(x*x for x in lam)
+        check("D=9: e8 rate 560/3 and 0 < e8 <= 9 L^7 (" + label + ")",
+              0 < e8 <= 9 * impurity**7 and -de8 / e8 == rate)
+    check("D=9: e8 and its drift vanish at rank two",
+          minor_step(binary + [Fr(0)] * 5, w, 8) == (0, 0))
+    # This is the reported odd-D trend, not a claim to have found its matrix.
+    proxy = Fr((9 - 1)**2, 2)
+    check("D=9: reported binary estimate 32 would require 7*32 > 560/3",
+          proxy == 32 and 7 * proxy > rate and rate / 7 == 8 * A_of(9) == Fr(80, 3))
+
+
 # ---------------------------------------------------------------- default run
 def main():
     print("Part A. Reduction from the measurement dynamics")
@@ -437,7 +499,10 @@ def main():
         r1 = sum(p[k] * p[(k + 1) % 5] for k in range(5))
         r2 = sum(p[k] * p[(k + 2) % 5] for k in range(5))
         v = (Fr(10) - Fr(r1 + r2, 2), Fr(r1 - r2, 2))
-        if key(v) > key(best):
+        # For every permutation r1+r2=-5, so the rational part is fixed.
+        if v[0] != Fr(25, 2):
+            raise ArithmeticError("unexpected D=5 autocorrelation sum")
+        if v[1] > best[1]:
             best = v
     c5 = (best[0] / 25, best[1] / 25)
     check("D=5: largest single weight is (25+11 sqrt5)/50", c5 == (Fr(1, 2), Fr(11, 50)), f"{key(c5):.9f}")
@@ -453,11 +518,11 @@ def main():
     c = {d: w[0][d] for d in range(1, 5)}
     same = all(w[i][j] == c[min((i - j) % 9, (j - i) % 9)] for i in range(9) for j in range(9) if i != j)
     num = lambda a: sum(float(x) * math.cos(2 * math.pi * i / 9) for i, x in enumerate(a))
-    lo = Fr(32921, 10000)
+    lo = Fr(26337, 8000)
     check("Fourier matrix, zigzag levels: circulant weights", same, ", ".join(f"c{d}={num(c[d]):.6f}" for d in c))
-    check("D=9: S >= 8 c1 > 26.336", F9.sign(F9.add(c[1], F9.rational(-lo))) > 0 and 8 * lo > Fr(26336, 1000), f"8 c1 = {8*num(c[1]):.6f}")
+    check("D=9: S >= 8 c1 > 26.337", F9.sign(F9.add(c[1], F9.rational(-lo))) > 0, f"8 c1 = {8*num(c[1]):.6f}")
     sl = check_mixture(F9, 9, [(Fr(1), H, zigzag(9), list(range(9)))], target=lo)
-    check("D=9: all conditions hold with A replaced by 3.2921", min(sl) >= 0)
+    check("D=9: all conditions hold with A replaced by 26337/8000", min(sl) >= 0)
     q = F9.zero
     for Q in ((0, 1, 2, 3), (5, 6, 7, 8)):
         for i, j in combinations(Q, 2):
@@ -472,7 +537,9 @@ def main():
         ok = ok and 96 / math.pi ** 4 - 1e-9 < ratio < 1 + 1e-9
     check("c1/A stays between 96/pi^4 and 1 for D=3..59 (floating point)", ok, f"D=59: {ratio:.6f}, 96/pi^4 = {96/math.pi**4:.6f}")
 
-    print("Part D. Negative controls")
+    print("Part D. Binary estimate and full-rank obstruction (exact arithmetic)")
+    rank_checks()
+    print("Part E. Negative controls")
     F, items = example(7)
     rejects("D=7 matrix used without reversal", lambda: check_mixture(F, 7, [(Fr(1),) + items[0][1:]]))
     F5 = Field(5)

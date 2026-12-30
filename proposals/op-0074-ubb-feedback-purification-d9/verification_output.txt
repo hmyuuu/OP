@@ -14,21 +14,30 @@ Part B. Limit (D^2-1)/3 and the dimensions where it is reached
 Part C. The open case D=9
 [PASS] 12 D=9: A = 10/3 and limit 8A = 80/3 lies below D^2/2
 [PASS] 13 Fourier matrix, zigzag levels: circulant weights: c1=3.292130, c2=0.000463, c3=0.037037, c4=0.003703
-[PASS] 14 D=9: S >= 8 c1 > 26.336: 8 c1 = 26.337041
-[PASS] 15 D=9: all conditions hold with A replaced by 3.2921
+[PASS] 14 D=9: S >= 8 c1 > 26.337: 8 c1 = 26.337041
+[PASS] 15 D=9: all conditions hold with A replaced by 26337/8000
 [PASS] 16 D=9: this matrix gives w(Q)+w(Q') = 19.8287 < 20: 19.828707
 [PASS] 17 c1/A stays between 96/pi^4 and 1 for D=3..59 (floating point): D=59: 0.985585, 96/pi^4 = 0.985534
-Part D. Negative controls
-[PASS] 18 control rejected - D=7 matrix used without reversal: condition M=4 fails
-[PASS] 19 control rejected - D=5 Fourier matrix at the limit: condition M=2 fails
-[PASS] 20 control rejected - D=9 Fourier matrix at the limit: condition M=2 fails
-[PASS] 21 control rejected - D=6 first matrix alone: condition M=2 fails
-[PASS] 22 control rejected - D=6 probabilities that sum to 3/2: probabilities are not a distribution
-[PASS] 23 control rejected - one changed phase: columns are not orthogonal
-[PASS] 24 control rejected - one entry of modulus 2: an entry does not have modulus 1
-[PASS] 25 control rejected - stretched levels: levels are not those of J_z
-[PASS] 26 control rejected - repeated state in the order: order is not a permutation
-[PASS] 27 control rejected - candidate file with the Fourier matrix: condition M=2 fails
-[PASS] 28 control rejected - candidate file with a decimal entry: bad entry; decimals are not accepted
-[PASS] 29 candidate loader accepts the D=6 protocol
-All 29 checks passed. D = 9 is not decided by this program.
+Part D. Binary estimate and full-rank obstruction (exact arithmetic)
+[PASS] 18 D=4: binary rate 8 on an edge of weight 1 (PRX Sec. VI)
+[PASS] 19 D=4: same basis, full-rank e3 rate 10 gives ceiling 5
+[PASS] 20 D=9: all nine eight-column subsets have weight 70/3
+[PASS] 21 D=9: e8 rate 560/3 and 0 < e8 <= 9 L^7 (distinct)
+[PASS] 22 D=9: e8 rate 560/3 and 0 < e8 <= 9 L^7 (tied)
+[PASS] 23 D=9: e8 rate 560/3 and 0 < e8 <= 9 L^7 (near rank two)
+[PASS] 24 D=9: e8 and its drift vanish at rank two
+[PASS] 25 D=9: reported binary estimate 32 would require 7*32 > 560/3
+Part E. Negative controls
+[PASS] 26 control rejected - D=7 matrix used without reversal: condition M=4 fails
+[PASS] 27 control rejected - D=5 Fourier matrix at the limit: condition M=2 fails
+[PASS] 28 control rejected - D=9 Fourier matrix at the limit: condition M=2 fails
+[PASS] 29 control rejected - D=6 first matrix alone: condition M=2 fails
+[PASS] 30 control rejected - D=6 probabilities that sum to 3/2: probabilities are not a distribution
+[PASS] 31 control rejected - one changed phase: columns are not orthogonal
+[PASS] 32 control rejected - one entry of modulus 2: an entry does not have modulus 1
+[PASS] 33 control rejected - stretched levels: levels are not those of J_z
+[PASS] 34 control rejected - repeated state in the order: order is not a permutation
+[PASS] 35 control rejected - candidate file with the Fourier matrix: condition M=2 fails
+[PASS] 36 control rejected - candidate file with a decimal entry: bad entry; decimals are not accepted
+[PASS] 37 candidate loader accepts the D=6 protocol
+All 37 checks passed. D = 9 is not decided by this program.

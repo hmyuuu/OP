@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Exact verifier for proof.md (OP-0053: 26 rank-one outcomes on three qubits).
+"""Exact verifier for proof.md (PC-91336, OP-0053).
+
+Theorem 1 independently certifies the public 26-outcome upper bound.
+For Theorem A the script checks the d=8 calculation and finite examples.
+The proof for every even d >= 4 is in Section 3 of proof.md.
 
 Python standard library only.  Integers and Fractions only.  No floating point is used in any decision.
 Exit code 0 means: every certificate passed AND every negative control failed as it must.
@@ -357,4 +361,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    status = main()
+    print(f"exit code: {status}")
+    sys.exit(status)

@@ -1,198 +1,237 @@
-# A rank-one measurement with 26 outcomes that identifies every pure state of three qubits
+# Rank-one tomography of pure three-qubit states
 
-**Problem:** OP-0053 / issue #11386.
-**Solver:** Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
+[PC-91336](https://openrsi.foundation/openrsi-physics/#commons/p/PC-91336) · OP-0053 · [Proposal #11386](https://github.com/OpenRSI-Foundation/physics-commons/issues/11386)
+
+Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
 
 ## 1. Results
 
-A *rank-one measurement* on C^d is a list of nonzero vectors φ_1, …, φ_n with Σ|φ_j⟩⟨φ_j| = I. It *identifies every pure state* if equal probabilities |⟨φ_j|ψ⟩|² for all j force equal states. Let n₁(d) be the smallest possible n.
+A rank-one measurement on $\mathbb C^d$ consists of nonzero vectors $\phi_1,\ldots,\phi_n$ with $\sum_j\phi_j\phi_j^{\ast}=I$. It identifies every pure state if unit vectors with the same probabilities $|\phi_j^{\ast}x|^2$ for every $j$ differ only by a global phase. Write $n_1(d)$ for the minimum number of outcomes.
 
-> **Theorem 1 (answer to the question: yes).** There is a rank-one measurement with n = 26 outcomes that identifies every pure state in C^8. It is given explicitly, with an exact integer certificate.
+**The new result for three qubits is $n_1(8)\ge25$.** It narrows the previous range $24\le n_1(8)\le26$ to $25\le n_1(8)\le26$. Whether 25 outcomes suffice remains open.
 
-> **Theorem A (lower bound).** For every even d ≥ 4, n₁(d) ≥ 4d − 3 − 2α(d−2), where α(k) is the number of ones in the binary expansion of k. In particular n₁(8) ≥ 25.
+**Prior upper bound.** In September 2026, Jihun Kim gave a positive answer to the 26-outcome question in *An Explicit 26-Measurement Phase-Retrieving Frame in C8*. His [first proof candidate](https://doi.org/10.5281/zenodo.22847200) gives an explicit phase-retrieving frame. In [version 2](https://doi.org/10.5281/zenodo.22860179), Theorem 1 treats a family of polynomial sampling frames. Equations (1)–(2) and Corollary 3 give a concrete Gaussian-integer example using the nodes $1,\ldots,26$. Such a frame spans, since otherwise a nonzero vector orthogonal to it would have the same intensities as zero. If $S=\sum_j q_jq_j^{\ast}$ is its frame operator, equality of the probabilities for the normalized vectors $S^{-1/2}q_j$ implies equality of the original intensities for $S^{-1/2}x$ and $S^{-1/2}y$. Invertibility of $S^{-1/2}$ then gives equality of $x$ and $y$ up to phase.
 
-> **Corollary.** 25 ≤ n₁(8) ≤ 26.
+> **Theorem 1 (independent construction of the public upper bound).** There is a rank-one measurement with 26 outcomes that identifies every pure state in $\mathbb C^8$. Section 2 gives a different frame and an exact integer certificate using the second compound matrix.
 
-The range stated in the problem was 24 ≤ n₁(8) ≤ 27. Whether 25 outcomes suffice is **not** decided here.
+> **Theorem A (lower bound).** For every even $d\ge4$,
+> $n_1(d)\ge 4d-3-2\alpha(d-2)$, where $\alpha(k)$ counts the ones in the binary expansion of $k$. The bound holds even if only one effect of the POVM is required to have rank one.
 
-Theorem 1 is proved in Section 2. Theorem A is proved in Section 3. The two proofs do not depend on each other. All finite computations are exact. They are done by `verify_all.py` with the data in `certificates.json` (Python standard library, integers and Fractions only).
+> **Corollary.** $25\le n_1(8)\le26$, since $\alpha(6)=2$.
+
+The two proofs are independent of each other. Section 3 extends Minwook Kim’s Section 7 argument and identifies the change that excludes 24 outcomes. Section 5 describes the scope of the computational checks.
 
 ## 2. Theorem 1
 
 ### 2.1 Reduction to rank-two matrices
 
-Let a_1, …, a_n ∈ C^d. Condition (P):
+For nonzero vectors $a_1,\ldots,a_n\in\mathbb C^d$, consider the condition
 
-(P)  No nonzero Hermitian matrix Q with rank Q ≤ 2 satisfies a_j^*Qa_j = 0 for all j.
+$$
+\tag{P}
+Q=Q^{\ast},\quad \operatorname{rank}Q\le2,\quad a_j^{\ast}Qa_j=0\ \text{for every }j
+\quad\Longrightarrow\quad Q=0.
+$$
 
-**Lemma 0.** If (P) holds, then S = Σ a_ja_j^* is invertible, and φ_j = S^{−1/2}a_j is a rank-one measurement that identifies every pure state.
+**Lemma 0.** Under (P), $S=\sum_j a_ja_j^{\ast}$ is invertible and the vectors $\phi_j=S^{-1/2}a_j$ form a rank-one measurement that identifies every pure state.
 
-*Proof.* If Sx = 0 with x ≠ 0, then a_j^*x = 0 for all j, and Q = xx^* violates (P). So S > 0. Clearly Σφ_jφ_j^* = I, and φ_j ≠ 0 whenever a_j ≠ 0. Let x, y be unit vectors with |φ_j^*x|² = |φ_j^*y|² for all j. Put Q' = xx^* − yy^* and Q = S^{−1/2}Q'S^{−1/2}. Then a_j^*Qa_j = φ_j^*Q'φ_j = 0, and rank Q = rank Q' ≤ 2. By (P), Q = 0. So xx^* = yy^*, and the states are equal. ∎
+*Proof.* If $Sx=0$ with $x\ne0$, then $a_j^{\ast}x=0$ for every $j$, and $Q=xx^{\ast}$ violates (P). Hence $S>0$. Each $\phi_j$ is nonzero and $\sum_j\phi_j\phi_j^{\ast}=I$. Suppose unit vectors $x,y$ satisfy $|\phi_j^{\ast}x|^2=|\phi_j^{\ast}y|^2$ for every $j$. Put $Q'=xx^{\ast}-yy^{\ast}$ and $Q=S^{-1/2}Q'S^{-1/2}$. Then $a_j^{\ast}Qa_j=\phi_j^{\ast}Q'\phi_j=0$ and $\operatorname{rank}Q\le2$. By (P), $Q=0$, so $xx^{\ast}=yy^{\ast}$. ∎
 
 ### 2.2 The certificate
 
-Let D = d(d−1)/2. For a d×d matrix Q let C₂(Q) be its second compound matrix. It is the D×D matrix with rows and columns indexed by pairs k<l and entries
+Put $D=d(d-1)/2$. The second compound matrix $C_2(Q)$ of a $d\times d$ matrix $Q$ has size $D\times D$. Its entries for $k<l$ and $m<n$ are
 
-C₂(Q)_{(k,l),(m,n)} = Q_{km}Q_{ln} − Q_{kn}Q_{lm}.
+$$
+C_2(Q)_{(k,l),(m,n)}=Q_{km}Q_{ln}-Q_{kn}Q_{lm}.
+$$
 
-It is the matrix of Λ²Q. So C₂(AB) = C₂(A)C₂(B) for rectangular factors too, by the Cauchy–Binet formula.
+This is the matrix of $\bigwedge^2 Q$. Thus $C_2(AB)=C_2(A)C_2(B)$, including for rectangular factors, by Cauchy–Binet.
 
-**Lemma 1.** Let a_1, …, a_n span C^d. Suppose there are a positive semidefinite D×D matrix X and a number κ > 0 such that the real quadratic form
+**Lemma 1.** Suppose the $a_j$ span $\mathbb C^d$. Let $X$ be a positive semidefinite $D\times D$ matrix and $\kappa>0$. If the real quadratic form
 
-F(Q) = κ Σ_j (a_j^*Qa_j)² + 2 tr(X C₂(Q))
+$$
+F(Q)=\kappa\sum_j(a_j^{\ast}Qa_j)^2+2\operatorname{tr}(X C_2(Q))
+$$
 
-is positive definite on the d²-dimensional real space of Hermitian matrices. Then (P) holds.
+is positive definite on the $d^2$-dimensional real space of Hermitian matrices, then (P) holds.
 
-*Proof.* Suppose Q ≠ 0 is Hermitian, rank Q ≤ 2, and a_j^*Qa_j = 0 for all j. Then F(Q) = 2 tr(X C₂(Q)), and this must be positive.
+*Proof.* Suppose a nonzero Hermitian $Q$ of rank at most two satisfies $a_j^{\ast}Qa_j=0$ for all $j$. Then $F(Q)=2\operatorname{tr}(X C_2(Q))>0$.
 
-*Case 1: Q has a positive and a negative eigenvalue.* Then Q = uu^* − vv^* = [u v] diag(1,−1) [u v]^*. So C₂(Q) = −ww^* with w = C₂([u v]) ∈ C^D. Hence F(Q) = −2w^*Xw ≤ 0. This is a contradiction.
+If $Q$ has a positive and a negative eigenvalue, write $Q=uu^{\ast}-vv^{\ast}=[u\ v]\operatorname{diag}(1,-1)[u\ v]^{\ast}$. Then $C_2(Q)=-ww^{\ast}$ with $w=C_2([u\ v])\in\mathbb C^D$. This gives $F(Q)=-2w^{\ast}Xw\le0$, a contradiction.
 
-*Case 2: Q or −Q is positive semidefinite.* Then a_j^*Qa_j = 0 gives Qa_j = 0 for all j. The a_j span C^d, so Q = 0. This is a contradiction. ∎
+If $Q$ or $-Q$ is positive semidefinite, $a_j^{\ast}Qa_j=0$ implies $Qa_j=0$ for every $j$. Spanning forces $Q=0$, again a contradiction. ∎
 
 ### 2.3 The frame and the end of the proof
 
-The file `certificates.json`, entry `d8_n26`, contains
-- 26 vectors a_j ∈ Z[i]^8,
-- a 28×27 matrix Y over Z[i],
-- κ = 256.
+The entry `d8_n26` in [certificates.json](certificates.json) contains 26 vectors $a_j\in\mathbb Z[i]^8$, a $28\times27$ matrix $Y$ over $\mathbb Z[i]$ and $\kappa=256$. Set $X=YY^{\ast}$, positive semidefinite by construction.
 
-Put X = YY^*. This is positive semidefinite by construction.
+The vectors form 13 pairs. For $1\le j\le13$,
 
-The vectors form 13 pairs: a_{j+13} = J·conj(a_j), with J = [[0, −I_4],[I_4, 0]], J² = −1. The first 13 vectors are printed in the Appendix. The other 13 follow from this rule.
+$$
+a_{j+13}=J\overline{a_j},\qquad J=\begin{pmatrix}0&-I_4\\I_4&0\end{pmatrix},\qquad J^2=-I_8.
+$$
 
-In the basis E_kk, E_kl+E_lk, i(E_kl−E_lk) of Hermitian matrices, F has an integer symmetric 64×64 matrix M. The verifier checks the following facts in exact arithmetic.
+The appendix lists the first 13. In the Hermitian basis consisting of $E_{kk}$ and, for $k<l$, $E_{kl}+E_{lk}$ and $i(E_{kl}-E_{lk})$, the form $F$ has a symmetric integer matrix $M$ of size $64\times64$. The verifier checks the following facts exactly.
 
-1. The 26 vectors are nonzero, no two are proportional, and they span C^8.
-2. M represents F. The verifier computes F from its definition at all e_a and e_a+e_b (2080 values) and compares with M. These values determine a quadratic form.
-3. M is positive definite. All 64 leading principal minors are positive (fraction-free elimination). Independently, M = LDL^T over Q with D > 0, and the product is multiplied out again.
+1. The vectors have the stated pairing, are nonzero and pairwise nonproportional, and span $\mathbb C^8$. For spanning, their real and imaginary coordinates have rank 16 modulo $2^{61}-1$, hence also over $\mathbb R$.
+2. The verifier evaluates $F$ directly at every $e_a$ and $e_a+e_b$ for $a<b$ and compares with $M$. These $64+\binom{64}{2}=2{,}080$ values determine a quadratic form.
+3. All 64 leading principal minors of $M$ are positive by fraction-free elimination. Independently, the verifier computes $M=LDL^T$ over $\mathbb Q$ with positive diagonal $D$ and multiplies the factors back out.
 
-By Lemma 1, the 26 vectors satisfy (P). By Lemma 0, φ_j = S^{−1/2}a_j is a rank-one measurement with 26 outcomes that identifies every pure state in C^8. Its entries are algebraic numbers. This proves Theorem 1. ∎
+By Lemma 1 the vectors satisfy (P). Lemma 0 gives the required 26-outcome rank-one measurement $\phi_j=S^{-1/2}a_j$. Its entries are algebraic. This proves Theorem 1. ∎
 
-**Remarks.**
-- Positive definiteness is an open condition. So every list of 26 vectors close enough to this one also works. The example is not isolated.
-- Some of the vectors are close to each other. The measurement is a proof of existence. It is not optimised for noise.
-- The same method certifies n = 11 for d = 4 and n = 19 for d = 6 (entries `d4_n11` and `d6_n19`). With Theorem A this gives n₁(4) = 11 and n₁(6) = 19. Both values are already known, from Huang and Kim (d = 4) and from Kim (d = 6). They serve here as tests of the method.
-- How the frame was found: a numerical search over frames with the symmetry a ↦ J·conj(a). It starts from 26 general Hermitian matrices with a positive certificate and makes them rank one, one pair at a time. Each step solves a semidefinite program jointly for X and the frame. The search is not part of the proof.
+**Remarks.** Positive definiteness and spanning persist under small perturbations. Some vectors are close together, and we make no claim of noise robustness.
 
-## 3. Theorem A: a lower bound for every even dimension
+The same method gives certificates at the known minima with 11 outcomes for $d=4$ and 19 for $d=6$ (`d4_n11` and `d6_n19`). With Theorem A these give $n_1(4)=11$ and $n_1(6)=19$, in agreement with Huang and Jihun Kim and with Minwook Kim, respectively.
 
-Write α(k) for the number of ones in the binary expansion of k.
+The numerical search imposed the symmetry $a\mapsto J\bar a$. It started with 26 general Hermitian matrices admitting a positive certificate and made them rank one, one pair at a time, using semidefinite programming for $X$ and the frame. The proof uses only the final exact data.
 
-> **Theorem A.** Let d ≥ 4 be even. Let A_1, …, A_n be positive semidefinite d×d matrices with ΣA_j = I, and let at least one A_j have rank one. If the measurement identifies every pure state, then
-> n ≥ 4d − 3 − 2α(d−2) = 4d − 1 − 2α(d−1).
-> In particular n₁(8) ≥ 25.
+## 3. Theorem A
 
-The two forms agree because α(d−1) = α(d−2)+1 for even d. The earlier general bound (Heinosaari–Mazzarella–Wolf; Wang–Xu) is 4d − 2 − 2α(d−1). Theorem A is one better. For d = 8 it excludes n = 24.
+**Attribution.** The argument in Sections 3.2–3.6 follows [Section 7 of Minwook Kim, *Complex phase retrieval with 4d−5 measurements: a complete classification of dimensions*](https://github.com/rkka02/phase-retrieval-4d-5/blob/main/paper/main.tex#L1346-L1714). We use his intensity embedding, the hyperplane where a rank-one effect vanishes, the vanishing of the normal Euler class and the resulting half-spinor integrality obstruction. Kim fixes $n=4d-6$ for rank-one frames. His Proposition 7.2 characterizes integrality of the resulting class $\Theta_d$ for every even $d\ge4$. His Theorem 7.3 excludes this count when $d-2$ is a power of two. At $d=8$ the count is 26 and $\Theta_8$ is integral.
+
+**What changes here.** We allow $n=2d+2r$ with $1\le r\le d-3$ and only require one rank-one effect. The residual normal bundle has rank $2r$. Even when the normal rank of $G(H)$ in $\Pi$ is smaller than the dimension of $H$, multiplication by $h$ remains injective in the required degree because $h^{r+1}\ne0$. The forced half-spinor class becomes $2^{r-(d-3)}\Theta_d$. Expanding it in $\omega=\mu^2/(1+\mu)$ isolates a central binomial coefficient and gives the necessary inequality $r\ge d-1-\alpha(d-2)$. When $d-2$ is a power of two we recover Kim’s numerical lower bound. For $d=8$ we test $r=4$ instead of $5$, which requires $\Theta_8/2$ to be integral and excludes 24 outcomes.
+
+> **Theorem A.** Let $d\ge4$ be even. Suppose $A_1,\ldots,A_n$ are positive semidefinite $d\times d$ matrices summing to $I$, at least one has rank one, and the probabilities $x^{\ast}A_jx$ identify every pure state. Then
+>
+> $n\ge4d-3-2\alpha(d-2)=4d-1-2\alpha(d-1)$.
+
+The two expressions agree because $\alpha(d-1)=\alpha(d-2)+1$ for even $d$. Heinosaari, Mazzarella and Wolf (Proposition 3 and Theorem 6) give the general lower bound $4d-2-2\alpha(d-1)$ outcomes for even $d$, since $n-1$ probabilities determine the full list. Wang and Xu (Theorem 5.2) give the same lower bound for even $d>4$. At $d=8$ this gives 24. Theorem A raises that bound by one under the stated rank-one hypothesis.
 
 ### 3.1 Reduction to one value of n
 
-Put r = d − 2 − α(d−2) and n₀ = 2d + 2r = 4d − 4 − 2α(d−2). We must exclude all n ≤ n₀. Suppose n < n₀ elements work. Add zero matrices until there are n₀ elements. The sum is still I and the measurement still identifies every pure state. So it is enough to exclude n = n₀.
+Put $r=d-2-\alpha(d-2)$ and $n_0=2d+2r=4d-4-2\alpha(d-2)$. Any shorter list could be padded with zero matrices to length $n_0$ while preserving the hypotheses. Hence it suffices to exclude $n=n_0$.
 
-Two facts on r are used below.
-- r ≥ 1. For even m = d−2 ≥ 2 we have α(m) ≤ m/2, so r ≥ m/2 ≥ 1.
-- r + 1 ≤ d − 2, because α(d−2) ≥ 1.
+For even $m=d-2\ge2$, every set bit contributes at least two to $m$, so $1\le\alpha(m)\le m/2$. Thus $r\ge1$ and $r+1\le d-2$. These are the only restrictions on $r$ used through Section 3.6.
 
 ### 3.2 The intensity map is an embedding
 
-For a unit vector x put G(x) = (x*A_1x, …, x*A_nx). It depends only on the line [x], so G is a smooth map CP^{d−1} → R^n. Its image lies in the affine hyperplane {Σu_j = 1}, which has dimension n−1.
+For a unit representative $x$, put $G([x])=(x^{\ast}A_1x,\ldots,x^{\ast}A_nx)$. This smooth map on $\mathbb{CP}^{d-1}$ takes values in the affine hyperplane $\sum_j u_j=1$ and is injective by hypothesis.
 
-- G is injective. This is the hypothesis.
-- G is an immersion. A tangent vector at [x] is a z ≠ 0 with x*z = 0. Then dG(z)_j = tr(A_jX) with X = xz* + zx*. Suppose dG(z) = 0. X has eigenvalues ±|z|, so X = |z|(uu* − vv*) with orthonormal u, v. Then u and v have equal probabilities, although they are different states. This is a contradiction.
-- CP^{d−1} is compact, so G is an embedding.
+Represent a nonzero tangent vector at $[x]$ by $z\perp x$. Then $dG(z)_j=\operatorname{tr}(A_jX)$ with $X=xz^{\ast}+zx^{\ast}$. On the span of $x,z$, the eigenvalues of $X$ are $\pm\|z\|$. Thus $X=\|z\|(uu^{\ast}-vv^{\ast})$ for orthonormal $u,v$. If $dG(z)=0$, these distinct states have identical probabilities, contradicting injectivity. Hence $G$ is an immersion. Compactness of $\mathbb{CP}^{d-1}$ makes it an embedding.
 
 ### 3.3 A constant normal section over a hyperplane
 
-Let A_1 = aa* with a ≠ 0. Put H = {[x] : a*x = 0} ≅ CP^{d−2}. Let h ∈ H²(H; Z) be the hyperplane class, so H*(H; Z) = Z[h]/(h^{d−1}).
+Relabel so that $A_1=aa^{\ast}$ with $a\ne0$. Let $H=\{[x]\mid a^{\ast}x=0\}\cong\mathbb{CP}^{d-2}$ and $h=c_1(\mathcal O_H(1))$. Then $H^{\ast}(H;\mathbb Z)=\mathbb Z[h]/(h^{d-1})$. The coordinate $G_1([x])=|a^{\ast}x|^2$ vanishes to second order along $H$, so its differential there vanishes on the whole ambient tangent space.
 
-The first coordinate G_1(x) = |a*x|² vanishes to second order along H. So dG_1 = 0 on all of T CP^{d−1} at points of H, not only on TH.
+Write $E_0=\{v\in\mathbb R^n\mid\sum_jv_j=0\}$ and $\gamma=e_1-\frac1n\mathbf 1$, with $\mathbf 1$ the all-ones vector. For $v\in E_0$ we have $\langle\gamma,v\rangle=v_1$. Thus $\gamma$ is a nonzero constant normal section along $H$. Over $H$ we have an orthogonal splitting
 
-Let E₀ = {v ∈ R^n : Σv_j = 0} and γ = e_1 − (1/n)(1,…,1) ∈ E₀. For v ∈ E₀ we have ⟨γ,v⟩ = v_1. Hence γ is orthogonal to dG(T CP^{d−1}) at every point of H. It is a nonzero constant vector. So over H there is an orthogonal splitting
+$$
+\tag{1}
+H\times E_0=dG(T\mathbb{CP}^{d-1}|_H)\oplus\mathbb R\gamma\oplus\eta.
+$$
 
-(1)  E₀ = dG(T CP^{d−1})|_H ⊕ Rγ ⊕ η,
+Here $\eta$ has real rank $(n-1)-(2d-2)-1=n-2d=2r$ and is orientable since $H$ is simply connected. This step uses just one rank-one effect.
 
-where η is a real vector bundle over H of rank (n−1) − (2d−2) − 1 = n − 2d = 2r. H is simply connected, so η is orientable.
+### 3.4 The Euler class of the residual bundle vanishes
 
-### 3.4 The Euler class of η is zero
+The image $G(H)$ lies in the affine space $\Pi$ given by $\sum_j u_j=1$ and $u_1=0$. Its direction space is $E_0\cap\gamma^\perp$. By (1) and the normal line of $H$ in $\mathbb{CP}^{d-1}$, the normal bundle of $G(H)$ in $\Pi$ is
 
-G maps H into the affine space Π = {Σu_j = 1, u_1 = 0}, of dimension n−2. The direction space of Π is γ^⊥ ∩ E₀ = dG(T CP^{d−1})|_H ⊕ η. The normal bundle of H in CP^{d−1} is O(1). So the normal bundle of G(H) in Π is ξ ≅ O(1) ⊕ η, of rank 2r+2 ≥ 4.
+$$
+\xi\cong\mathcal O_H(1)_{\mathbb R}\oplus\eta,\qquad \operatorname{rank}_{\mathbb R}\xi=2r+2.
+$$
 
-The normal Euler class of a compact oriented submanifold of a Euclidean space is zero. (It is the restriction to H of a class in H^{2r+2}(Π) = 0, namely the image of the Thom class.) Therefore
+For the embedding $i:H\to\Pi$, the Euler class $e(\xi)$ is the pullback by $i$ of the image of the Thom class in ordinary $H^{2r+2}(\Pi;\mathbb Z)$. This group vanishes because $\Pi$ is contractible and the degree is positive. This argument applies for every rank here, including $2r+2<\dim_{\mathbb R}H$.
 
-0 = e(ξ) = h · e(η).
-
-Write e(η) = k h^r with k ∈ Z. Then k h^{r+1} = 0. Since r+1 ≤ d−2, h^{r+1} is not zero and has infinite order. So k = 0 and **e(η) = 0**.
+Choose compatible orientations. Then $0=e(\xi)=h\,e(\eta)$. Writing $e(\eta)=kh^r$ gives $kh^{r+1}=0$. Since $r+1\le d-2$, the class $h^{r+1}$ has infinite order. Thus $e(\eta)=0$.
 
 ### 3.5 Spinor bundles
 
-By the Euler sequence, T CP^{d−1} ⊕ R² ≅ O(1)^{⊕d} as real bundles. Restrict to H and put L = O(1)|_H. Then w₂(T CP^{d−1}|_H) = d·h mod 2 = 0, because d is even. By (1), w₂(η) = 0. H is simply connected, so all these bundles have a unique spin structure. Let S⁺, S⁻ be the complex half-spin bundles of η, each of rank 2^{r−1}, and Σ(η) = S⁺ ⊕ S⁻.
+Let $L=\mathcal O_H(1)$ and $E=T\mathbb{CP}^{d-1}|_H$ as a real bundle. The Euler sequence gives $E\oplus\mathbb R^2\cong(L_{\mathbb R})^{\oplus d}$. Thus $w_2(E)=dh\bmod2=0$ since $d$ is even, and (1) gives $w_2(\eta)=0$. These oriented bundles admit spin structures, unique up to isomorphism since $H^1(H;\mathbb Z/2)=0$.
 
-The standard character formula is ch S⁺ − ch S⁻ = ± ∏_i (e^{x_i/2} − e^{−x_i/2}) = ± e(η)·Â(η)^{−1}, with x_i the Pontryagin roots. Since e(η) = 0, ch S⁺ = ch S⁻.
+Let $S^+,S^-$ be the complex half-spinor bundles of $\eta$, each of rank $2^{r-1}$, and put $\Sigma(\eta)=S^+\oplus S^-$. For formal roots $\pm x_i$ of the complexification, the spin character formula gives
 
-K⁰(H) = Z[μ]/(μ^{d−1}) with μ = L − 1. It is free, so ch is injective. Therefore
+$$
+\operatorname{ch}S^+-\operatorname{ch}S^-=
+\pm\prod_i(e^{x_i/2}-e^{-x_i/2})
+=\pm e(\eta)\,\widehat A(\eta)^{-1}=0.
+$$
 
-(2)  [S⁺] = [S⁻] and [Σ(η)] = 2[S⁺] in K⁰(H).
+Write $\mu=[L]-1$. The ring $K^0(H)=\mathbb Z[\mu]/(\mu^{d-1})$ is torsion-free, so the Chern character, a rational isomorphism, is injective here. Consequently
 
-### 3.6 Computation of [S⁺]
+$$
+\tag{2}
+[S^+]=[S^-],\qquad [\Sigma(\eta)]=2[S^+]\quad\text{in }K^0(H).
+$$
 
-Add a trivial line to (1). We get L^{⊕d} ⊕ η ≅ R^{2d+2r}, a trivial bundle. For even-rank spin bundles Σ(V ⊕ W) = Σ(V) ⊗ Σ(W). For a complex bundle V with a square root of its determinant, Σ(V) = Λ*(V) ⊗ (det V)^{−1/2}. So Σ(L^{⊕d}) = L^{−d/2}(1+L)^d. In K⁰(H) ⊗ Q this gives
+### 3.6 Computation of the half-spinor class
 
-2^{d+r} = L^{−d/2}(1+L)^d · [Σ(η)].
+Adding a trivial real line to (1) gives $(L_{\mathbb R})^{\oplus d}\oplus\eta\cong\mathbb R^{2d+2r}$. Use the total spinor identities in Minwook Kim, §7.3, (K3)–(K4). The class is multiplicative under sums of even-rank spin bundles. For a complex bundle $V$ with a square root of its determinant the class for its underlying real bundle is $(\det V)^{-1/2}\sum_i[\bigwedge^i V]$. Here $L^{d/2}$ supplies the square root. Writing $L$ also for its class, we obtain
 
-With L = 1+μ and 1+L = 2(1+μ/2), and with (2),
+$$
+2^{d+r}=L^{-d/2}(1+L)^d[\Sigma(\eta)].
+$$
 
-(3)  [S⁺] = 2^{r−1} (1+μ)^{d/2} (1+μ/2)^{−d}.
+Substitute $L=1+\mu$, use (2) and divide in $K^0(H)\otimes\mathbb Q$, where $1+L$ is invertible. This yields
 
-Put ω = μ²/(1+μ). Then (1+μ/2)² = 1+μ+μ²/4 = (1+μ)(1+ω/4). So (3) becomes
+$$
+\tag{3}
+[S^+]=2^{r-1}(1+\mu)^{d/2}(1+\mu/2)^{-d}.
+$$
 
-(4)  [S⁺] = 2^{r−1}(1+ω/4)^{−d/2} = 2^{r−1} Σ_{i=0}^{d/2−1} (−1)^i C(d/2+i−1, i) 4^{−i} ω^i.
+At $r=d-3$ this is precisely Kim’s $\Theta_d$. To test smaller $r$, set $\omega=\mu^2/(1+\mu)$. Since $(1+\mu/2)^2=(1+\mu)(1+\omega/4)$, we get
 
-The sum stops at i = d/2−1 because ω^i is divisible by μ^{2i}.
+$$
+\tag{4}
+[S^+]=2^{r-1}(1+\omega/4)^{-d/2}
+=2^{r-1}\sum_{i=0}^{d/2-1}(-1)^i\binom{d/2+i-1}{i}4^{-i}\omega^i.
+$$
+
+Higher powers vanish because $\omega^i$ is divisible by $\mu^{2i}$ and $\mu^{d-1}=0$.
 
 ### 3.7 The contradiction
 
-[S⁺] lies in Z[μ]/(μ^{d−1}). Also ω^i = μ^{2i} + (higher terms), with integer coefficients. Read the coefficients of μ^0, μ^2, μ^4, … in order. By induction on i, every coefficient of ω^i in (4) is an integer.
+The bundle class $[S^+]$ has integral coefficients in the $\mu$ basis. Each $\omega^i$ has integral coefficients and starts with $\mu^{2i}$ with coefficient one. In increasing order of $i$, subtract the earlier terms of (4) and read the coefficient of $\mu^{2i}$. Induction shows that every coefficient of $\omega^i$ in (4) must be integral.
 
-Take i = q = d/2 − 1. The coefficient is ± 2^{r−1} C(2q,q) / 4^q. The exponent of 2 in C(2q,q) is α(q) = α(2q) = α(d−2) (Kummer). So integrality needs r − 1 + α(d−2) − (d−2) ≥ 0, that is
+For $q=d/2-1$, the coefficient of $\omega^q$ is
+$(-1)^q2^{r-1}\binom{2q}{q}/4^q$. By Kummer’s theorem the exponent of 2 in $\binom{2q}{q}$ is $\alpha(q)=\alpha(2q)=\alpha(d-2)$. Thus integrality requires
 
-r ≥ d − 1 − α(d−2).
+$$
+r-1+\alpha(d-2)-(d-2)\ge0,\qquad
+r\ge d-1-\alpha(d-2).
+$$
 
-But r = d − 2 − α(d−2). This is a contradiction. ∎
+This contradicts $r=d-2-\alpha(d-2)$ in Section 3.1. Hence $n\ge n_0+1$, proving Theorem A. ∎
 
-**The case d = 8.** Here n₀ = 24 and r = 4. Formula (3) gives
+**Three qubits.** For $d=8$, $n_0=24$ and $r=4$, equation (3) gives
 
-2[S⁺] = 16 − 16μ² + 16μ³ − 6μ⁴ − 4μ⁵ + 9μ⁶.
+$$
+2[S^+]=\Theta_8=16-16\mu^2+16\mu^3-6\mu^4-4\mu^5+9\mu^6
+\quad\bmod\mu^7.
+$$
 
-The last coefficient is odd. So [S⁺] would not be integral.
+The coefficient of $\mu^6$ in $[S^+]$ would be $9/2$. This excludes 24 outcomes even when just one effect has rank one.
 
-**Where the rank-one condition is used.** It is used only in 3.3. An element of rank one has a zero set H of complex codimension one in CP^{d−1}, and this gives γ over all of H.
+## 4. Scope
 
-
-## 4. What is not claimed
-
-- It is not decided whether 25 rank-one outcomes suffice for d = 8. Theorem A excludes 24 and fewer.
-- The proof of Theorem A gives no obstruction at n = 25.
-- Theorem A is stated for even d only.
+The bound in Theorem A concerns even dimensions. It leaves open whether 25 rank-one outcomes suffice at $d=8$. Theorem 1 supplies an independent certificate for 26 outcomes and makes no claim of minimality.
 
 ## 5. Verification
 
-Run `python3 verify_all.py` in this directory (about 30 seconds, one thread). Exit code 0 means that all checks passed and all negative controls were rejected. The output is stored in `verification_output.txt`.
+Run the following command beside [certificates.json](certificates.json) using Python 3.8 or later.
 
-The negative controls include: each of the 26 single-vector deletions, each of the 13 pair deletions (n = 24, impossible by Theorem A), a duplicated vector, a wrong sign of the compound term, X = 0, the same vectors rounded to 8 bits, a real frame with a planted rank-2 matrix, a random frame, and d = 6 with 18 vectors (impossible by Theorem A). A rejected certificate does not by itself prove that a frame fails. The controls show that the test is not vacuous.
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
+```
 
-SHA-256 of `certificates.json`: `d86dc8f3e23ad5e5645896fc0eddb278bd03784d05687d32f5c6b4e474636ae3`
+The [verifier](verify_all.py) uses exact integers and rational arithmetic for the mathematical checks. The [reference output](verification_output.txt) includes the exit status. A successful run returns 0. The script checks Section 2 and evaluates (3)–(4) for even dimensions 4 through 64. The general lower bound rests on the proof in Section 3.
+
+Negative controls include all 26 single-vector deletions, all 13 pair deletions, a duplicate vector, a sign error, $X=0$, rounding to eight bits, a real frame with an invisible rank-two matrix, a random frame, all single deletions in dimension six and a tampered matrix. Rejecting a particular certificate alone does not disprove phase retrieval. In particular the single-vector deletions do not settle the 25-outcome question.
+
+SHA-256 of `certificates.json` is `d86dc8f3e23ad5e5645896fc0eddb278bd03784d05687d32f5c6b4e474636ae3`.
 
 ## 6. Sources used
 
-- T. Heinosaari, L. Mazzarella, M. M. Wolf, *Quantum tomography under prior information*, Commun. Math. Phys. 318 (2013), arXiv:1109.5478. Topological method and the earlier lower bound.
-- Y. Wang, Z. Xu, *Generalized phase retrieval*, Appl. Comput. Harmon. Anal. 47 (2019), arXiv:1605.08034. The earlier lower bound 24 for d = 8.
-- M. Kim, *Complex phase retrieval with 4d−5 measurements* (manuscript, 2026). The earlier upper bound 27 for d = 8, and the exclusion of 4d−6 when d−2 is a power of two.
-- M. Huang, J. Kim, *Phase retrieval in C⁴ requires exactly eleven measurements*, arXiv:2607.27719. The case d = 4.
-- Standard facts used in Section 3: vanishing of the normal Euler class in Euclidean space, the characters of the spin representations, K⁰(CP^m) = Z[μ]/(μ^{m+1}), and Kummer's theorem.
+- Jihun Kim, *An Explicit 26-Measurement Phase-Retrieving Frame in C8: A Five-Parameter Family and Its Exact Boundary (Proof Candidate, Version 2)*, 20 September 2026, [Zenodo 10.5281/zenodo.22860179](https://doi.org/10.5281/zenodo.22860179), equations (1)–(2), Theorem 1 and Corollary 3. Earlier version, *An Explicit 26-Measurement Phase-Retrieving Frame in C8: Proof Candidate*, 19 September 2026, [Zenodo 10.5281/zenodo.22847200](https://doi.org/10.5281/zenodo.22847200). Both are public proof candidates.
+- Minwook Kim, [*Complex phase retrieval with 4d−5 measurements: a complete classification of dimensions*](https://github.com/rkka02/phase-retrieval-4d-5/blob/main/paper/main.pdf), August 2026, [§7.1–7.3](https://github.com/rkka02/phase-retrieval-4d-5/blob/main/paper/main.tex#L1346-L1714), especially Lemma 7.1, Proposition 7.2 and Theorem 7.3. Source of the spinor argument in Section 3 and of the known minimum in dimension six.
+- T. Heinosaari, L. Mazzarella and M. M. Wolf, [*Quantum tomography under prior information*](https://arxiv.org/abs/1109.5478), *Commun. Math. Phys.* **318** (2013), Proposition 3 and Theorem 6. Observable and outcome counts.
+- Y. Wang and Z. Xu, [*Generalized phase retrieval: measurement number, matrix recovery and beyond*](https://arxiv.org/abs/1605.08034), *Appl. Comput. Harmon. Anal.* **47** (2019), Theorem 5.2. Lower bound of 24 at $d=8$.
+- M. Huang and Jihun Kim, [*Phase retrieval in $\mathbb C^4$ requires exactly eleven measurements*](https://arxiv.org/abs/2607.27719), arXiv:2607.27719v3 (2026). The dimension-four comparison in Section 2.3.
 
-## Appendix: the vectors a_1, …, a_13
+## Appendix. The first 13 vectors
 
-Each row lists the 8 coordinates in Z[i]. A common factor 2^34 can be divided out of all of them. The remaining vectors are a_{j+13} = J·conj(a_j) = (−conj(a_j)_5, …, −conj(a_j)_8, conj(a_j)_1, …, conj(a_j)_4).
+Each row gives eight Gaussian-integer coordinates. The other 13 follow from $a_{j+13}=J\overline{a_j}$ in Section 2.3. The verifier uses the integers as printed. A common rescaling by $2^{-34}$ before normalization would give the same POVM.
 
+```text
 a_1 = (2471604966+1900479470i, -722600568-2295993150i, -5518041035+3392336730i, -4038030885-3101768224i, 5494084667+5446943223i, 1745802840-6108022619i, -1307130270+1026211033i, 10429693549+0i)
 
 a_2 = (2465245923+1913401212i, -718799141-2292617968i, -5519230156+3408183329i, -4045395753-3103857067i, 5464161812+5447394657i, 1743802469-6111222184i, -1305610188+1022029973i, 10435113983+0i)
@@ -218,4 +257,4 @@ a_11 = (3714514894-4999651174i, -854023583+897753251i, 1459661638-1086436975i, -
 a_12 = (2006537398-274453870i, 851216793+5700057885i, -85246915-26049719i, 6414234479-7545621074i, 2583201875+778305199i, 354887266+648591134i, 11264428720+0i, 705923703-4953122453i)
 
 a_13 = (5008164658+2538687679i, -2077179607+5913554758i, 1176300198+465043126i, 5184681501-5947426105i, 2068930693-1590004080i, 3144521631+1376501917i, 10898711945+0i, 497468925-4781521369i)
-
+```

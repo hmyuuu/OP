@@ -1,116 +1,212 @@
-# Proofs, literature notes and candidate format — OP-0074
+# Proofs and literature notes for #12482 (OP-0074)
 
-Units: $\gamma=1$. States are numbered $0,\dots,n$ with $n=D-1$, so that $`\lambda_0>\lambda_1>\dots>\lambda_n>0`$.
+Rates are in units of $\gamma$. Write $\tau=\gamma t$, put $\lambda_0\ge\cdots\ge\lambda_{D-1}$, and use a dot for $d/d\tau$. The initial eigenvalues are strictly decreasing and positive. We take the supremum over predictable UBB controls of $\liminf_{t\to\infty}[-\log \mathbb E L(t)]/(\gamma t)$. Expectations here average over measurement records. A mixture in the finite problem specifies time fractions.
 
-## 1. Notation
+## 1. The 2011 result and the question it leaves
 
-Write $X$ in the eigenbasis of $\rho$, and let $`w_{ij}=|X_{ij}|^2`$ for $i\ne j$. For a UBB protocol $`X_{ij}=\tfrac1D\sum_r x_r\overline{H_{ri}}H_{rj}`$, where $H$ is a complex Hadamard matrix and $`x_r`$ are the levels of $`J_z`$. Let
+Combes and Wiseman [6] already report **quadratic scaling**. The following locations refer to [arXiv:1105.0961v2](https://arxiv.org/abs/1105.0961v2), the version identified as published in the arXiv record.
 
-```math
-A=\frac{D^2-1}{24},\qquad W(M)=\sum_{0\le i<j\le M-1}w_{ij}.
-```
+- [Sections IV A–B](https://arxiv.org/pdf/1105.0961#page=10) give the exact UBB impurity equation (29), summarize the earlier bounds (32) and construct a protocol that permutes the state eigenvalues before applying the quantum Fourier transform (QFT).
+- [Section IV C, pp. 13–14](https://arxiv.org/pdf/1105.0961#page=13) distinguishes the analytical lower bound $2(D+1)/3$ in (45), the QFT upper estimate $4/[1-\cos(2\pi/D)]\sim 2D^2/\pi^2$ in (48)–(49), and the numerical results in Fig. 14. Fitting only the quadratic term gives $0.19D^2$ in (50). The abstract and introduction already identify $O(D^2)$ as attainable.
+- [Section VI, pp. 16–18](https://arxiv.org/pdf/1105.0961#page=16) changes the optimization. Just after (55), the authors use the binary state $\rho_2$ to bound the speed-up for a four-level example. The [paragraph spanning the two columns of p. 17](https://arxiv.org/pdf/1105.0961#page=17) describes a nonexhaustive numerical search for $2\le D\le10$. It explicitly assumes that the agreement between the binary prediction and the QFT simulations extends to other complementary bases. This lets the authors optimize a single matrix element. They report $D^2/2$ for even $D$ and $(D-1)^2/2$ for odd $D$ in connection with [Fig. 19](https://arxiv.org/pdf/1105.0961#page=18). The figure labels the objective as asymptotic speed-up. The conversion from a matrix element to that objective is the assumption at issue here.
 
-Facts used below:
-
-- $`X_{ii}=\tfrac1D\sum_r x_r=0`$, so $`\langle X\rangle=0`$.
-- Every row sum is fixed: $`\sum_{j\ne i}w_{ij}=\tfrac1D\sum_r x_r^2=\tfrac{D^2-1}{12}=2A`$.
-- The total is fixed: $W(D)=DA$.
-- Remove the last column: $W(D-1)=DA-2A=(D-2)A$.
-- Remove the last $q$ columns: $W(D-q)=DA-2qA+W'(q)$, where $W'(q)$ is the weight inside those $q$ columns.
-
-Let $v(D)$ be the largest $v$ for which some probability distribution over triples (matrix, level order, column order) has $\langle W(M)\rangle\ge(M-1)v$ for all $M=2,\dots,D$. The set of possible weight arrays $w$ is compact and finite-dimensional. So the maximum exists, and finitely many triples are enough.
-
-## 2. Eigenvalue equation
-
-**Lemma 1.** Under a UBB protocol the eigenvalues do not depend on the noise, except through the choice of $X$:
+To see the distinction, put $w_{ij}=|X_{ij}|^2$ in a UBB eigenframe of the state. Equation (29) gives
 
 ```math
-\frac{d\lambda_i}{dt}=8\sum_{j\ne i}w_{ij}\frac{\lambda_i\lambda_j}{\lambda_i-\lambda_j}.
+-\frac{\dot L}{L}
+=8\,\frac{\sum_{i<j} w_{ij}\lambda_i\lambda_j}
+          {\sum_{i<j}\lambda_i\lambda_j}
+\le 8\max_{i<j} w_{ij}.
 ```
 
-*Proof.* Use second-order perturbation theory for $d\rho$. The noise term has diagonal $`2\sqrt2X_{ii}\lambda_i=0`$, so it has no first-order effect. The drift gives $`-2\sum_jw_{ij}(\lambda_i-\lambda_j)`$. The noise at second order gives $`2\sum_jw_{ij}(\lambda_i+\lambda_j)^2/(\lambda_i-\lambda_j)`$. Their sum is the result, because $(a+b)^2-(a-b)^2=4ab$. ∎
+The fictitious state in [6, Sec. IV C 2] is $\rho_2=\operatorname{diag}(1-\Delta',\Delta',0,\ldots,0)$ with the same impurity in the high-purity regime. Putting its two nonzero eigenvalues on a heaviest edge makes the inequality an equality. The odd-dimensional trend gives $32=8\cdot4$ at $D=9$. We use the trend as reported, without assuming an exact maximizing matrix exists with that weight. A small tail can contribute very little to the instantaneous impurity while constraining its future decay. The next section quantifies this effect for **every** UBB control. The relevant approximation is the binary substitution in IV C 2 and VI, distinct from the truncation for commuting measurements in Sec. III.
 
-This agrees with two published formulas. It gives $`dL=-8\sum_{i\neq j}w_{ij}\lambda_i\lambda_j\,dt`$, which is Eq. (25) of [1]. It has the same form as Eq. (12) of [2]. The verifier also compares it with a direct weak-measurement step.
+## 2. A full-rank obstruction independent of eigenvalue gaps
 
-I consider protocols for which the ordered eigenvalues are absolutely continuous and obey this equation for almost every $t$. If two eigenvalues meet, the order of the labels is changed.
-
-## 3. Upper bound
-
-**Theorem 1.** For every UBB protocol $`L(t)\ge c\,e^{-8v(D)t}`$, with $c>0$ fixed by the initial state. Hence $S(D)\le8v(D)$.
-
-*Proof.* Let $`F_M=\sum_{i<M}\ln\lambda_i`$ be the sum over the $M$ largest eigenvalues. In $`dF_M/dt`$, a pair inside the set contributes exactly $`-8w_{ij}`$. A pair with $i$ inside and $j$ outside contributes $`8w_{ij}\lambda_j/(\lambda_i-\lambda_j)\ge0`$. So $`dF_M/dt\ge-8W_t(M)`$, where $`W_t`$ uses the current matrix and the current order.
-
-Fix $t$. The time average over $[0,t]$ is a probability distribution over triples. By the definition of $v$, some $M$ has an average $\overline{W(M)}\le(M-1)v$. For this $M$, $`F_M(t)\ge F_M(0)-8(M-1)vt`$. Since $`\ln\lambda_0\le0`$, the largest of $`\lambda_1,\dots,\lambda_{M-1}`$ is at least $`e^{F_M(0)/(M-1)}e^{-8vt}`$. Finally $`L\ge2\lambda_0\lambda_1\ge(2/D)\lambda_1`$. The bound holds for every record, so it holds for the mean. ∎
-
-**Corollary.** For $D\ge3$, $W(D-1)=(D-2)A$ gives $v\le A$. So $`S(D)\le8A=(D^2-1)/3`$.
-
-For $D=2$ the only condition is $W(2)=1/4$, so $S(2)=2$, as known.
-
-## 4. The bound is reached
-
-**Theorem 2.** $S(D)=8v(D)$.
-
-Let $w$ now be the averaged array of an optimal distribution. Fast switching between its triples makes $w$ the effective array, because the equation is linear in $w$. Define $`r_i=\sum_{j<i}w_{ij}`$ and $`S_m=r_1+\dots+r_m=W(m+1)`$. So $`S_m\ge mv`$ for $m=1,\dots,n$.
-
-**Step 1: the rates can be put in order.** *There is a mixture with $`S_m\ge mv`$ for all $m$ and $`r_1\le r_2\le\dots\le r_n`$. In particular $`r_1\ge v`$.*
-
-Among all mixtures with $`S_m\ge mv`$, choose one that minimises $`\sum r_i^2`$. Suppose $`r_i>r_{i+1}`$. Exchange the labels $i$ and $i+1$ with a small probability $\varepsilon$. Only $`S_i`$ changes, and it falls by $`\delta=\varepsilon(r_i-r_{i+1}+w_{i,i+1})>0`$. Then $`r_i`$ falls by $\delta$ and $`r_{i+1}`$ grows by $\delta$, so $`\sum r_i^2`$ falls. This is a contradiction if $`S_i>iv`$. If $`S_i=iv`$, then $`r_i=S_i-S_{i-1}\le v`$ and $`r_{i+1}=S_{i+1}-S_i\ge v`$. This contradicts $`r_i>r_{i+1}`$. ∎
-
-**Step 2: add a small margin.** Mix in, with weight $\varepsilon$, the average over all column orders. It gives equal weights $`\bar w=2A/(D-1)`$ and rates $`i\bar w`$. Now $`r_{i+1}-r_i\ge\varepsilon\bar w`$ and $`r_1\ge(1-\varepsilon)v`$.
-
-**Step 3: large gaps stay large.** By Lemma 1, for $i\geq1$
+For a complex Hadamard matrix $H$ (entries of modulus one and $H^\dagger H=DI$), the equally spaced levels $x_r=r-(D-1)/2$ can be assigned to its rows in any order. In the state's eigenframe,
 
 ```math
--\frac{d\ln\lambda_i}{dt}=8\sum_{j<i}\frac{w_{ij}}{1-\lambda_i/\lambda_j}-8\sum_{j>i}\frac{w_{ij}}{\lambda_i/\lambda_j-1}.
+X_{ij}=\frac1D\sum_r x_r\overline{H_{ri}}H_{rj},\qquad
+A=\frac{D^2-1}{24},\qquad W(I)=\sum_{\substack{i<j\\i,j\in I}} w_{ij}.
 ```
 
-If all gaps $`\ln(\lambda_i/\lambda_{i+1})`$ are at least $G$, this equals $`8r_i`$ up to an error of at most $`16A/(e^G-1)`$. For large $G$ the error is smaller than the margin $`4\varepsilon\bar w`$. Then every gap grows. The gap between $`\lambda_0`$ and $`\lambda_1`$ also grows, since $`\lambda_0`$ increases. So $`\lambda_1`$ decays at a rate of at least $`8(1-\varepsilon)v`$ minus the error, and $`L\le2n\lambda_1`$. The margin also absorbs the error of fast but finite switching.
+Unbiasedness gives $X_{ii}=0$ and $\langle X\rangle=0$. Every row of $w$ sums to $(X^2)_{ii}=D^{-1}\sum_r x_r^2=2A$, taking $w_{ii}=0$. The total edge weight is $DA$. Removing any $q$ vertices with index set $J$ leaves $(D-2q)A+W(J)$. In particular **every** set of size $D-1$ has weight $(D-2)A$.
 
-**Step 4: large gaps can be made.** Start with equal weights $\bar w$. Let $`\varphi(d)=1/(1-e^{-d})`$. It is convex and decreasing, with limit 1. Let $`g=\ln(\lambda_i/\lambda_{i+1})`$ be the smallest gap. The pair itself contributes $`8\bar w(2\varphi(g)-1)`$ to $dg/dt$. The states above contribute $`8\bar w\sum[\varphi(d_j)-\varphi(d_j+g)]`$ with a minus sign, where the $`d_j`$ are at least $g,2g,3g,\dots$. By convexity and telescoping this sum is less than $\varphi(g)-1$. The states below give the same bound. So $`dg/dt>8\bar w[2\varphi(g)-1-2(\varphi(g)-1)]=8\bar w`$. The smallest gap therefore reaches any $G$ in finite time. ∎
+**Lemma.** Let $P_I=\prod_{i\in I}\lambda_i$ and $e_m=\sum_{|I|=m}P_I$. Pathwise, including at repeated eigenvalues,
 
-**Consequence.** $`S(D)=(D^2-1)/3`$ if and only if $v(D)=A$. For $D=9$, $A=10/3$. This is the finite form in the proposal. The condition $M=9$ holds automatically, since $W(9)=9A$.
+```math
+\dot e_m=-8\sum_{|I|=m}W(I)P_I. \tag{1}
+```
 
-**Two blocks of four.** For $D=9$ the condition $M=5$ reads $\langle W(5)\rangle=A+\langle W'(4)\rangle\ge4A$. So the last four columns need $\langle W'(4)\rangle\ge10$. The condition $M=4$ needs $\langle W(4)\rangle\ge10$ for the first four. Together, at least one matrix must have two disjoint sets of four columns with summed weights that add up to 20 or more. If no matrix has this, the answer is "no". The converse is not claimed.
+*Proof.* Use the sum of principal minors of order $m$, a polynomial invariant under unitary basis changes. At each Itô step freeze a current UBB eigenframe before the increment. The diagonal drift is $-2\sum_jw_{ij}(\lambda_i-\lambda_j)$, the diagonal noise vanishes, and $d\rho_{ij}\,d\rho_{ji}=2w_{ij}(\lambda_i+\lambda_j)^2d\tau$ for $i\ne j$. In the determinant expansion at a diagonal matrix only diagonal drifts and transpositions of two noise entries survive. For a pair in $I$ the sum of those contributions is
 
-## 5. Values used in the proposal
+```math
+2w_{ij}\big[(\lambda_i-\lambda_j)^2-(\lambda_i+\lambda_j)^2\big]
+P_{I\setminus\{i,j\}}\,d\tau=-8w_{ij}P_I\,d\tau.
+```
 
-**Fourier matrix.** Take $`H_{rk}=e^{2\pi i\,rk/D}`$. Then $`w_{ij}`$ depends only on $i-j$ mod $D$. Let $`c_1`$ be the weight of neighbours. The natural column order is a path, so $`W(M)\ge(M-1)c_1`$. Hence $`v\ge c_1`$ and $`S(D)\ge8c_1`$. Use the level order $0,2,4,\dots,5,3,1$, which imitates one period of a cosine. As $D\to\infty$ the levels approach a triangle wave of height $D/2$, whose first Fourier coefficient is $2D/\pi^2$. So $`c_1\to4D^2/\pi^4`$ and $`8c_1/[(D^2-1)/3]\to96/\pi^4=0.98553`$. This proves that $S(D)$ is of order $D^2$. For $D=9$, $`c_1=3.292130`$ and $`8c_1=26.337041`$.
+If exactly one endpoint belongs to $I$, its drift cancels against the drift for the minor with the endpoints exchanged. This proves (1) without division by a gap or an eigenvalue. Unitary changes of frame leave $e_m$ unchanged. ∎
 
-**$D=3$.** The three weights are all $1/3=A$.
+For $m=2$ this recovers [6, Eq. (29)] because $2e_2=L$. For $m=D$ it gives $\det\rho(\tau)=\det\rho(0)e^{-8DA\tau}$, so rank cannot drop at finite time. For $D\ge3$ set $m=D-1$ to obtain
 
-**$D=4$.** $`H=F_2\otimes F_2`$ with levels $`\tfrac32,\tfrac12,-\tfrac12,-\tfrac32`$ and column order $0,2,3,1$.
+```math
+e_{D-1}(\tau)=e_{D-1}(0)e^{-8(D-2)A\tau}.
+```
 
-**$D=5$.** Every matrix is equivalent to $`F_5`$ (Haagerup, see [3]). So each $`w_{ij}`$ is at most the largest $`c_1`$ over the 120 level orders. This is $`(25+11\sqrt5)/50=0.99193<1=A`$. The condition $M=2$ gives $`v\le c_1`$, and the path gives $`v\ge c_1`$. So $`S(5)=8c_1=4+44\sqrt5/25=7.93548`$.
+Since $\sum_i\lambda_i^2\le\lambda_0$, we have $\lambda_i\le1-\lambda_0\le L$ for $i>0$. Each term in $e_{D-1}$ contains at least $D-2$ such factors and any remaining factor is at most one. Thus $e_{D-1}\le D L^{D-2}$ and
 
-**$D=6$.** $`H=F_2\otimes F_3`$, with two level assignments, each with probability 1/2. Levels $`\pm\tfrac12+\lbrace2,0,-2\rbrace`$ have $w=4/3$ inside a triple and $1/4$ between partners. Levels $`\pm\tfrac32+\lbrace1,0,-1\rbrace`$ have $w=1/3$ and $9/4$.
+```math
+L(\tau)\ge\left(\frac{e_{D-1}(0)}{D}\right)^{1/(D-2)}
+             e^{-8A\tau},\qquad S(D)\le8A=\frac{D^2-1}{3}. \tag{2}
+```
 
-**$D=7$.** The matrix has entries $`e^{2\pi iE/6}`$. It is a member of the known order-7 family listed in [3]. The verifier contains $E$ and checks orthogonality exactly. One level order is used, with one column order and its reverse, each with probability 1/2. The tightest nontrivial ratio is $397/392>1$.
+The prefactor is positive and independent of the record. Taking the expectation therefore gives the same bound on the mean. In fact rank at least $D-1$ suffices for (2).
 
-**$D=8,10,11$ (numerical only).** The search reached $v/A=1$ for $D=8$ and $D=10$ up to rounding. The matrices are floating-point matrices with $`\Vert H^{\dagger}H/D-I\Vert^2<10^{-18}`$. I have no exact form for them, so the verifier does not contain these cases. For $D=11$ the best value was $v/A=0.99305$.
+**Nine levels.** $W(I)=70/3$ for $|I|=8$, hence $e_8(\tau)=e_8(0)e^{-560\tau/3}$. A rate of $32$ would require $7\cdot32=224>560/3$ in the exponent of the seventh power of the mean impurity, contradicting (2). Equivalently $\mathbb E L\ge(e_8(0)/9)^{1/7}e^{-80\tau/3}$. At rank two $e_8(0)=0$, so the argument has no positive prefactor. Taking a rank-two limit first loses the constraint. This explains why an instantaneous estimate can exceed the asymptotic ceiling.
 
-**$D=9$ (numerical).** Joint search: $v/A=0.9906195$ in the best of five seeded runs, so $S\approx26.4165$. This number comes from floating-point matrices, and the proved lower bound is 26.336. Search for two blocks of four: 10,002 runs near the Fourier matrix and 2,143 runs from random starts. Both sets have the maximum 19.828835. The Fourier matrix itself has 19.828707. The scripts are in `search/`.
+**Four-level cross-check.** Equation (55) of [6] has a pair of weight one. The binary rate on that pair is $8$, whereas (2) gives at most $5$ for full rank. The verifier tests both calculations with the same basis. This distinction does not require extrapolating a trend in $D$.
+
+**Comparison with [5].** The determinant alone gives $\det\rho\le L^{D-1}$ and hence $S\le 8DA/(D-1)=D(D+1)/3$, or $30$ at $D=9$. This agrees with the unit-efficiency specialization of the determinant bound in [5, Eqs. (1), (4)–(5), (13), (15)]. Their accumulated action is $2\gamma t$, their variance is $2A$, and the moment order here is one. The extra UBB information used for (2) is the constancy of every row sum, which fixes $e_{D-1}$ as well as the determinant.
+
+## 3. Equivalence to a finite mixture
+
+Use $W(M)$ for the weight of the first $M$ columns in an ordered triple (Hadamard matrix, level assignment, column order). Let $\mathcal C$ be the convex hull of the resulting arrays $w$, and put
+
+```math
+v=\max_{w\in\mathcal C}\ \min_{2\le M\le D}\frac{W(M)}{M-1}.
+```
+
+The matrix set is closed in a compact torus, and there are finitely many permutations. Its image and the convex hull are compact in finite dimensions. A maximum exists and Carathéodory's theorem gives finite mixtures. Applied to the seven prefix weights alone at $D=9$, this gives a certificate with at most eight triples whenever the inequalities are feasible.
+
+**Theorem.** $S(D)=8v$ for any fixed full-rank initial state with simple spectrum.
+
+### Necessity
+
+At a simple spectrum, second-order perturbation of the eigenvalues gives
+
+```math
+\dot\lambda_i=\sum_{j\ne i}w_{ij}
+\left[-2(\lambda_i-\lambda_j)+2\frac{(\lambda_i+\lambda_j)^2}{\lambda_i-\lambda_j}\right]
+=8\sum_{j\ne i}w_{ij}\frac{\lambda_i\lambda_j}{\lambda_i-\lambda_j}. \tag{3}
+```
+
+There is no diagonal noise. For $F_M=\sum_{i<M}\log\lambda_i$ each internal pair contributes $-8w_{ij}$ and each crossing pair contributes $8w_{ij}\lambda_j/(\lambda_i-\lambda_j)\ge0$ with $i<M\le j$. Thus $\dot F_M\ge-8W(M)$ between collisions.
+
+**Ties.** Here is an integrated justification that also covers protocols with spectral degeneracies. For an integer $p\ge1$, replace $F_M$ by
+
+```math
+F_{M,p}=\frac1p\log Z,\qquad Z=\sum_{|I|=M}P_I^p=e_M(\rho^p).
+```
+
+This smooth function on positive matrices has zero diffusion in a UBB frame. Give each $I$ probability $P_I^p/Z$. In (3), an internal pair contributes $-8w_{ij}\Pr(i,j\in I)$ to $\dot F_{M,p}$. Pair the terms with exactly one endpoint by writing their common other indices as $K$. For $a=\lambda_i$, $b=\lambda_j$ their combined contribution is
+
+```math
+\frac{8w_{ij}P_K^p}{Z}\,ab\,\frac{a^{p-1}-b^{p-1}}{a-b}\ge0.
+```
+
+The quotient extends continuously at $a=b$ (it is zero for $p=1$). The matrix Itô drift of $F_{M,p}$ is continuous in a fixed diagonal frame, so the identity extends to tied spectra by taking diagonal perturbations in that frame. Full rank at finite times follows from (1).
+
+Integrate $\dot F_{M,p}\ge-8\mathbb E_I W(I)$. As $p\to\infty$, $F_{M,p}\to F_M$ and the subset weights concentrate uniformly on the products of maximal value. The limiting distribution is exactly that of the first $M$ positions when ties in decreasing order are broken uniformly. The **same** random ordering works for all $M$. Since $0\le W(I)\le DA$, bounded convergence gives
+
+```math
+F_M(\tau)\ge F_M(0)-8\int_0^\tau W_u(M)\,du
+```
+
+with tie-averaged prefix weights. On any fixed record the time average is in $\mathcal C$. For at least one $M$ its prefix weight is at most $(M-1)v$. Since $F_M(\tau)\le(M-1)\log\lambda_1(\tau)$, this gives
+
+```math
+L(\tau)\ge\lambda_1(\tau)\ge
+\left(\min_{2\le M\le D} e^{F_M(0)/(M-1)}\right)e^{-8v\tau}.
+```
+
+The minimum makes the constant independent of the record and time. Hence $S(D)\le8v$.
+
+### Sufficiency
+
+For a feasible averaged array write $r_0=0$, $r_i=\sum_{j<i}w_{ij}$ and $B_m=\sum_{i=1}^m r_i=W(m+1)\ge mv$ (also $B_0=0$).
+
+1. **Order the rates.** Minimize $\sum_i r_i^2$ over the compact feasible set. If $r_i>r_{i+1}$, the constraint at $i$ must be slack, since $B_i=iv$ implies $r_i\le v\le r_{i+1}$. Swap those two labels with small probability $h$. Only $B_i$ changes, falling by $\delta=h(r_i-r_{i+1}+w_{i,i+1})>0$. This transfers $\delta$ from $r_i$ to $r_{i+1}$, decreasing the objective while preserving feasibility. Thus $r_1\le\cdots\le r_{D-1}$ and $r_1\ge v$.
+2. **Separate the rates.** Mix in weight $\varepsilon\in(0,1)$ of the uniform average over column permutations of a single basis. Its off-diagonal weights are $b=2A/(D-1)$ and its rates are $ib$. For the new averaged array, $r_1\ge(1-\varepsilon)v$ and $r_{i+1}-r_i\ge\varepsilon b$, including $i=0$.
+3. **Prepare large gaps.** First use the uniform average. Write $y_i=\log\lambda_i$, and let $g=y_i-y_{i+1}$ be a smallest adjacent gap. Put $\phi(d)=1/(1-e^{-d})$. In (3) the pair contributes $8b(2\phi(g)-1)$ to $\dot g$. Each outside index above or below the pair subtracts $8b[\phi(d)-\phi(d+g)]$, where $d$ is its distance in log coordinates from the nearer endpoint. On each side the distances are at least $g,2g,\ldots$ in order. Convexity and monotonicity of $\phi$ bound the sum of the brackets on each side by $\sum_{k\ge1}[\phi(kg)-\phi((k+1)g)]=\phi(g)-1$. Thus every minimizing gap grows at least at rate $8b$, as does the minimum almost everywhere. Any finite target gap is reached in finite time.
+4. **Use finite switching.** For any instantaneous array $u$ in a region with all gaps at least $G>0$, (3) gives
+
+```math
+|-\dot y_i-8r_i(u)|\le E_G=\frac{16A}{e^G-1}.
+```
+
+Indeed each ratio differs from its large-gap limit by at most $1/(e^G-1)$ and the row sum is $2A$. Choose $E_G<4\varepsilon b$. Prepare gaps larger than $G+1$. In the preparation stage the uniform averaged evolution can be approximated on that finite interval by cycling its finitely many arrays. On a neighborhood of the averaged path the vector fields are bounded and Lipschitz since gaps stay positive. Linearity in the array gives a one-cycle error $O(h^2)$ for period $h$, hence $O(h)$ accumulated error on the fixed interval by the Lipschitz estimate. Targeting $G+2$ leaves room for this approximation.
+
+Now repeat the mixture from step 2 with period $h$, using its probabilities as fractions of each cycle. Choose $2h(16A+E_G)<1$. No gap can shrink by one during a cycle starting above $G+1$, since $|\dot y_i|\le16A+E_G$ until the first exit. At cycle end every gap has increased by at least $h(8\varepsilon b-2E_G)>0$. This proves invariance for all cycles without an infinite-time averaging assumption. Over each cycle $-y_1$ grows by at least $h[8(1-\varepsilon)v-E_G]$. The partial-cycle error is bounded and $L\le2(1-\lambda_0)\le2(D-1)\lambda_1$. The array schedule gives deterministic eigenvalue dynamics under feedback tracking the eigenframe. Taking $\varepsilon$ arbitrarily small and $G$ sufficiently large proves $S(D)\ge8v$. ∎
+
+The result concerns a supremum. A finite mixture at the boundary certifies that rates arbitrarily close to it are feasible. For $D=2$ the sole weight is $1/4$ and $S(2)=2$. For $D\ge3$, $W(D-1)=(D-2)A$ forces $v\le A$, while the $M=D$ constraint at $v=A$ is automatic.
+
+**Two disjoint sets at $D=9$.** Removing the last four columns gives $W(5)=A+W(\text{last four})$. Thus $M=4,5$ require mean weights at least $3A=10$ on both the first and the last four. At least one triple must have their sum at least $20$. Ruling this out universally would prove strict inequality. Finding such a triple alone would leave the other constraints to check.
+
+## 4. A proved large-$D$ lower bound
+
+Let $H_{rk}=e^{2\pi i rk/D}$ and assign the levels in order of increasing even indices followed by decreasing odd indices, subtracting $(D-1)/2$ from each index. This reorders **measurement levels on rows**. In [6, Sec. IV] the QFT uses the usual level order and permutes **state eigenvalues on columns**. In particular its bound (48) is specific to those Fourier weights.
+
+For the row order here, put $c_1=|D^{-1}\sum_{r=0}^{D-1}x_r e^{2\pi i r/D}|^2$. Consecutive columns all have this weight. Taking the natural column order, every prefix contains a path with $M-1$ such edges. Section 3 gives $S(D)\ge8c_1$.
+
+For $u\in[0,1]$ define $f(u)=2\min(u,1-u)-1/2$. The uncentered row indices are $2r$ for $r<\lceil D/2\rceil$ and $2(D-r)-1$ thereafter. Hence $|x_r/D-f(r/D)|=1/(2D)$ for both parities. Riemann sums give
+
+```math
+\lim_{D\to\infty}\frac{1}{D^2}\sum_{r=0}^{D-1} x_r e^{2\pi i r/D}
+=\int_0^1 f(u)e^{2\pi i u}\,du
+=2\int_0^{1/2}(2u-1/2)\cos(2\pi u)\,du
+=-\frac{2}{\pi^2}.
+```
+
+Thus $c_1/D^2\to4/\pi^4$ and
+
+```math
+\liminf_{D\to\infty}\frac{S(D)}{(D^2-1)/3}\ \ge\ \frac{96}{\pi^4}
+=0.98553\ldots .
+```
+
+This is a proof for full-rank initial states. The limiting constant is for the construction and need not be optimal. It implies at least 98.5% of the ceiling for all sufficiently large $D$.
+
+## 5. Finite examples and numerical evidence
+
+**$D=9$ (certified).** The row levels are $(-4,-2,0,2,4,3,1,-1,-3)$. The verifier constructs the weights in $\mathbb Q(e^{2\pi i/9})$, checks that they depend only on cyclic distance, proves $c_1>26337/8000$ and checks all seven inequalities with that rational threshold. Hence $26.337<8c_1\le S(9)\le80/3$. Numerically $8c_1\approx26.337041$.
+
+**$D=3,4$.** At three levels every edge has weight $1/3$. At four levels use $F_2\otimes F_2$ with levels $(3/2,1/2,-1/2,-3/2)$ and column order $(0,2,3,1)$, where $F_d$ denotes the unnormalized Fourier matrix.
+
+**$D=5$.** All complex Hadamards of this order are equivalent to $F_5$ by Haagerup's theorem as quoted in [3]. Row and column phases leave weights unchanged. Each nonzero column difference permutes the fifth roots, so the heaviest possible edge is the largest $c_1$ over the 120 level orders. For a permutation $x$ of $(-2,-1,0,1,2)$ let $R_j=\sum_k x_k x_{k+j\bmod 5}$. Expanding the modulus gives $25c_1=10-(R_1+R_2)/2+(R_1-R_2)\sqrt5/2$. Since $R_1+R_2=-5$, the verifier compares the rational coefficients of $\sqrt5$ exactly. The maximum $c_1=(25+11\sqrt5)/50<1$ bounds $v$ above by the $M=2$ constraint and below by the path construction. Hence $S(5)=4+44\sqrt5/25$.
+
+**$D=6,7$.** The function `example` in `verify_proposal.py` gives the complete certificates. At six levels use $F_2\otimes F_3$ with two assignments $\pm1/2+\{2,0,-2\}$ and $\pm3/2+\{1,0,-1\}$ and their specified orders, each for half the time. At seven levels use a sixth-root matrix with one level assignment, averaging a column order and its reverse. The checker verifies each matrix and every constraint.
+
+**Exploratory results from the original submission.** The reported joint search at nine levels gave $v/A\approx0.9906195$ in the best of five seeded runs, or a candidate rate near $26.4165$. For the two sets of four, 10,002 starts near the Fourier matrix and 2,143 random starts gave the same best sum to six decimals, $19.828835$. The displayed Fourier construction gives about $19.828707$. At $D=8,10$ the search reached $v/A=1$ within rounding, and at $D=11$ it reached $0.99305$. These are historical floating-point results. The revised verifier checks the explicit Fourier example and the exact small-dimensional certificates. It does not rerun those searches.
 
 ## 6. Literature audit
 
-| Source | How checked | What it supports |
-|---|---|---|
-| [1] Combes, Wiseman, Jacobs, O'Connor, PRA 82, 022307 (2010), [doi](https://doi.org/10.1103/PhysRevA.82.022307) | Crossref title and authors; main text of arXiv:1005.4230v2 read | Definition of UBB; measurement-only rate $e^{-\gamma t}$ (Eqs. 8, 23); bounds $\tfrac23(D+1)$ and $D^2/2$ (Eqs. 28, 41); open question $O(D)$ or $O(D^2)$ (Discussion) |
-| [2] Shabani, Jacobs, PRL 101, 230403 (2008), [doi](https://doi.org/10.1103/PhysRevLett.101.230403) | Crossref; arXiv:0803.2705v2 read in full | Locally optimal protocols for up to four levels; optimality claimed for a qutrit |
-| [3] Tadej, Życzkowski, OSID 13, 133 (2006), [doi](https://doi.org/10.1007/s11080-006-8220-2) | Crossref; relevant parts of arXiv:quant-ph/0512154v2 read | Haagerup's theorem for order 5; four-parameter Fourier family of order 9; list complete only up to order 5 |
-| [4] Combes, Jacobs, PRL 96, 010504 (2006), [doi](https://doi.org/10.1103/PhysRevLett.96.010504) | Crossref; arXiv:quant-ph/0508007 read in part | Origin of the protocol; "we do not know whether this algorithm is optimal" |
-| [5] Liu, Wang, Li, Ma, arXiv:2607.07434v2 (2026) | Main text read in part; supplement not seen | Recent work on the general problem with lossy detection; full-rank optimum in higher dimension open |
+Numbering follows the proposal. Equation and figure numbers refer to the linked preprints.
 
-Not opened: Haagerup's original paper. Its theorem is cited through [3].
+| Source | Relevance to this problem |
+|---|---|
+| [1] J. Combes, H. M. Wiseman, K. Jacobs and A. J. O'Connor, [Phys. Rev. A **82**, 022307 (2010)](https://doi.org/10.1103/PhysRevA.82.022307), [arXiv:1005.4230v2](https://arxiv.org/pdf/1005.4230) | Measurement-only rate (23), UBB equation (25), lower bound (28), large-$D$ upper estimate (39)–(41). The discussion predates [6]. |
+| [2] A. Shabani and K. Jacobs, [Phys. Rev. Lett. **101**, 230403 (2008)](https://doi.org/10.1103/PhysRevLett.101.230403), [arXiv:0803.2705v2](https://arxiv.org/pdf/0803.2705) | Strong feedback near purity with broader choices of control. Equation (12) has the pair dynamics used in (3) in a particular example. |
+| [3] W. Tadej and K. Życzkowski, [Open Syst. Inf. Dyn. **13**, 133–177 (2006)](https://doi.org/10.1007/s11080-006-8220-2), [arXiv:quant-ph/0512154v2](https://arxiv.org/pdf/quant-ph/0512154) | Section 5.5 reports Haagerup's order-five theorem. Section 5.9.1, Eq. (127), describes the four-parameter Fourier family at order nine. The order-five result is cited through this guide. |
+| [4] J. Combes and K. Jacobs, [Phys. Rev. Lett. **96**, 010504 (2006)](https://doi.org/10.1103/PhysRevLett.96.010504), [arXiv:quant-ph/0508007](https://arxiv.org/abs/quant-ph/0508007) | Earlier rapid state reduction protocol and achievable speed-up. |
+| [5] J. Liu, Z. Wang, F. Li and D. Ma, [Efficiency-Induced Freezing in Quantum-State Purification](https://arxiv.org/pdf/2607.07434), arXiv:2607.07434v2 (2026) | Primarily treats measurement loss. Its full-rank determinant comparison also applies at unit efficiency, as explained in section 2 above. |
+| [6] J. Combes and H. M. Wiseman, [Maximum Information Gain in Weak or Continuous Measurements of Qudits: Complementarity Is Not Enough](https://doi.org/10.1103/PhysRevX.1.011012), Phys. Rev. X **1**, 011012 (2011), [arXiv:1105.0961v2](https://arxiv.org/pdf/1105.0961) | Primary source checked for this revision. See sections 1–2 above for the different roles of Figs. 14 and 19 and section 4 for the different level assignment. |
 
-**Seen in search results, not used as a source.** The preprint arXiv:2608.18053 (August 2026) claims a full classification for order 6. I did not check it. It does not affect $D=9$. I found no classification for order 9.
+**Measurement-only convention.** The exponential rate in [1, Eq. (23)] and [6, Eq. (20)] holds for every fixed full-rank initial state. In the measurement basis the unnormalized fixed-observable update is $B=K\rho(0)K^\dagger$ with diagonal $K$ under a common reference measure, and record density $\operatorname{Tr} B$ relative to it. The mean impurity integrates $2e_2(B)/\operatorname{Tr}B$. If $aI\le\rho(0)\le bI$ with $a>0$, then $aKK^\dagger\le B\le bKK^\dagger$. Ordered eigenvalue monotonicity bounds the integrand above and below by positive constant multiples of the maximally mixed one. This preserves its exponent.
 
-**Citing papers.** I read the list of papers that cite [1] on Semantic Scholar. I searched [1], arXiv:2607.07434 and arXiv:2607.09118 by keyword. None of these gives a sharper bound for UBB protocols on a qudit. A paper that uses other words could have been missed.
+For completeness the maximally mixed exponent can be checked without truncating the spectrum. With $\tau=\gamma t$, the integrated signal $y$ for level $x_r$ has Gaussian density $g_r$ of mean $2\sqrt{2}x_r\tau$ and variance $\tau$ (the fixed-level signal follows from the measurement equation, or [6, Sec. III A] after rescaling). The record density is $\sum_r g_r/D$ and the posterior weights are $g_i/\sum_r g_r$. Thus
 
-**Remark on [2].** Eq. (13) of the arXiv version gives a decay rate for four levels. My own derivation from their Eqs. (11)–(12) gives a different expression, $`\tfrac{8k}{3}(x_1^2+c^2)`$. At $`x_1=\sqrt2c`$ mine joins their second branch $`4kx_1^2`$, and the printed one gives 0. This proposal does not use Eq. (13).
+```math
+\mathbb E L=\frac{2}{D}\int_{\mathbb R}
+\frac{\sum_{i<j}g_i(y)g_j(y)}{\sum_r g_r(y)}\,dy.
+```
+
+Each pair divided by the denominator is at most $\sqrt{g_i g_j}/2$, whose integral is $e^{-(x_i-x_j)^2\tau}/2$. For a lower bound take a fixed-width interval centered at the midpoint of two adjacent means. For large $\tau$ those two densities are the largest there, and their minimum is bounded below by a positive constant times $\tau^{-1/2}e^{-\tau}$. The corresponding pair divided by the denominator is at least that minimum divided by $D$. These two estimates give exponent one in $\tau$.
+
+**Scope of the search.** The earlier screening was supplemented on 30 December 2026 with searches for rapid purification, unbiased or complementary bases, QFT feedback, higher-dimensional speed-up and full-rank purification bounds. The 2011 work corrects the original account of the scaling literature. I found no resolution of the nine-level equality in the sources checked. This is a limited literature finding.
 
 ## 7. Candidate format for a "yes" answer
 
-A JSON file:
+The checker takes a JSON file. This abbreviated schema shows one component of a mixture. Supply nine complete rows and probabilities summing to one.
 
 ```json
 {
@@ -131,6 +227,10 @@ A JSON file:
 - A matrix entry that is an integer $e$ means $`\zeta^e`$.
 - A matrix entry that is a list `["c0","c1",...]` means $`\sum_kc_k\zeta^k`$ with rational $`c_k`$.
 - `levels[r]` is the level of row $r$. `order` lists the columns from the largest eigenvalue to the smallest.
-- Probabilities are rational strings that sum to 1. Decimals are rejected.
+- Probabilities are rational strings that sum to 1. Use integer or fractional strings. JSON floating-point numbers are rejected.
 
-The checker tests in exact arithmetic that every entry has modulus 1, that the columns are orthogonal, and that all seven conditions hold. Entries outside cyclotomic fields need another exact certificate and a review.
+The checker tests in exact arithmetic that every entry has modulus 1, that the columns are orthogonal, and that all seven conditions hold.
+
+For a candidate, run `python3 -I -B verify_proposal.py --candidate FILE`. Equality is tested by cyclotomic reduction. For nonzero real differences the checker uses rational enclosures and rejects unresolved signs. The checker supports rational probabilities and a shared cyclotomic field with $1\le n\le5000$. Other exact proofs are welcome.
+
+The default command is `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_proposal.py`. Part D evaluates the principal-minor Itô drift before the cancellations in (1), with rational arithmetic on $F_2\otimes F_2$ and $F_3\otimes F_3$. The second example tests the universal law with a different basis from the nine-level lower bound. No check presumes a matrix producing the reported $32$. The finite checks illustrate the identities. The universal and limiting claims rely on the proofs above.
