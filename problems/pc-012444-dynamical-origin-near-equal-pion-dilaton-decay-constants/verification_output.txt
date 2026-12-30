@@ -1,0 +1,25 @@
+PC-012444 | Partial Result | exact rational algebra
+PASS cone and source series, four-pion vertex, two coordinate systems
+PASS Dalitz variance 1/18, phase volume s/(256 pi^3)
+PASS spectral Gram coefficients 1,45,9 and independent Wick contractions
+PASS Euclidean moments 192,9216 and finite-window constant 442368
+PASS response cancellation, three-insertion and fixed-separation identities
+PASS calibrated mixed coefficient -15 K, band [-57/20,63/20]
+PASS winding, current contraction, dipole flux and reflection bound
+PASS scalar null norm and SU(4) logarithmic exponent 9/16
+REJECT cone | angular metric
+REJECT cubic | source expansion
+REJECT cross | off-shell vertex
+REJECT pole | coordinate agreement
+REJECT identical | three-body density
+REJECT scalar_product | two-particle cancellation
+REJECT rescale | fixed separation
+REJECT subtract | kernel elimination
+REJECT probe | cubic calibration
+REJECT signed | signed recovery
+REJECT winding | winding coefficient
+REJECT vector | anomalous contraction
+REJECT dipole | dipole flux
+REJECT running | ultraviolet exponent
+PASS all positive checks and 14 negative controls
+Scope: algebra only. No gauge dynamics or EFT hypotheses verified.

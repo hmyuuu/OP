@@ -1,0 +1,19 @@
+PC-12440 | Partial Result | exact rational checks
+PASS 5 kernels, contacts of degrees 0-2, 12 x 12 interpolation grid
+PASS tensor, CS, Gram, mass normalization and forward fraction (p=1..6)
+PASS 0.693147180559945 < log(2) < 0.693147180559946
+PASS 15 matrix spectra with contacts and inclusive trace, 3 discrete mass averages
+PASS continuum enclosures for X,L,N at a=2^-40: widths < 1/1000
+REJECT contact - D contact
+REJECT omit_t - P numerator
+REJECT wrong_sign - X numerator
+REJECT half_cross - L numerator
+REJECT sixth_node - N denominator
+REJECT stronger_cs - CS constant
+REJECT tensor - tensor normalization
+REJECT mass_formula - dilaton normalization
+REJECT forward - forward fraction
+REJECT trace_sign - mixed identity
+REJECT density - continuum measure
+PASS 11 negative controls rejected for the intended reasons
+Scope: algebra and examples only. QCD hypotheses remain unverified.
