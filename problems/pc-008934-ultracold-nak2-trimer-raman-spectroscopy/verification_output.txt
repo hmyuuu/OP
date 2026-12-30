@@ -1,0 +1,41 @@
+PC-008934 | exact rational certificates | Partial Result
+Binding-energy test, 120 triples and the zero line
+K (kHz/G^2)                  E* (kHz)                      next triple (0-based)
+[0.000000, 0.000000]         [108.257724, 108.257725]      (0, 4, 9)
+[64.495501, 64.495502]       [82.070938, 82.070939]        (0, 3, 9)
+[137.469901, 137.469902]     [54.486615, 54.486616]        (0, 2, 9)
+[210.830333, 210.830334]     [30.351033, 30.351034]        (0, 2, 8)
+[231.108881, 231.108882]     [24.353652, 24.353653]        (0, 2, 7)
+[304.180203, 304.180204]     [6.834803, 6.834804]          (0, 2, 6)
+[308.589884, 308.589885]     [6.078543, 6.078544]          (0, 2, 4)
+[397.652787, 397.652788]     [0.000000, 0.000000]          None
+K=100  E* = [68.650238, 68.650239] kHz
+E=60   free upper = [195.600000, 195.600000] bound lower = [230.200953, 230.200954]
+Scan eigenvalues, spectral and directional determinants, inverse identity OK
+Equal-width balanced doublet with 2.1 GHz splitting, FWHM ceilings in MHz
+50% [742.462120, 742.462121]
+80% [234.787137, 234.787138]
+90% [110.679718, 110.679719]
+Conditional finite pulse, family of admissible responses
+Duration (us) [18.418838, 18.418839] peak fractions squared <= [0.947213, 0.947214]
+Nonseed coefficient <= [0.000054567, 0.000054568] seed plus forcing norm <= 0.01
+Drift <= [0.018418838, 0.018418839] Doppler amplitude penalty <= [0.009556431, 0.009556432]
+Population lower certificate [0.73350989, 0.73350990]
+Kinetic temperature ratio upper certificate [1.02172903, 1.02172904]
+PSD ratio > 0.709 with fourth moment, > 0.616 with second moments
+Nominal recoil Hz [72.530207, 72.530208] rms Doppler Hz < 550
+Filtered returns 1/2 and 3/8 | sharp mean interval [sqrt(1/3), 2/3]
+REJECT cutoff | contrast envelope
+REJECT weights | slope cancellation
+REJECT tail | ambiguity witness
+REJECT curvature | difference curvature
+REJECT height | scan eigenvalues
+REJECT determinant | spectral determinant
+REJECT power | power cap
+REJECT contrast | dip threshold
+REJECT decay | dissipative error budget
+REJECT geometry | Doppler budget
+REJECT psd | PSD floor
+REJECT readout | attainment moments
+PASS | all certificates and 12 negative controls
+No experimental transfer or ground-trimer PSD is asserted.

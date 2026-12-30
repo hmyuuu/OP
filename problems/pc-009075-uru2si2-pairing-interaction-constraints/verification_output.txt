@@ -1,0 +1,24 @@
+PC-009075 | Partial Result | integer and rational certificates
+PASS scales, transfer identities and 10 angular Fourier rows (k=0..4, e=0,1)
+PASS T=1.5 K | 0.923 < lambda_c < 0.924 | B Eg excluded at any scale
+PASS vertical transport contrast in (0.133,0.136)
+PASS mixture bracket 1-sqrt(2)/8 < p* < 0.83 and crossing margins
+PASS W+S R_milli 82 lambda_cap unbounded tested boxes 1385 13
+PASS Z+S R_milli 110 lambda_cap unbounded tested boxes 601 39
+PASS W+S R_milli 100 lambda_cap 4 tested boxes 2529 21
+PASS W+S R_milli 190 lambda_cap 21/20 tested boxes 5837 107
+PASS Z+S R_milli 190 lambda_cap 33/20 tested boxes 2867 383
+PASS trial W R_milli 84 lambda 100 quotient >= 1004980/1000000
+PASS trial Z R_milli 113 lambda 200 quotient >= 1003416/1000000
+PASS trial W R_milli 100 lambda 43/10 quotient >= 1004434/1000000
+PASS trial W R_milli 190 lambda 28/25 quotient >= 1004667/1000000
+PASS trial Z R_milli 190 lambda 7/4 quotient >= 1003179/1000000
+REJECT shift reflected vertical pole | harmonic or pole mismatch
+REJECT delete one oblique edge | harmonic or pole mismatch
+REJECT reverse first angular harmonic | harmonic or pole mismatch
+REJECT reverse fourth corner of contrast | mixed difference
+REJECT raise lower critical endpoint to 0.95 | lower critical enclosure
+REJECT lower upper critical endpoint to 0.90 | upper critical enclosure
+REJECT weaken two-sheet witness to 1.50 | attainment
+PASS negative controls 7
+PASS all numerical claims tested | model assumptions require physical input
