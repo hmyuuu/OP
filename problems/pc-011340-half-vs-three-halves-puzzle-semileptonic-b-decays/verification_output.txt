@@ -1,0 +1,23 @@
+PC-11340 | exact coefficient checks over Q[i] and rational sphere moments
+PASS lepton and D* angular inverses, including massive-lepton scalar
+PASS Dirac and spin-singlet contractions for slopes and derivative currents
+PASS both slope matrices, unweighted bias and corrected shell matrix
+PASS four spatial powers and J=1,2 decomposition of the D* pi D wave
+PASS time powers and massive-lepton double ratio
+PASS error envelope, weight norms and tree kernel ordering
+PASS common-zero ambiguity and constant rotation invariants
+PASS Table 37 arithmetic: extra allowance 0.013 percentage points each
+SYNTHETIC matched double ratio 25/424, raw two-cell ratio 179/5
+REJECT lepton - lepton quadrupole
+REJECT analyzer - analyzer inversion
+REJECT bottom - spin matching
+REJECT charm - spin matching
+REJECT interference - slope moments
+REJECT weight - shell cancellation
+REJECT axis - shell cancellation
+REJECT J1 - J1 projector
+REJECT charge - massive ratio
+REJECT curvature - even-odd envelope
+REJECT phase - common zero
+PASS all positive groups and 11 negative controls
+Scope: algebra only. No fit, QCD data, or physical remainder estimate.

@@ -1,0 +1,40 @@
+PC-11338 | interval certificates conditional on proof.md inputs
+Phase space, kernel identities, polynomial minorants and box corners passed
+K(1,9) mode_Q=[0.8585, 0.8586]  total=[4.67061, 5.10764]  pion certificate=[0.015417, 0.018815]
+  lower x 10000 (p, self, T90, Ttet) = 153 690 1180 289  | joint margins >= 0.00060364 0.00042021 0.00026398
+  a_E >= -0.47705 | endpoint(-1) >= 0.00765 | V(120 < chi < 180 deg) <= 0.49235
+K(2,9) mode_Q=[1.1073, 1.1074]  total=[3.11887, 3.58220]  pion certificate=[0.012037, 0.015380]
+  lower x 10000 (p, self, T90, Ttet) = 120 613 913 230  | joint margins >= 0.00032270 0.00054085 0.00032249
+  a_E >= -0.48200 | endpoint(-1) >= 0.00600 | V(120 < chi < 180 deg) <= 0.49400
+K(4,12) mode_Q=[1.4631, 1.4632]  total=[2.17885, 2.63578]  pion certificate=[0.008602, 0.011539]
+  lower x 10000 (p, self, T90, Ttet) = 85 499 805 167  | joint margins >= 0.00042936 0.00042013 0.00009424
+  a_E >= -0.48725 | endpoint(-1) >= 0.00425 | V(120 < chi < 180 deg) <= 0.49575
+K(6,12) mode_Q=[1.6566, 1.6567]  total=[1.27732, 1.73638]  pion certificate=[0.007041, 0.010602]
+  lower x 10000 (p, self, T90, Ttet) = 70 419 676 136  | joint margins >= 0.00020513 0.00028174 0.00008574
+  a_E >= -0.48950 | endpoint(-1) >= 0.00350 | V(120 < chi < 180 deg) <= 0.49650
+Q in [1,3]  alpha=[0.11647587, 0.11687213]  beta=[-0.10863508, -0.10824543]
+  K(0,1/2) L=16.5  p >= 0.000000068256033  norm margin >= 0.05541741
+  flat R dQ via K(0,1/2) p >= 0.000000003592422
+  K(2,9) L=26.0  p >= 0.000000000005109  norm margin >= 0.12594831
+  K(4,12) L=28.3  p >= 0.000000000000512  norm margin >= 0.05761913
+Q in [1,2]  K(0,1/2) L=22  p >= 0.000000000278946  norm margin >= 0.02897978
+  clipped flat L=18.6 p >= 0.0000000083  norm margin >= 0.07946429
+  clipped K(2,9) L=18 p >= 0.0000000152  norm margin >= 0.11951414
+  clipped K(4,12) L=18.3 p >= 0.0000000112  norm margin >= 0.11107781
+Synthetic extremizer, achieved share = [0.0183156388887, 0.0183156388888]
+Ordered pairs: line, triangle, octahedron and simplex checks passed
+Feasible spectrum | max deviations in quoted errors <= 0.22831 0.16164
+  K(2,9) witness p = [0.04745443, 0.04745444] | Ttet and a_E separations = [0.47627278, 0.47627279]
+  K(2,9) clipped p = [0.01173192, 0.01173193] | Ttet and a_E separations = [0.49413403, 0.49413404] | interior bin = [0.74120105, 0.74120106]
+REJECT: double phase space - phase space or Jacobian
+REJECT: wrong angular Jacobian - phase space or Jacobian
+REJECT: flip a pole residue - partial fractions
+REJECT: overstate 90-degree minorant - wide minorant
+REJECT: reverse first arc moment - tilted norm below budget
+REJECT: understate input errors - uncovered box corner
+REJECT: double first residual mass - joint moment witness
+REJECT: omit self-pairs - histogram normalization
+REJECT: count unordered pairs - histogram normalization
+REJECT: raise tetrahedral bound - insufficient margin
+Negative controls rejected: 10
+PASS | finite calculations only; no gauge ensembles generated
