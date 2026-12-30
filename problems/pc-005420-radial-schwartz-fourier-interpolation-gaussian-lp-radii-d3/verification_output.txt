@@ -1,0 +1,22 @@
+PASS  symbolic PSL2 affine square and cube for both signs
+PASS  formal translation jets, determinants, defect identity
+PASS  parameter and Wronskian checks: 192 cases with dimension-step identities
+PASS  Fredholm head counts: 480 cases
+PASS  shifted-grid count and endpoint checks: 1792 cases
+PASS  weight 20 identities through q^15 using two expansions
+PASS  fourth coefficient = 20779902000 - 316352 W
+PASS  remaining endpoint tests: 26 minimum: 39600
+PASS  rational envelopes and n >= 16 tail comparison
+REJECT G at affine square
+REJECT Q at affine cube
+REJECT order at affine cube
+REJECT jet at linear cube
+REJECT phase at linear cube
+REJECT flag at degree
+REJECT index at index
+REJECT endpoint_inclusion at free interval
+REJECT Delta at discriminant
+REJECT endpoint at endpoint positivity
+REJECT tail at tail threshold
+PASS  negative controls rejected: 11
+Finite checks only. Analytic proof and LP tail hypothesis require review.
