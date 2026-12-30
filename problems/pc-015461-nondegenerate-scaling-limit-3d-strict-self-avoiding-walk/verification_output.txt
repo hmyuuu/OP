@@ -1,0 +1,27 @@
+PC-15461 finite exact checks
+cubic c[0..8] 1 6 30 150 726 3534 16926 81390 387966
+bridge counts 1 1 5 21 89 369 1553 6573 28197
+atom counts 0 1 4 12 36 100 296 924 3276
+span recoveries 21373 spatial unfoldings 5909
+axial atoms through length 12 5350 selections 14470 max records 3
+diagonal selections 35680 overlapping 992 rank decodes 24210
+coordinate exchanges 306854 wide cases 7364
+window identities 10602 greedy packing through n=11 OK
+central maximum 4069 of 6561 join inversions 8138
+common-output start positions 385 386 387 388 389 390
+common-output end positions 432 434 436 438 440 442 444
+central block placements for one splice 5
+small squared-span sign families 582
+geometry, powers, 80 speed steps, 136 subset bounds OK
+log power 1, prior comparison strictly between 730/1000 and 731/1000
+two-pattern shell ratios 297
+REJECT strict terminal maximum
+REJECT reverse including mandatory up-step
+REJECT omit extra x-edge
+REJECT omit suffix reflection
+REJECT gain one instead of two
+REJECT two singleton slabs per drop
+REJECT use exchange sign for descent
+REJECT use quadratic speed denominator
+negative controls rejected 8 of 8
+PASS finite checks only
