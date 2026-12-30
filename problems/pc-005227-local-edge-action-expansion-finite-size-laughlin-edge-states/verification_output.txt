@@ -1,0 +1,26 @@
+PC-5227 | exact finite checks | stdlib | one thread
+p=2 N=2 h_N=-1/8
+p=2 N=3 h_N=-5/44
+p=2 N=4 h_N=-31/316
+p=3 N=2 h_N=-1/12
+p=3 N=3 h_N=-13/93
+p=3 N=4 h_N=-116/1059
+PASS vector field identities = 80
+PASS pair extraction identities = 84
+PASS vacuum commutator identities = 150
+PASS spectator inverse columns = 208
+PASS first-order tag moves = 385
+PASS radial substitutions = 2952
+PASS Fock double commutators = 1900
+REJECT invert disjoint exchange | disjoint pair exchange
+REJECT wrong divided difference | vector field
+REJECT wrong relative Hessian | pair extraction
+REJECT negative leakage | vacuum Ward
+REJECT delete second contraction | vacuum Ward
+REJECT reverse tag commutator | tag transfer
+REJECT shift bulk constant | radial recurrence
+REJECT erase radial response | radial recurrence
+REJECT reverse cubic sign | field residue
+REJECT double quadratic field | field residue
+PASS all finite checks and 10 negative controls
+Analytic limits and external planar gaps are outside this finite audit.
