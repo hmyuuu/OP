@@ -1,0 +1,26 @@
+PC-15460 | finite checks for the partial result
+Scalar words through 10 steps: 88573, equal first spans: 14451, jumps above +1: 0
+d=3 strict counts: [1, 6, 30, 150, 726, 3534, 16926], peeled factors: 4832
+d=3 q=2 complete stops: 318, mass at 1/5: 6/5
+d=3 endpoint-extremal paths through 7 by loop count: [(0, 8611), (1, 9614), (2, 3161), (3, 232)]
+d=3 D=4 q=2 stage paths: 12000, endpoints: 768, mass: 1
+d=3 joined paths: 1024, mean contacts (seed, stage, final): 9/8, 51/128, 3/32
+d=3 fixed second stage, conditional mean contacts: 1/64
+d=3 exact exponent: 7/19
+d=4 strict counts: [1, 8, 56, 392, 2696, 18584, 127160], peeled factors: 26216
+d=4 q=2 complete stops: 3800, mass at 1/7: 8/7
+d=4 endpoint-extremal paths through 7 by loop count: [(0, 71809), (1, 56560), (2, 14015), (3, 876)]
+d=4 D=4 q=2 stage paths: 240000, endpoints: 6144, mass: 1
+d=4 joined paths: 8192, mean contacts (seed, stage, final): 17/16, 163/1024, 3/256
+d=4 fixed second stage, conditional mean contacts: 1/512
+d=4 exact exponent: 5/17
+REJECTED mutation - first instead of last extremum
+REJECTED mutation - drop the upward step
+REJECTED mutation - omit transverse sign cancellation
+REJECTED mutation - ignore vertical offsets
+REJECTED mutation - allow one extra residue
+REJECTED mutation - remove initial random displacement
+REJECTED mutation - reinsert erasures in forward order
+REJECTED mutation - increase the final block exponent
+Negative controls: 8 rejected
+PASS | finite checks only, asymptotic proof requires mathematical review

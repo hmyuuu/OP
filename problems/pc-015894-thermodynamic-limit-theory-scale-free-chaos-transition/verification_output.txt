@@ -1,0 +1,22 @@
+PC-15894 | Partial Result | exact finite checks
+PASS cap moments, response, covariance, Legendre modes 1..24
+PASS pair and log barriers, anisotropic Hessian, inner/outer flux
+PASS spectral majorant, Newton integral, ball overlap, first return
+Unit radius, hemisphere: 5/44 <= e_1 <= 4/5
+Per ell*t, enclosure of q_1/2 for A = I: [0.0082256, 0.0579085]
+Per ell*t, enclosure of q_1/2 for A = diag(1,1,1/2): [0.0058163, 0.0409475]
+PASS Poisson powers, shape thresholds 315/218 and 89/70, 2D ratio 13/5
+PASS centered variance, Q(infinity) = -1, Fourier factor, shell powers
+REJECT cap sign (cap eigenvalues)
+REJECT omit covariance subtraction (bracket)
+REJECT longitudinal response (drift)
+REJECT planar Laplacian (pair barrier)
+REJECT drop half cross term (outer flux)
+REJECT smaller Fourier bound (sinc polynomial)
+REJECT uniform chord (first return)
+REJECT invert anisotropy (rate normalization)
+REJECT ordered pairs (rate normalization)
+REJECT reverse susceptibility scaling (shape exponent)
+REJECT drop centering factor (Fourier centering)
+PASS all 11 negative controls rejected at designated checks
+Scope: finite identities and bounds only. Analytic limit proofs require review.
