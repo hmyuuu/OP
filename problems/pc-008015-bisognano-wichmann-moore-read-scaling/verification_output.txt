@@ -1,0 +1,21 @@
+PC-008015 | integer interval certificate | precision 256 fractional bits
+Fusion budget through n=200: 19701 saturated cases
+Patch constants and contact lower bound arithmetic: PASS
+Independent binomial and beta checks: 322
+Sector columns: K dim lambda1 rEH rBW F1 excess mean3
+N 6 M=0 dim 18 unique singlet ground energy [10.714285714,10.714285715]
+3 3 [0.141173153,0.141173154] [0.211097061,0.211097062] [0.377659778,0.377659779] [0.941820810,0.941820811] [0.058239817,0.058239818] [0.999999999,1.000000001]
+4 4 [0.044326532,0.044326533] [0.194774947,0.194774948] [0.502580003,0.502580004] [0.724947315,0.724947316] [0.289067986,0.289067987] [0.673448618,0.673448619]
+N 8 M=0 dim 151 unique singlet ground energy [19.449957251,19.449957252]
+4 5 [0.145462460,0.145462461] [0.734414030,0.734414031] [0.690634754,0.690634755] [0.965697722,0.965697723] [0.041916491,0.041916492] [0.977821978,0.977821979]
+5 6 [0.064855536,0.064855537] [0.758405072,0.758405073] [0.842785567,0.842785568] [0.949398723,0.949398724] [0.062916389,0.062916390] [0.919193654,0.919193655]
+6 9 [0.079253037,0.079253038] [0.681232509,0.681232510] [0.734177619,0.734177620] [0.791319679,0.791319680] [0.280274791,0.280274792] [0.967880225,0.967880226]
+7 11 [0.021451453,0.021451454] [0.463730955,0.463730956] [0.216906695,0.216906696] [0.621761404,0.621761405] [1.082299592,1.082299593] [0.942788920,0.942788921]
+  BW1 probability outside physical band [0.000020825,0.000020826]
+REJECT omit BW weight - BW ratio outside certificate
+REJECT drop ordered annihilations - broken symmetry
+REJECT omit boson splitting factors - Schmidt weight outside certificate
+REJECT exchange the two cap probabilities - Schmidt weight outside certificate
+REJECT perturb BW vector - uncertified eigenpair
+REJECT put both spectral seeds below zero - wrong inertia
+PASS | 6 sectors | 6 mutations rejected | analytic limits require proof.md

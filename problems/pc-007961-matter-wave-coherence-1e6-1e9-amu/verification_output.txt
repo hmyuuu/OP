@@ -1,0 +1,37 @@
+PC-007961 | Partial Result | exact rational enclosures
+Planning scales: rms speed [um/s] [0.33076, 0.33078], recoil [nm/s] [62.5044, 62.5053], antinode fluence [J/m^2] [0.0185037, 0.0185038]
+Talbot time [s] [4.2556432, 4.2556945]
+Planning caps: gas [1/s] <= 0.000556333, thermal [1/(m^2 s)] <= 3402779880, Rayleigh antinode mean <= 0.0130839
+Three-row determinant 12000/121, central-mass CSL shell log loss [0.7836673, 0.7951670]
+Optional eight-cell curvature [1/s] [0.003997043, 0.004347969], log error multiplier <= 0.5066215
+Delayed-choice edges
+  01  sign=-1  n=1  s=1/7  r=1/12  k=0.001  signed mean <= -0.5448409
+  02  sign=-1  n=2  s=9/14  r=3/16  k=0.004  signed mean <= -0.3277315
+  03  sign=1  n=3  s=3/2  r=7/24  k=0.016  signed mean <= -0.3317860
+  04  sign=-1  n=4  s=23/14  r=23/96  k=0.014  signed mean <= -0.1658150
+  12  sign=1  n=1  s=1/2  r=7/24  k=0.005  signed mean <= -0.1323346
+  13  sign=-1  n=2  s=19/14  r=19/48  k=0.024  signed mean <= -0.3025132
+  14  sign=1  n=3  s=3/2  r=7/24  k=0.016  signed mean <= -0.3317860
+  23  sign=-1  n=1  s=6/7  r=1/2  k=0.023  signed mean <= -0.5048503
+  24  sign=1  n=2  s=1  r=7/24  k=0.011  signed mean <= 0.0251867
+  34  sign=-1  n=1  s=1/7  r=1/12  k=0.001  signed mean <= -0.5448409
+Ideal score [-0.5332709, -0.5332708], corrected score <= -0.2161791, Hoeffding exponent >= 7.2892561
+Four-cell attenuation scan
+  s=1/7  r=1/2  T [s] [2.4317, 2.4319]  env <= 0.0014651  CSL [0.0004832, 0.0005103]
+  s=1/7  r=1/12  T [s] [7.9586, 7.9588]  env <= 0.0047946  CSL [0.0015816, 0.0016701]
+  s=13/7  r=1/2  T [s] [31.6133, 31.6138]  env <= 0.0319560  CSL [0.3409125, 0.3548696]
+  s=13/7  r=1/12  T [s] [103.4618, 103.4632]  env <= 0.1045831  CSL [1.1157139, 1.1613914]
+Long cell: linear >= 0.4814772, CSL <= 0.2038856
+Product contrast: linear >= 0.0392139, CSL <= -0.0394313, Hoeffding exponent >= 7.0448692
+Trials 82500, serial free-flight days <= 29.0545
+Scaled witness at 1200000 u: T [s] <= 0.72955, ballistic drop [m] <= 2.6107
+REJECTED | distorted curvature weights | curvature nuisance cancellation
+REJECTED | flip middle coefficient | ideal signed score
+REJECTED | coarse readout 30 nm | robust witness gap
+REJECTED | pulse error 0.08 | robust witness gap
+REJECTED | gas tenfold | post-flight allowance
+REJECTED | witness 500 shots | witness sample size
+REJECTED | linear substituted for CSL | long exposure separation
+REJECTED | misplaced product cut | product margin
+REJECTED | scan 1000 per cell | product sample size
+PASS | conditional design only | no measurements
