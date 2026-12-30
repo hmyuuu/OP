@@ -1,0 +1,22 @@
+PC-14350 | finite exact checks | integers and rationals
+scattering: singular=60 close_pairs=10 longest_word=3 flux=175/3
+virtual flight=-19/500 absolute form=19/250
+ordered scale patterns with short flanks=671
+reference conditional bottom probability at T=1000000: 125/1333336
+graphs=700 subsets=10552 cycle-containing=4205
+all-obstacle first-hit scans: 12 templates x 8 laps passed
+strip witness: k=2 r=2 d=2 m=2048 K=25/8 faces=4098
+large template: row clearances, midpoint period and perturbed closure passed
+REJECT visible corner total
+REJECT affine certificate
+REJECT exit probability
+REJECT slab cancellation
+REJECT cap sign parity
+REJECT strip cover bound
+REJECT first-hit order
+REJECT reflection formula
+REJECT mask telescoping
+REJECT drift coefficient
+REJECT no shorter cycle
+REJECT bottom noise
+PASS | 12 negative controls rejected | finite checks only
