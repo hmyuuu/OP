@@ -1,0 +1,17 @@
+PC-10314 | exact integer verification of the finite power-counting lemmas
+PASS  Clifford masks and reversal, both longitudinal directions and transverse
+PASS  Born | 288 labeled trees, 216 with surviving mask
+      minimum weighted degrees (y pair, y single, x pair, x single) 1 1 1 1
+PASS  One loop | 9528 labeled cases by cycle length 2..7 | 2256 2916 2196 1368 648 144
+      empty masks 864 | ray instances 101208 | nonempty-mask tests 94608
+      ray counts (y pair, y single, x pair, x single, internal) 12600 11316 12600 11316 46776
+      minimum weighted degrees 1 1 1 1 0 | zero-degree internal tests 9504
+REJECT drop numerator powers | failed inequalities 10416
+REJECT flat incoming positive weight | failed inequalities 10164
+REJECT flat outgoing weight | failed inequalities 10164
+REJECT increase loop denominator power by one | failed inequalities 17676
+REJECT omit F from Wick pairs | failed inequalities 7224
+REJECT square-root incoming weight, strict margin | failed inequalities 2004
+REJECT square-root outgoing weight, strict margin | failed inequalities 2004
+PASS  All finite checks, including seven negative controls.
+Scope excludes the imported pole identity and physical factorization.
