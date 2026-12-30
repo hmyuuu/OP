@@ -1,0 +1,21 @@
+PC-003719 | finite exact checks | integers and rational arithmetic
+PASS tree paths, fills, packing geometry, cube weights | bonds 4881
+PASS SU(2) chord, gauge transformations, nested records | bonds 96
+PASS free and periodic curl projections | ranks 28, 52
+PASS covariance order and overlap | defect 44/9 | window sum 5296/945
+PASS Taylor and Haar scales | 3D cube exponent < 1/20 | spectral exponent < 1/72
+PASS Green recurrence and spatial kernel | 4 rational decays
+PASS joint cone density, elliptic coordinates and energy marginal
+PASS Wick, Hessian, radial convolution and character sums
+     coefficients times pi^2 | time 3/8 | density 1/320 | mass 1/1920
+REJECTED double cube weight | cube exponent
+REJECTED drop corner rotation | nested rotation
+REJECTED flip curl edge | curl of gradient
+REJECTED keep zero mode | periodic rank
+REJECTED omit interface fraction | Taylor budget
+REJECTED enlarge spectral range | spectral threshold
+REJECTED reverse time derivative | spatial plaquette kernel
+REJECTED lose second pairing | Laplace normalization
+REJECTED flatten angular fourth moment | cone marginal
+PASS all 9 negative controls failed as intended
+Finite checks only. The uniform estimates and limits are proved in proof.md.

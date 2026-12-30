@@ -1,0 +1,21 @@
+PC-4050 | exact finite checks | Partial Result
+PASS resolvent (3 rational couplings), Dirac projections (8 cases)
+PASS bubble identity (27 shifts), precision range 13081/22869 5590/7623
+PASS joint-limit powers, cycle inequalities and spectral sign samples
+PASS midpoint subtraction and 50 two-site density moments (N=4,9)
+PASS nested contacts and all word splits on 64 exterior monomials
+PASS two constructions of 4096 leading Gram entries
+PASS level counts 4,28,32 | LDL pivots 64 | smallest 6572/45953 | determinant 373965495230053400432134903254384854317605354096553156535182979186416210992391645223755620990213661938439390494720
+REJECT flip Dirac contact - two-sided Dirac contact identity
+REJECT flip bubble vector trace - bubble sum of squares
+REJECT wrong projector denominator - free projector idempotence
+REJECT weaken N scaling - log determinant error bound
+REJECT allow two-edge internal cycle - alternating cycle integrability
+REJECT wrong scalar shift - quartic/auxiliary integral mismatch
+REJECT zeroth-order subtraction - midpoint fails to remove first jet
+REJECT drop exterior shuffle sign - contact/coproduct sign
+REJECT omit scalar contact - two Gram computations disagree
+REJECT skip same-side subtraction - two Gram computations disagree
+REJECT skip reflected word reversal - two Gram computations disagree
+PASS 11 of 11 negative controls rejected
+Finite checks only. Analytic limits require proof.md. Fixed-N OS remains open.
