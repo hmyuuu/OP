@@ -1,0 +1,20 @@
+PC-11329 | finite exact checks | integers and rationals
+PASS lowering witnesses 1794
+PASS slice bounds 6192
+PASS bosonic response 939
+PASS ordered partition entries 336
+PASS soft scales 21
+PASS angular bound 16
+PASS patch words 9072
+REJECT weak-threshold | strict transfer
+REJECT drop-witness | occupation support
+REJECT power | occupation support
+REJECT mesh-factor | slice error
+REJECT pair-term | like signs
+REJECT no-contact | assignment count
+REJECT reverse | matrix order
+REJECT count-as-energy | soft growth
+REJECT off-cell | angular bound
+REJECT move-max-first | patch order
+PASS 7 suites and 10 negative controls
+Operator limits and QFT hypotheses require review of proof.md.

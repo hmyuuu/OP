@@ -1,0 +1,22 @@
+PC-11305 | exact arithmetic companion | Partial Result
+PASS  rational log intervals, Young factors and propagated exponents
+PASS  geometric bases, free energy and pressure coefficients
+PASS  d=20000, z=(233/200)^d, z/S < 1/2
+PASS  3046 < r < 3047, abs(log(z/r)-r) < 10^-260
+PASS  exterior conditioning and admissible birth cases = 3040
+PASS  rooted forest extensions = 134
+PASS  four-site graph, field and tilt cases = 512
+REJECT  reverse variance sign  [tilted variance identity]
+REJECT  drop self-exclusion  [tilted variance identity]
+REJECT  halve square cross term  [Dirichlet cancellation]
+REJECT  reverse covariance sign  [weighted count covariance]
+REJECT  flip pressure ring sign  [pressure transform]
+REJECT  overstate remainder exponent  [final remainder]
+REJECT  weaken gap input  [variance bootstrap]
+REJECT  overextend local obstruction  [untilted obstruction window]
+REJECT  halve acceptance exponent  [exterior acceptance cancellation]
+REJECT  increase witness activity  [finite spectral inequality]
+REJECT  move lower endpoint up  [left density bracket]
+REJECT  move upper endpoint down  [right density bracket]
+PASS  all 12 negative controls rejected as expected
+Scope excludes the continuum proof and external theorems.
