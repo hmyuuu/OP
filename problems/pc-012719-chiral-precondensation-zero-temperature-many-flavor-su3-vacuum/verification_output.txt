@@ -1,0 +1,27 @@
+PC-12719 | Partial Result | specified projected flow only
+PASS block traces, mode split, square completion, determinant and derivative tests
+PASS contact lower bound for n >= 9 and global stability constants
+REJECT partner multiplicity (linear trace)
+REJECT mixed quartic (quadratic trace)
+REJECT anisotropy (square completion)
+REJECT missing box source (Yukawa derivative)
+REJECT heavier starting meson (broken segment)
+REJECT negative adjoint quartic (quartic stability)
+REJECT shifted infrared state (entry)
+REJECT excessive contraction rate (contraction)
+PASS 8/8 negative controls rejected
+n = 9 +/- 0.0001, w0 = 0.06 +/- 1e-7
+  onset in (8/64,9/64), melt in (38/64,39/64)
+  at melt: w' > 0.03, same-state sigma+pions < -0.28, full radial only < -0.20
+  s >= 12: invariant ellipsoid, w > 1, contraction certified
+n = 10 +/- 0.0005, w0 = 0.06 +/- 1e-7
+  onset in (11/64,12/64), melt in (18/64,19/64)
+  at melt: w' > 0.03, same-state sigma+pions < -0.28, full radial only < -0.20
+  s >= 12: invariant ellipsoid, w > 1, contraction certified
+n = 9 +/- 0.0001, w0 = 0.09 +/- 1e-7
+  w > 0 throughout [0,1]
+  s >= 12: invariant ellipsoid, w > 1, contraction certified
+n in [10.1700,10.1704], central matching data
+  unique fold at s in (0.215,0.235), w_ss > 1 and w_n > 0.003
+  s >= 12: invariant ellipsoid, w > 1, contraction certified
+PASS finite trajectories and infinite infrared tails

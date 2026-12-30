@@ -1,0 +1,20 @@
+PC-12681 | exact integer matrices and outward intervals
+signed link sum -> seven Laurent coefficients OK
+y(1) [0.9535689563, 0.9535689564] Y [0.9092937544, 0.9092937545]
+r_axis(1) [0.9193953882, 0.9193953883] r_diag(1) [0.9725290338, 0.9725290339]
+six-edge minimax (IR, shell, ball) [0.0948015292, 0.0948015293] [0.1225596644, 0.1225596645] [0.1362538721, 0.1362538722]
+full matrix | annihilators OK | d6 [3.7384162479, 3.7384162480] d4 [-11.1447501162, -11.1447501161]
+X* [2.3425521538, 2.3425521539] L_B* [1.0184403319, 1.0184403320] min sup nu [0.2323128854, 0.2323128855]
+traceless | annihilators OK | d6 [3.9206285061, 3.9206285062] d4 [-7.0992311756, -7.0992311755]
+X* [2.2541258738, 2.2541258739] L_B* [1.0115181678, 1.0115181679] min sup nu [0.2357961976, 0.2357961977]
+REJECT shift -> annihilator
+REJECT spectrum -> annihilator
+REJECT flux -> flux ratio
+REJECT orientation -> signed inverse
+REJECT power -> signed inverse
+REJECT mass -> bounce value
+REJECT independent signs -> Laurent coefficients
+REJECT stencil -> axial response
+REJECT average -> optimizer
+REJECT volume -> orientation bound
+PASS | 10 negative controls rejected
