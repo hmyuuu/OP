@@ -1,0 +1,24 @@
+PC-2816 | exact finite checks | Partial Result
+Guide stress, determinant and outgoing currents: 24
+Polar monomials (W, radial derivative, minimum error order): 43 71 3/5
+Orders (strip, annulus, current gain, guide decay): 3/5 3/5 1/10 1/80
+Probe coefficient lower bound after removing sqrt(2/pi): 507/1280
+Complex end impedances and half-disk bound: 48
+Projection tests and parameter exponents: 432
+Area powers (selected, discarded) and dimension cap: 1/2 2/3 11999/12000
+Center dimension cap and translated grids: 9599/4800 1306
+Nondegenerate directional wall flux tests: 240
+REJECT incoming | outgoing sign
+REJECT radial | radial mass sign
+REJECT wide | annulus error
+REJECT holder | moment interpolation
+REJECT endpoint | rim cancellation
+REJECT sector | impedance sign
+REJECT image | harmonic measure
+REJECT trace | projection exponent
+REJECT area | positive remaining area
+REJECT mesh | dimension bound
+REJECT rows | pointwise count
+REJECT flux | wall flux sign
+PASS | 12 negative controls rejected at intended checks
+Analytic estimates and infinite limits require the written proof.

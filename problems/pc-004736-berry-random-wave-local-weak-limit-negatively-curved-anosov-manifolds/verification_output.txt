@@ -1,0 +1,21 @@
+PC-4736 | exact finite checks | stdlib
+PASS graph derivatives and unique directed chords: 272
+PASS Laurent moment cases and dyadic orthogonality: 20
+PASS moving atom, off-diagonal comparison
+PASS discrete phase configurations: 768
+PASS defect, splitting, stability and jet bounds: 0.367879 < exp(-1) < 0.367880
+PASS circle series through order 8 and log correction
+PASS pentagon words through degree 4: 11110
+PASS prediction block and weighted square variance
+REJECT reverse Jacobian sign | graph Jacobian
+REJECT use the full circle | ordered chord collision
+REJECT count unordered pairs | ordered off-diagonal variance (17)
+REJECT drop invariant energy | invariant subtraction
+REJECT drop atomic fourth term | real atom correction (18)
+REJECT impose diagonal domination | diagonal must be excluded in (3)
+REJECT ignore atoms in the defect | plane wave defect
+REJECT double Gaussian exponent | Gaussian exponent in (25)
+REJECT flip pentagon phase | fifth-order predictor
+REJECT halve centered variance | weighted centered-square norm in (22)
+PASS negative controls: 10 of 10
+Finite identities only. Analytic arguments require mathematical review.
