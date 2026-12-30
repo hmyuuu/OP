@@ -69,12 +69,12 @@ This samples an interior window of energy near 1 of shrinking relative width. In
 Fix a real even smooth function $\chi$ supported in $(-3/4,3/4)$, with $\chi(0)=1$ and $\int\chi=1$. For example convolve the unit box on $[-1/2,1/2]$ with an even nonnegative smooth kernel of integral one supported in $[-1/8,1/8]$. Define
 
 $$
- K_{N,B}(m)=\frac{1}{DW}
+ K_{N,B}(m)=\frac{2\pi}{DW}
  \int_{\mathbb R}\chi(T-m)
  \left|\int_{I_B}e^{-iTk}\,d\nu(k)\right|^2dT .              \tag{3}
 $$
 
-The divisor is $2\pi$ times the leading number of levels. The self-pairs alone in the uncentered sum therefore have asymptotic weight one. We use the actual spectrum in (3), with no average over Hamiltonians.
+The divisor $DW/(2\pi)$ is the leading number of levels in $I_B$. Since each level's self-pair contributes $\int_{\mathbb R}\chi(T-m)\,dT=1$, the self-pairs alone in the uncentered sum therefore have asymptotic weight one. We use the actual spectrum in (3), with no average over Hamiltonians.
 
 **Theorem.** For $B\ge C_0(N+1)^2$ with a sufficiently large absolute $C_0$ and integers $9\le m\le N$, put $L=\binom m2$, $J=m!\binom m4$ and
 
@@ -218,7 +218,7 @@ $$
 
 For any integer $q_0>0$, integration by parts gives bounds $C_{\chi,q_0}(1+|z|)^{-q_0}$ for $|A_m|$, and the same times $1+m$ for $|A_m'|$. Take $\eta$ to be the convolution of ${\mathbf{1}}_{[-\pi,\pi]}/(2\pi)$ with a smooth nonnegative even probability density supported on $[-1,1]$. In particular $\int\eta(v)e^{inv}\,dv={\mathbf{1}}_{n=0}$ for integer $n$.
 
-Expanding (3) gives the kernel $A_m(y-x)$ in the two spectral coordinates. Insert $\int_{I_B}\eta(x-k)\,dk$ in this double integral. Only bounded strips near the ends in $x$ are affected. Their contribution before division by $DW$ is $O_\chi(D^2)$ by the unit-interval count for the total variation and the summable decay of $A_m$. With $v=x-k,\ w=y-k$, one can then use the local integral
+Expanding (3) gives the kernel $A_m(y-x)$ in the two spectral coordinates. Insert $\int_{I_B}\eta(x-k)\,dk$ in this double integral. Only bounded strips near the ends in $x$ are affected. Their contribution before multiplication by $2\pi/(DW)$ is $O_\chi(D^2)$ by the unit-interval count for the total variation and the summable decay of $A_m$. With $v=x-k,\ w=y-k$, one can then use the local integral
 
 $$
  \int \eta(v) A_m(w-v)\,d\nu_k(v)\,d\nu_k(w)                 \tag{12}
@@ -233,7 +233,7 @@ $$
        = e^{imv}\operatorname{tr} M(k)^m .
 $$
 
-This identity also follows by periodizing the rapidly decreasing kernel and using Fourier inversion. The remaining integral against $\eta(v)\nu_k^0$ selects harmonic $-m$. Hence
+This identity also follows by periodizing the rapidly decreasing kernel and using Fourier inversion. The remaining $v$-integral against $\eta(v)\,d\nu_k^0(v)$ selects harmonic $-m$ with the $1/(2\pi)$ prefactor from (11), yielding $\frac{1}{2\pi}\operatorname{tr}M(k)^m\operatorname{tr}M(k)^{-m}=\frac{1}{2\pi}|\operatorname{tr}M(k)^m|^2$. Multiplying by the normalization prefactor $2\pi/(DW)$ from (3) cancels the $1/(2\pi)$ factor, giving
 
 $$
  K_{N,B}(m)=\frac1{DW}\int_{I_B}|\operatorname{tr}M(k)^m|^2\,dk
