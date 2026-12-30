@@ -1,0 +1,22 @@
+PC-589 | exact algebra and finite-model checks
+PASS lens integral, radial Laplacian, Fourier numerator, tail derivative
+PASS all-degree count identity and 4225 count pairs
+PASS 224 thinnings, signed pair remainder, pressure slacks
+PASS shell coefficient -1/3, layer 11/4, charge powers -2,-4, field volume
+PASS probe orders 7/2, 21/10, 31/15, 41/20 vs 2, margin 1/20
+PASS 2304 Fock columns, 672 allowed replacements, 64 nuclear moves
+REJECT wrong cap | overlap normalization
+REJECT Fourier sign | zero-frequency limit
+REJECT reduce attraction | ball polynomial
+REJECT add remainder | sliding remainder
+REJECT small shell | neutralization sign
+REJECT field volume | field averaging
+REJECT thick near region | annulus
+REJECT oversized sector | low sector
+REJECT weak moment | high sector
+REJECT double move | move energy
+REJECT keep self field | field pull-through
+REJECT omit outgoing term | pair commutator
+REJECT reverse field | signed spectator difference
+PASS 6 suites, 13 mutations rejected at intended checks
+Analytic limit arguments require mathematical review.
