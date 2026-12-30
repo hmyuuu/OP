@@ -1,0 +1,51 @@
+PC-008395 | Partial Result | SYNTHETIC SPECTRA ONLY
+Exact rationals and outward intervals, MHz unless marked. Displays rounded.
+Cartesian reduction | 16 states, 13 independent coefficients, 3 probe maps
+B1 B2 B3 D1 D2 C1 C3 C4 8391.699990 11109.208157 13325.314749 8627.987698 13012.862753 8330.587532 11425.757124 18556.119376
+Design E1 strengths 0.412537 0.211968 0.375434 0.499792 0.499968 0.142357 0.031083 0.326860
+Design C2-D1 (Hz) 150.630501
+Design minimum gap (MHz) 297.400316   pole error upper (Hz) 72.169504
+Lorentzian example C1 maximum offset (kHz) 51.422928
+Ten-sample slope lower (strong lines) 0.000500543   ideal offset upper (Hz) 239.308730
+Ten-sample slope lower (weak C3) 0.000206576   ideal offset upper below 1 Hz
+Injected / six inverse / eight identity (kHz) 0.000000 0.000000 0.000000
+Injected / six inverse / eight identity (kHz) -100.000000 -100.000000 -100.000000
+Injected / six inverse / eight identity (kHz) 74.000000 74.000000 74.000000
+Injected / six inverse / eight identity (kHz) 350.000000 350.000000 350.000000
+SIX | +/-40 kHz, d +/-1 kHz, ratios +/-250 ppm
+  G_r [-4347054.487241473, -4337779.702466556]   line gain upper 3.209483   signs +-+-++---
+  ratio sensitivities [-939.390132055, -927.586978604] [-12.815408623, -12.689830332]
+  C2-D1 (Hz) [0.038446676, 802.115167281]   C2 strength [0.387209391, 0.638494767]
+  block norm upper (MHz) 74.233766   gap lower (MHz) 2214.636592
+  E1 strength lower bounds (rounded) 0.407046 0.207743 0.369363 0.496940 0.497239 0.323802
+  real pole difference error upper (Hz) 37.572836
+  same six, alpha ppm -40 (r MHz, delta kHz) 0.585147 120.552220
+  same six, alpha ppm 0 (r MHz, delta kHz) 0.610483 83.208269
+  same six, alpha ppm 40 (r MHz, delta kHz) 0.635817 45.867265
+  same six, alpha ppm 90 (r MHz, delta kHz) 0.667482 -0.804848
+  +/-10 ppm, d +/-0.1 kHz at 5.000 kHz (min max radius in kHz) 57.756518 108.659789 25.451635
+  radius at 8617 Hz/line (kHz) 36.999329
+  radius at 8618 Hz/line (kHz) 37.002521
+EIGHT | +/-40 kHz, d +/-1 kHz, free positive couplings
+  contraction 0.055097   image radius 0.659962   gain upper 16.417700   signs +--++-+++
+  C2-D1 (Hz) [0.108653247, 621.278437418]   C2 strength [0.351404859, 0.700281550]
+  block norm upper (MHz) 84.321721   gap lower (MHz) 293.815405
+  E1 strength lower bounds (rounded) 0.404043 0.201559 0.365517 0.497333 0.497594 0.063661 0.026780 0.322425
+  real pole difference error upper (Hz) 96.996405
+  exact / rounded spectrum inverse (kHz) 74.000000 74.004598
+  +/-2 kHz C2-D1 (Hz) [130.616600790, 173.361620917]
+  +/-2 kHz contraction 0.002056   image radius 0.656335   gain upper 15.637779
+  d +/-0.1 kHz at 2.000 kHz (min max radius in kHz) 42.640280 105.368372 31.364046
+  radius at 2361 Hz/line (kHz) 36.994470
+  radius at 2362 Hz/line (kHz) 37.010067
+  wide range (min max kHz) -551.679502 699.471183
+Negative controls
+  REJECT reverse the ultrafine sign (inverse mismatch)
+  REJECT use weight 3 for J=2 (inverse mismatch)
+  REJECT erase initial Stark dressing (C secular identity)
+  REJECT reverse the axial shift (C secular identity)
+  REJECT exchange singlet-region polarizations (C secular identity)
+  REJECT force k0 to k2 (C secular identity)
+  REJECT pull the low C line by 1 kHz (C secular identity)
+  REJECT pull the high D line by 1 kHz (C secular identity)
+PASS | 8 mutations rejected | conditional mathematics only, no experimental value

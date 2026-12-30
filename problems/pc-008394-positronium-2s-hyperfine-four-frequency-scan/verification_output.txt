@@ -1,0 +1,33 @@
+PASS  isolated second-order n=2 coefficient [-141.153580, -141.153579] MHz/G^2
+PASS  matched power 128/425, detunings 49.002 and 153.13125 MHz, weight 8/25
+PASS  information polynomials, positive rectangles 16 94
+PASS  two-state local SD > 0.4619 MHz at 12 weeks, time factor > 3.41
+PASS  5 G design noise scale in (0.553,0.554) MHz at 12 weeks
+PASS  other spin cascade <= 0.000000001483
+PASS  tone -49002000 Hz, 1085 coefficients, error <= 0.000000001879
+PASS  tone 49002000 Hz, 1085 coefficients, error <= 0.000000002323
+PASS  tone -153131250 Hz, 1085 coefficients, error <= 0.000000017611
+PASS  tone 153131250 Hz, 1085 coefficients, error <= 0.000000038750
+PASS  cascade 0 mean Y [0.087583753, 0.178212623] raw at |e|=1 > 0.005819559
+PASS  cascade 0 normalized error <= 0.026 + 0.066 |offset| MHz
+PASS  bright full-power contrast at -5650000 Hz for cascade 0 [-0.000049787, -0.000049776]
+PASS  bright full-power contrast at -5600000 Hz for cascade 0 [0.000064854, 0.000064865]
+REJECT drop outer pair -- constant bias
+REJECT wrong contrast sign -- constant bias
+REJECT weight by squared power ratio -- constant bias
+REJECT reverse all side labels -- slope calibration
+REJECT discard electric drive -- raw crossing bracket
+PASS  cascade 1 mean Y [0.087591915, 0.178212606] raw at |e|=1 > 0.005821555
+PASS  cascade 1 normalized error <= 0.026 + 0.066 |offset| MHz
+PASS  bright full-power contrast at -5650000 Hz for cascade 1 [-0.000048985, -0.000048974]
+PASS  bright full-power contrast at -5600000 Hz for cascade 1 [0.000065672, 0.000065683]
+PASS  fixed-node standing wave, |phase| <= 0.05, lock < 0.066 MHz
+PASS  radius 1/4 on exposure 185000000 per-tone allowance 0 exponent > 3.81820
+PASS  radius 1/4 on exposure 300000000 per-tone allowance 3/200000 exponent > 4.12258
+PASS  radius 1/2 on exposure 75000000 per-tone allowance 0 exponent > 4.78600
+PASS  radius 1/4 on exposure 220000000 per-tone allowance 0 exponent > 4.54056
+PASS  radius 1/2 on exposure 100000000 per-tone allowance 3/200000 exponent > 5.12686
+PASS  radius 1/4 on exposure 350000000 per-tone allowance 3/200000 exponent > 4.80968
+REJECT underfunded exposure -- count budget
+REJECT overly small information cap -- information upper bound
+PASS  all certificates and 7 negative controls. No experimental data.
