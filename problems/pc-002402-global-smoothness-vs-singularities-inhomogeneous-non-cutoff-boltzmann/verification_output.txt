@@ -1,0 +1,25 @@
+PC-2402 | exact algebra and scalar certificate | Partial Result
+PASS  elastic frame, fixed-angle radial and swap identities
+PASS  physical exponent intervals, derivative and flux powers
+PASS  33 circle moments, incidence exponents, scaling, layer and plateau
+PASS  low-velocity sign and grazing/tail loss reservations
+PASS  shell overlap, absorption, height and volume thresholds
+Model s=1/2 gamma=-1 m=16 beta d(alpha)=t^-2 dt, t=tan(alpha)
+delta=2^-1606  kappa=2^-1538  C=2^1866
+REJECT 01  reflection           outgoing legs
+REJECT 02  jac                  radial Jacobian
+REJECT 03  slope                inverse power
+REJECT 04  P                    interpolation weight
+REJECT 05  mass_exponent        incidence gain
+REJECT 06  critical_reciprocal  critical scaling
+REJECT 07  eps                  low margin
+REJECT 08  sign_margin          signed low loss
+REJECT 09  eta                  grazing reservation
+REJECT 10  D                    swapped tail loss
+REJECT 11  overlap              dyadic overlap
+REJECT 12  tau_quarter          sparse absorption
+REJECT 13  delta                volume fraction
+REJECT 14  kappa                height band
+REJECT 15  C                    contact constant
+PASS  15/15 deliberate mutations rejected as expected
+Scope: finite checks only. PDE arguments require expert review.
