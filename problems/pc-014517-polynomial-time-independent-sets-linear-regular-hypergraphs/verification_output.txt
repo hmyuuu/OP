@@ -1,0 +1,27 @@
+PC-14517 | finite exact checks | integers and fractions
+PASS configurations slot pairings=10395, valid=1296, cycle sums=[11340, 11340]
+PASS cubes legal flips=30, pair conflicts=24, good triples=1132, distant extensions=3600, energy=6
+PASS coupling permutation coupling transitions=3000
+PASS partitions two partitions, each 15625 words, avoidance counts=[12202, 12100], type mass=5/81
+PASS endpoint endpoint states=84, lazy steps=36, all overlap classes uniform
+PASS trace trace vectors=243, success mass=4/7, retained mean=5281/6336
+PASS lift lifted states=4, stationary switch cost=1/8
+PASS restrictions restrictions=729, decoded records=976, mean influence=15/2048
+PASS greedy greedy orders=720, sums retained at depths 1..6=[864, 1776, 2160, 2496, 2640, 2688]
+PASS rate_checks symbolic d=2^(2^40), epsilon=1/2, r=2..5, tuple lengths=[37, 22, 15, 11]
+REJECT configurations/skip4 - cycle test
+REJECT configurations/orient - cycle mean
+REJECT cubes/single - joint validity
+REJECT cubes/walsh - Walsh energy
+REJECT coupling/parallel - coupled drop
+REJECT coupling/one - coupled drop
+REJECT partitions/fresh - fresh mass
+REJECT endpoint/lazy - overlap decay
+REJECT trace/trace - trace mass
+REJECT lift/reverse - lift marginal
+REJECT restrictions/answer - restriction decoding
+REJECT restrictions/free - influence scaling
+REJECT greedy/accept - local subset
+REJECT rate_checks/short - tuple gain
+PASS 10 suites and 14 expected rejections
+Scope: finite checks only. See proof.md for the asymptotic argument.

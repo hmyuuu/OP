@@ -1,0 +1,24 @@
+PC-14518 | Partial Result | exact finite diagnostics
+Configurations for incidence cycle means: 41040
+Secant and deficit cases: 935
+Fixed-count type words: 90
+Conditional flag comparisons: 320
+Coupled updates: 29366
+Orientation cubes (dimension, count): [(0, 920), (1, 4384), (2, 332)]
+Boolean truth tables: 256
+Trimmed ordered pairs with size choice: 9516
+Walk (graphs, invalid proposals, good states, retention):
+  simple (75, 3420, 21, '137/252')
+  linear (30, 2160, 6, '7/18')
+Maximum two-query trace change probability: 73/162
+Priority order and radius cases: 4320
+Rejected short - insufficient entropy deficit
+Rejected iid - fixed-count slot law
+Rejected stale - coincident flags are not exclusive
+Rejected position - missing coupling drift
+Rejected merge - orientation set is not a cube
+Rejected half - Walsh flip normalization
+Rejected reverse - inconsistent trimming order
+Rejected oriented - killed reversibility
+PASS | all checks passed and 8 mutations rejected
+Finite diagnostics only. The asymptotic proof requires expert review.
