@@ -1,0 +1,36 @@
+PC-5228 | Partial Result | exact integer and rational checks
+PASS small identities and independent four-electron checks
+REJECT exchange factor x2 - replica identity
+REJECT coincidence subtraction sign - factorial moment identity
+REJECT deleted angular frequency - spherical Laplacian
+REJECT cubic coefficient sign - Pfaffian evaluation
+REJECT perturbed fusion coefficient - Pfaffian evaluation
+REJECT missing orbital scale - north pole density
+REJECT forbidden channel harmonic - cross selection
+Four equatorial holes, F=2N-1. S, G and S1 use the unit sphere.
+N = 2 | Slaters 2 2 | Pfaffian check integer
+  S in 0.43301270 0.43301271 | G <= 0.50000100 | S1 <= 0.43301386
+  D(r)/r^2 in 0.56632448 0.59698897 for 0 < r <= 1/4
+  D(1/4) in 0.03540305 0.03691862
+N = 4 | Slaters 14 14 | Pfaffian check integer
+  S in 0.17788812 0.17788813 | G <= 0.05918099 | S1 <= 0.11587620
+  D(r)/r^2 in 0.19982161 0.21058642 for 0 < r <= 1/4
+  D(1/4) in 0.01249119 0.01304196
+N = 6 | Slaters 132 130 | Pfaffian check integer
+  S in 0.09313525 0.09313526 | G <= 0.02139205 | S1 <= 0.08940162
+  D(r)/r^2 in 0.09991834 0.10893514 for 0 < r <= 1/4
+  D(1/4) in 0.00624601 0.00674063
+N = 8 | Slaters 1442 1426 | Pfaffian check integer
+  S in 0.08428224 0.08428225 | G <= 0.01232843 | S1 <= 0.04834295
+  D(r)/r^2 in 0.08843392 0.09597834 for 0 < r <= 1/4
+  D(1/4) in 0.00552808 0.00594240
+N = 10 | Slaters 17148 16966 | Pfaffian check mod 1000000007
+  S in 0.04895879 0.04895880 | G <= 0.00534632 | S1 <= 0.04472292
+  D(r)/r^2 in 0.05070207 0.05877619 for 0 < r <= 1/4
+  D(1/4) in 0.00316942 0.00363068
+N = 12 | Slaters 214547 212520 | Pfaffian check mod 1000000007
+  S in 0.04126409 0.04126410 | G <= 0.00353557 | S1 <= 0.04141660
+  D(r)/r^2 in 0.04236590 0.05058233 for 0 < r <= 1/4
+  D(1/4) in 0.00264832 0.00312302
+PASS strict decrease across six sizes for the supremum over centers and probe contractions
+No thermodynamic extrapolation is checked.
