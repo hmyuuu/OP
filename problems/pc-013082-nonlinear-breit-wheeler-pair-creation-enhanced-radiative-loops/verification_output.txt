@@ -1,0 +1,26 @@
+PASS  moments, limiting modes, analytic bounds, contraction and crossing signs
+d = -1    lambda = 1/137   g = 1
+  K              [0.175335414820260, 0.175335414820261] + i[-0.303689846834857, -0.303689846834856]
+  G(a,0)         [0.152864822548018, 0.152864822548019] + i[-0.298827732968345, -0.298827732968344]
+  Im G via ODE   [-0.298827732968345, -0.298827732968344]
+  pole Y         [0.153169314943987, 0.153169314943988] + i[-0.300047518200980, -0.300047518200979]
+  residue        [1.003648051559291, 1.003648051559292] + i[-0.000847385902141, -0.000847385902140]
+  width gain     [0.001219785232634, 0.001219785232635]
+  two-time width [0.299727842, 0.300367195]
+  crossing g     [3.2011272149, 3.2011272153]
+d = 2    lambda = 1/137   g = 1
+  K              [0.263003122230391, 0.263003122230392] + i[-0.455534770252286, -0.455534770252285]
+  G(a,0)         [0.235943384271723, 0.235943384271724] + i[-0.450584742725252, -0.450584742725251]
+  Im G via ODE   [-0.450584742725252, -0.450584742725251]
+  pole Y         [0.236594436909776, 0.236594436909777] + i[-0.452780408214329, -0.452780408214328]
+  residue        [1.004418607393991, 1.004418607393992] + i[-0.000868660765850, -0.000868660765849]
+  width gain     [0.002195665489076, 0.002195665489077]
+  two-time width [0.452460732, 0.453100085]
+  crossing g     [1.9932957869, 1.9932957873]
+REJECT  swap modes (Dyson residual excludes zero)
+REJECT  omit half-integer poles (Dyson residual excludes zero)
+REJECT  omit scalar part (Dyson residual excludes zero)
+REJECT  flip log (Dyson residual excludes zero)
+REJECT  conjugate continuation (Dyson residual excludes zero)
+REJECT  freeze transverse part (Dyson residual excludes zero)
+PASS  both modes, independent on-shell check, poles, residues, crossings, 6 controls
