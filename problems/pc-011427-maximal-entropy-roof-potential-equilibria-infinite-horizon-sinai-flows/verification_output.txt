@@ -1,0 +1,18 @@
+PASS  differential, reversal, cone and Jacobian polynomial identities
+PASS  slope product bound on 729 exact cosine lists
+PASS  disk chain: 12 turns, squared clearances 1 1/2
+PASS  entropy inequality: 3^4 = 81 > 2^5 = 32
+PASS  corridor identities and 10 transverse flights
+PASS  strip tails and last-long-prefix contraction checks
+REJECT 01 differential {'change': 1} - flux determinant
+REJECT 02 differential {'factor': 1} - length Jacobian
+REJECT 03 geometry {'radius': Fraction(1, 2)} - corridor width
+REJECT 04 geometry {'radius': Fraction(2, 5)} - middle disk clearance
+REJECT 05 geometry {'repeat': True} - middle disk clearance
+REJECT 06 geometry {'missing': True} - outdegree
+REJECT 07 gap {'claimed': Fraction(9, 10)} - minimum flight
+REJECT 08 gap {'branches': 2} - strict entropy gap
+REJECT 09 corridor {'shift': 1} - other source root
+REJECT 10 sums {'strip_power': 1} - strip summability
+PASS  all checks; 10 negative controls rejected
+Scope: exact calculation checks only. Analytic proof requires review.
