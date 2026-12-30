@@ -1,0 +1,19 @@
+PASS  square table, strict horizon and axial column ratio <= 167/250
+PASS  nonzero axial field 1/100, skipped upper tangency
+      -0.016201 < dH/dE_y < -0.016199 at fixed endpoints
+      -0.07207 < cos(phi)*(dH/dE_y)/abs(H_phi) < -0.07206
+PASS  36 exact shooting / matrix / score comparisons, N = 1..16 sampled
+PASS  independent-symbol triangular identities, N = 1..32
+PASS  finite Kawasaki identity on 3 reversible cycles, both components
+REJECT  corridor  [axial coverage]
+REJECT  reversed scales  [arrival Jacobian]
+REJECT  wrong miss side  [miss derivative]
+REJECT  missing Jacobian  [surface change of variables]
+REJECT  shifted cosine  [reflection recurrence]
+REJECT  omitted initial cosine  [endpoint density]
+REJECT  wrong end scale  [endpoint density]
+REJECT  trace sign  [log derivative]
+REJECT  lost diagonal  [triangular identity]
+REJECT  missing half  [finite Kawasaki identity]
+PASS  10/10 negative controls rejected for the expected reason
+Finite checks only. Nonzero-field differentiability remains open.

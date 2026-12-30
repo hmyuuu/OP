@@ -1,0 +1,21 @@
+PC-11366 | exact finite checks (integers and fractions)
+PASS rational enclosures for pi and log(2)
+PASS packet overlap, weighted norm and Schur algebra
+PASS inverse strip, damping and open cancellation window
+PASS tilt endpoints, both slopes and arc margins
+PASS dilation, saddle, tail, pole and density conversion
+REJECT phase - mixed phase
+REJECT schur - Schur split
+REJECT width - barrier attenuation
+REJECT rate - window rate
+REJECT eta - left slope
+REJECT alpha_num - tilt endpoint jets
+REJECT tau - slope absorption
+REJECT delta - gap after dilation
+REJECT cutoff - right curvature and tail
+REJECT residue - residue normalization
+REJECT pole_sign - pole comparison
+REJECT exponent - packing exponent
+PASS all 12 negative controls rejected as expected
+Certified finite margins: tau=2^-10000, delta=2^-10003, exponent gain >= 2^-10004
+Analytic proof and asymptotic quantifiers require expert review.
