@@ -1,0 +1,52 @@
+PC-11322 | partial result | compact scalar response
+Candidate 1
+  O3 AdS/dS/stored 59 60 59 dS-only vs stored [(2, 55, 151)] O7 count/Euler 36 260
+  moments (-972, -254, -316, -244) (-1224, -372, -348, -334) normal (0, 5158, 1483, -7290) degree 1483
+  active slope numerator -578 triangles 364 dual lengths [(1, 360), (2, 4)]
+  rigid non-stack O3 incidences [(0, 16), (1, 42), (2, 47), (3, 11), (4, 1)]
+  all stack Euler numbers [(4, 3), (5, 4), (6, 16), (7, 9), (8, 3), (45, 1)]
+Candidate 2
+  O3 AdS/dS/stored 60 61 60 dS-only vs stored [(55, 151, 154)] O7 count/Euler 36 259
+  moments (-967, -256, -310, -240) (-1227, -370, -352, -336) normal (0, 1640, 232, -2049) degree 232
+  active slope numerator -576 triangles 364 dual lengths [(1, 360), (2, 4)]
+  rigid non-stack O3 incidences [(0, 15), (1, 42), (2, 47), (3, 12), (4, 1)]
+  all stack Euler numbers [(4, 3), (5, 4), (6, 16), (7, 10), (8, 2), (45, 1)]
+Candidate 3
+  O3 AdS/dS/stored 67 68 68 dS-only vs stored [] O7 count/Euler 36 252
+  moments (-1126, -290, -346, -308) (-1162, -356, -338, -306) normal (0, 443, 5227, -6289) degree 5227
+  active slope numerator -614 triangles 364 dual lengths [(1, 360), (2, 4)]
+  rigid non-stack O3 incidences [(0, 8), (1, 39), (2, 55), (3, 12), (4, 3)]
+  all stack Euler numbers [(4, 3), (5, 6), (6, 19), (7, 5), (8, 2), (45, 1)]
+Candidate 4
+  O3 AdS/dS/stored 40 40 40 dS-only vs stored [] O7 count/Euler 22 160
+  moments (-224, -100, -60, 34) (-170, -76, -26, 28) normal (0, -199, 54, -490) degree 544
+  active slope numerator -176 triangles 248 dual lengths [(1, 248)]
+  rigid non-stack O3 incidences [(0, 9), (1, 25), (2, 29), (3, 11), (4, 1)]
+  all stack Euler numbers [(4, 1), (5, 7), (6, 9), (7, 3), (14, 1), (32, 1)]
+Candidate 5
+  O3 AdS/dS/stored 34 34 34 dS-only vs stored [] O7 count/Euler 22 166
+  moments (-220, 26, -86, -70) (-222, 46, -84, -90) normal (0, 465, -220, 443) degree 465
+  active slope numerator -170 triangles 248 dual lengths [(1, 248)]
+  rigid non-stack O3 incidences [(0, 14), (1, 24), (2, 34), (3, 2), (4, 1)]
+  all stack Euler numbers [(5, 3), (6, 12), (7, 5), (8, 1), (36, 1)]
+Polynomial identities: PASS
+I(3) [1.81811028, 1.81811029] I(10) [40.25000076, 40.25000077] ratio [0.045170, 0.045171]
+Tip integral [0,3] [0.298532, 0.299550] [3,10] [0.059778, 0.060153] tail <= [0.00003917, 0.00003918]
+Tip fraction for every T>=10 [0.832205, 0.833638]
+Conditional paired KS responses, positive bulk flux budget
+  example 1 cap [16.11, 16.15] P(10) [34.269, 34.322] P(cap) <= [97.64, 97.65]
+  example 2 cap [18.39, 18.43] P(10) [29.780, 29.833] P(cap) <= [112.40, 112.41]
+  example 3 cap [18.74, 18.79] P(10) [29.168, 29.235] P(cap) <= [114.75, 114.76]
+  example 4 cap [10.90, 10.93] P(10) [32.910, 32.993] P(cap) <= [40.20, 40.21]
+  example 5 cap [14.41, 14.45] P(10) [24.299, 24.352] P(cap) <= [54.57, 54.58]
+Negative controls
+  rejected read O3 rows as one-based (O3 input)
+  rejected omit O7 stack 12 (O7 input)
+  rejected reverse wall sign (flip heights)
+  rejected reuse AdS O3 locus (charge transfer)
+  rejected miss stack Euler jump (charge transfer)
+  rejected perturb character (primitive kernel)
+  rejected omit contact normalization (contact-free degree)
+  rejected change mixed coefficient (KS primitive)
+  rejected replace M=16 by 15 (flux cap bracket)
+PASS: 5 geometries, 9 rejected mutations. No full metric or dS verdict.
