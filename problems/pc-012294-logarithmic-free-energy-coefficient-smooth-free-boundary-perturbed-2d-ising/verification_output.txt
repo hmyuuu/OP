@@ -1,0 +1,19 @@
+PC-12294 | exact finite checks | integer and rational arithmetic
+PASS uniform per-site loss >= 127/33024
+PASS counts k=2..10 10 34 106 322 970 2914 8746 26242 78730
+PASS t = 81 +/- 2^(-100000000) | max central q = 43046721
+PASS sites 25924 -> 25934 | one-neighbor additions 10
+PASS telescoping mask counts (open, closed) 70 71 131 132 637 638
+PASS even subgraphs 64 | ordered cuts 62 | tip environments 64
+PASS star decomposition and selected bonds | 16 corner states x 16 spoke sets
+REJECT large perturbation - no positive loss bound
+REJECT second nearest neighbor - no positive loss bound
+REJECT halve column spacing - hit outside even columns
+REJECT coarse mesh bracket - tiny gap margin
+REJECT omit one site in bulk subtraction - actual site count
+REJECT remove supporting site - nearest neighbors
+REJECT fill horizontal gap - nearest neighbors
+REJECT allow odd subgraphs - even-subgraph identity
+REJECT double rooted weights - seam derivative split
+REJECT reverse four-spin coefficient - four-corner identity
+PASS all checks | 10 negative controls rejected
