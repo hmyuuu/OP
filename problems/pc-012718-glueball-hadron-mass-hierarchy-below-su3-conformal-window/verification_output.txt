@@ -1,0 +1,26 @@
+PC-12718 | finite certificates | directed decimal enclosures
+PASS exact crossing and costs n=4..16, n=8 costs 126, 294, penalty 176/5
+PASS rational window identities m=2..8 and both cut kernels
+J2 = [8.29595715, 8.29595716]
+P = [0.90101438, 0.90101439]
+P/a_plus = [0.85810914, 0.85810915]
+e_* profile = [0.32492805, 0.32492806], including errors <= 0.85421378
+e_X profile = [0.75816547, 0.75816548], including errors <= 0.85791548
+cluster area / (pi Y0) >= 0.78346622
+sigma/rho = [0.50337078, 0.50337079], box [0.27567807, 0.58609723]
+sigma/N = [0.34978138, 0.34978139], box [0.19230769, 0.40566038]
+two-scalar onset = [0.28919207, 0.28919208], box [-0.60809110, 0.72406974]
+t_sigma in [-0.90202278, -0.56898256], square in [0.32374116, 0.81364509]
+t_rho in [0.23475799, 0.31006948], square in [0.05511131, 0.09614308]
+PASS massive sign window and both residue coefficients
+REJECT crossing | odd crossing
+REJECT spin | Goldstone cost
+REJECT window | window polynomial
+REJECT arc | arc attenuation
+REJECT multiplicity | tensor area
+REJECT precision | finite error margin
+REJECT order | division order
+REJECT projection | projected area
+REJECT scalar | mass ordering
+REJECT massive | massive numerator
+PASS all finite checks and 10 negative controls
