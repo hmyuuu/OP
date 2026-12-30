@@ -1,0 +1,28 @@
+PC-595 | exact finite audit | mathematical proof in proof.md
+prime-power denominator checks: 3539
+transverse and curl directions: 18
+two-insertion spin traces through four particles: 4023
+displaced spin energy and two orbital costs: PASS
+lower bound at radius 200: 1291171/43200
+upper bound at radius 1: 217363/20000
+certified gap bound: 20541673/1080000 > 19
+frequency identities: 30
+ball dilation identities: 54
+frequency polynomial and residual -8*pi*beta*K*Z^2*R_C/M: PASS
+REJECT filled-gap | separate shell
+REJECT numerator | prime-power sampling
+REJECT small-shell | infrared shell
+REJECT longitudinal | transverse covariance
+REJECT diagonal-only | two spin insertions
+REJECT no-conjugate | displaced energy
+REJECT one-orbit | two mean-field costs
+REJECT hardy | Hardy-Young determinant
+REJECT isotropic-spin | spin angular integral
+REJECT half-gain | strict separation
+REJECT double-weight | frequency polynomial
+REJECT time-sign | longitudinal identity
+REJECT unit-bracket | nuclear remainder
+REJECT nuclear-spin | nuclear remainder
+REJECT jacobian | ball dilation
+PASS | 15 of 15 negative controls rejected
+Scope: exact algebra and bounds only. Analytic theorems require review.

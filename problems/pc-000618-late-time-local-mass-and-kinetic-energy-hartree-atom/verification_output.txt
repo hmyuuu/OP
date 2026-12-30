@@ -1,0 +1,26 @@
+PC-618 | Partial Result | exact rational and polynomial checks
+PASS trial integrals, variational constants
+PASS radial virial, field stress, flux and Hardy
+PASS moving squares and inner ball force
+PASS ramp interpolation and rescaling
+PASS retained current and logarithmic ODE
+PASS radial propagation and smoothing powers
+PASS variance, kinetic root and mass range
+Force ratio at epsilon=1/12 and inner mass=3Z/2: 2376/2197
+REJECT direct=1 | trial energy
+REJECT field=1 | stress tensor
+REJECT fourth=3 | radial bilaplacian
+REJECT attraction=1 | mass root
+REJECT radial=3 | cubic Hardy cancellation
+REJECT cross=4 | moving ramp square
+REJECT epsilon=1/4 | inner ball force margin
+REJECT horizon=5/2 | interpolation errors
+REJECT comparison=7/4 | ramp ordering
+REJECT crossing=1/3 | current comparison crossing
+REJECT cap=1 | near ramp margin
+REJECT square=1/3 | cubic current square
+REJECT loggamma=1 | logarithmic ODE
+REJECT speed=3/2 | cone velocity margin
+REJECT phase=1 | variance derivative
+PASS 7 groups and 15 negative controls
+Scope: finite identities and inequalities only. PDE arguments in proof.md.
