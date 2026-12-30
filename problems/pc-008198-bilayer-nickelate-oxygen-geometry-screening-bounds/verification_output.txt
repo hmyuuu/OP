@@ -1,0 +1,44 @@
+PC-008198 | Partial Result | exact rational bounds
+Plot inputs are transcriptions. Physical and calibration assumptions are conditional.
+Lambda_jump(26 K) mm in [0.75431869, 0.75431882]
+Fig S6 graphical deficit <= 0.019686 | assumed absolute shield <= 0.05
+For 1% source errors and true shield <= 2%, nominal shield <= 0.0476777
+K=32/mm, degree=300, integrated error per cut integral <= 1e-32
+Winding: uniform rectangle
+Bare uV at 0.70 mm >= 6.504821 , at 0.95 mm <= 4.722756
+Gap cells 4385 | field ratio <= 1.779930 | magnetic norm ratio <= 1.336953
+whole t = 17076809/40960000 U <= 0.34102289 b(0) >= 0.03978484 b(0.95) >= 0.01285831
+whole shield at 0.76 mm >= 0.350340 | necessary mean mm >= 2.949476
+inner t = 259/1024 U <= 0.11305467 b(0) >= 0.02498209 b(0.95) >= 0.00531467
+inner shield at 0.76 mm >= 0.128850 | necessary mean mm >= 1.199675
+outer t = 1407819/5120000 U <= 0.21565502 b(0) >= 0.01917158 b(0.95) >= 0.00940263
+outer shield at 0.76 mm >= 0.134638 | necessary mean mm >= 1.363847
+Uniform endpoint shields >= 0.151558 0.057331
+Isolated defects shield >= 0.112742 | required matrix cap mm >= 1.075618
+Matched 1%: disk shield >= 0.333768 | absolute band shield <= 0.037596
+Winding: 10 x 80 midpoint turns
+Bare uV at 0.70 mm >= 6.497657 , at 0.95 mm <= 4.717092
+Gap cells 4385 | field ratio <= 1.930764 | magnetic norm ratio <= 1.341178
+whole t = 17076809/40960000 U <= 0.34102289 b(0) >= 0.03971866 b(0.95) >= 0.01284982
+whole shield at 0.76 mm >= 0.347861 | necessary mean mm >= 2.910669
+inner t = 259/1024 U <= 0.11305467 b(0) >= 0.02491189 b(0.95) >= 0.00531163
+inner shield at 0.76 mm >= 0.125977 | necessary mean mm >= 1.179608
+outer t = 1407819/5120000 U <= 0.21565502 b(0) >= 0.01910011 b(0.95) >= 0.00939590
+outer shield at 0.76 mm >= 0.132150 | necessary mean mm >= 1.340499
+Uniform endpoint shields >= 0.151151 0.057201
+Isolated defects shield >= 0.109987 | required matrix cap mm >= 1.058877
+Matched 1%: disk shield >= 0.331096 | absolute band shield <= 0.040782
+Line sampling factor <= 0.5002782 | necessary line excess > 4.25 mm
+250 nm: necessary jc < 0.492978 A/m; example jc in [0.0174596, 0.0174597] A/m
+540 nm: necessary jc < 0.228231 A/m; example jc in [0.0080831, 0.0080832] A/m
+920 nm: necessary jc < 0.133962 A/m; example jc in [0.0047444, 0.0047445] A/m
+Negative controls on physical inputs, coverage and discrete winding bounds
+REJECT 26 K changed to 20 K (jump scale)
+REJECT green band extended down (graphical plateau)
+REJECT turn count halved (voltage bracket)
+REJECT drop one gap cell (gap coverage)
+REJECT allow 12 percent shielding (length budget)
+REJECT island radius ratio 4/5 (island bound)
+REJECT loss ratio raised to 3 (uniform endpoints)
+REJECT tenfold smaller strip cost (parallel strip upper bound)
+PASS | two windings | eight negative controls rejected

@@ -1,0 +1,44 @@
+PC-008550 | exact rational checks on digitized figure coordinates
+49 A TF + 33 B TF + 11 B LF | units 0.001/us | pad 0.12
+h inequality, 4560 x-cells plus two tails, minimum mesh slack 0.0027056
+A order central 12.32863 two-bar minimum 2.62239 critical multiplier 2.56846 uniform extra bias 0.65559
+B gap central 14.81721 two-bar minimum 2.56126 critical multiplier 2.43615 uniform extra bias 0.60123
+B 200 mT rate at 1 K minus 0.8 K, minimum 1.07420
+B bars 1 either M in (4.46, 4.48) upper witness d 10.37620
+B bars 1 up M in (16.54, 16.55) upper witness d -0.67210
+B bars 2 either M in (3.40, 3.41) upper witness d 9.12569
+B bars 2 up M in (8.87, 8.89) upper witness d 2.11536
+B bars 5/2 either M in (2.79, 2.81) upper witness d 8.47167
+B bars 5/2 up M in (5.69, 5.71) upper witness d 3.49870
+B deleting any one T, either M > 1.54
+B deleting any one T, up M > 5.02
+B up W = 45 M in (12.87, 12.88) beta 5.22600 d upper witness 2.11845
+B up W = 60 M in (10.78, 10.80) beta 0.00000 d upper witness 2.11845
+B 200 mT energy span / k_B > 3.74 K
+A80 max abs residual / half-bar <= 1.858251
+A200 max abs residual / half-bar <= 1.808806
+A500 max abs residual / half-bar <= 1.730193
+A1000 max abs residual / half-bar <= 1.581186
+A sum of squared scaled residuals <= 58.260427
+A mu0 M_sat (microtesla) [97.615, 97.630]
+A m_z (mu_B) [24.7871, 24.7875]
+A 80 mT half-occupation T(K) [1.201, 1.202]
+A 200 mT half-occupation T(K) [1.713, 1.714]
+A 500 mT half-occupation T(K) [4.145, 4.146]
+A 1000 mT half-occupation T(K) [8.510, 8.511]
+A B(T) .08 T(K) .05 rate [33.7723, 33.7724] mu0 M (uT) [0.000, 0.001]
+A B(T) .2 T(K) .05 rate [34.1659, 34.1660] mu0 M (uT) [97.459, 97.474]
+A B(T) .3 T(K) 1.2 rate [28.3411, 28.3412] mu0 M (uT) [65.125, 65.135]
+A B(T) .3 T(K) 2 rate [20.3198, 20.3199] mu0 M (uT) [38.832, 38.839]
+A B(T) .5 T(K) 3 rate [23.0294, 23.0295] mu0 M (uT) [51.580, 51.588]
+LF sup fraction h >= 1 mT [0.578800, 0.578930]
+LF alternate two-mode max scaled residual <= 1.44489
+REJECT move a TF bar to a different temperature
+REJECT tighten h envelope below its range
+REJECT remove Zeeman splitting
+REJECT double nonmagnetic degeneracy
+REJECT undersize B moment at W=45
+REJECT overstate curvature exclusion at 4.0 K
+REJECT raise LF fast share to 60 percent
+REJECT replace narrow LF mode by 0.3 mT
+PASS | 8 negative controls rejected | conditional partial result
