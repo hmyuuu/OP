@@ -1,0 +1,16 @@
+PASS  exact ring Z[sqrt(5),i], degree-4 quotient, three branch fibers
+PASS  degree-11 polar, deck symmetries, order-three cycle and reversal
+PASS  unique fixed lift in all 8 nontrivial twist/translation cases
+PASS  descent identities, commuting maps and opposite branch cycles
+PASS  critical fibers: 3 with 5 simple critical points each, 5 with 1 each
+PASS  R(0) = 2508 sqrt(5)/6889, all 6 branch permutations excluded
+PASS  8 critical values > 4, prime degree 11
+REJECT asymmetric quotient -> deck invariance
+REJECT altered polar form -> polar equivariance
+REJECT identity reverser -> upstairs reversal
+REJECT perturbed denominator -> polar descent
+REJECT equal twists -> opposite twists
+REJECT wrong fiber square -> three critical fibers
+REJECT untwisted deck action -> unique fixed lift
+REJECT actual conjugate -> conjugacy exclusion
+PASS  all 8 negative controls rejected at intended checks
