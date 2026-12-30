@@ -1,0 +1,61 @@
+PC-008870 | Partial Result | deterministic rational enclosures
+kBT at 300 K, eV in [0.025851999786, 0.025851999787]
+BKT lower density at m/m_e=0.8, nm^-2 in [0.691148404, 0.691148412]
+B at d=0.90 nm in [0.507689612, 0.507689616]
+B at d=0.9086 nm in [0.500084308, 0.500084312]
+B at d=0.9088 nm in [0.499909555, 0.499909559]
+B at d=1 nm in [0.429113321, 0.429113325]
+B at d=1.5 nm in [0.220479156, 0.220479158]
+B with kappa=3, r0=6 nm, d=1.6 nm in [0.458395086, 0.458395090]
+Dispersive upper certificate, bare beyond 2.5 nm^-1 in [0.476026543, 0.476026547]
+Sup incremental norm, d=0.90 nm, Omega=2 eV in [0.492850169, 0.492864589]
+Sup incremental norm, d=0.90 nm, Omega=3.87 eV in [0.499988981, 0.499992811]
+Sup incremental norm, d=0.90 nm, Omega=3.88 eV in [0.500008742, 0.500012552]
+S logarithmic constant in [0.1256329596120, 0.1256329596121]
+Angular and odd-sector inequalities passed
+Projected supremum H(21) in [0.351172825073, 0.351172825074]
+Projected supremum H(527) in [0.648220645128, 0.648220645129]
+Projected supremum H(12188.08347) in [0.999999999959, 0.999999999960]
+Projected supremum H(12188.08348) in [1.000000000056, 1.000000000057]
+Direct small-block rational cross-checks passed
+Even s-wave certificate. R interval, nodes, upper / S (rounded up)
+      8      16  26  0.2734677
+     16      40  30  0.2989386
+     40      90  33  0.2938012
+     90     190  36  0.2951109
+    190     365  38  0.2956550
+    365     665  40  0.2977659
+    665    1100  42  0.2969152
+   1100    1800  44  0.3002604
+   1800    2900  46  0.3028805
+   2900    4500  48  0.3041347
+   4500    6800  49  0.3055191
+   6800   10200  51  0.3073837
+  10200   14800  52  0.3080894
+  14800   20900  53  0.3087770
+  20900   28400  55  0.3088776
+  28400   38000  56  0.3095194
+  38000   50000  57  0.3101795
+  50000   65000  58  0.3108389
+  65000   83000  59  0.3111355
+  83000  105000  60  0.3117666
+ 105000  132000  60  0.3123562
+ 132000  164000  61  0.3127131
+ 164000  201000  62  0.3130494
+ 201000  244000  63  0.3133331
+ 244000  290000  63  0.3134036
+ 290000  320000  64  0.3118658
+All 1306 nodes plus both tails. Max <= 0.3134036
+REJECTED too short spacer - distance transition
+REJECTED too low cap - single spacer
+REJECTED high threshold called safe - subcritical endpoint
+REJECTED low threshold called unstable - supercritical endpoint
+REJECTED bad normalized constant - normalized rank target
+REJECTED missing grid point - log mesh
+REJECTED too high density claim - BKT density
+REJECTED frequency crossing reversed - dynamic lower
+REJECTED premature momentum cutoff - ultraviolet remainder
+REJECTED weakened spectral restriction - dispersion polynomial
+REJECTED round upper mean down - block rounding
+11 negative controls rejected for the specified reasons
+PASS | numerical certificates only | physical hypotheses remain conditional
