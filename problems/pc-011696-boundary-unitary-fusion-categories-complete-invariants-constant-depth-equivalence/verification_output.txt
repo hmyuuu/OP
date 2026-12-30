@@ -1,0 +1,19 @@
+S3: 6 elements, class sizes 1,2,3; 1296 allowed cut entries in 3 orbits
+Toy graph: 6 decoded probes, identical product marginals with 46656 nonzero entries
+Arch: q=4 w=1 checked 405121 candidate centers and all cut vertices
+Squared fidelity: general 5/6 direct q=4 5/8 three direct patches 125/512
+All joint test outcomes checked for q=2..12
+Both five-step words preserve ordered charge on all 216 S3 triples
+Caps, multiplicity-two word gauge, cyclic pentagons, error bounds: PASS
+REJECTED: cut orbits
+REJECTED: pinned indistinguishability
+REJECTED: missing panel clearance
+REJECTED: omission inequality
+REJECTED: simplex capacity
+REJECTED: cap product minors
+REJECTED: pentagon
+REJECTED: ordered splitting
+REJECTED: five-operation gauge
+REJECTED: joint cap coefficient
+REJECTED: overlap coefficient
+PASS: all finite checks and 11 negative controls

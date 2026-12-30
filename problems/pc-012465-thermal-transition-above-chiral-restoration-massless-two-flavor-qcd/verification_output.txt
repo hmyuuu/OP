@@ -1,0 +1,22 @@
+PC-12465 | Partial Result | exact finite checks
+PASS Clifford signs, reflection, loop trace, Fourier coefficient 4
+PASS kappa=3/11 eta=44/87 delta=8/29 slope=6/11 band=48/319
+PASS free slope / (Nc Nf pi^2 T^4) = 14/45
+PASS 54 filters (r=3,4,5 and k=1..18), moments and residues
+PASS outward intervals for P_12 at 1/4096, 1, 32 (r=3)
+PASS positive atomic compensation at 4 exact Laplace samples
+PASS divided differences through order 10 and pressure kink
+PASS Table III boxes: q=15561/7804 r=7651/23412 q(0)=25/7
+REJECT wrong_plane - screening reflection
+REJECT reversed - polarization order
+REJECT leak - stress conservation
+REJECT gluon - fixed fraction
+REJECT single - two-current running
+REJECT angular - Matsubara poles
+REJECT residues - flatness moments
+REJECT absolute - flat end
+REJECT atom - sample invisibility
+REJECT node - divided differences
+REJECT errorbar - interval optimum
+PASS 8 groups, 11 negative controls rejected
+No test of nonperturbative QCD inputs or of the existence of T_*.
