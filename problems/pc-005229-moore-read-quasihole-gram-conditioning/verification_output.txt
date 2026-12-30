@@ -1,0 +1,21 @@
+PC-005229 | Partial Result | exact offline finite checks
+PASS | Clifford, word traces and Walsh matrices | M=2..5
+PASS | four-hole OPE maps | 6 pairs x 32 spectator sublists
+PASS | exterior expansions | conditioned inverse, neutral comparison, rank
+PASS | polynomial checks | N=4, Gaussian field 8, coincident derivatives
+     | no-hole Z = 1755/2097152
+     | two-channel determinant without common scalar = 479966343608257850282549403706632300595978125/288230376151711744
+PASS | all balanced half-subsets | r=2,4,...,14
+PASS | scaling, energy, degree mesh, diagonal cancellation, Taylor bounds
+PASS | coefficient certificate for final exponent inequalities on M>=2
+REJECTED | omit parity strings | Clifford relation
+REJECTED | distort relative channel weight | unitary channel weights
+REJECTED | double residue | degree after residue subtraction
+REJECTED | discard conditioned exterior terms | conditioned transfer
+REJECTED | reverse Cauchy subtraction | forward neutral kernel
+REJECTED | drop derivative multiplier | coincident derivative
+REJECTED | replace pair power 8 by 7 | balanced pair exponents
+REJECTED | change quasihole charge | length power
+REJECTED | halve squared hole Gaussian | Gaussian cancellation
+REJECTED | understate transfer exponent | uniform exponent budget
+PASS | 10 negative controls rejected | no asymptotic or Lean certification
