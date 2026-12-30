@@ -1,0 +1,25 @@
+PC-14519 | finite checks | integers and rational arithmetic
+PASS 01  scalar margins and disjoint-block costs
+PASS 02  1024 graph transcripts and 1995 stub pairings
+PASS 03  108608 elementary lazy switch outcomes
+PASS 04  46656 weighted type assignments, 7 distinct edges
+PASS 05  45332 pairs of truncated sets
+PASS 06  45 masks, 20 states, good-pair probability 307/600
+PASS 07  105 full matchings, 944 simple orientations, 1152 safe bit incidences
+PASS 08  5850 fractional-certificate transfers
+PASS 09  2187 quadratic score tables, exact influences and center losses
+PASS 10  exact refresh polynomial, 129 grid values and fifth differences
+PASS 11  208 signed bases, 558 sample patterns, 3 singular subsets
+REJECT 01  increase the allowed block size
+REJECT 02  allow both crossing slots on one edge
+REJECT 03  halve the number of decreasing switches
+REJECT 04  sum repeated edge events with multiplicity
+REJECT 05  let the prefix order depend on the input
+REJECT 06  double the no-swap weight
+REJECT 07  mark loops only
+REJECT 08  omit fixed edge partners from affected rows
+REJECT 09  give every nonconstant frequency weight one
+REJECT 10  corrupt one interior refresh expectation
+REJECT 11  replace Gram adjugate by the identity
+PASS 11 positive groups and 11 rejected mutations
+Scope: finite checks only. The asymptotic argument is in proof.md.

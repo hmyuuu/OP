@@ -1,0 +1,25 @@
+PC-14896 | deterministic finite checks
+PASS connected components, six-vertex weight: 27029832847872/4747561509943
+PASS deficit and subset distance identities: 205
+PASS K=17 crossing j=5000: [467622916230903615019368703341912653824,467622916547816265076426053441210548224] / half-unit corrections
+PASS profiles / coefficients / diagonal: 96
+PASS overlap marks / exact expansion: 518
+PASS graph conditioning / tilted moments, accepted graphs: 481
+PASS planting / disjoint lists: mean=5/2 variance=5 TV=11359/32768
+PASS subset / tilt / slope identities: 51
+PASS c=5/2 crossing j=3000: [26003231841081371740698836992,26003231859528115797228519424]
+PASS c=5/2 crossing j=6000: [3792898565760466187516349456569098829824,3792898568295767387970502416553291546624]
+PASS c=5/2 crossing j=9000: [1312728593990398810358601901615895898405600231424,1312728594670963544199859858523002423131687092224]
+REJECTED repeat groups [component reconstruction]
+REJECTED free column [deficit factorials]
+REJECTED diagonal tilt [half-unit corrections]
+REJECTED ordered [profile normalization]
+REJECTED ignore deficit [factorial overlap]
+REJECTED double charge [tilted conditioning]
+REJECTED omit avoidance [tilted conditioning]
+REJECTED flat plant [plant likelihood]
+REJECTED omit subset [subset entropy]
+REJECTED wrong tilt [quadratic cancellation]
+REJECTED drop ratio tilt [preceding supply]
+PASS all checks, 11 deliberate mutations rejected
+Finite audits only. Asymptotic estimates require proof review.
