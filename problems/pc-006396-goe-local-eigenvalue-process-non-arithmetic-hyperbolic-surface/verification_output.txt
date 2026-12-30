@@ -1,0 +1,26 @@
+PC-006396 | Partial Result | exact finite checks
+PASS base genus=3 index_bound=168 denominator=330960
+PASS affine q=27 n=117 lines=13 copies=4 orbitals=29 reversible=5
+PASS genus=235 c=11/39 length=14/39 upper=154/1521 GOE_lower=350/1521 gap=196/1521
+PASS q=27 zero_block_counts=[8, 2, 0] positive_forms=3
+PASS q=81 zero_block_counts=[26, 8, 2, 0] positive_forms=4
+PASS q=243 zero_block_counts=[80, 26, 8, 2, 0] positive_forms=5
+PASS q=729 zero_block_counts=[242, 80, 26, 8, 2, 0] positive_forms=6
+PASS d=5 p=101 orbit=24 degree_cutoff=1 monomials=25 free_flag_orbits=150575
+PASS d=5 p=601 orbit=24 degree_cutoff=6 monomials=593775 free_flag_orbits=212420950
+PASS d=7 p=1667 orbit=48 degree_cutoff=5 monomials=2869685 free_flag_orbits=598466675442671
+PASS d=11 p=1453 orbit=120 degree_cutoff=1 monomials=121 free_flag_orbits=91332935145184483412574
+REJECT duplicated cuff [cuff separation]
+REJECT half twist [reflection compatibility]
+REJECT nonprimitive field generator [primitive polynomial]
+REJECT change forced multiplicity [affine dimensions]
+REJECT count conjugates twice [conjugate pairing]
+REJECT overstate target bound [GOE separation]
+REJECT alter one trace [trace blocks]
+REJECT delete pin potential [block form positivity]
+REJECT reverse the shear [projective action]
+REJECT remove Fourier move [transitive orbit]
+REJECT excess polynomial degree [polynomial degree cutoff]
+PASS all finite checks and 11 required rejections
+Scope: no verification of infinite-family proofs or analytic inputs.
+Open: existence of a fixed admissible surface with the Sine_1 limit.
