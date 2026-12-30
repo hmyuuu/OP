@@ -1,0 +1,27 @@
+PC-008173 | partial result | no experimental data
+separable D worst error lower bound at 1/80 >= 0.0000000000000127156
+synthetic axis-invisible fractional bias >= 0.0399968751
+synthetic |B filter error| <= 0.000000000000002649
+synthetic |E filter error| <= 0.00000006721089
+synthetic noiseless corrected fractional error <= 0.00000006763466
+synthetic acceptance probability > 0.9999 at fixed offsets, zero biases
+cone+tail B,E errors <= 0.000000000143874 0.000000429724
+joint probability of accepting a wrong bound <= 0.034599742
+s row linear, remainder+systematics, total <= 0.0000000000375340 0.0000000000185095 0.0000000000560435
+c row linear, remainder+systematics, total <= 0.0000119903002257 0.0000043983085574 0.0000163886087830
+|p error|, |m error| <= 0.0000000000624682 0.000017251168
+fractional error vs true |p| <= 0.0026096308
+with hypothetical 0.0008 reference bound <= 0.0034117185
+binary shots including pilots = 359200000
+total interrogation area <= 1678502567397060.2
+interrogation seconds at Omega*=30000000 rad/s <= 55950085.58
+REJECT mistuned axial baseline | filter normalization
+REJECT reversed D correction | magnetic reconstruction
+REJECT swapped science helicities | magnetic reconstruction
+REJECT drop M1 subtraction | pilot inversion
+REJECT larger stray spectrum | fractional target
+REJECT smaller science sample | fractional target
+REJECT poorer E2 transfer | fractional target
+REJECT relax magnetic null | fractional target
+REJECT insufficient inverse margin | shot domain
+PASS | conditional mathematics only | 9 negative controls
