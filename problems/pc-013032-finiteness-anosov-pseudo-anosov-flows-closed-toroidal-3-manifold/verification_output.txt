@@ -1,0 +1,18 @@
+PC-013032 | exact arithmetic checks | no geometric theorem verification
+PASS  cover degree, boundary orders and genus for 88 surface types
+PASS  10425 framing signatures and 5070 handle corrections
+PASS  8384 primitive slopes including 320 single twists
+PASS  S3 on A2 + Z/4, 6 normalized cocycles, 6 classes, 720 conjugations
+PASS  skew sign action, 4225 pairs, 2 parity classes
+REJECTED  unitriangular commutator
+REJECTED  boundary count
+REJECTED  Euler characteristic
+REJECTED  framing boundary sum
+REJECTED  push winding increment
+REJECTED  handle correction
+REJECTED  central displacement
+REJECTED  slope primitivity
+REJECTED  deck cocycle law
+REJECTED  cocycle summation identity
+REJECTED  conjugation direction
+PASS  all positive checks and negative controls

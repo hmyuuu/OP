@@ -1,0 +1,46 @@
+PC-13041 | Partial Result | K=1 | integer and rational certificate
+PASS 230400 vertices, determinant, symmetries, trace, polynomial moments
+REJECT shift knot by two units -> reflection sample
+REJECT change x weight -> moment
+REJECT drop y endpoint -> moment
+REJECT signed interpolation fraction -> patch coordinates
+REJECT singular form -> determinant
+REJECT asymmetric diagonal -> swap
+REJECT break central symmetry -> inversion
+REJECT impossible moments -> moment inequality
+REJECT excess trace -> trace bound
+Integrating both reflection branches by exact patch moments
+PASS 30 patches independently recomputed with fractions
+Mean error <= 0.000323169   RMS error <= 0.000462699
+K variation coefficient <= 15.592526763
+Surrogate mean stretch log <= 0.081340332
+Surrogate mean squared stretch log <= 0.014538302
+Mean stretch log >= 0.077183257 and <= 0.081663501
+Entropy <= 0.081663501 nats/iterate
+Half mean tanh^2 >= 0.006222557
+Angular obstruction >= 0.003687441
+Area d > 1/20 >= 0.360916743
+Area d > 1/10 >= 0.201955197
+Area d > 3/20 >= 0.112718087
+Area d > 1/5 >= 0.063317857
+Area d > 3/10 >= 0.018790793
+Excess at 11/200 <= 0.045400175
+Excess at 21/200 <= 0.028688723
+Excess at 31/200 <= 0.018042848
+Excess at 41/200 <= 0.011586225
+Excess at 51/200 <= 0.007134693
+Excess at 61/200 <= 0.004082285
+Excess at 71/200 <= 0.002262191
+Excess at 81/200 <= 0.001229593
+Excess at 91/200 <= 0.000686311
+Excess at 101/200 <= 0.000401308
+Excess at 121/200 <= 0.000152656
+Excess at 141/200 <= 0.000067578
+Area chi >= 1/5 <= 0.301986549
+Area chi >= 3/10 <= 0.121960261
+Area chi >= 2/5 <= 0.042971419
+Area chi >= 1/2 <= 0.012943078
+Area chi >= 3/5 <= 0.004224289
+Area chi >= 7/10 <= 0.001606902
+Area chi >= 4/5 <= 0.000711344
+PASS | 9 mutations rejected | entropy positivity remains open
