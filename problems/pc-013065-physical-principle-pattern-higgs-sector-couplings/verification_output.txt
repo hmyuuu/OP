@@ -1,0 +1,26 @@
+PASS  symbolic portal derivatives and both chiral rate completions
+PASS  variance decomposition and neutral-insertion counterexample
+PASS  exact unitary CP-violating benchmark inside all nine input intervals
+PASS  uniform lower bounds 0.001705272391 0.052035532291 0.057151349464
+PASS  q = (0, 0, 1) global minimum in (L,L+1e-15), L = 0.001763671509026
+PASS  q = (2, 1, 0) global minimum in (L,L+1e-15), L = 0.052493903537468
+PASS  q = (3, 2, 0) global minimum in (L,L+1e-15), L = 0.057871914886348
+PASS  complex inverse, trace, second contacts and single-contact calibration
+PASS  k3 in (0.98521141,0.98521142), k4 in (1.12357118,1.12357119)
+PASS  partial-width thresholds (GeV), lower ends, one last unit wide
+      uc 1.893e-10, ut 9.258e-8, ct 9.241e-8, ds 1.050e-12, db 2.066e-9, sb 2.063e-9
+REJECT cubic -> portal cubic
+REJECT quartic -> portal quartic
+REJECT higgs -> Higgs completion
+REJECT top -> top completion
+REJECT mass gap -> Higgs completion
+REJECT gap -> gap decomposition
+REJECT box -> overstated box bound
+REJECT slope -> block slope
+REJECT stationarity -> gradient residual
+REJECT minimum -> global enclosure
+REJECT phase -> diagonal reality
+REJECT rotation -> shared left generator
+REJECT contact -> double contacts
+REJECT spin -> width bracket
+PASS  all positive checks and 14 negative controls

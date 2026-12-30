@@ -1,0 +1,33 @@
+PC-13497 | Partial Result | integer and rational bounds
+PASS shell, square, cone, gap, stiffness, tuning, kernel and enclosure checks
+Reference H in (183.27,183.28) K, gap in (12.80,12.81) K
+Reference alpha(0) in (0.0006537,0.0006539), alpha(h)/alpha(0) < 1.003
+Finite alpha >= 0.026 requires 0 < lambda < 0.00078 and 0 < 2-J2/J3 < 0.005
+PASS pitch [0.540,0.552], depth 11, 199210 boxes visited
+Molar C/T^2 in J mol^-1 K^-3 | rounded upward
+350 mK | zero field <= 0.013461450 | maximum decrease <= 0.000599710
+350-360 mK | |h| <= 10 K | <= 0.014328891
+360-370 mK | |h| <= 10 K | <= 0.014173918
+370-380 mK | |h| <= 10 K | <= 0.014041654
+380-390 mK | |h| <= 10 K | <= 0.013938431
+390-400 mK | |h| <= 10 K | <= 0.013857510
+400-410 mK | |h| <= 10 K | <= 0.013803412
+410-420 mK | |h| <= 10 K | <= 0.013774666
+420-430 mK | |h| <= 10 K | <= 0.013771659
+430-440 mK | |h| <= 10 K | <= 0.013796141
+440-450 mK | |h| <= 10 K | <= 0.013845120
+450-460 mK | |h| <= 10 K | <= 0.013920861
+460-470 mK | |h| <= 10 K | <= 0.014022283
+470-480 mK | |h| <= 10 K | <= 0.014150238
+480-490 mK | |h| <= 10 K | <= 0.014304061
+490-500 mK | |h| <= 10 K | <= 0.014483040
+PASS HS gain > 0.82 and conditional residual fractions > 0.175 and > 0.39
+REJECT reverse second-shell sign | third shell
+REJECT change pitch derivative | square identity
+REJECT drop imaginary square | square identity
+REJECT erase Doppler shift | cone determinant
+REJECT raise gap tangent endpoint | gap tangent
+REJECT count two spiral branches | reference coefficient
+REJECT replace kappa+2 by kappa+1 | circular trial denominator
+REJECT round kernel argument upward | kernel enclosure
+PASS all certificates and 8 negative controls
