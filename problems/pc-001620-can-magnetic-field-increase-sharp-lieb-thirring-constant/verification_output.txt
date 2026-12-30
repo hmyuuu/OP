@@ -1,0 +1,19 @@
+PC-1620 | planar small-moment bound | exact arithmetic
+PASS  local constraint, annuli, frequency and nesting constants
+PASS  mass curvature, transfer square and disk algebra
+PASS  uniform polynomial bounds for p >= 128
+PASS  boundary offset cases = 28
+PASS  normalized aggregation replay | steps = 6 | removals = 3
+PASS  stability constants and charge paths = 13
+REJECT overstate path accuracy | path envelope
+REJECT duplicate an input charge | unit charge conservation
+REJECT weaken local constraint test | polarization error
+REJECT underbudget annulus overlap | annular overlap
+REJECT shrink kinetic reserve | kinetic reserve
+REJECT widen boundary strip | residual integral
+REJECT claim smaller prefactor | moment prefactor
+REJECT erase spectral discount | discounted transfer
+REJECT inflate carried mass | discounted transfer
+REJECT underprice removals | removal price
+PASS  rejected 10 of 10 mutations
+Scope: arithmetic and finite checks only. Analytic proof in proof.md.
