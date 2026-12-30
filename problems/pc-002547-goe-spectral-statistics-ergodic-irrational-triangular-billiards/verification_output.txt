@@ -1,0 +1,23 @@
+PC-2547 | Partial Result | deterministic exact finite checks
+window n=65536 | endpoints, transitions, interior ordered pairs: 167765 335029 36555 160899
+group width <= 335029/81920000 | separation >= 32432971/98304000
+gaps <= 1/200: 28981 of 65536 | GOE probability <= 1/100
+D_n(1/4) / ((1/4)/15) >= 92886777044412992723249409642265468687623/43827789621441965714309120000000000000000 > 21/10
+exact integrated projection, overlap, adjacent and void cases: 12
+Euler identity on degrees 0..16 and low-frequency constants: PASS
+folded vs direct triangle entries: 961 x 2 coefficients
+finite compression LDL = polynomial root counts: 0 1 3 9 11 13 14 18 18 20 20 20 22 26 26 26 27 27 30
+strip tests, positive ordered overlaps: 90 85545
+representations, diagonal series and shift identities through: 4096
+zero kernel integral and rearranged growing-length sums: 5
+REJECTED include diagonal modes | reference endpoints
+REJECTED enlarge shape range | separation
+REJECTED drop pair multiplicity | rigidity separation
+REJECTED change kernel coefficient | projection kernel
+REJECTED change adjacent weight | adjacent counts
+REJECTED reverse cubic sign | Euler identity
+REJECTED reverse reflection sign | folded matrix
+REJECTED reverse local factor at 2 | diagonal series
+REJECTED erase alternating signs | growing-length divisor sum
+PASS | 9 negative controls rejected at their intended checks
+Finite certificate and identities only. Fixed-shape GOE remains open.

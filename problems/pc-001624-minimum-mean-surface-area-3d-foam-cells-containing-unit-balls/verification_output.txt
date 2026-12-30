@@ -1,0 +1,26 @@
+PC-1624 / exact arithmetic
+Pair 0 degree 26, 3654 nonnegative coefficients, zeros [(25, 0, 0, 1), (25, 1, 0, 0), (26, 0, 0, 0)]
+Pair 1 degree 26, 3654 nonnegative coefficients, zeros [(25, 1, 0, 0), (26, 0, 0, 0)]
+A = 87233706283/62500000000 G = 32031491053887/1250000000000000
+Lower constant with L12 in [15.607283309475, 15.607283309476]
+Elementary lower constant > 15.135819644878
+Bases: internal 5752 wall 16 / tetrahedra 11520
+Facets: paired 22780 boundary 520
+Volume sum = 6000000000000000000 in units 1/(6*10^18)
+Ball-triangle tests passed: 23072
+Type 0 cube fraction 0.284470487108 perimeter [19.076954684, 19.076954685]
+Type 1 cube fraction 0.249821704799 perimeter [16.937134618, 16.937134619]
+Type 2 cube fraction 0.232853904045 perimeter [15.892483675, 15.892483676]
+Type 3 cube fraction 0.232853904045 perimeter [15.892483675, 15.892483676]
+Periodic mean in [16.949764163672, 16.949764163673]
+Improvement over 16.95753 > 0.007765836327
+REJECT larger flux cap - far-field norm
+REJECT steeper quadratic - negative polynomial coefficient
+REJECT remove cubic damping - negative polynomial coefficient
+REJECT enlarge obstacles - ball cuts triangle
+REJECT move contact by one grid step - ball cuts vertex
+REJECT delete internal base - unpaired interior facet
+REJECT delete wall base - unpaired interior facet
+REJECT duplicate paired base - unpaired interior facet
+REJECT overstate saving - area target
+PASS: arithmetic certificates and 9 negative controls
