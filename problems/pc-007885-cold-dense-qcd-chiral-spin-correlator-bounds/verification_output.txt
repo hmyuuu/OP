@@ -1,0 +1,29 @@
+PC-007885 | Partial Result | exact rational checks
+PASS Clifford algebra, reality, rotations, 256 grade signs, spread cone
+PASS S^3 quadrature through degree 8
+PASS two slices  z=1  g=0  D1/C0=0  D4/C0=0
+PASS two slices  z=1  g=1/2  D1/C0=83335/483246  D4/C0=2/9
+PASS two slices  z=3/2  g=2/3  D1/C0=54358873151640/287037304754893  D4/C0=32/133
+PASS two slices  z=5/4  g=-1/3  D1/C0=7976267231636328/126231777178547095  D4/C0=32/385
+PASS dressed bound / D4  one shell=1  two shells=1211913318689188067241/1218466918689188067241
+PASS thermodynamic example, outward rounding
+  B_P in [0.63909301, 4.97759624], B <= 45.14020419
+  h <= 0.03156876, d <= 0.01567936, e <= 0.04750172, y <= 0.38743215
+  Delta/(2*g^2*B_P) in [0.90673777, 1.09788284]
+  at |g|=1/4096, Delta in [0.000000064854, 0.000000654390]
+  connected Delta in [1.71607751, 2], C4^c/C0^c <= -0.71607751
+  fraction from dressed bound >= 0.99971276
+  mean dressed exchange/g^2 in [0.90596362, 1.09850619]
+  |n-n_free| <= 0.00002224, high filling and low vacancy >= 0.51083750
+REJECT pion       Clifford
+REJECT j          Kramers square
+REJECT transform  grade transform
+REJECT rotor      Haar recurrence
+REJECT vertex     three-point bound
+REJECT coupling   thermal gap
+REJECT filling    filling coverage
+REJECT time       antiperiodic determinant
+REJECT wick       direct Wick tensor
+REJECT eom        kinetic sum rule
+PASS all finite checks and 10 negative controls
+Analytic proof and applicability to QCD require human review.
