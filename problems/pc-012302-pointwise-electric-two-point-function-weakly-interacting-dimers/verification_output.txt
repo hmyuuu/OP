@@ -1,0 +1,20 @@
+PC-12302 | exact finite checks | integer and rational arithmetic
+PASS tent flows: 6245 face tests
+PASS 4x4 torus: 272 matchings, (P,count) = [(0, 12), (2, 32), (3, 64), (4, 112), (6, 48), (8, 4)]
+PASS centering, contact terms and cumulants: 24 coefficients
+PASS nested common-translation projectors: 64 characters
+PASS scale identities (10), (15): 3955 ordered scale trees
+PASS branch power counting: 6 regimes and Young exponents
+PASS variance signs and Hessians: 336 cases
+REJECT incoming (flow divergence)
+REJECT north (dual circulation)
+REJECT linear (source coefficients)
+REJECT log_weight (source coefficients)
+REJECT gaussian_half (source coefficients)
+REJECT one_leg (joint translation support)
+REJECT branch_gain (scale identity (10))
+REJECT stem (scale identity (10))
+REJECT weak_gain (proper-vertex slack)
+REJECT parallel (log Hessian sign)
+PASS all checks and 10 negative controls
+Scope: finite checks only. The infinite-volume estimates require analytic review.

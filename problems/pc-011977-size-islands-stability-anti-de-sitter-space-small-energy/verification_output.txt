@@ -1,0 +1,20 @@
+PASS eigenpairs and two component Gram matrices through n=14
+PASS affine selection identity and 75 direct kernel partitions
+PASS B++=7/768  B--=1/768  sigma=-15/128
+PASS m=3  N=5/262144  J=-419/10080  detuning=-101/4480
+PASS m=5  N=1/234881024  J=-64613/1647360  detuning=-263/109824
+PASS oscillatory lapse cos(2rx), r=1..4: 1/48 5/768 0 -1/3072
+PASS local correction and matrix identities
+PASS fourth derivative commutator and transport energy coefficient 7
+PASS bootstrap exponent margins at eta=e^2 and eta=1: [(0, 4), (0, 2), (0, 0)]
+REJECT change velocity polynomial at eigenpair
+REJECT shift output index at universal selection
+REJECT change radial kernel power at kernel
+REJECT drop Hessian cross terms at Hessian
+REJECT shift temporal harmonic at detuning
+REJECT alter lapse coefficient at lapse derivative
+REJECT break anticommuting matrix at matrix commutator
+REJECT alter transport coefficient at fourth derivative
+REJECT retain fifth order forcing at bootstrap scaling
+PASS 9/9 negative controls rejected
+All finite certificates passed. Analytic estimates are in proof.md.
