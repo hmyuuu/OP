@@ -1,0 +1,52 @@
+Fig. 4(c)  A, B, C in pixels  |  lower bound 1-C/A (nominal)
+X-blue   127.25   60.80   34.50  |  0.728880
+X-gold   148.55   50.95   17.60  |  0.881521
+F-blue   127.05  137.90   67.40  |  0.469500
+F-green  153.50   69.85   25.90  |  0.831270
+F-gold   113.15   32.70   12.60  |  0.888643
+Lower bounds on loss sums  X-gold/F-blue, F-gold/F-blue
+anchor=2630 radius=0   1.211917 1.265903
+anchor=2630 radius=2   1.080081 1.117218
+anchor=2630 radius=3   1.015921 1.044634
+anchor=2670 radius=2   1.029081 1.051688
+anchor=2710 radius=1   1.049287 1.054471
+minimum over centre shifts -2..2, radius=2   1.008376 1.048542
+required B/A shape ratios, radius=2   1.201799 1.325877
+two shared residual shapes plus constant metal: 5 exact triple fits
+kF determinant last=2818: centre, min, max (4096 corners, radius=3)   142970.122375 4566.127375 282949.312375
+kF determinant last=2860: centre, min, max (4096 corners, radius=3)   195420.847000 21320.002000 370569.352000
+4x5 orbits 23 (dim K, dim D): multiplicity [((14, 2), 800), ((14, 4), 80), ((14, 5), 240), ((14, 8), 20)]
+pi*A in 1/eV   energy(meV)     total        K        other     cross       D
+X -200    2.095971    0.539635    0.837158    0.719178    0.000000
+X -115    2.776060    1.357857    0.500089    0.918113    0.000000
+X  -35    5.871104    3.741197    0.616367    1.513540    0.000000
+X  -15    5.541277    3.990236    0.589930    0.961110    0.000000
+X    0    5.002022    4.146314    0.427694    0.428015    0.000000
+F -200    1.092038    1.046713    2.025658   -1.980333    0.052110
+F -115    2.829415    1.620965    1.468776   -0.260325    0.154515
+F  -35   19.131496   12.933858    4.595192    1.602446    1.295547
+F  -15   28.163819   20.733957    4.750983    2.678880    3.368421
+F    0   23.657225   18.431054    3.265574    1.960597    5.263158
+L=256 fixed-count exceptional sample probability bound at beta=0   0.000295264927
+iid p=3/20  unforced probability = 302745105416638456571992415135493713755543414941843/219902325555200000000000000000000000000000000000000000
+kernel dimension/N asymptotic bounds  0.700000000000 0.701376725347
+free density, path weight   0.443705312500 0.239766229396
+beta=0 U/t=0  total dark cap 0.6747360332
+beta=0 U/t=6  total dark cap 0.6880563793
+beta=3/4 U/t=6  total dark cap 0.6960485869
+beta=3/4 U/t=8  total dark cap 0.6972428248
+beta=3/4 U/t=18  total dark cap 0.6998096258
+beta=3/4 U/t=6  weight 0.70 requires leakage per site > 0.0001 asymptotically
+beta=3/4 U/t=6  interval cap, halfwidth/t=0.15, detuning/t<=1   0.6751942869
+REJECT drop the interference term - spectral decomposition
+REJECT shrink the sampling lattice at fixed guarantee - sampling bound
+REJECT repeat the first energy row - determinant not certified positive
+REJECT widen determinant box to four pixels - determinant not certified positive
+REJECT triple instead of double central mean - no strict separation
+REJECT widen loss box to four pixels - no strict separation
+REJECT force both fitted residuals below unit B/A - nonpositive shape coefficient
+REJECT ignore outer-shell Rh neighbours - two-round probability
+REJECT double axial amplitude - free-site two-step moment
+REJECT strengthen leakage threshold tenfold - leakage threshold too strong
+REJECT retain narrow cap at wider halfwidth - interval cap
+PASS: exact arithmetic, 11 negative controls rejected

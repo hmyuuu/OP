@@ -1,0 +1,40 @@
+PC-10840 | rational checks | THz, K, kS/cm
+PASS | polynomial Schur complement, difference and ellipticity
+K   f0        D         soft      carrier
+ 12 0.502929 0.265928 0.272183 0.279426
+ 25 0.527343 0.276875 0.248374 0.260338
+ 75 0.634765 0.168246 0.172841 0.183845
+100 0.683593 0.157653 0.149319 0.152013
+125 0.747070 0.118703 0.125232 0.129552
+150 0.781249 0.104614 0.114588 0.107762
+175 0.820312 0.104838 0.103995 0.091599
+200 0.859374 0.078060 0.094800 0.078969
+225 0.898437 0.084923 0.086767 0.068949
+250 0.932616 0.054811 0.080545 0.060567
+constant RMSE [0.07262914,0.07262915) max 0.13541005
+soft RMSE [0.01425026,0.01425027) max 0.02850075
+carrier RMSE [0.01150143,0.01150144) max 0.01653646
+50 K reference splitting 0.015888 | test gyro cap 0.020000
+full-area |D| upper [0.02499219,0.02499220) marker floor 0.043811
+conditional amplitude u25 > 0.123 and 0 < u250 < 0.0455
+window 25 R L D 0.452214 0.258186 0.273125
+window 125 R L D 0.435560 0.354231 0.102975
+window 250 R L D 0.249701 0.240971 0.017791
+ramp 25 single R L up down eps+ eps- 0.04960891 0.00514194 0.00623565 0.00710444 0.04077075 0.05019691
+ramp 25 mixture R L up down eps+ eps- 0.04960891 0.00514194 0.00623565 0.00710444 0.03548787 0.04310883
+ramp 125 single R L up down eps+ eps- 0.43703623 0.35553332 0.02815370 0.03297348 0.00924426 0.02614688
+ramp 25 single R L up down eps+ eps- 0.49313388 0.29237504 0.03324782 0.11732131 0.01877046 0.16471891
+250 K low-side mean R-L -0.05208231 eps bound 0.02604115
+density n25/n250 > 3.044115
+sign test Xmax lambda_max Re-denominator upper 1.135386 1.085069 -1.482596
+REJECT reverse ellipticity sign | ellipticity correction
+REJECT shift temperature | temperature registration
+REJECT swap helicities | displayed areas
+REJECT inflate gyro term | ramp certificate
+REJECT softer static floor | full area bound
+REJECT widen area tolerance | vertex variation
+REJECT halve soft amplitude | soft residuals
+REJECT change scattering law | carrier residuals
+REJECT relax density cap | density ratio
+REJECT reduce cyclotron scale | phase bounds
+PASS | 10 temperatures, 6 polylines, 10 mutations rejected

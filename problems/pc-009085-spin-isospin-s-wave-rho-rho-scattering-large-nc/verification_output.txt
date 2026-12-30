@@ -1,0 +1,28 @@
+PC-9085 | exact rational checks | channel order 00 02 11 20 22 (S,I)
+PASS  Cartesian projectors, Bose zeros, charge contractions, crossing, inverse
+PASS  ranks: transverse 3, with longitudinal 5, both quadratic identities
+PASS  synthetic crossed example only (dimensionless amplitudes, no QCD data)
+PASS  polynomial identity, subtractions, light zeros, high residues, PSD bounds
+      15 exact same-charge samples, p=4, two light poles, q=1/2, Chebyshev degree 4
+      00  [16.4665020, 16.4668065] contains 247/15
+      02  [34.4666147, 34.4667162] contains 517/15
+      11  [24.4666045, 24.4667264] contains 367/15
+      20  [-1.5334158, -1.5332533] contains -23/15
+      22  [16.4666451, 16.4666858] contains 247/15
+      sufficient noise allowance per unit uniform sample error, rounded up: 5945455874790852305
+PASS  adaptive filter recovers all five exactly with 13 exact samples on this fixture
+PASS  Fierz examples, triplet swaps, Coulomb and contact integrals
+      Coulomb model in Bohr radii: -13/12 13/6 0 13/6 -13/3
+      I=2 spin combination / (Bohr radius * kappa^2): -1 at Breit order
+REJECT  sign mutation -> crossing
+REJECT  spin mutation -> projectors
+REJECT  scale mutation -> filter normalization
+REJECT  degree mutation -> high budget
+REJECT  light mutation -> high budget
+REJECT  gap mutation -> upper matrix bound
+REJECT  color mutation -> color sign
+REJECT  Pauli mutation -> spin contact
+REJECT  Fermi mutation -> Coulomb result
+REJECT  Breit mutation -> hyperfine result
+PASS  10 negative controls rejected as expected
+PASS  algebra and fixtures only, continuum inputs and EFT matching remain external
