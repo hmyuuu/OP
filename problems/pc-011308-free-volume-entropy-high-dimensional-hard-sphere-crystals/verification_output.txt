@@ -1,0 +1,28 @@
+PC-11308 | exact rational finite certificates
+PASS lens, both curvature branches, and tangent maximum
+PASS spherical code: block 1000, gap > 1/10^6, log slack > 37/10^7
+PASS incident probability sum < 1/d for d >= 1000000000
+PASS e0=0 A=1.01501 cubic pieces=9 depth=8
+PASS e0=0.01 A=1.023 cubic pieces=8 depth=7
+PASS e0=0.05 A=1.0598 cubic pieces=7 depth=6
+PASS e0=0.10 A=1.1194 cubic pieces=8 depth=7
+PASS e0=0.15 A=1.2056 cubic pieces=8 depth=7
+PASS e0=0.20 A=1.355 cubic pieces=8 depth=7
+PASS e0=0.22 A=1.4645 cubic pieces=8 depth=6
+PASS e0=0.23 A=1.552 cubic pieces=8 depth=6
+PASS e0=0.24 A=1.721 cubic pieces=8 depth=6
+PASS e0=0.242 A=1.807 cubic pieces=8 depth=6
+PASS projection and Gaussian margins, a_d > 1.015 at stated dimensions
+REJECT drop transverse factor - curvature numerator
+REJECT short spectral block - block length
+REJECT smaller edge parameter - eigenvalue gap
+REJECT higher polynomial degree - code rate
+REJECT shrink shell base - shell margin
+REJECT too small dimension - incident load
+REJECT inflate tangent radius - collision margin
+REJECT inflate curved radius - collision margin
+REJECT overlapping assignments - assignment disjointness
+REJECT loose exceptional sites - mixed projection
+REJECT omit finite loss - normalization loss
+PASS all 10 rows and 11 expected rejections
+Scope: finite inequalities only. The limiting arguments are in proof.md.
