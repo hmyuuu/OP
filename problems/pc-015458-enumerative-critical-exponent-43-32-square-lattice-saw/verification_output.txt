@@ -1,0 +1,21 @@
+PC-015458 | exact finite checks | Partial Result
+piece counts for lengths 1..10: 1 2 2 2 2 4 10 26 56 118
+stopping identities modulo piece polynomial verified for m=2..10
+walks through 10: 1 4 12 36 100 284 780 2172 5916 16268 44100
+positive walks, nonempty bridges, two-reflection pairs (<,=,>): 9992 6672 5412 30082 23468
+window classes, sources, early matches, last-peak collisions: 156 8904 8904 24
+fixed-prefix sources, reverse trials, direct and secondary renewals: 5630 5662 3320 131
+middle-block strings integrated exactly: 6985
+renewal laws, interval tests, product telescopes: 5 7405 15
+oriented junction assignments, cubed inequalities: 21845 25250
+finite ordered arrays tested, feasible: 96972 1937
+REJECTED allow square returns - rooted counts
+REJECTED forget the anchor height shift - anchored height
+REJECTED underweight a spanning piece - block sampling coefficient
+REJECTED select first vertex without checking arrows - adjacent atoms
+REJECTED reuse the odd anchor on both sides - shared random factor
+REJECTED omit a factor of m - mixed exponent
+REJECTED retain adjacent branch tests - shared random factor
+REJECTED drop window protection - unprotected window
+REJECTED discard renewal overshoots - stopping polynomial
+PASS | 9 mutations rejected | no asymptotic inference from finite data

@@ -1,0 +1,32 @@
+PC-15457 | exact finite audits
+tile summands (corner, ordinary): 10 160
+packed residuals: 4753 max: 1224 base: 2048
+2x2 unrestricted Fourier audit, half-product terms: 27526
+4x4 unrestricted Fourier audit, projected: 539 survivors: 171
+1x1 survivors 1 cancelled 0
+2x3 survivors 2 cancelled 4
+3x4 survivors 38 cancelled 88
+4x4 survivors 108 cancelled 236
+5x5 survivors 15460 cancelled 65712
+rectangles: 25 survivors: 18697 cancelled: 76960
+all bridges, lengths 0..12: 1 1 3 7 17 41 101 251 631 1591 4029 10235 26083
+irreducibles, lengths 1..12: 1 2 2 2 2 4 10 26 56 118 256 586
+nonzero (charge, length) pairs: 35
+restored mass through length 12 at z=3/8: 29973158805/34359738368
+full spatial degrees through 96 at m=8/3: 1 5 14 30 43 55 84 91 93
+equations (6)-(8) derivative identities through order 95: PASS
+negative controls
+REJECT drop the half endpoint - endpoint normalization
+REJECT overlap the packed codes - packed residual collision
+REJECT allow a radix carry - carry possible
+REJECT insufficient damping - fourth derivative majorant
+REJECT shift east phase - literal angular projection
+REJECT require a nonempty interior factor - unrestricted Fourier polynomial
+REJECT omit cut test - rectangle 2x1 differs from DFS
+REJECT permit empty extreme rows - rectangle 1x2 differs from DFS
+REJECT suppress local turns - rectangle 5x5 differs from DFS
+REJECT omit Borel factorial - Borel mode restoration
+REJECT shift Borel index - Borel mode restoration
+REJECT drop denominator square - bounded primitive (7)
+REJECT omit u A - direct primitive (8)
+PASS | finite checks only | 13 mutations rejected
