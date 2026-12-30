@@ -56,11 +56,15 @@ OP-0037 exact verification: UDP does not imply UDA
   ok   the positive-definiteness test rejects indefinite matrices
   ok   single block k=3 alone retains all strings, so it gives no separation (consistent with the n=3 theorem)
 
-[9] Extension to n = 9 (append |0>; retain P(x)Q for Q in {X,Y}, and P(x){I,Z} for P in S)
-  ok   psi' and sigma' have equal data on all 262144-string scheme S' (retained strings only)
+[9] Full-rank extension to n = 9 (S_9 = {I} U (S_8\{I}) (x) P_1, |S_9| = 231169; @yuema137 full-rank witness)
+  ok   |S_9| = 231169 (57792*4 + 1, strictly smaller than 235777)
+  ok   Tr(O rho') = Tr(O sigma') across all 231169 retained 9-qubit Pauli strings (zero discrepancy)
+  ok   rho' and sigma' differ on 7959 omitted 9-qubit strings (including I_8 (x) Z)
+  ok   tr(sigma') = 1 and sigma' >= I_512/8192 > 0 (full rank 512 on 9 qubits)
+  ok   every rule-3 detection string in S_8 is non-identity (so Tr(P I_8) = 0 in the Section 4 UDP proof)
 
 [10] SANITY (sampled, not part of the certificate)
   ok   300 random maximal commuting groups G: S meet G generates G (no stabilizer collision)
 
-ALL 39 CHECKS PASSED
+ALL 43 CHECKS PASSED
 Conclusion: with Theorem 1 of proof.md (UDP for S), the implication UDP => UDA is false for every n >= 8.

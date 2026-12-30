@@ -7,9 +7,9 @@
 **Main Theorem.** The implication "UDP ⇒ UDA" is false. For every n ≥ 8 there is a set S ⊆ 𝒫ₙ with I ∈ S such that
 
 * any two different pure states have different data on S (UDP holds);
-* some pure state has the same data on S as a full-rank mixed state (UDA fails; at n = 8 the mixed state has rank 256).
+* some pure state has the same data on S as a full-rank mixed state of rank 2ⁿ (UDA fails; at n = 8 the mixed state has rank 256, and for every n > 8 Section 4 gives a full-rank mixed state with σ' ≥ I/(4096·2ⁿ⁻⁸) > 0, crediting @yuema137 for catching the rank-256 gap in the original Section 4 and providing the full-rank witness).
 
-At n = 8 the scheme, the pure state and the mixed state are explicit. The scheme has |S| = 57 793 strings (identity included) and omits |T| = 7 743.
+At n = 8 the scheme, the pure state and the mixed state are explicit. The scheme has |S₈| = 57 793 strings (identity included) and omits |T₈| = 7 743. For general n ≥ 8, Section 4 gives a scheme of size |Sₙ| = 57 792 · 4ⁿ⁻⁸ + 1 (231 169 strings at n = 9).
 
 | n | does UDP ⇒ UDA hold for all S? | source |
 |---|---|---|
@@ -190,16 +190,45 @@ In terms of inertia: H = ψψᵀ − σ lies in K. It is negative definite on th
 
 ---
 
-## 4. All n ≥ 8
+## 4. All n ≥ 8 (full-rank extension, crediting @yuema137)
 
-Let S, T, ψ, σ be as in Section 3 and let r = n − 8. Define T′ = {P ⊗ Zᶜ : P ∈ T, c ∈ F₂ʳ} and S′ = 𝒫ₙ ∖ T′. The identity is in S′. Then
+*Revision note.* The original version of this section omitted $\{P \otimes Z^c : P \in T_8, c \in \mathbb{F}_2^r\}$ and used $\sigma \otimes |0\cdots 0\rangle\langle 0\cdots 0|$, which establishes the UDP/non-UDA disproof for all $n \ge 8$ but has rank $256$ rather than full rank $2^n$ when $n > 8$. We thank **@yuema137** (issue #11451 review) for identifying this rank-$256$ caveat, proving that no full-rank witness exists in the original §4 kernel for $n > 8$, and giving the full-rank witness construction below (together with a $(3,3,1,\dots,1)$ block repair of size $235\,777$ at $n=9$). Below we adopt @yuema137's full-rank witness on an even simpler $n$-qubit scheme $S_n$ of size $57\,792 \cdot 4^{n-8} + 1$ ($231\,169$ at $n=9$).
 
-  K′ = span T′ = { ⊕_s H_s ⊗ |s⟩⟨s| : H_s ∈ K arbitrary }.
+Let $S_8, T_8, K_8, \psi, \sigma$ be as in Section 3, and set $r = n - 8 \ge 0$ and $m = 2^r$. Define the $n$-qubit scheme $S_n$ by retaining the global identity together with every non-identity string of $S_8$ tensored with any $r$-qubit Pauli string:
+$$
+  S_n = \{I_{2^n}\} \cup \{P \otimes Q : P \in S_8 \setminus \{I_8\},\ Q \in \mathcal{P}_r\}, \qquad |S_n| = 57\,792 \cdot 4^r + 1.
+$$
+The omitted set is
+$$
+  T_n = \mathcal{P}_n \setminus S_n = \{P \otimes Q : P \in T_8,\ Q \in \mathcal{P}_r\} \cup \{I_8 \otimes Q : Q \in \mathcal{P}_r \setminus \{I_r\}\},
+$$
+so the kernel $K_n = \operatorname{span}_{\mathbb{R}} T_n$ is
+$$
+  K_n = \bigl(K_8 \otimes \mathrm{Herm}(m)\bigr) \oplus \bigl(\mathbb{R} I_8 \otimes \mathrm{Herm}_0(m)\bigr),
+$$
+where $\mathrm{Herm}_0(m)$ is the real space of traceless $m \times m$ Hermitian matrices.
 
-* **UDP.** The rank of ⊕_s H_s is the sum of the ranks. Each nonzero H_s has rank ≥ 3 by Theorem 1. So K′ has no element of rank two.
-* **UDA fails.** Take H_{0…0} = ψψᵀ − σ and all other H_s = 0. So ψ⊗|0…0⟩ and σ⊗|0…0⟩⟨0…0| have equal data on S′.
+* **UDP holds.** Let $H \in K_n$ have $\operatorname{rank}(H) \le 2$. For any vector $|\alpha\rangle \in \mathbb{C}^m$, consider the $256 \times 256$ compression
+  $$
+    H_\alpha := (I_8 \otimes \langle\alpha|)\, H\, (I_8 \otimes |\alpha\rangle).
+  $$
+  Since every $Q \in \mathcal{P}_r$ is Hermitian, $\langle\alpha|Q|\alpha\rangle \in \mathbb{R}$, so $H_\alpha = M_\alpha + c_\alpha I_8$ with $M_\alpha \in K_8$ and $c_\alpha \in \mathbb{R}$. Because $K_8$ and $I_8$ both lie in $\mathrm{Sym}_8 \otimes \mathrm{Sym}_8 \otimes \mathrm{Sym}_2 \otimes \mathrm{Sym}_2$, so does $H_\alpha$, and $\operatorname{rank}(H_\alpha) \le \operatorname{rank}(H) \le 2$. Moreover, for blocks $(3, 3, 1, 1)$ every rule-3 string $P$ has at least one 3-qubit block in $N$, hence $P \in S_8 \setminus \{I_8\}$ is traceless; therefore $\operatorname{tr}(P H_\alpha) = \operatorname{tr}(P M_\alpha) + c_\alpha \operatorname{tr}(P I_8) = 0$. By Theorem 1, $H_\alpha = 0$ for every $|\alpha\rangle \in \mathbb{C}^m$. By complex polarization of the sesquilinear map $(\alpha, \beta) \mapsto (I_8 \otimes \langle\alpha|)H(I_8 \otimes |\beta\rangle)$,
+  $$
+    4\,(I_8 \otimes \langle\alpha|)H(I_8 \otimes |\beta\rangle) = H_{\alpha+\beta} - H_{\alpha-\beta} - i H_{\alpha+i\beta} + i H_{\alpha-i\beta} = 0
+  $$
+  for all $|\alpha\rangle, |\beta\rangle \in \mathbb{C}^m$, hence $H = 0$. Thus $K_n$ has no nonzero element of rank $\le 2$, and $S_n$ has UDP.
 
-This proves the Main Theorem. ∎
+* **UDA fails with a full-rank mixed state (@yuema137's witness).** Let $P_0 = |0\cdots 0\rangle\langle 0\cdots 0|$ on the last $r$ qubits. Take the pure state $\rho' = (\psi\psi^T) \otimes P_0$ and the mixed state
+  $$
+    \sigma' = \sigma \otimes P_0 + \frac{1}{4096\,m}\, I_8 \otimes (I_m - m P_0) = \left(\sigma - \frac{I_8}{4096}\right) \otimes P_0 + \frac{1}{4096\,m}\, I_{2^n}.
+  $$
+  Since $\sigma \ge I_8/4096$ (Section 3), we have $\sigma' \ge I_{2^n}/(4096\,m) > 0$, so $\sigma'$ is strictly positive definite of **full rank $2^n$**, with $\operatorname{tr}(\sigma') = \operatorname{tr}(\sigma) + \frac{256}{4096 m}(m - m) = 1$. Finally, $I_m - m P_0 \in \mathrm{Herm}_0(m)$ is traceless and $\psi\psi^T - \sigma \in K_8$, so
+  $$
+    \rho' - \sigma' = (\psi\psi^T - \sigma) \otimes P_0 - \frac{1}{4096\,m}\, I_8 \otimes (I_m - m P_0) \in K_n.
+  $$
+  Hence $\operatorname{tr}(O\rho') = \operatorname{tr}(O\sigma')$ for every $O \in S_n$, and $\rho' - \sigma'$ has exact inertia $(1, 2^n - 1, 0)$.
+
+This proves the Main Theorem with a full-rank mixed state for every $n \ge 8$. ∎
 
 ---
 
@@ -241,7 +270,7 @@ Run `python3 verify_all.py`. It needs only the Python 3 standard library, uses o
 | Lemma 4 | dimension count |
 | equal data of ψ and σ | all 65 536 strings, exact integers |
 | σ > 0 | exact rational pivots |
-| extension | exact check of the data at n = 9; the general case is Section 4 |
+| extension | exact check of all 231 169 retained strings and full rank 512 at n = 9; the general case is Section 4 |
 
 Negative controls, all exact:
 

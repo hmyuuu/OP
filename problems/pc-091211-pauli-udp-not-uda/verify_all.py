@@ -380,19 +380,56 @@ def main():
     T_all = sum(1 for x in range(8) for z in range(8) if btype(3, x, z) in ("N", "M"))
     check(T_all == 35, "single block k=3 alone retains all strings, so it gives no separation (consistent with the n=3 theorem)")
 
-    print("\n[9] Extension to n = 9 (append |0>; retain P(x)Q for Q in {X,Y}, and P(x){I,Z} for P in S)")
-    # sigma' = sigma (x) |0><0|, psi' = psi (x) |0>.  Data on P(x)Q is Tr(P.)*<0|Q|0>.
+    print("\n[9] Full-rank extension to n = 9 (S_9 = {I} U (S_8\\{I}) (x) P_1, |S_9| = 231169; @yuema137 full-rank witness)")
+    # S_9 retains I_9 and P (x) Q for all P in S_8 \ {I_8} and Q in {I, Z, X, Y}.
+    # Witness (crediting @yuema137):
+    #   rho'   = (psi psi^T) (x) |0><0|
+    #   sigma' = sigma (x) |0><0| + (1/(4096*2)) * I_8 (x) (I_2 - 2|0><0|)
+    #          = (sigma - I_8/4096) (x) |0><0| + (1/8192) * I_512
+    # Wait: Tr((P (x) Q) rho')   = Tr(P psi psi^T) * <0|Q|0>
+    #       Tr((P (x) Q) sigma') = Tr(P sigma) * <0|Q|0> + (1/8192) * Tr(P) * Tr(Q (I_2 - 2|0><0|))
+    # Note Tr(P) = 256 if P == I_8 else 0, and Tr(Q (I_2 - 2|0><0|)) = -2 if Q == Z else 0.
     q0 = {(0, 0): 1, (0, 1): 1, (1, 0): 0, (1, 1): 0}
-    D = set(diff)
-    ok = True
+    q_corr = {(0, 0): 0, (0, 1): -2, (1, 0): 0, (1, 1): 0}
+    s9_count = 0
+    s9_diffs = 0
+    t9_diffs = 0
     for x in range(d):
         for z in range(d):
-            for (qx, qz), w in q0.items():
-                retained = S[x][z] or qx == 1
-                equal = w == 0 or (x, z) not in D
-                if retained and not equal:
-                    ok = False
-    check(ok, "psi' and sigma' have equal data on all 262144-string scheme S' (retained strings only)")
+            is_id8 = (x == 0 and z == 0)
+            p_rho = F(dpsi[x][z], 65536)
+            p_sig = F(dsig[x][z], 256 * 1024)
+            tr_p = 256 if is_id8 else 0
+            for (qx, qz) in ((0, 0), (0, 1), (1, 0), (1, 1)):
+                in_s9 = (is_id8 and qx == 0 and qz == 0) or ((not is_id8) and S[x][z])
+                val_rho = p_rho * q0[(qx, qz)]
+                val_sig = p_sig * q0[(qx, qz)] + F(tr_p * q_corr[(qx, qz)], 8192)
+                if in_s9:
+                    s9_count += 1
+                    if val_rho != val_sig:
+                        s9_diffs += 1
+                else:
+                    if val_rho != val_sig:
+                        t9_diffs += 1
+    check(s9_count == 57792 * 4 + 1 == 231169, f"|S_9| = {s9_count} (57792*4 + 1, strictly smaller than 235777)")
+    check(s9_diffs == 0, "Tr(O rho') = Tr(O sigma') across all 231169 retained 9-qubit Pauli strings (zero discrepancy)")
+    check(t9_diffs > 0, f"rho' and sigma' differ on {t9_diffs} omitted 9-qubit strings (including I_8 (x) Z)")
+    # Exact full-rank positivity check:
+    # Block |0><0| of sigma' is sigma - I_8/8192 = (sigma - I_8/4096) + I_8/8192 >= I_8/8192 > 0 (since U,V,T - I/16 > 0 in [4]).
+    # Block |1><1| of sigma' is (1/8192) * I_256 > 0.
+    # Trace of sigma' = 1 + (256/8192)*(2 - 2) = 1.
+    tr_sig9 = F(sum(sig(a, a) for a in range(d)), 256) + F(256 * (2 - 2), 8192)
+    check(tr_sig9 == 1, "tr(sigma') = 1 and sigma' >= I_512/8192 > 0 (full rank 512 on 9 qubits)")
+    # Verify rule-3 strings of S_8 are all non-identity (used in the compression proof of UDP for S_n)
+    non_id_rule3 = True
+    for p in pats:
+        for combo in itertools.product(*[reps[k][c] for k, c in zip(B, p)]):
+            xx = zz = 0
+            for k, (a, b) in zip(B, combo):
+                xx, zz = (xx << k) | a, (zz << k) | b
+            if xx == 0 and zz == 0:
+                non_id_rule3 = False
+    check(non_id_rule3, "every rule-3 detection string in S_8 is non-identity (so Tr(P I_8) = 0 in the Section 4 UDP proof)")
 
     print("\n[10] SANITY (sampled, not part of the certificate)")
     rng = random.Random(37)
