@@ -1,0 +1,28 @@
+PASS Q(sqrt(5)) | 286 count triples x 6 planes | contacts 2,3,4,3,4,5
+PASS 0.710410 < Ymax/100 < 0.710411 | 0.675410 < Ymax(D=0)/100 < 0.675411
+PASS 1.407637 < gamma < 1.407638 | envelope slopes and switches
+PASS direct DFTs of 286 extremizing words | translations | vertices A B C E
+PASS all 1024 decagon subsets | short filter contacts 0,4
+PASS N=9 | 512 residue arrays | 6 templates | min bad defect=5
+PASS N=18 | 19683 residue arrays | 6 templates | min bad defect=14
+PASS four characters | assignment and 5/3 projection bounds | sharp witnesses
+PASS finite windows | eta=4627/400000 | binary bad <= 5949/100000 | short ceiling < 0.7164
+PASS 1024 words x 2 harmonic inequalities | exact minimax mixtures
+PASS 0.078689 < u < 0.078690 | 0.190983 < v < 0.190984
+PASS probe polynomial identities | 5^4 and 7^2 interpolation grids
+REJECT increase Y coefficient on plane 1
+REJECT increase Y coefficient on plane 2
+REJECT increase Y coefficient on plane 3
+REJECT increase Y coefficient on plane 4
+REJECT increase Y coefficient on plane 5
+REJECT increase Y coefficient on plane 6
+REJECT misindex 3/10 as 1/10
+REJECT ignore body centering at 3/5
+REJECT strengthen assignment coefficient
+REJECT strengthen projection gap
+REJECT raise nine-site defect gap
+REJECT omit D penalty on plane 3
+REJECT average domain amplitudes
+REJECT increase universal harmonic floor
+REJECT drop coherent product in fourth moment
+PASS all exact finite checks | 15 mutations rejected | no P diffraction data assumed
