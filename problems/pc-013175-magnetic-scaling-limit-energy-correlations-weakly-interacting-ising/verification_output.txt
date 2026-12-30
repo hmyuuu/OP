@@ -1,0 +1,19 @@
+PC-13175 | exact finite checks | integer and rational arithmetic
+PASS test_secular - 12 polynomial identities, degrees through 24 after clearing
+PASS test_spectrum - 30 transfer traces, heights 1..5 and lengths 1..6
+PASS test_boundary - 4 Pfaffian squares and 3 leading charge coefficients
+PASS test_gram - 36 reflected word pairings, lengths 0..5
+PASS test_lists - 32 list integrals on 512 states, 8192 disconnected coefficients
+PASS test_tilt - 4096 states, two fields, 42 coefficients of orders 2..4
+PASS test_powers - exact scaling, collision and contraction exponents
+REJECT phase - secular polynomial
+REJECT extra-end - transfer trace
+REJECT pf-sign - boundary Pfaffian square
+REJECT wedge-sign - reflected Gram identity
+REJECT cut-kernel - conditional integral preservation
+REJECT denominator - tilted cumulant
+REJECT diagonals - tilted cumulant
+REJECT partition - tilted cumulant
+REJECT summed-field - flow exponent margins
+PASS 7 positive families and 9 negative controls
+Finite checks only. External estimates and limiting arguments require proof review.
