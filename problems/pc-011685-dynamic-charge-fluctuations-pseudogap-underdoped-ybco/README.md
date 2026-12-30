@@ -22,19 +22,32 @@ charge mode, with a fixed internal electronic spectrum and coupling.
   electronic depletion. The proof gives an exact example and a second
   mechanism with identical equilibrium spectra and a different response
   to intervention.
-* **Momentum narrowing.** For the damped mode and width calibration in
-  Section 4, a softening peak must narrow by a factor strictly below the
-  fourth root of the cold-to-hot temperature ratio to increase zero-energy
-  damping. Applying the model to the central broad-peak widths of the
-  [UD81 film, Figs. S1B and S6](https://arxiv.org/pdf/1809.04949),
-  including one pixel of reading uncertainty, gives cold-to-hot damping
-  ratios below 0.980 at 175 K and 0.841 at 140 K relative to 200 K.
+* **Momentum narrowing and height–width reconciliation.** For the damped
+  mode and width calibration in Section 4 with residue $Z$ and inertia
+  scale $L$ held fixed, a softening peak must narrow by a factor strictly
+  below the fourth root of the cold-to-hot temperature ratio to increase
+  zero-energy damping. Applying that fixed-$Z$ model to the central
+  broad-peak widths of the [UD81 film, Figs. S1B and S6](https://arxiv.org/pdf/1809.04949),
+  including one pixel of reading uncertainty, gives conditional fixed-$Z$
+  damping ratios below 0.980 at 175 K and 0.841 at 140 K relative to
+  200 K. **However, reconciling Eq. (8) with the central BP heights in
+  Fig. S6A,B rules out fixed $Z$ in K for every hot mass $m_h>0$ and in H
+  for low hot masses ($m_h \lesssim 50$ meV at 175 K; $m_h \lesssim 20$–$33$
+  meV at 140 K).** Calibrating $Z_c/Z_h$ to match the Fig. S6A,B heights
+  breaks both fixed-$Z$ bounds (`0.980` and `0.841`): at **175 K** it no
+  longer excludes $\Gamma_c/\Gamma_h > 1$ even at the central readings (K
+  exceeds `1.08` for all $m_h>0$, and H reaches `1.0236` in the low-mass
+  limit), and at **140 K** K exceeds `1` for low hot masses ($m_h \lesssim
+  10$ meV, low-mass limit `> 1.058`) while central H rises to `< 0.948`.
+  The height-and-width-consistent UD81 bound therefore rests on Theorem 1's
+  $Z$-independent scan-gain ceiling (`1.093`), not fixed-$Z$ Theorem 2.
 
-**The sign can reverse within the plotted fit bars.** The film's 180 K
+**In addition, the sign can reverse within the plotted fit bars.** The film's 180 K
 crossover comes from resistance. The calculations do not establish the
 width calibration, a charge energy cap, electronic weight loss on that
 film, or a doping series of causal effects. Section 5 separates those
-assumptions from the observations. Section 6 specifies the missing tests.
+assumptions from the observations and gives the full height–width
+reconciliation. Section 6 specifies the missing tests.
 
 ## Verification
 
@@ -48,8 +61,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
 exact rational arithmetic and rational enclosures of exponential functions.
 It checks polynomial identities, the figure-based interval calculations,
 the energy continuum in 12 finite intervals and one tail per temperature,
-and the spectral examples. All 11 negative controls must fail at their
-specified checks. The [reference stdout](verification_output.txt) is
+and the spectral examples, plus exact Kramers–Kronig and outward-rounded
+rational enclosures reconciling the Fig. S6A,B BP heights. All 13 negative
+controls must fail at their specified checks. The [reference stdout](verification_output.txt) is
 provided byte for byte. The checks start from the transcribed measurements
 in the proof. They cannot validate experimental assumptions or replace
 expert review of the derivation.

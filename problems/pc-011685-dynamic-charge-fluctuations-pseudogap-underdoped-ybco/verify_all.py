@@ -85,6 +85,8 @@ class Claims:
     finite_cap: Q = Q(102, 100)
     side_weight: Q = Q(1, 2)
     smear: Q = Q(9, 16)
+    classical_h175_cap: Q = Q(1024, 1000)
+    height_k175_floor: Q = Q(110, 100)
 
 
 def algebra(c):
@@ -136,6 +138,14 @@ def algebra(c):
     o, lam = variables('o lam')
     identity(o**2*(z**2-o**2-2)+2*z**2, (z**2-o**2)*(o**2+2), 'pole residues')
     identity(lam*2*z+(1-lam)*2*z, 2*z, 'equilibrium invariance')
+    # Exact inversion symmetry identity for Eq. (16) height monotonicity:
+    # (b - s) + (b^2/s - b)*(b^2/s^2) after clearing s^3 -> -((s-b)^2)*(...)
+    # Simpler cleared identity: 2*b*(b-s) + 2*(s-b)*s = -2*(s-b)^2, and
+    # inversion of D(s) = (b-s)^2 + s: s^2 * ((b - b^2/s)^2 + b^2/s) == b^2 * ((b - s)^2 + s).
+    sb, ss = variables('sb ss')
+    identity((sb**2 - sb*ss) + (ss**2 - sb*ss), (ss - sb)**2, 'height monotonicity')
+    identity(ss**2*((sb*ss - sb**2)**2 + sb**2*ss) - sb**2*ss**2*((sb - ss)**2 + ss),
+             0, 'height inversion')
 
 
 def exp_bounds(x):
@@ -252,24 +262,111 @@ def witness(c):
     return vals
 
 
+def height_reconciliation(c):
+    """Exact classical KK bounds and outward-rounded graded-mesh enclosures for Fig. S6A,B heights."""
+    SCALE = 10**12
+    def floor_q(x):
+        return (x.numerator * SCALE) // x.denominator
+    def ceil_q(x):
+        return -((-x.numerator * SCALE) // x.denominator)
+    def exp_int(x):
+        nl, nh = floor_q(x), ceil_q(x)
+        tl = sl = SCALE
+        for k in range(1, 45):
+            tl = (tl * nl) // (k * SCALE)
+            sl += tl
+            if tl == 0:
+                break
+        th = sh = SCALE
+        for k in range(1, 45):
+            th = -((-th * nh) // (k * SCALE))
+            sh += th
+        sh += -((-th * nh) // (45 * SCALE - nh))
+        return Q(sl, SCALE), Q(sh, SCALE)
+    def coth_int(x):
+        two_x = 2 * x
+        if two_x > 12:
+            return ONE, ONE + Q(1, 80000)
+        lo, hi = exp_int(two_x)
+        return ONE + 2 / (hi - 1), ONE + 2 / (lo - 1)
+    # Graded grid on [0, 200] meV
+    grid = [Q(i, 4) for i in range(81)] + [Q(i) for i in range(21, 61)] + [Q(i) for i in range(64, 201, 4)]
+    def I_box(m, L, temp):
+        require(L >= 2 * m, 'inertia monotonicity')
+        th = KB * temp
+        f_vals = []
+        for w in grid:
+            if w == 0:
+                f_vals.append((2 * th, 2 * th))
+            else:
+                cl, ch = coth_int(w / (2 * th))
+                f_vals.append((w * cl, w * ch))
+        D_vals = [(m - w * w / L) ** 2 + w * w for w in grid]
+        lo_s = hi_s = 0
+        for i in range(len(grid) - 1):
+            h = grid[i + 1] - grid[i]
+            lo_s += floor_q(f_vals[i][0] / D_vals[i + 1] * h)
+            hi_s += ceil_q(f_vals[i + 1][1] / D_vals[i] * h)
+        return Q(lo_s, SCALE), Q(hi_s, SCALE)
+    # 1. Exact classical Kramers-Kronig height-calibrated bounds:
+    rho_H175, rho_K175 = Q(176, 179)**2, Q(199, 182)**2
+    rho_H140, rho_K140 = Q(173, 179)**2, Q(184, 182)**2
+    C_K175 = ONE / (ONE - c.hard * (rho_K175 - ONE))
+    C_K140 = ONE / (ONE - c.hard * (rho_K140 - ONE))
+    cl_H175 = Q(95, 96) / rho_H175
+    cl_K175 = Q(112, 113) * rho_K175 * C_K175
+    cl_H140 = Q(85, 96) / rho_H140
+    cl_K140 = Q(116, 113) * rho_K140 * C_K140
+    require(cl_H175 == Q(3043895, 2973696) and ONE < cl_H175 < c.classical_h175_cap, 'classical H175')
+    require(cl_K175 > Q(129, 100), 'classical K175')
+    require(cl_H140 == Q(2723485, 2873184) and Q(947, 1000) < cl_H140 < Q(948, 1000), 'classical H140')
+    require(cl_K140 > Q(105, 100), 'classical K140')
+    # 2. Certified finite-mass [0, 200] meV enclosures demonstrating fixed-Z breakdown:
+    # K at 175 K (mh=15, L=10*mh): fixed-Z ratio < 0.85 << 112/113; Z-calibrated Gamma bound > 1.10 > 1
+    cl, ch = I_box(rho_K175 * 15, Q(150), 175)
+    hl, hh = I_box(Q(15), Q(150), 200)
+    r_hi_K175 = ch / hl
+    g_lo_K175 = Q(175, 200) * C_K175 * (Q(112, 113) / r_hi_K175)
+    require(r_hi_K175 < Q(85, 100) and g_lo_K175 > c.height_k175_floor, 'height K175')
+    # H at 175 K (mh=5, L=3*mh): Z-calibrated Gamma bound > 0.980
+    cl, ch = I_box(rho_H175 * 5, Q(15), 175)
+    hl, hh = I_box(Q(5), Q(15), 200)
+    g_lo_H175 = Q(175, 200) * (rho_H175**(-2)) * (Q(95, 96) / (ch / hl))
+    require(g_lo_H175 > Q(980, 1000), 'height H175')
+    # K at 140 K (mh=5, L=3*mh): Z-calibrated Gamma bound > 1 > 0.841
+    cl, ch = I_box(rho_K140 * 5, Q(15), 140)
+    hl, hh = I_box(Q(5), Q(15), 200)
+    g_lo_K140 = Q(140, 200) * C_K140 * (Q(116, 113) / (ch / hl))
+    require(g_lo_K140 > ONE, 'height K140')
+    # H at 140 K (mh=10, L=3*mh): Z-calibrated Gamma bound > 0.841
+    cl, ch = I_box(rho_H140 * 10, Q(30), 140)
+    hl, hh = I_box(Q(10), Q(30), 200)
+    g_lo_H140 = Q(140, 200) * (rho_H140**(-2)) * (Q(85, 96) / (ch / hl))
+    require(g_lo_H140 > Q(841, 1000), 'height H140')
+    return (cl_H175, cl_H140)
+
+
 def verify(c):
     algebra(c)
     laws = [oscillator(c, t) for t in (175, 140)]
     gains = scans(c)
     vals = witness(c)
-    return laws, gains, vals
+    hrec = height_reconciliation(c)
+    return laws, gains, vals, hrec
 
 
 def main():
     c = Claims()
-    laws, gains, vals = verify(c)
+    laws, gains, vals, hrec = verify(c)
     print('PC-11685 | exact rational verification | Partial Result')
     print('PASS polynomial identities, thermal inequalities, resolution bound')
     print('PASS UD81 scan maxima (nominal, pixel, stress):', *gains)
     print('PASS conditional loss ceilings and required second moments')
     for t, (r, cap) in zip((175, 140), laws):
-        print('PASS', t, 'K | B ratio <=', r, '| shell <=', r*t/200,
-              '| symmetrized ratio <', cap, '(12 cells + tail)')
+        print('PASS', t, 'K | fixed-Z B ratio <=', r, '| fixed-Z shell <=', r*t/200,
+              '| fixed-Z symmetrized ratio <', cap, '(12 cells + tail)')
+    print('PASS height-width reconciliation | classical H175, H140:', *hrec,
+          '| K175/K140 break fixed-Z 0.980, 0.841 and exceed 1')
     print('PASS width-bar sign reversals, sharp transfer, spectral weights:', *vals)
     mutations = [
         ('thermal', -1, 'thermal sign'),
@@ -283,6 +380,8 @@ def main():
         ('scale', Q(26), 'mass shift budget'),
         ('finite_cap', Q(101, 100), 'finite-energy cell'),
         ('side_weight', Q(1), 'residue sum'),
+        ('classical_h175_cap', Q(102, 100), 'classical H175'),
+        ('height_k175_floor', Q(120, 100), 'height K175'),
     ]
     for key, value, expected in mutations:
         try:

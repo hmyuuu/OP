@@ -438,10 +438,17 @@ window of $[-0.2,0.15]$ eV. Neither guarantees this identification.
 Treat H and K as separate axial sectors with independent minimum
 masses, and require that the bounds cover every coupled term.
 
-| Cold endpoint from 200 K | Enclosing $w_c/w_h$ across H and K | $C$ below | $\Gamma_c/\Gamma_h$ below | $S_c/S_h$ below if $m_h\le25$ meV |
+| Cold endpoint from 200 K | Enclosing $w_c/w_h$ across H and K | $C$ below | Fixed-$Z$ $\Gamma_c/\Gamma_h$ below | Fixed-$Z$ $S_c/S_h$ below if $m_h\le25$ meV |
 |---|---|---:|---:|---:|
 | 175 K | $[174/179,199/180]$ | 1.120 | 0.980 | 1.092 |
 | 140 K | $[171/179,46/45]$ | 1.201 | 0.841 | 1.020 |
+
+(As shown immediately below in the height–width reconciliation subsection,
+holding $Z$ fixed is **incompatible** with the central Fig. S6A,B BP
+heights in K for every $m_h>0$ and in H for low hot masses; calibrating
+$Z_c/Z_h$ to those heights breaks both fixed-$Z$ bounds `0.980` and
+`0.841` and removes the `< 1` exclusion at 175 K even at the central
+readings.)
 
 The first two bounds after the widths use (9)–(10) with $\rho$
 between the squared endpoints. Ratios here and below are bounds
@@ -490,6 +497,128 @@ positive energies also work by continuity. This is a width-only
 counterexample to robustness over the marginal bars. It makes no
 claim to fit the joint covariance or the absolute heights. A
 simultaneous fit to energy and momentum could constrain it.
+
+### Height–width reconciliation and variable-residue bounds
+
+The width table above assumes that the residue $Z$ and inertia scale $L$
+in (8) remain unchanged on cooling. Testing that assumption directly
+against the central BP heights of Fig. S6A,B in the table above reveals
+a substantive conflict across the low-mass regime (and across *all*
+hot masses in the K sector), which materially modifies the UD81
+conclusion.
+
+At the peak center ($u=0$), the folded energy-integrated intensity of (8)
+on a window $(0,\Omega_{\max}]$ is
+$$
+ I_j(m_j,L,T_j;\Omega_{\max})
+ =\int_0^{\Omega_{\max}} \coth\!\left(\frac{\Omega}{2\theta_j}\right)
+  \frac{Z_j\,\Omega}{(m_j-\Omega^2/L)^2+\Omega^2}\,d\Omega .         \tag{14}
+$$
+Three exact properties of (14) govern the fixed-$Z$ prediction:
+
+1. **Exact low-mass (classical) Kramers–Kronig limit.** Since
+   $B_j(q_0,\Omega)=\Im[Z_j/(m_j-\Omega^2/L-i\Omega)]$, the Kramers–Kronig
+   identity gives
+   $$
+   \int_0^\infty \frac{2\theta_j}{\Omega}\,B_j(q_0,\Omega)\,d\Omega
+   =\pi\theta_j\frac{Z_j}{m_j},                                      \tag{15}
+   $$
+   independent of $L>0$. Hence for $m_h\ll 2\theta_c$ the fixed-$Z$
+   intensity ratio approaches $(T_c'/T_h)\,\rho^{-1}$.
+2. **Exact monotonicity for broadening modes ($\rho>1$).** Setting
+   $u=\Omega^2$, $s=u/L^2$, and $\beta=m/L>0$ gives
+   $\int_0^\infty B(m,L;\Omega)\,d\Omega = \frac{Z}{2}\int_0^\infty
+   \frac{ds}{(\beta-s)^2+s}$. Differentiating in $\beta$ and applying the
+   inversion $s=\beta^2/t$ (which preserves $D(s)=(\beta-s)^2+s$ up to
+   $\beta^2/t^2$) yields
+   $$
+   \frac{\partial}{\partial\beta}
+   \int_0^\infty \frac{ds}{(\beta-s)^2+s}
+   =-\frac{1}{\beta}\int_0^\infty \frac{(s-\beta)^2}{[(\beta-s)^2+s]^2}\,ds
+   <0                                                                \tag{16}
+   $$
+   for every $\beta>0$. Whenever $m_c>m_h$ ($\rho>1$) and $T_c'<T_h$ at
+   fixed $Z,L>0$, the difference $B_c-B_h$ crosses zero exactly once
+   (from negative to positive at $\Omega_*=\sqrt{L(m_h+m_c)/2}$), while
+   $\coth(\Omega/(2\theta_c))$ is strictly decreasing in $\Omega$ and
+   strictly below $\coth(\Omega/(2\theta_h))$. Therefore
+   $$
+   \frac{I_c^{\text{fixed-}Z}}{I_h^{\text{fixed-}Z}} < 1             \tag{17}
+   $$
+   strictly for **every** $m_h>0$, **every** $L>0$, and **every** window
+   $(0,\Omega_{\max}]$ (including $\Omega_{\max}=\infty$ and the
+   asymmetric $[-0.2,0.15]\,\mathrm{eV}$ RIXS integration window, since
+   truncating above $\Omega_*$ only removes positive $B_c-B_h$ tail).
+3. **Exact rational enclosures on $[0,200]\,\mathrm{meV}$.** Because
+   $\Omega\coth(\Omega/(2\theta_j))$ is strictly increasing on
+   $[0,\infty)$ (with limit $2\theta_j$ at $0$) and
+   $D_j(\Omega)=(m_j-\Omega^2/L)^2+\Omega^2$ is strictly increasing on
+   $[0,\infty)$ whenever $L\ge 2m_j$, piecewise endpoint bounds on a
+   graded rational mesh certify $I_c^{\text{fixed-}Z}/I_h^{\text{fixed-}Z}$
+   and the required residue ratio $g_Z = Z_c/Z_h =
+   (H_c/H_h)/(I_c^{\text{fixed-}Z}/I_h^{\text{fixed-}Z})$ without floating
+   point.
+
+Comparing (14)–(17) against the central Fig. S6A,B BP height ratios in
+the digitization table ($H_c/H_h = 95/96\approx 0.9896$ for H and
+$112/113\approx 0.9912$ for K at 175 K; $85/96\approx 0.8854$ for H and
+$116/113\approx 1.0265$ for K at 140 K, with central mass ratios
+$\rho_H=(176/179)^2\approx 0.9668$, $\rho_K=(199/182)^2\approx 1.1955$
+at 175 K and $\rho_H=(173/179)^2\approx 0.9341$,
+$\rho_K=(184/182)^2\approx 1.0221$ at 140 K) gives:
+
+* **Where fixed $Z$ disagrees with the central heights.**
+  * *K sector (both temperatures):* At 140 K the central K height *rises*
+    ($116/113>1$) while the width broadens ($\rho_K>1$), which is
+    **impossible** at fixed $Z,L$ for any $m_h>0,L>0$ by (17). At 175 K
+    ($\rho_K\approx 1.1955$), fixed $Z,L$ predicts $I_c/I_h<0.88$ across
+    all $m_h>0,L\ge 2m_h$ (and $\le 0.805$ for $m_h\le 15\,\mathrm{meV}$),
+    far below the central $112/113\approx 0.9912$. Thus **fixed $Z$ is
+    ruled out by the central K heights for every $m_h>0$**.
+  * *H sector:* For low hot masses $m_h\in(0,15]\,\mathrm{meV}$, fixed
+    $Z,L$ predicts $I_c/I_h\in[0.905,0.951]$ at 175 K (vs. central
+    $95/96\approx 0.9896$) and $[0.749,0.868]$ at 140 K (vs. central
+    $85/96\approx 0.8854$). Fixed $Z,L$ only reaches the central H height
+    at higher hot masses: $m_h\gtrsim 50\,\mathrm{meV}$ at 175 K
+    ($\gtrsim 65\,\mathrm{meV}$ at $L=2m_h$) and
+    $m_h\gtrsim 20\,\mathrm{meV}$ at 140 K ($\gtrsim 33\,\mathrm{meV}$ at
+    $L=2m_h$).
+* **Height-calibrated bounds with variable $Z_c/Z_h$.** Allowing $Z$ to
+  vary by $g_Z=Z_c/Z_h$ multiplies (9)–(10) by $g_Z$. In the low-mass
+  limit (15), $g_Z\to(H_c/H_h)(T_h/T_c')\rho$, which cancels the factor
+  $T_c'/T_h$ in (10) and gives the exact classical height-calibrated
+  bounds:
+  * **175 K, H:** $(95/96)(179/176)^2 = 3043895/2973696 \approx 1.0236 > 1$
+    (breaking both `0.980` and `1`; certified finite-mass lower bound
+    $>0.981$ at $m_h=5\,\mathrm{meV}, L=3m_h$).
+  * **175 K, K:** $(112/113)\rho_K C(\rho_K) > 1.290 > 1$ (and for every
+    $m_h>0, L\ge 2m_h$, $g_Z>1.13$ gives height-calibrated
+    $\Gamma_c/\Gamma_h$ bound $>1.06>1$; certified $>1.23$ at
+    $m_h=5\,\mathrm{meV}, L=3m_h$ and $>1.11$ at
+    $m_h=15\,\mathrm{meV}, L=10m_h$).
+  * **140 K, H:** $(85/96)(179/173)^2 = 2723485/2873184 \approx 0.9479 < 1$
+    (breaks the fixed-$Z$ bound `0.841` for $m_h\lesssim 15\,\mathrm{meV}$—
+    certified $>0.868$ at $m_h=10\,\mathrm{meV}, L=3m_h$ and $>0.898$ at
+    $m_h=5\,\mathrm{meV}, L=3m_h$—while remaining below `1` at the central
+    H reading across $m_h>0$).
+  * **140 K, K:** $(116/113)\rho_K C(\rho_K) > 1.058 > 1$ (breaks `0.841`
+    across the tested range—certified $>0.856$ at $m_h=15\,\mathrm{meV},
+    L=10m_h$—and breaks `1` at low hot masses, certified $>1.001$ at
+    $m_h=5\,\mathrm{meV}, L=3m_h$; falls below `1` only for
+    $m_h\gtrsim 15\,\mathrm{meV}$).
+
+**Restated UD81 conclusion.** The fixed-$Z$ bounds `0.980` (175 K) and
+`0.841` (140 K) do **not** survive reconciliation with the central
+Fig. S6A,B BP heights. Once $Z_c/Z_h$ is calibrated to those heights:
+(i) at **175 K**, the damped-mode test **no longer rules out
+$\Gamma_c/\Gamma_h>1$ even at the central digitized readings** (in K for
+all $m_h>0$, and in H for low $m_h$); (ii) at **140 K**, the bound
+exceeds `0.841` in both sectors (exceeding `1` in K for low hot masses
+$m_h\lesssim 10\,\mathrm{meV}$, while central H alone stays below
+`0.948`). Consequently, the model-independent scan-gain bound of
+Theorem 1 (`1.093`, which uses the Fig. S6A,B heights directly without
+fixing $Z$)—rather than fixed-$Z$ Theorem 2—carries the height-and-width
+consistent UD81 constraint.
 
 ### An independent intensity test
 
@@ -628,8 +757,9 @@ fit optimizer, sampled-grid extrapolation or floating point.
 The companion script verifies polynomial identities after clearing
 denominators, checks the stated rational endpoint and moment
 inequalities, encloses thermal factors for all the cells using the
-Taylor remainder, exercises the spectral examples and rejects eleven
-mutated inputs or coefficients at the expected tests. It does not
+Taylor remainder, exercises the spectral examples, certifies the Fig. S6A,B height–width
+reconciliation bounds, and rejects thirteen mutated inputs or coefficients
+at the expected tests. It does not
 read plots, check experimental systematics, formally verify the prose
 or establish the physical hypotheses. The included transcript is
 the standard output of the command in the README.

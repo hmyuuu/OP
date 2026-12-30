@@ -2,8 +2,9 @@ PC-11685 | exact rational verification | Partial Result
 PASS polynomial identities, thermal inequalities, resolution bound
 PASS UD81 scan maxima (nominal, pixel, stress): 981824/935753 245456/224775 1488370/636417
 PASS conditional loss ceilings and required second moments
-PASS 175 K | B ratio <= 1026625681/916636176 | shell <= 7186379767/7333089408 | symmetrized ratio < 273/250 (12 cells + tail)
-PASS 140 K | B ratio <= 1026625681/855036081 | shell <= 7186379767/8550360810 | symmetrized ratio < 51/50 (12 cells + tail)
+PASS 175 K | fixed-Z B ratio <= 1026625681/916636176 | fixed-Z shell <= 7186379767/7333089408 | fixed-Z symmetrized ratio < 273/250 (12 cells + tail)
+PASS 140 K | fixed-Z B ratio <= 1026625681/855036081 | fixed-Z shell <= 7186379767/8550360810 | fixed-Z symmetrized ratio < 51/50 (12 cells + tail)
+PASS height-width reconciliation | classical H175, H140: 3043895/2973696 2723485/2873184 | K175/K140 break fixed-Z 0.980, 0.841 and exceed 1
 PASS width-bar sign reversals, sharp transfer, spectral weights: 1/2 5/14
 REJECT thermal = -1 | thermal sign
 REJECT envelope = 2 | hot small argument
@@ -16,5 +17,7 @@ REJECT scan_gain = 109/100 | scan gain
 REJECT scale = 26 | mass shift budget
 REJECT finite_cap = 101/100 | finite-energy cell
 REJECT side_weight = 1 | residue sum
-PASS all checks and 11 negative controls
+REJECT classical_h175_cap = 51/50 | classical H175
+REJECT height_k175_floor = 6/5 | height K175
+PASS all checks and 13 negative controls
 Conditional on stated physical assumptions and transcribed figure inputs.
