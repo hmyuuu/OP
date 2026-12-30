@@ -1,0 +1,20 @@
+PC-008355 | conditional numerical certificates | integer scale 10^44
+PASS 42 data values | parameter cells 2964 | max depth 31
+PASS 0.07529 < minimax error < 0.07530 ohm cm | mixture error > 0.060
+PASS error <= 0.080 implies L < 0.30 for single caliper
+PASS grazing-only L < 0.36 | t*tau < 0.119 meV ps
+PASS normalized resistance bounds: 5 layers < 1.9e-7, 10 layers < 8e-14
+PASS 10 layers at 10 ppm require t*tau > 0.316 meV ps
+PASS paired seven-point optimum (15.301, 15.303) ppm | cells 90 | max depth 14
+PASS 85 K, fields < 66 T | LK < 2e-12 | inversion cells 757
+PASS 25, 30 layers | margins > 6, 2 ppm | longitudinal residual > 15 ppm
+REJECT shift rho0 witness to 0.22 | 42-point witness
+REJECT halve pocket count | grazing length
+REJECT allow 0.15 ohm cm discrepancy | grazing resistance
+REJECT increase flight length to 0.40 c | resistance envelope
+REJECT replace flight mixture by heaviest atom | primal swing
+REJECT omit second swing in dual | dual global inequality
+REJECT raise specular fractions to 0.50 | conditional swing
+REJECT lower temperature to 60 K | LK check
+8 negative controls rejected
+PASS | model assumptions and experimental transfer are not verified by arithmetic

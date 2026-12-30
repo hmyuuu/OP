@@ -1,0 +1,33 @@
+PC-008364 | exact integer and rational certificates
+Universal single-line constant in [0.23063, 0.23070] | closed cells on [0,64]: 84 | tail >=64 certified
+80% even weight below 2 kBT | one-electron K <= -I/40
+Clean parent calibration | G in meV | h is holes per z site
+J=44.4 G0=[17.2475, 17.2477] G1=[17.8615, 17.8617] G2=[15.0373, 15.0375]
+  G1/G0=[1.03558, 1.03562] h(empty)=[0.12813, 0.12816] h(split)=[0.02253, 0.02255]
+J=60 G0=[19.1118, 19.1121] G1=[19.6725, 19.6729] G2=[17.0377, 17.0382]
+  G1/G0=[1.02932, 1.02936] h(empty)=[0.10849, 0.10854] h(split)=[0.01821, 0.01823]
+J=88.8 G0=[22.8678, 22.8690] G1=[23.4132, 23.4142] G2=[20.8002, 20.8023]
+  G1/G0=[1.02379, 1.02390] h(empty)=[0.09032, 0.09047] h(split)=[0.01397, 0.01401]
+Shared J in [44.4,88.8] meV: 108 cells | G1/G0 > 1.020
+At 35.3 K with unchanged G: h < 0.130, split h < 0.034 (all b)
+Necessary G times unmatched odd moment (meV) > 16.136, 16.920, 13.185
+Constructed populations | G=26 meV, b=400 meV
+Sr=0 h=0.05 p1=0.027295 highest K=[43.16, 43.24] | upper cells to 70 K: 19 | endpoints straddle
+Sr=0.09 h=0.06 p1=0.015406 highest K=[45.26, 45.34] | upper cells to 70 K: 17 | endpoints straddle
+Sr=0.21 h=0.07 p1=0.048157 highest K=[35.26, 35.34] | upper cells to 70 K: 22 | endpoints straddle
+Sr=0.38 h=0.15 p1=0.30 | all T>0 excluded, row bound <0.957
+Same h,J,G at p1=0 | unstable at 40 K
+Zero-transfer test | stable at 45.3 K with difference [0.0040932, 0.0040933] | unstable at 6 K with difference [-0.0066249, -0.0066248]
+Equilibrated t-J rungs, b >= J | parent calibration at 35.3 K: h < 0.0355
+Sr=0 required empty-sector lowering at target K (meV) (330, 331)
+Sr=0.09 required empty-sector lowering at target K (meV) (337, 338)
+Sr=0.21 required empty-sector lowering at target K (meV) (324, 325)
+Equilibrated last composition, h=0.15 | all T>0 excluded
+REJECT 1 decrease universal ceiling to 0.23060
+REJECT 2 omit odd normal term but keep ceiling
+REJECT 3 delete one-electron even spin at split exclusion
+REJECT 4 swap 0.21 population into 0.09 low-side test
+REJECT 5 keep all-T exclusion after p1 falls from 0.30 to 0.02
+REJECT 6 replace J=60 by J=88.8 at calibrated upper G0
+REJECT 7 claim unchanged parent G0 suffices at 45.3 K, J=44.4
+PASS | numerical statements only, conditional on proof.md

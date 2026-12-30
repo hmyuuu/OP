@@ -1,0 +1,55 @@
+PC-008368 | Partial Result | rational interval replay
+Embedded observations 177 (conditional on transcription)
+Curvature enclosure < 192253 / 1000000 < 0.193
+Reference 6.2 nm. Conversion pi*R_K*d/10000 and N=6 unitary factor 50.2778622 0.5889035
+Profiles | upper max relative ppm (anchor, intermediate)
+P11 H 136/255 | W 132/247 | I 136/256 | C_fit(W) >= 13.18808
+P13 H 134/347 | W 132/345 | I 134/348 | C_fit(W) >= 14.36259
+S38 H 3516/5816 | W 3611/5750 | I 3441/5477 | C_fit(W) >= 20.47121
+O06 H 1900/1898 | W 680/1877 | I 816/2670 | C_fit(W) >= 23.13311
+O10 H 2161/2571 | W 430/1149 | I 811/1869 | C_fit(W) >= 18.70811
+S38 slope increase lower bounds Delta_r and pi*Delta_g at radius .0015, dt .03
+0.00022849 2.00544317
+Nominal T. All following decimal lower bounds rounded toward -infinity.
+trace | F_soft A_pair A_chord C_chord q_chord A_mix(6,.2) hard_ratio/U
+P11 base 0.081988 0.146015 0.356613 8.839529 0.210011 0.070156 1.012715
+P11 box  0.068313 0.121860 0.317149 7.845585 0.186770 0.045449 1.012715
+P13 base 0.108916 0.244721 0.495187 8.128892 0.291617 0.079910 1.046305
+P13 box  0.099771 0.224471 0.459379 7.539534 0.270529 0.057635 1.046305
+S38 base 0.128326 0.096830 0.094128 17.926693 0.055432 0.036760 1.005119
+S38 box  0.114466 0.086772 0.083939 15.971021 0.049432 0.030449 1.005119
+O06 base 0.213443 0.795346 1.128683 7.046169 0.664685 0.099455 1.060128
+O06 box  0.186990 0.700256 0.972073 6.060193 0.572457 0.005665 1.060128
+O10 base 0.324178 1.959985 2.383224 5.348806 1.403489 0.000000 1.051906
+O10 box  0.296346 1.800902 2.117056 4.721029 1.246742 0.000000 1.051906
+Excess over background, critical uniform radius pair/chord, A_chord at +/-1% per ordinate
+P11 0.0060450 0.0090362 0.111502
+P13 0.0120850 0.0138286 0.220094
+S38 0.0096267 0.0092382 0.071161
+O06 0.0501850 0.0432417 0.804025
+O10 0.1232050 0.0895382 1.840521
+P07/P09 signed chord diagnostics A, C, critical common absolute radius
+P07 -0.0137762 -39.4237050 -0.0003847
+P09 0.1044899 5.7618955 0.0029105
+S38 cold pair (3 K) F_soft A_pair hard_ratio/U 0.068109 0.058014 1.033105
+S38 cold pair with dt .03 and dr .001 0.066508 0.056936 1.001317
+S38 with dt .03 and dr .001, A_chord C_chord 0.07918 15.04028
+Conditional six equivalent bilayers | q_pair q_chord q_cap
+P11 0.071764 0.186770 0.519480 delta_min >= 0.1062199
+P13 0.132191 0.270529 0.519480 delta_min >= 0.1715219
+S38 0.051100 0.049432 0.617283 delta_min >= 0.0166942
+O06 0.412383 0.572457 0.558659 exclusion radii pair/chord -0.0096728 0.0068976
+O10 1.060557 1.246742 0.558659 exclusion radii pair/chord 0.0635731 0.0538975
+Projected rung endpoints verified on 441 rational (delta, W+) pairs
+Negative controls
+REJECT narrow curvature cap - curvature cap
+REJECT reverse magnetic log - profile error P13/H
+REJECT reverse interference - profile error S38/W
+REJECT swap pressures - profile error P11/I
+REJECT wrong oxygen cycle - profile error O10/H
+REJECT pretend 50 K is hard - hard population test
+REJECT move 5 K vertex - uncut logs
+REJECT inflate lower limit - budget too small
+REJECT overfill rung - negative sector probability
+PASS | 15 profile witnesses, 5 budget rows, controls and 9 rejected mutations
+No check of source authenticity, error model or microscopic identification.
