@@ -1,0 +1,55 @@
+PC-11325 | exact geometry and free charged-sector checks
+polytope 1 rays 154 O7 36 E3 117
+minimum signed supports full/retained [37, 47] normalization row (-1848, -521, -540, -486)
+1A O3 59 curves 259 histogram (1, 3, 91, 17, 3, 1, 1, 0) sum E3 Euler 689
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622422.32222.222224222.2.232222322.2.2222222232212.2.222.2322420.2.22322322222.2.2331222122.2222222
+1d O3 60 curves 259 histogram (1, 3, 91, 17, 3, 1, 1, 0) sum E3 Euler 691
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622422.32222.222224222.2.232222322.2.2222222232212.2.222.2322420.2.22322322222.2.2331222122.2222222
+2A O3 60 curves 259 histogram (1, 3, 91, 17, 3, 1, 1, 0) sum E3 Euler 691
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622422.32222.222224222.2.232222322.2.2222222232212.2.222.2322420.2.22322322222.2.2331222122.2222222
+2d O3 61 curves 258 histogram (1, 4, 90, 17, 3, 1, 1, 0) sum E3 Euler 692
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622422.32222.222224222.2.232222322.2.2222222232212.2.222.2322420.2.22322322222.2.2331222122.2221222
+3A O3 67 curves 252 histogram (2, 4, 91, 17, 1, 1, 1, 0) sum E3 Euler 698
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622322.22222.222224222.2.232222322.2.2222222232202.2.222.2322320.2.22222322222.2.2331222122.2221221
+3d O3 68 curves 251 histogram (2, 4, 91, 18, 0, 1, 1, 0) sum E3 Euler 699
+  f_j from ray 1 (dot = outside E3 list) .........5..3.22..2.232..3223.2.2323..2.22223.222222322622322.22222.222223222.2.232222322.2.2222222232202.2.222.2322320.2.22222322222.2.2331222122.2221221
+path 1A 1d walls 1 first (Fraction(5665, 7069), (2, 12, 55, 151), 0)
+path 2A 2d walls 1 first (Fraction(549, 890), (12, 151, 55, 154), 0)
+path 3A 3d walls 1 first (Fraction(3, 131), (74, 80, 69, 86), 0)
+path 1d 2d walls 1 first (Fraction(1464, 1805), (12, 151, 55, 154), 0)
+path 1d 3d walls 8 first (Fraction(243, 7675), (108, 117, 102, 123), 0)
+  fourth-coordinate defect exponents [-359, -360, -341]
+polytope 4 rays 97 O7 22 E3 75
+minimum signed supports full/retained [25, 25] normalization row (-321, -108, -72, 36)
+4A O3 40 curves 172 histogram (0, 2, 58, 10, 3, 0, 2, 0) sum E3 Euler 464
+  f_j from ray 1 (dot = outside E3 list) .......62....2.22322....2232262.222..332223422222324422222322.22.223222222122122.2222222222222332
+4d O3 40 curves 172 histogram (0, 2, 58, 10, 3, 0, 2, 0) sum E3 Euler 464
+  f_j from ray 1 (dot = outside E3 list) .......62....2.22322....2232262.222..332223422222324422222322.22.223222222122122.2222222222222332
+reflection 4 triangles lost 147 walls 102 first (Fraction(12251, 1624947), (43, 47, 11, 88), 1)
+  E3 pairs [(8, 9), (17, 18), (19, 20), (25, 27), (29, 30), (31, 34), (33, 38), (35, 39), (40, 43), (41, 42), (44, 45), (46, 49), (48, 52), (50, 51), (54, 55), (56, 57), (58, 59), (61, 63), (64, 66), (68, 70), (69, 74), (71, 75), (73, 77), (76, 78), (79, 83), (80, 82), (84, 85), (86, 88), (87, 92), (89, 91), (90, 95), (94, 96)]
+  stack pairs [(2, 3), (6, 7), (10, 11), (12, 13), (21, 22), (23, 24), (32, 36), (62, 65)]
+  retained pairs 39 weight at omission 2 defect exponent -14
+polytope 5 rays 97 O7 22 E3 75
+minimum signed supports full/retained [24, 29] normalization row (-375, 54, -126, -126)
+5A O3 34 curves 178 histogram (0, 1, 52, 20, 0, 0, 1, 1) sum E3 Euler 458
+  f_j from ray 1 (dot = outside E3 list) ........2...6232...232.22332233..3322..3222322237222233222222222..223.322321222222223222232232322
+5d O3 34 curves 178 histogram (0, 1, 52, 20, 0, 0, 1, 1) sum E3 Euler 458
+  f_j from ray 1 (dot = outside E3 list) ........2...6232...232.22332233..3322..3222322237222233222222222..223.322321222222223222232232322
+reflection 5 triangles lost 83 walls 48 first (Fraction(19147, 875464), (10, 90, 48, 87), 0)
+  E3 pairs [(15, 16), (21, 22), (26, 27), (28, 29), (30, 31), (34, 35), (36, 37), (41, 43), (42, 44), (45, 46), (48, 49), (50, 51), (52, 53), (54, 55), (57, 58), (59, 60), (61, 62), (63, 64), (67, 68), (69, 71), (72, 73), (74, 75), (76, 78), (79, 80), (81, 82), (84, 85), (87, 88), (89, 91), (90, 92), (93, 95), (94, 96)]
+  stack pairs [(5, 6), (7, 8), (11, 12), (18, 19), (32, 33), (38, 39), (65, 66)]
+  retained pairs 38 weight at omission 0 defect exponent 5
+zeta_R'(-1) [-0.16542114370046, -0.16542114370045]
+Z [3.75605479389518, 3.75605479389519]
+Z^5 [747.583308099969, 747.583308099970]
+REJECT remove O7 at first wall -> wall B pairing
+REJECT reverse window -> twisted duality
+REJECT omit curvature -> action discontinuity
+REJECT wrong curvature sign -> action discontinuity
+REJECT move first wall to zero -> non-simple wall
+REJECT shift one exponent -> principal weights
+REJECT double fermions -> fermion multiplicity
+REJECT index-two segment -> character saturation
+REJECT delete all lift differences -> nontriangular endpoint
+negative controls rejected 9
+PASS | physical analytic continuation and full string normalization remain unverified
