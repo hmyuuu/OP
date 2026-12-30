@@ -1,0 +1,25 @@
+PC-11333 | effective string | exact algebra and interval certificates
+PASS 22 polynomial identities, taper integrability and cutoff constants
+PASS 180-bit outward intervals, Taylor remainders and root signs
+r = 1/4, M = 1, interior test b = 89/50
+pi [3.1415926535, 3.1415926536]
+R_s [1.0301857587, 1.0301857588]
+h_s [0.2475534234, 0.2475534235]
+C_s [0.5050998631, 0.5050998632]
+b_0 [1.7752406348, 1.7752406349]
+b_s [1.7848821887, 1.7848821888]
+b_static [2.5000000000, 2.5000000000]
+lambda [0.2884716627, 0.2884716628]
+C_0 [0.5042665216, 0.5042665217]
+C_star [0.5039220950, 0.5039220951]
+REJECT metric | pullback metric
+REJECT flux | stream divergence
+REJECT primitive | dual primitive
+REJECT mass | line mass
+REJECT ramp | closure continuity
+REJECT taper | tip integrability
+REJECT cutoff | cutoff allowance
+REJECT threshold | threshold order at test separation
+REJECT coefficient | interior coefficient
+PASS 9 of 9 negative controls rejected
+Scope: finite checks only. No gauge-theory matching or lattice simulation.
