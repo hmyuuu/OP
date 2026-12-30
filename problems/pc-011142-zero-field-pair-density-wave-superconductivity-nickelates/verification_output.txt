@@ -1,0 +1,25 @@
+REJECT reverse cross hopping
+REJECT remove x hopping between layers
+REJECT opposite z bias
+REJECT remove orbital mixing
+REJECT reverse z hopping between layers
+REJECT double odd Fourier mode
+REJECT erase quartic stabilizer
+REJECT undersample first frequency
+PASS scalar bounds, independent inverses and transform, 8 negative controls
+T=0.020 V=0.120 mu=0 (model energy units), q in radians
+r=1
+  normal electrons/Ni in [1.493029, 1.508870]
+  chi(0) in [0.867310, 0.870151]
+  inner loss/u^2 >= 3.739236  outer loss >= 0.005608
+  included error budgets (inner, outer) <= 0.003944 0.000377
+r=0.35
+  normal electrons/Ni in [1.309954, 1.325796]
+  chi(0) in [0.884566, 0.887407]
+  chi(pi/10,0) in [0.937394, 0.940235]
+  local loss coefficient in [0.271049, 0.346066]
+  all uniform t >= 0, S'(t) <= 0.922894
+  included quadrature/rounding <= 0.000001  curvature total error <= 0.037509
+PASS lambda in [0.925,0.935], ||delta h|| <= 0.000002
+PASS cosine trial at amplitude 1/5000 beats every uniform gap
+PASS exact rational checks complete
