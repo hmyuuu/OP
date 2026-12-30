@@ -1,0 +1,87 @@
+PC-007702 | Partial Result | deterministic rational verification
+Numerical transcription SHA256 2f0c8d75503a154e03e47a74dab473fa85959a4134e3185f1a8941263962584e
+UD25 p 0.0653755138362195 0.0653755138362196
+UD30 p 0.0687681823481625 0.0687681823481626
+UD34 p 0.0715759903176913 0.0715759903176914
+UD40 p 0.0759634193183982 0.0759634193183983
+ordinary K=2, H=1, h=.439: drift cap 1.948721
+rho 2.1208193328958 2.1208193328959
+S8 higher panel | 17 A + 20 B | x, gap(meV)
+A10 0.01209435 2.12514026
+A6 0.25959746 10.78958247
+B15 0.27209860 0.00000000
+B3 0.45166813 22.21874446
+A2 0.47333111 23.31276206
+t near, rim, last 0.000146273 0.067390842 0.297970621
+d | U L b E(.81) lambda_zero(.81)   [squared meV]
+0.0 26.267063 51.677595 377.882300 332.296452 552.533760
+1.0 26.267063 44.677595 273.784674 247.992601 412.355545
+2.0 26.267063 35.677595 139.944869 139.601937 232.126411
+2.5 26.267063 30.427595 61.871650 76.374049 126.992750
+E(.64), E(.81), E(1) for d=2 115.811309 139.601937 166.191462
+subtraction per lambda 0.601404794
+d=2, lambda=100 at .81 79.461457
+constant-channel d bracket 2.8660491319609295 2.8660491319609296
+ordinary-only sharp drift 4.789582472
+ordinary-only optimal r 0.717633732393 0.717633732393
+ordinary-only sharp K 11.650526748355 11.650526748356
+scale lower, upper at w=3 3.823392 1.874489
+scale lower, upper at w=3.25 2.646454 1.960963
+minimum folded B radius 2.59840253
+w | d=2 rim minus near lower bound | raw secant at .81
+2.60 23.582311 306.338320
+2.75 18.305394 244.226304
+3.00 9.410532 139.601937
+3.25 0.390671 33.597143
+3.50 -8.754190 -73.788076
+4.00 -27.418913 -292.699792
+delete A10 constant mass^2 necessary interval endpoints (d=0) 51.677595 53.489014
+delete A6 constant mass^2 necessary interval endpoints (d=0) 46.412521 26.267063
+delete B15 constant mass^2 necessary interval endpoints (d=0) 46.412521 26.267063
+d=2, |dx|<=.006: E lower, lambda cost upper 134.375647 0.603980
+d=2, extra 1 meV at B zeros: raw E 7.124457
+PASS S8 continuum sharpness, identical-data continuations,
+     constant threshold and 41/42 K control (mass^2=36)
+late-return lambda at d=2 532.478016
+illustration Q=50, d=2, lambda=0: gap increment >= 1.3770565188
+illustrative relative suppression floor 0.035891060
+S7 | 10 K | UD25, UD30, UD40 | projected numerator denominator ratio
+143.286595 213.475187 0.671210
+143.446170 195.652269 0.733169
+288.512236 257.573639 1.120116
+primary residual 0.2555419877
+minimum ordinary max absolute curvature per (.01 hole)^2 0.670868046
+primary residual at +/-2 0.116403 0.394450
+Tc +/-1 K rho 1.211335 4.243669
+Tc +/-1 K main residual, mean error 0 0.124012 0.311893
+Tc +/-1 K main residual, mean error 2 -0.110689 0.409911
+mean error | grid min lower, max upper, positive lower count /135
+0 0.168623 0.388363 135
+1 0.110133 0.489093 135
+2 0.040121 0.589992 135
+limiting windows 70 110 190 12
+grid curvature floor at +/-2 0.105329
+3 -0.052808 0.690804 119
+4 -0.155797 0.791547 12
+Synthetic five-width example | S, inverse intensity scale, linewidth
+step 10 Y 128.379205 114.770642 111.297510 112.507645 116.304063
+2500.000000000 1.000000000 30.000000000
+2815.967741935 1.015727392 26.090322581
+step 20 Y 114.770642 112.507645 121.686662 135.267134 151.013543
+2500.000000000 1.000000000 30.000000000
+2562.200259088 1.001075974 29.564366894
+REJECT ordinary-only drift too small | ordinary-only box
+REJECT incompatible rate support | damping support
+REJECT changed coordinate | coordinate digest
+REJECT exchanged rim markers | anchor order
+REJECT exceeded B zero limit | B box
+REJECT shifted contact | secant contact
+REJECT wrong return curvature | bend endpoint
+REJECT removed ordinary change | A box
+REJECT constant high-panel addition | constant fit
+REJECT excess registration uncertainty | scale order
+REJECT quartic contamination | background projection
+REJECT swapped outer windows | reference order
+REJECT unbounded ratio stress | normalization sign
+PASS 13 negative controls
+PASS conditional bounds and witnesses. No experimental verdict.

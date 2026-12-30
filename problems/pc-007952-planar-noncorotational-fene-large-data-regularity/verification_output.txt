@@ -1,0 +1,20 @@
+PC-007952 | Partial Result | exact arithmetic
+PASS  (6) stress pairing on 1320 monomial/component/parameter cases
+PASS  (10) generator on all four tensor entries, symbolic k
+PASS  (11)-(13) free jet identity, 36 collected left terms
+PASS  (7)-(9), (18)-(19), (23)-(28) derivative and integral exponents
+PASS  (31) data power 2/3, feedback power 7/4
+PASS  (5) dilation threshold beta = 1/3
+REJECT  spring = 1  [moment generator]
+REJECT  variance = 1  [equilibrium variance]
+REJECT  viscosity = -1/2  [vorticity residual]
+REJECT  correction = -1/2  [vorticity residual]
+REJECT  commutator = 0  [vorticity residual]
+REJECT  diffusion = -1  [vorticity residual]
+REJECT  base = 8  [fluid Holder sum]
+REJECT  test = 2  [cubic dissipation]
+REJECT  flux = 5/2  [driven flux pairing]
+REJECT  feedback = 1  [superlinear feedback]
+REJECT  endpoint = 1/2  [dilation endpoint]
+PASS  11/11 negative controls rejected
+Scope: finite identities and exponent checks. Analytic proof requires review.

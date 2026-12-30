@@ -1,0 +1,19 @@
+PC-006280 | exact finite checks | adaptive Boolean matrix multiplication
+PASS masks   minima=[4, 5, 6], union terms=1110, output graphs=65535
+PASS input   64 assignments x 512 report sets, E[W]=9/16, adaptive leaves
+PASS norms   40 tensor projectors, 125 adversary vertices, 600 directed edges
+PASS adapt   3 joint quantum states, transcript-dependent zero reports
+PASS search  520 exact Grover averages, 32782 tree envelopes
+PASS slicing 41 large-integer scales, 20480 width profiles
+PASS product 207738 promised pairs through n=3, 209747 total runs incl. stress
+PASS paths   splits=171999, heavy singletons=27755, duplicates=112663, max depth=4
+REJECT delete Y on row star      forced union
+REJECT delete X on column star   forced union
+REJECT collapse expanding masks  mask expansion
+REJECT overstate norm decay      inverse projector
+REJECT freeze adaptive report    fixed-report fallacy
+REJECT skip Grover iterations    detector success
+REJECT take longest segment      long segment charge
+REJECT skip overflow recursion   wrong product
+REJECT omit explicit zero bits   output coverage
+PASS all checks | 9/9 mutations rejected | analytic proof in proof.md
