@@ -1,0 +1,23 @@
+PC-614 | exact finite checks | no continuum inference by enumeration
+PASS line determinants (complex twists, including mass zero): 60
+PASS reflected real matrix size, graph and complementary minors: 64
+PASS cut gain = 9/245000 margin = 41/2450000 4D W coefficient = 1/43200000
+PASS high-mass slice counts: all even L from 8 to 512
+PASS spectator-square entries: 65536 | determinant lifts: 3
+PASS curl and curl-plus-cycles ranks on 4^4: 765 769
+PASS exact Ward identity and 3 transverse modes; k=pi/2 Hessian: 4/27
+PASS angular tensor entries: 176 | pi^2 times log coefficient = 2/3
+PASS spin diagonalization bonds: 1024 | inverse comparisons: 4
+REJECT periodic seam | line twist polynomial
+REJECT unreversed normal link | reflection reverses normal links
+REJECT wrong Schur sign | Schur graph determinant
+REJECT missing first depth | geometric mismatch loss
+REJECT excess defect reward | strict reflection margin
+REJECT broken staggered sign | spectator square separation
+REJECT deleted contact term | Ward cancellation on arbitrary gradient
+REJECT reversed bubble sign | Ward cancellation on arbitrary gradient
+REJECT missing corner | angular transverse tensor
+REJECT wrong reciprocal expansion | angular transverse tensor
+REJECT reordered Clifford word | spin to staggered hopping
+REJECT unsquared mass increment | squared-mass identity
+PASS all checks, 12 of 12 negative controls rejected

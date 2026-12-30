@@ -1,0 +1,33 @@
+PC-609 | finite spectral certificate
+free pairs up to t=3584 1355
+arithmetic and analytic tail checks passed
+certified 2050 endpoint counts and one final multiplicity check
+angular constraints 8 to 34
+lambda_1 [55.14632276, 55.14635300]
+lambda_1025 [33309.47973444, 33309.47976468]
+mean gap [1.03842617, 1.03842618]
+min gap [0.01933826, 0.01934020]
+max gap [3.20255626, 3.20255820]
+s=1/4  count=  57  GOE [0.04991055, 0.04991056]
+s=2/4  count= 190  GOE [0.18372878, 0.18372879]
+s=3/4  count= 357  GOE [0.36359331, 0.36359332]
+s=4/4  count= 526  GOE [0.54817339, 0.54817340]
+s=5/4  count= 693  GOE [0.70703043, 0.70703044]
+s=6/4  count= 807  GOE [0.82609334, 0.82609335]
+s=7/4  count= 898  GOE [0.90531748, 0.90531749]
+s=8/4  count= 961  GOE [0.95264884, 0.95264885]
+s=10/4  count=1017  GOE [0.99077992, 0.99077993]
+s=12/4  count=1023  GOE [0.99870709, 0.99870710]
+sup(empirical-GOE) [0.02179949, 0.02180053]
+sup(GOE-empirical) [0.04972802, 0.04972934]
+Kolmogorov [0.04972802, 0.04972934]
+GOE endpoint evaluations in supremum check 462
+REJECT shift first bracket up (left count)
+REJECT shift first bracket down (right count)
+REJECT repeat first eigenvalue (left count)
+REJECT delete free ground state (left count)
+REJECT put endpoint on lattice pole (energy or pole)
+REJECT shorten far series (far expansion)
+REJECT lower GOE rank (cosine tail)
+REJECT erase pivot separation (unresolved sign)
+PASS | 1024 consecutive gaps | 8 negative controls rejected
