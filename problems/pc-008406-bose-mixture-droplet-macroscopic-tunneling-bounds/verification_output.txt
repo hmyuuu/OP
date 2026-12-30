@@ -1,0 +1,49 @@
+PC-008406 | Partial Result | integer interval arithmetic
+PASS tail contraction and derivative bounds at s >= 26
+PASS matching + fold contraction < 0.001; positive profile; radial index 1
+k [0.3500732577363834, 0.3500732577363835]
+mu [-0.0612756428910822, -0.0612756428910821]
+N_tilde_c [18.650055194173, 18.650055194176]
+N_tilde_second_mu [2191.8140627, 2191.8140636]
+integral_phi6 [0.321017096106, 0.321017096107]
+mass_lambda [2335.62484, 2335.62491]
+C [3.44474825, 3.44474831]
+W [0.084183481, 0.084183483]
+C/W^5 [814747.53, 814747.60]
+Nominal K-39 scenario | illustrative scales, no laboratory error budget
+eta [6174.219519, 6174.219521]
+N_c_atoms [115149.534828, 115149.534829]
+integral_floor [0.18495069, 0.18495070]
+lambda_floor_per_s [2559.43721, 2559.43722]
+lambda_fold_per_s [4442.38995, 4442.38996]
+lambda_111_floor_per_s [5838.65463, 5838.65464]
+B  excess_atoms  omega_per_s  rate_per_s (printed prefactor)
+8 [11.24248, 11.24249] [7.24578, 7.24579] [0.01062259340822, 0.01062259357281]
+12 [15.55017, 15.55018] [7.85785, 7.85786] [0.00025841428194, 0.00025841428595]
+16 [19.57430, 19.57431] [8.32322, 8.32323] [0.00000578889537, 0.00000578889547]
+20 [23.39992, 23.39993] [8.70309, 8.70310] [0.00000012395235, 0.00000012395236]
+24 [27.07443, 27.07444] [9.02630, 9.02631] [0.00000000257931, 0.00000000257932]
+excess_atoms  B  rate_per_s
+12 [8.67937, 8.67938] [0.00570111764046, 0.00570111852263]
+16 [12.43546, 12.43547] [0.00017140909423, 0.00017140913245]
+20 [16.43612, 16.43613] [0.00000381385373, 0.00000381385490]
+24 [20.64315, 20.64316] [0.00000006661303, 0.00000006661306]
+Lower B (upper 24)  visits  packed upper envelope: printed, doubled, doubled with 111
+8 6 [0.000004498354306, 0.000004498355548] [0.000008996671046, 0.000008996673529] [0.000003943806254, 0.000003943807343]
+12 4 [0.000000107400529, 0.000000107400575] [0.000000214801037, 0.000000214801128] [0.000000094160361, 0.000000094160402]
+16 3 [0.000000002379715, 0.000000002379717] [0.000000004759430, 0.000000004759433] [0.000000002086347, 0.000000002086349]
+20 2 [0.000000000050506, 0.000000000050507] [0.000000000101012, 0.000000000101013] [0.000000000044279, 0.000000000044280]
+Doubled with 1000-fold lower intensity [0.0089222302, 0.0089222328]
+Using C=3.38 and original W, doubled [0.0000092510569, 0.0000092510570]
+PASS conditional one-radian probability < 4e-112
+PASS conditional cubic readout probability < 3e-29 given exit
+Negative controls
+REJECT shift matching amplitude by 1e-8 (Newton self-map)
+REJECT use binding threshold (critical number)
+REJECT use uniform saturation density (density integral)
+REJECT quarter the mass (inertia)
+REJECT omit return leg of bounce (bounce coefficient)
+REJECT one-atom spacing (visit count)
+REJECT count atoms as events (loss intensity)
+REJECT double frequency prefactor (race bound)
+PASS certificate and 8 negative controls. No experimental claim.
