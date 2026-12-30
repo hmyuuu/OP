@@ -1,0 +1,22 @@
+PC-001616 | exact finite checks only | integers and rational intervals
+d=3 m=1..64 nonempty=54 points=2108 quadruples=528780 unpaired=187152
+  direct through 14, independent frames through 6, all length histograms agree
+d=4 m=1..16 nonempty=16 points=1280 quadruples=1441152 unpaired=979200
+  direct through 5, independent frames through 2, all length histograms agree
+signed Wick tests=54 raw error range=[-244,600]
+primitive residues d=1..32, modular kernels=8, orthogonal primitive pairs=15488
+affine-plane parity and totient expansion: 3374 nonzero differences
+Gaussian two-way enclosures=27 width<10^-17; ball and exponents agree
+quadratic phase histograms=1243; Wronskian checks=6 through degree 12
+Negative controls (a surviving mutation aborts the run)
+  REJECT  subtract 2N instead of 3N
+  REJECT  wrong sign in inverse frame
+  REJECT  ignore primitive obstruction modulo four
+  REJECT  use index d in rank three
+  REJECT  ignore odd difference obstruction
+  REJECT  include divisors divisible by four
+  REJECT  double the Gaussian spherical average
+  REJECT  double the ball overlap cubic term
+  REJECT  weaken the variance decay by one power
+  REJECT  drop the normal-coordinate volume factor
+PASS | 10/10 mutations rejected | asymptotic arguments require proof review

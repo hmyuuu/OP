@@ -1,0 +1,22 @@
+PC-1340 | exact arithmetic | finite audits of the analytic proof
+R exponents: sea 1/8 coarse -13/4 fine -25/4 terms 11
+square identities: 243
+high transfer tests: 74956
+axial d_q for R=1,5,25,125: 4 12 20 28
+R=1 contact entries: 82944 transfers: 38 eigenvectors: 288
+two-pair amplitudes in each spin convention: 380
+CAR kinetic and adjoint tests: 1520
+boundary sets: 42240 blocked: 20160 shared-output pairs: 960
+exact bosonic inertia tests: 12
+DETECTED box too large
+DETECTED reverse response sign
+DETECTED remove scattering correction
+DETECTED reverse transfer cross term
+DETECTED reverse exchange sign
+DETECTED raise a triplet branch
+DETECTED double full anomalous vertex
+DETECTED halve balanced anomalous vertex
+DETECTED ignore Pauli blocking
+DETECTED freeze cutoff
+DETECTED use naive CAR pair number for kinetics
+PASS | 11/11 mutations rejected | continuum and asymptotic arguments in proof.md

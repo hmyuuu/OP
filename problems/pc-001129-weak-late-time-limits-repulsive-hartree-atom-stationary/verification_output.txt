@@ -1,0 +1,17 @@
+PC-1129 | Partial Result | exact rational checks
+PASS Coulomb elimination and wave spectrum
+PASS radial flux, stress and mass spectrum
+PASS strip estimates and localization
+PASS virial, Hardy and truncated moments
+REJECT omit one mixed derivative -> field identity (4)
+REJECT reflect wrong endpoint -> upper support gap
+REJECT reverse electric force -> momentum (12)
+REJECT halve flux product -> node-safe identity (14)
+REJECT overstate contraction -> radial contraction
+REJECT use wrong resolvent branch -> resolvent branch
+REJECT increase elliptic constant -> high frequency (9)
+REJECT double cutoff exponent -> space cutoff
+REJECT drop Hardy term -> Hardy cancellation (17)
+REJECT reverse truncation sign -> truncated remainder (17)
+PASS 4 groups and 10 expected rejections
+Scope: finite algebra only. The analytic proof is in proof.md.
