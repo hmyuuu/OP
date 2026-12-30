@@ -1,0 +1,20 @@
+PC-14061 | exact checks of the conditional chiral-cone calculation
+PASS paired weights and Gram identity on a finite quadrature
+PASS cyclic Hessian, roots, radial pair, rotor and finite-rank trace
+PASS homogeneous quantum potential and quartic minimum identities
+PASS mixture, local cancellation, log bound, stencil and Taylor identities
+PASS G(s) > 5s/64 in benchmark enclosures, K = 4096 plus bounded tail
+  0.039406535967 < G(1/2) < 0.039406535968
+  0.094090102180 < G(1) < 0.094090102181
+  0.5104318979 < G(2) < 0.5104318980
+REJECT unpaired weight (pointwise affinity)
+REJECT wrong rotating frame (cyclic Hessian)
+REJECT double root mass (root Hessian)
+REJECT half rotor (rotor versus k=1)
+REJECT omit radial barrier (homogeneous potential)
+REJECT drop diagonal (eighth difference)
+REJECT linear matching scale (log normalization)
+REJECT undersized remainder (Taylor tail certificate)
+REJECT twice gap (benchmark interval)
+PASS all 9 negative controls rejected as expected
+Scope: algebra and enclosures only. No QCD spectrum or modulus inferred.
