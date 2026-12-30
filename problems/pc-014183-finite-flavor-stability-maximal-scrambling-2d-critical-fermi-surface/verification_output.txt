@@ -1,0 +1,16 @@
+PASS exact convolution, thermal edge example, commutator form, flavor weights, Wick orders 1..4
+J0 >= 1.143366992811006481  Gaussian static+rung <= 1.233569419640033062
+Gaussian diagonal <= 1.321817260937690364  box >= 0.248677538166207840
+PASS trial at q=6/5 with diagonal perturbation +1/250
+Modified form >= 0.018264635991878236  after budget >= 0.011264635991878236
+PASS continuum slope certificate on 1536 cells plus both exterior tails
+REJECT shift packed output by one cell | convolution origin
+REJECT reuse charge on lower edge | lower edge charge
+REJECT halve static rung | static commutator form
+REJECT change box power from -4/3 to -1 | box and rail scale
+REJECT drop real Wishart contraction | centered Wick polynomial
+REJECT omit static remainder | static subtraction
+REJECT omit box | trial determinant
+REJECT move test momentum to 11/10 | trial determinant
+REJECT overspend derivative margin | derivative form budget
+PASS 9 negative controls. Partial result for the stated ladder and trace identities.

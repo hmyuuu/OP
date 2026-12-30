@@ -1,0 +1,23 @@
+PASS exact polynomial identities: gauge, constraints, matter, regular flow, transfer
+PASS exp and cube-root bounds, 256-panel Simpson enclosures, ODE majorants
+PASS leading shear threshold in (1.088,1.089), gradient zero in (1.86,1.87)
+PASS finite gradient signs at 1.86 and 1.87
+Certified band: 0 < epsilon <= 1/1000000
+Pure shear |projection/pump|: L=1 (1.64,1.65), L=2 (0.176,0.178)
+Complex mode: real amplitude / epsilon and power / (2 epsilon) differences
+L=0.95: F-D (-1.007,-1.006), B-P (-0.825,-0.824), D-B (-0.372,-0.370)
+        B-G (-0.157,-0.155), ratios to B-P (1.21,1.23), B-G (6.4,6.5)
+L=3:    F-D (-0.021,-0.019), B-P (-0.711,-0.707), D-B (0.138,0.141)
+        B-G (-0.682,-0.677), ratios to B-P (0.026,0.031), B-G (0.027,0.032)
+Bounce reconstruction at L=4: F-T (1.511,1.512), both absolute ratios (1.32,1.35)
+REJECT shift mutation at matter gauge variation
+REJECT metric mutation at curvature gauge variation
+REJECT momentum mutation at energy constraint
+REJECT laplacian mutation at energy constraint
+REJECT redshift mutation at matter equation
+REJECT pump mutation at regularized pump equation
+REJECT projector mutation at projection band
+REJECT initial mutation at pump band
+REJECT reflection mutation at bounce reflection
+REJECT radius mutation at majorant supersolution
+PASS 10/10 negative controls. Conditional effective model only.

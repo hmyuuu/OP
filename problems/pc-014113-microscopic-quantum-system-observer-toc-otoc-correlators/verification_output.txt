@@ -1,0 +1,23 @@
+PC-14113 | deterministic finite certificates
+PASS bit moments through degree 12 and six Gaussian leading coefficients
+PASS five matrix traces, including ABAB = -492
+PASS 125 fusion triples and 15 heavy jump limits
+PASS theta and tetrahedron constants, 25 collision tests
+PASS 324 rational hyperbolic quadrilaterals
+PASS 32 certified acosh phases and Fourier prefactor
+PASS 32 radial ODE vs Bessel coefficients
+PASS 455 Fermi coordinate triangles
+PASS six averaging rules and 625 cyclic jump inequalities
+REJECT discard axial term | axial decomposition
+REJECT lose mean moment | moment reproduction
+REJECT extra Wick pair | leading Wick coefficient
+REJECT uncross OTOC | matrix trace vs ABAB
+REJECT position dimension | matrix trace vs AA
+REJECT sine sum sign | fusion density
+REJECT bare 6j measure | stripped crossing kernel
+REJECT double boundary pole | absolute boundary integral
+REJECT drop quartic | hyperboloid boost
+REJECT half shock scale | transverse phase
+REJECT wrong Bessel curvature | wave moment
+PASS 9 groups and 11 negative controls
+Analytic limit arguments are in proof.md.
