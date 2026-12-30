@@ -1,0 +1,23 @@
+PASS constitutive
+PASS material
+PASS symbol
+PASS defects
+PASS surface
+PASS boosts
+PASS wedge
+PASS corner
+PASS compatibility
+REJECTED Hsign | H
+REJECTED pullback | curl pullback
+REJECTED symbol | symmetry
+REJECTED gravity | S
+REJECTED lapse | S
+REJECTED curl | S
+REJECTED transport | G
+REJECTED normal | surface time
+REJECTED boost | boost D
+REJECTED slope | integral bound
+REJECTED match | front match
+REJECTED wall | wall rank
+9 groups passed, 12 mutations rejected
+Exact algebra and finite checks only. Analytic proof in proof.md.

@@ -1,0 +1,28 @@
+PASS  cylinder conjugation, cutoff and Kelvin symmetry
+PASS  resolvent symbol, gap and far spectrum
+PASS  latitude conjugation and both first-order factors
+PASS  two-step spectral identity and 216 rational progressions
+PASS  210 explicit hemisphere profiles in dimension four
+PASS  strip absorption, both squares and coefficient margins
+PASS  growth exponents and Taylor ratios
+PASS  transformed Green kernel, jump and two-sided cancellation
+PASS  three-ball containment and iteration gain
+PASS  graph potential exponents and peak geometry
+REJECT  reversed cylinder drift [cutoff commutator]
+REJECT  wrong Kelvin power [Kelvin indicial symmetry]
+REJECT  resonant weight [half-integer gap]
+REJECT  flipped angular potential [latitude potential]
+REJECT  degree skips one mode [raised degree]
+REJECT  shifted pairing [paired spectral product]
+REJECT  reversed normal derivative [explicit regular profiles]
+REJECT  halved forcing cost [Young Y after multiplying by lambda]
+REJECT  oversized strip [strip absorption margin]
+REJECT  excessive frequency cutoff [layer versus frequency split]
+REJECT  wrong moment sign [past source cancellation]
+REJECT  incorrect fundamental solution [Green jump]
+REJECT  undersized middle ball [backward containment]
+REJECT  insufficient interpolation [logarithmic interpolation weight]
+REJECT  lower truncation threshold [heavy tail exponent]
+REJECT  excessive smoothing [smoothing error]
+OK  10 audit groups, 16/16 mutations rejected
+Scope: exact algebra and inequalities only. The PDE proof requires review.
