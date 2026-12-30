@@ -1,0 +1,18 @@
+Bulk d[1..4] for q=27: 183 132861 96855123 70607384121
+Handle sums on F3^2: 48 x 9, 32 x 27, 1 x 81
+Charge enumeration: 729 charges, 224 nonzero null vectors, 29 profiles
+Types: 1 zero, 4 electric-intersecting, 24 transverse
+Folding: 29 Lagrangian relations of size 729; 28 strict inclusions
+Gauged bulk: 183 dimensions, 28 rank-three projections, 756 ordered overlaps 1/81
+2^3 lattice: all 29 stabilizer ranks, commutants, Q actions and strict twirls
+8^3 lattice: MI and CMI for separated boxes (log_3 units): 0 0
+Linked squares: side 33, rim separation 16 and both pairings -1
+REJECTED: delete one Fourier character
+REJECTED: increase fourth dimension
+REJECTED: omit one nonzero profile
+REJECTED: drop a gluing pair
+REJECTED: reverse a strict arrow
+REJECTED: replace bulk overlap by 1/9
+REJECTED: erase translation in gauging
+REJECTED: move second disk off the link
+PASS: exact finite checks and 8 negative controls

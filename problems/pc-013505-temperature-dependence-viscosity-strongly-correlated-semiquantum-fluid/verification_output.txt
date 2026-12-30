@@ -1,0 +1,27 @@
+PC-13505 | exact rational certificates
+PASS angular moments, powers, energy cycles, 18x18 pair inversions
+PASS split-damping variational brackets and cubic correction factors
+Phi(1) [0.12909550, 0.12920735]
+Non-TT kernel cap [0.00000000, 0.00444256]
+Non-TT contrast cap [0.00000000, 0.00018367]
+Ordered pairs 3142
+Contrast / T, nu in [1, 1] [0.02322449, 0.02366930]
+Contrast / T, nu in [499/1000, 501/1000] [0.04890552, 0.05053224]
+Contrast / T, nu in [1/4, 1/4] [0.09762502, 0.10494647]
+Raw contrast ratio, hypothesis 1 [4.11814345, 4.36206897]
+Raw contrast ratio, hypothesis 2 [8.23628691, 9.05172414]
+Split damping, contrast / T, case 0 [0.02294751, 0.02349778]
+Split damping, contrast / T, case 1 [0.04566976, 0.05004787]
+Split damping, contrast / T, case 2 [0.08567905, 0.10202206]
+REJECT wick - slow tensor weights
+REJECT electric sign - slow tensor weights
+REJECT acoustic - spatial log
+REJECT completion - energy cycle
+REJECT pair sign - Cartesian vs spectral resolvent
+REJECT linewidth - Cartesian vs spectral resolvent
+REJECT wrong projector - finite contrast band
+REJECT small c - non-TT caps
+REJECT strong fluctuations - finite contrast band
+REJECT slow plasma - split damping band
+REJECT rotation - cubic cancellation
+PASS all certificates and 11 negative controls

@@ -1,0 +1,28 @@
+PC-13753 | Partial Result | exact rational certificate
+PASS symbolic oscillator, projection, pin, localization and trial identities
+PASS 9 < pi^2 < 10, cube geometry, insertion and Fourier constants
+PASS finite range: t <= 3/2, sum of Bragg weights >= 54331/37748736
+PASS finite range: h*A^2 >= 2^23, layer response fraction >= 1/384
+PASS fast wall: D_x(0) <= 37748745/281474976710656 and selected D_x(h) >= 1/221184
+PASS Lennard-Jones: t <= 2^58, sum of Bragg weights >= 9356222978158822901430886157880311939071/6272084587086737758556920764182351673556992
+PASS Lennard-Jones: h*A^2 >= 2^81, layer response fraction >= 2^-66
+PASS both models: selected density >= 1/128, three y responses >= 1/256
+REJECT annihilation_derivative -> -1 | annihilation commutator
+REJECT shift -> 1/2 | oscillator square
+REJECT spectral_factor -> 1 | spectral prefactor
+REJECT pin_power -> 2 | pin spectral moment
+REJECT parseval -> 1 | Fourier overlap
+REJECT inserted_charge -> 1/20 | orbital overlap
+REJECT localization -> 70 | slice cost
+REJECT core -> 4194304 | finite sector coercivity
+REJECT enhancement -> 1048576 | macroscopic weight
+REJECT trial_amplitude -> 32 | selector amplitude
+REJECT size -> 4194304 | source size threshold
+REJECT speed -> 512 | current error
+REJECT fast_speed -> 8388608 | unpinned deficit
+REJECT fifth_power -> 1/134217728 | subcube packing
+REJECT tail -> 8192 | summable attraction
+REJECT lj_enhancement -> 5575186299632655785383929568162090376495104 | macroscopic weight
+REJECT lj_ratio -> 1/3138550867693340381917894711603833208051177722232017256448 | current error
+PASS 17 of 17 negative controls rejected
+Scope: finite algebra and constants only. Continuum reasoning is in proof.md.
