@@ -1,0 +1,23 @@
+PC-13043 | exact rational finite certificates
+PASS section 5.1 interval leaves in table order: 1 1 6 1 3 2 1 1 1
+PASS saddle, homoclinic crossing, inverse window, force and convexity
+PASS area 10^-35: survival through 100002 steps, 50001 levels in B(1/400)
+PASS Taylor jet and resonant cosine forcing in (6,7)
+PASS exponents: position 2/5, spacing 7/5, growth 12/5, width 14/5
+PASS accessible scale arithmetic: area 9/2, flux 7, clock 5/2
+PASS variational identities and dual attainment: 65536 domain/time pairs
+PASS stopped triple overlaps and single-run subtraction: 15309 word/time pairs
+PASS five paired/separated packets, cyclic word counts to length 4
+REJECT halve force | inverse branch coverage
+REJECT even wall power | exterior
+REJECT double smoothing length | shooting endpoint
+REJECT lower the window | finite orbit in Q
+REJECT change trace | elliptic jet
+REJECT reverse second harmonic | cubic harmonic
+REJECT change neutral order | claimed exponents
+REJECT omit exterior flux | tower optimum
+REJECT reverse dual sign | dual attainment
+REJECT cross a slow barrier | stopped triple overlaps
+REJECT extend separated visits | packet marginals
+PASS all finite checks, 11 negative controls rejected
+Scope: no computed verdict on the full asymptotic exponent.
