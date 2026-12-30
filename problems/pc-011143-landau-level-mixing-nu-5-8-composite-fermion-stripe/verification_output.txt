@@ -1,0 +1,57 @@
+PC-11143 | M=16 | fixed point 168 bits | all-LL enclosures
+w = 1   a0 = 1.229674001743813084623346247525682771   root radius 1e-30
+  rejected wrong eigenvalue (residual)
+  rejected omitted deflation (inertia)
+  rejected doubled vector (norm)
+  all four reduced blocks certified, separation > 0.00099
+  aspect slope [-0.0261812359, -0.0261812358]
+  physical density weight r=1 [0.175308664, 0.175308665]
+  physical density weight r=3 [1.290207308, 1.290207309]
+  physical density weight r=5 [0.000026979, 0.000026980]
+  physical density weight r=7 [0.000000151, 0.000000152]
+  rejected exchanged density probes (wavevector contrast)
+  rejected nonreciprocal pair entry (Hermiticity)
+  double, s=2..900 [-0.0000775259, -0.0000775257]
+  5/8 minus 3/8, harmonic fan [0.002231858, 0.002231860]
+  3/8 single s=1 [-0.0002527431, -0.0002527430]
+  3/8 single all [-0.0002947095, -0.0002947093]
+  3/8 harmonic gap slope [-0.00037224, -0.00037223]
+  3/8 harmonic root slope [-0.01421764, -0.01421762]
+  3/8 signed margin for gaps >= n/3 exceeds 119 micro-units
+  3/8 isolated-level derivative below -37 micro-units
+  5/8 single s=1 [0.0021156317, 0.0021156318]
+  5/8 single all [0.0019371495, 0.0019371497]
+  5/8 harmonic gap slope [0.00185962, 0.00185963]
+  5/8 harmonic root slope [0.07102887, 0.07102889]
+  5/8 signed margin for gaps >= n/3 exceeds 1449 micro-units
+  5/8 isolated-level derivative below -106 micro-units
+  5/8 gap slope at t=17 [0.00004419, 0.00004420]
+  5/8 gap slope at t=19 [-0.00018376, -0.00018375]
+  rejected PH copy of single-excitation sector (PH and s=1 signs)
+  rejected omit single virtual s=1 (PH and s=1 signs)
+  rejected reverse resolvent sign (PH and s=1 signs)
+  rejected halve all double amplitudes (direct two-particle contraction)
+w = 0   a0 = 1.298324451766600870723895648406049855   root radius 1e-30
+  all four reduced blocks certified, separation > 0.00099
+  aspect slope [-0.0279550378, -0.0279550377]
+  physical density weight r=1 [0.193089440, 0.193089441]
+  physical density weight r=3 [1.539957760, 1.539957761]
+  physical density weight r=5 [0.000123899, 0.000123900]
+  physical density weight r=7 [0.000000055, 0.000000056]
+  double, s=2..900 [-0.0003077988, -0.0003077985]
+  5/8 minus 3/8, harmonic fan [0.006320084, 0.006320085]
+  3/8 single s=1 [-0.0009591922, -0.0009591921]
+  3/8 single all [-0.0010581648, -0.0010581647]
+  3/8 harmonic gap slope [-0.00144597, -0.00128596]
+  3/8 harmonic root slope [-0.05172462, -0.04600112]
+  3/8 signed margin for gaps >= n/3 exceeds 107 micro-units
+  3/8 isolated-level derivative below -56 micro-units
+  5/8 single s=1 [0.0057707058, 0.0057707059]
+  5/8 single all [0.0052619197, 0.0052619198]
+  5/8 harmonic gap slope [0.00487412, 0.00503413]
+  5/8 harmonic root slope [0.17435572, 0.18007922]
+  5/8 signed margin for gaps >= n/3 exceeds 3390 micro-units
+  5/8 isolated-level derivative below -164 micro-units
+  5/8 gap slope at t=22 [0.00056384, 0.00072421]
+  5/8 gap slope at t=27 [-0.00043634, -0.00027598]
+PASS | two interactions | nine negative controls rejected
