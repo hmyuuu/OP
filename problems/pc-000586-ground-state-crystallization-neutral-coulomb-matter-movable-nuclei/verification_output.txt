@@ -1,0 +1,25 @@
+PC-586 | exact arithmetic | finite checks only
+PASS overlap, two moments and mollifier variation 35/8
+PASS all-frequency envelopes, high-frequency slack 45375/4
+PASS 4544 weighted subsets, integer counts and charge square
+PASS 6558 neutral pieces, floors and exact charge repairs
+PASS shell orbitals, annulus averaging and truncation powers
+PASS mixed derivative, rotational factor and both trial gains
+PASS uniform exponent margins, 4095 recurrences, -log2(gamma_4096)=55303824264396800
+PASS 4608 weighted ordered pairs on 255 finite configurations
+REJECTED cap=1/3 | cap volume
+REJECTED law=1/2 | diameter mass
+REJECTED B=8192 | high frequency
+REJECTED retain=1/2 | low frequency
+REJECTED ball_bound=23 | single ball
+REJECTED diagonal=0 | thinning diagonal
+REJECTED round_direction=1 | rounding direction
+REJECTED shell_gain=1/8 | shell energy
+REJECTED steps=128 | annulus pigeonhole
+REJECTED dipole_sign=1 | dipole derivative
+REJECTED w_exp=32 | rotation average
+REJECTED neutral_exp=35 | neutral exponents
+REJECTED recursion=8 | cubic envelope
+REJECTED reverse_displacement=1 | ordered-pair reversal
+PASS 8 groups and 14 negative controls
+Partial Result | analytic proof needs expert review | periodicity open

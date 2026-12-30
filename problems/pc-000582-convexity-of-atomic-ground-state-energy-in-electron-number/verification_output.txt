@@ -1,0 +1,22 @@
+PC-582 | Partial Result | exact arithmetic
+PASS  scalar constants for bounds (1)-(17)
+PASS  n^2 times scaled reduction error <= 46/15625 < 3/1000
+PASS  n=20 comparison | new closure and edge charges = 64000000 3200000000000
+PASS  radial polynomials in n,ell | three-step paths = 7
+PASS  formal normal ordering | nonzero symmetrized terms = 34
+PASS  polarized two-form identity | basis checks = 14400
+PASS  weighted four-creation decomposition | sectors = 8
+REJECT kernel | Young kernel
+REJECT loss | excitation coefficient
+REJECT closure | closure charge
+REJECT band | weighted pair estimate
+REJECT margin | curvature margin
+REJECT laguerre | Laguerre returns
+REJECT exchange | Wick expansion
+REJECT direct | Wick expansion
+REJECT hole | Wick expansion
+REJECT double | Wick expansion
+REJECT blocking | polarized CAR
+REJECT pair | weighted decomposition
+PASS  negative controls rejected = 12
+Analytic operator arguments require review. No Lean verdict.
