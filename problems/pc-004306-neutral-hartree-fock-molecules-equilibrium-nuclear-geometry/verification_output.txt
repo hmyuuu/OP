@@ -1,0 +1,26 @@
+PC-4306 | exact offline arithmetic | no atomic data
+PASS  (6) formal differential operators, all five coefficients
+PASS  (9) indicial equation, weight derivatives and nonnegative gain
+PASS  Gram series through degree 12 and exact two-column inverse
+PASS  (12) complex spin exchange, occupation transfer curvature
+PASS  (13) three shell regimes and symbolic scaling exponents
+PASS  (16)-(17) parallel-spin hydrogen for R >= 2^20
+      exchange coefficient >= 4322241/5120000
+      positive cost coefficient <= 1208930431307244678152195/1813388729421943762059264
+      difference > 1/6 in units of R^3 exp(-2R)
+PASS  helium trial -729/256, 14 other counts, gap >= 89/256
+PASS  (20)-(21) truncation and projection constants for Q >= 1
+REJECT completion | weighted operator identity (6)
+REJECT third derivative | weighted operator identity (6)
+REJECT monopole | threshold indicial cancellation (9)
+REJECT diagonal correction | Gram cancellation
+REJECT conjugation | complex exchange in (12)
+REJECT exchange sign | complex exchange in (12)
+REJECT nested shell | shell identity (13), nested
+REJECT shell ordering | helium normalization and repulsion
+REJECT excited level | helium competing count
+REJECT Poisson normalization | uniform hydrogen gap (16)
+REJECT overclaimed gap | uniform hydrogen gap (16)
+REJECT pair weight | projection cost (20)
+PASS  all 12 mutations rejected for the expected reasons
+Scope: finite identities and bounds only. Analytic proof requires review.
