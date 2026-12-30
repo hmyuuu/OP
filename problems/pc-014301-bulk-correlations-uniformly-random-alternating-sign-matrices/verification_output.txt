@@ -1,0 +1,27 @@
+PC-014301 | deterministic finite and interval checks
+PASS direct ASM orders 1..5, six-type queries 330 joint entry queries 504 and a triple
+odd n | total | center + | center - | exact P(nonzero)
+1 | 1 | 1 | 0 | 1
+3 | 7 | 2 | 1 | 3/7
+5 | 429 | 127 | 50 | 59/143
+7 | 218348 | 50616 | 34900 | 21379/54587
+9 | 911835460 | 220952260 | 135006340 | 17797930/45591773
+11 | 31095744852375 | 6751186584894 | 5229982493877 | 3993723026257/10365248284125
+13 | 8639383518297652500 | 1936668967306542832 | 1390345720715502792 | 831753672005511406/2159845879574413125
+15 | 19529076234661277104897200 | 4104065181119310439526048 | 3376985831567442291441232 | 31171045886194803045697/81371150977755321270405
+PASS free square sides 1..3 (perimeters, heights) [(6, 6), (66, 82), (876, 2604)]
+PASS min/max pairs with shifts 13671 Jensen triples 104856
+PASS balanced affine entropy sandwich sides 1..12
+PASS conjugate differential samples 2500
+PASS p in (0.380080649264857, 0.380080649264858)
+PASS positive-series integral enclosure width < 10^-29 and closed form
+REJECTED reversed bit conservation - order 3 total
+REJECTED suppressed negative turns - order 3 total
+REJECTED wrong final carry - order 4 total
+REJECTED sign exchanged at observation - middle minus
+REJECTED missing second restriction - joint count
+REJECTED transposed edge labels - oriented zero count
+REJECTED inflated boundary filling count - common-offset Jensen inequality
+REJECTED wrong pressure coefficient - pressure rational integrand
+PASS 8/8 negative controls rejected
+PASS all checks (no claim of machine proof of asymptotic theorems)

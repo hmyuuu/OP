@@ -1,0 +1,17 @@
+PASS exact inhomogeneous graph/Pfaffian identities: 6
+REJECT reverse one onsite coupling
+REJECT drop torus intersection sign
+PASS both strip signs: Schur square, q=20 split, mass covariance and scalar
+REJECT omit upper-wall diagonal correction
+REJECT omit high covariance factor in mass response
+PASS lifted polynomial covariance: bulk and upper end, both signs, range 21
+REJECT omit transport across the cut
+REJECT truncate a plane column at the wall
+PASS AA torus: spin twists = primal toggles = dual contours: 60991300741/68024448
+REJECT use union on overlapping chains
+PASS fixed ends: 8 unnormalized moments; cumulants of orders 2 and 3
+  2119794025408/205308520045281 3151070992232099200/2941781812544132929071
+REJECT discard the P sector
+REJECT average normalized cumulants instead of partition functions
+PASS sector determinants over Q(sqrt(2)) and amplitudes: 3 anisotropies
+PASS all finite checks; 9 mutations rejected. No asymptotic claims tested.
