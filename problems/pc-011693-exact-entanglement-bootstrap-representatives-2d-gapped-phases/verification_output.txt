@@ -1,0 +1,23 @@
+PC-11693 | Partial Result | exact finite checks
+PASS sufficient size for q=6, N=512, w=128: m = 131584
+PASS uniform lower bound from commutator budget = 30249999/31250000
+PASS S3 covariance and flat plaquette orbit size = 216
+PASS S3 two-square label counts (bulk, corner) = (7776, 46656)
+PASS joint marginal nonzero entries (S3, split, enclosed) = (7776, 2048, 4096)
+PASS binary rank entropy identities (bulk and boundary) = 36
+PASS end separation and off-diagonal transfer, chunks = 64
+PASS rational 8x8 path at 0, 1/2, 1: square identity, PSD, kernel
+PASS periodic 16-spin example, covariance = 12739849753864320000/1474194911791362878209
+REJECT short side - edge error
+REJECT narrow cut - cut error
+REJECT large local error - conjugation error
+REJECT excess overlap - gap budget
+REJECT wrong frame inverse - twisted pair covariance
+REJECT ignored plaquette - patch flat labels
+REJECT fixed pin slots - joint fragment marginal
+REJECT one-cell buffer - A0 identity
+REJECT erased branch - coherence decay
+REJECT scaled constraint - idempotence
+REJECT removed corner interactions - strict covariance
+PASS 11 of 11 negative controls rejected
+PASS finite checks only. General phase question remains open here.
