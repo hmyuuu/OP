@@ -1,0 +1,75 @@
+PC-008399 | Partial Result | rational polynomial and interval checks
+PASS  threshold denominator, subtractions, Pauli and derivative projections
+PASS  residue through cubic order, Coulomb finite part, both logs and scale
+PASS  hard dressing, pole products, Gram determinant, elementary constants
+
+Central inputs (Gram uncertainty retained)
+A_ann                           [-0.8140570145861, -0.8140570145860]
+free-Green check                [4.9348022005446, 4.9348022005447]
+G_ann                           [7.0418877169716, 7.0418877169717]
+D_ann,derivative                [-17.3751615008502, -17.3751615008501]
+G_total                         [58.7266377169716, 58.7266377169717]
+C (L positive)                  [5.5170274917298, 5.5170274917299]
+W2 constant                     [-2.6044789391764, -2.6044789391763]
+B minus H2 minus B5             [10.5237355496903, 10.5237355496904]
+W3 constant                     [156.4061285578756, 156.4061285578757]
+A times W2 constant             [26.7912716244919, 26.7912716244920]
+D_derivative                    [-144.9021705181510, -144.9021705181509]
+D minus H3 minus D5             [38.2952296642165, 38.2952296642166]
+p2 constant                     [4.2118072266609, 4.2118072266610]
+p2 hard                         [-3.1903960741561, -3.1903960741560]
+H_box                           [13.9421922005446, 13.9421922005447]
+c2                              [-12.2920395125776, -12.2920395125775]
+2(M,S)                          [3.9779507537969, 4.3959401875119]
+X                               [3.6375307537969, 4.0555201875119]
+Dyson residue product           [-0.8570552858032, -0.4855091225010]
+triple Dyson (overlap)          [-0.9458010979446, -0.9458010979445]
+16/9 ||M-S||^2                  [43.7942574444233, 44.5373497710277]
+K_VP (inside K)                 [-20.9881444389558, -20.6165982756536]
+K                               [-47.6579882262860, -46.4504631955540]
+D minus H3_stripped minus D5    [-9.3627585620694, -8.1552335313374]
+
+Conditional input bands (not certified data)
+A_ann                           [-0.814057081, -0.814056948]
+free-Green check                [4.934801993, 4.934802408]
+G_ann                           [7.041887376, 7.041888058]
+D_ann,derivative                [-17.375162341, -17.375160660]
+G_total                         [58.721387376, 58.731888058]
+C (L positive)                  [5.517027491, 5.517027492]
+W2 constant                     [-2.604478940, -2.604478939]
+B minus H2 minus B5             [10.523735549, 10.523735550]
+W3 constant                     [156.389350230, 156.422906886]
+A times W2 constant             [26.791271624, 26.791271625]
+D_derivative                    [-144.915125214, -144.889215822]
+D minus H3 minus D5             [38.265496641, 38.324962688]
+p2 constant                     [4.211807226, 4.211807227]
+p2 hard                         [-3.190396075, -3.190396074]
+H_box                           [13.941312200, 13.943072201]
+c2                              [-12.292039513, -12.292039512]
+2(M,S)                          [3.975571746, 4.398319195]
+X                               [3.634951746, 4.058099195]
+Dyson residue product           [-0.860130354, -0.482434054]
+triple Dyson (overlap)          [-0.945978928, -0.945623268]
+16/9 ||M-S||^2                  [43.786294764, 44.545312451]
+K_VP (inside K)                 [-20.991041714, -20.613701000]
+K                               [-47.667403567, -46.441047855]
+D minus H3_stripped minus D5    [-9.401906926, -8.116085167]
+
+REJECT box       box denominator
+REJECT cusp      half-power primitive
+REJECT photon    S-wave slope
+REJECT z         S-wave slope
+REJECT Pauli     S-wave slope
+REJECT mixed     potential plus ultrasoft
+REJECT massive   potential plus ultrasoft
+REJECT dv        residue three
+REJECT pole      Coulomb finite part
+REJECT Dyson     bound state three
+REJECT Glog      C, D and scale
+REJECT square    three-loop dressing
+REJECT cut       legacy one-loop cut
+REJECT color     hard remainder offset
+REJECT data      singlet velocity coefficient
+REJECT h         VP dressing bound
+PASS  16 negative controls rejected
+H3 and D5 remain open. No interval here bounds the full D_o.
