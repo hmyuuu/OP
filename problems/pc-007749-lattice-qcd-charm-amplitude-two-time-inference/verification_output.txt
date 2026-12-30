@@ -1,0 +1,36 @@
+PC-007749 | exact fractions and directed rational intervals
+B-rest design  a=2/5  M=132/25  W=223/250  eta=3/100  eps=1/10
+normalized tolerance = 1/10, transfer comparison loss = 13/250
+intermediate r = [0.98527175,0.98527176] c0 = [0.50734297,0.50734298]
+q2=[8,9]  rF=[0.98905218,0.98905219]  109 <= Nmin <= 556
+  lower(108)=[0.10027114,0.10027115]  upper(556)=[0.09974544,0.09974545]
+q2=[10,11]  rF=[0.98823805,0.98823806]  101 <= Nmin <= 531
+  lower(100)=[0.10114298,0.10114299]  upper(531)=[0.09951867,0.09951868]
+q2=[12,13]  rF=[0.98729411,0.98729412]  94 <= Nmin <= 506
+  lower(93)=[0.10021702,0.10021703]  upper(506)=[0.09979320,0.09979321]
+q2=[14,15]  rF=[0.98617907,0.98617908]  86 <= Nmin <= 483
+  lower(85)=[0.10116817,0.10116818]  upper(483)=[0.09946250,0.09946251]
+plateau sqrt(27/64) = [0.6495190528,0.6495190529]
+bin pair 27 x 27 states, zero mixed grid 26 x 26, local = 1/2
+  transfer signal = [0.5908070780,0.5908070781] physical-kernel lower certificate = [0.5880070780,0.5880070781]
+  one-sided all-times norm bound x 10^19 = [1.2177590914,1.2177590915]
+  one-sided energy-kernel lower certificate = [0.2751073516,0.2751073517]
+three-state disk, causal transfer surrogate
+  center(eps H) = 139/891 + i * 1/54  radius = 152/891  L = 5/9
+  2 Re(L* eps H) in [-130/8019, 970/2673]
+triangle geometric program k=8 r=s=3/5 primal=dual = 997272/9765625
+outgoing Abel filter orders 1..8 polynomial identities PASS
+shifted Chebyshev l1 recurrence degrees 1..40 PASS
+REJECT Abel sign | Abel numerator
+REJECT recurrence | Chebyshev growth
+REJECT noise exponent | all-times noise ceiling
+REJECT transfer scale | pole width
+REJECT depth | upper crossing
+REJECT node weight | moment nullity
+REJECT center | constant minimax center
+REJECT causal sign | causal linear system
+REJECT Schur phase | Schur complement
+REJECT interference factor | interference normalization
+REJECT prefix budget | nested budget
+REJECT dual multiplier | stationarity
+PASS | 12/12 mutations rejected | synthetic and analytic checks only
