@@ -1,0 +1,35 @@
+PC-010741 | rational vacuum identities | Partial Result
+id  |Aut|  one  invariant  one+two  edges
+ 0     48    6          2        0  01 02 03 14 15 24 25 36 37 48 59 68 69 78 79
+ 1     20    0          0        0  01 02 03 14 15 24 26 35 37 48 59 67 68 79 89
+ 2      4    9          5        0  01 02 03 14 15 24 26 35 37 48 59 67 69 78 89
+ 3     20    1          1        0  01 02 03 14 15 24 26 35 37 48 59 68 69 78 79
+ 4      8   31         11        0  01 02 03 14 15 24 26 37 38 47 58 59 68 69 79
+ 5    120  159          5        0  01 02 03 14 15 26 27 38 39 46 48 57 59 69 78
+ 6     16    3          2        0  01 02 05 06 13 14 23 24 37 48 57 58 67 68
+ 7      2    1          1        0  01 02 03 14 15 24 26 28 35 36 47 58 67 78
+ 8      8    3          1        0  01 02 03 14 17 18 24 25 36 37 46 57 58 68
+ 9     16    1          1        0  01 02 05 06 13 14 23 24 35 36 47 57 67
+10     12    1          1        0  01 02 03 14 15 24 25 26 35 36 47 57 67
+D=5 four-loop support counts 11 10 10 10 10 10 8 8 8 6 6
+D=5 unrestricted kernel dimensions 2 2 1 2 1 0 0 0 0 0 0
+D=5 kernels with one-loop condition all zero
+Minimum certified proper sector exponent in sixths 4
+Three-loop hard D=16/3 ranks before and after identities 7 1
+Five-loop D=24/5 exact pivots 11094
+Cubic ranks (five, three, joint, cut, all) 8 1 9 9 18
+Scalar columns plus C and W have formal rank 4
+Single graph H ranks (five, joint, cut, all) 8 9 3 10
+C + 3W with three-loop cancellation: affine dimension 15, cut image 9
+Zero-cut lifts of C, W and C + 3W verified
+Printed H numerator: 98 expanded monomials, nonzero cut, W3 = 0, W5 = C + 3W
+REJECT raise numerator degree - logarithmic degree
+REJECT insert hard square dependence - one-loop bound
+REJECT change first Gram coefficient - one-loop bound
+REJECT sign reversal - five-loop reduction
+REJECT change Wagner weight - five-loop reduction
+REJECT omit cube projection - five-loop reduction
+REJECT omit one deletion core - five-loop reduction
+REJECT replace 24/5 by 5 in a diagonal derivative - invalid IBP identity
+REJECT mix in another admissible H numerator - three-loop hard term survives
+PASS | 9 negative controls | no physical six-loop normalization inferred

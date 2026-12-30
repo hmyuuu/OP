@@ -1,0 +1,25 @@
+PC-9111 | exact rational certificates and finite checks
+G d=7 H=123/10 b=572/1000 u=130/1000 max ratio < 939625/1000000
+G d=8 H=134/10 b=542/1000 u=118/1000 max ratio < 929175/1000000
+G d=9 H=144/10 b=516/1000 u=108/1000 max ratio < 943537/1000000
+S d=7 H=112/10 b=768/1000 u=139/1000 max ratio < 939137/1000000
+S d=8 H=123/10 b=701/1000 u=126/1000 max ratio < 944706/1000000
+S d=9 H=134/10 b=649/1000 u=115/1000 max ratio < 913572/1000000
+PASS 102 degree inequalities below 19/20
+PASS connected graphs and spanning trees: 772 8136
+PASS parent cap examples: 74
+PASS interpolation examples: 324
+PASS plaquette weights and cluster swaps: 4096 13456
+PASS rational bounds on proof constants
+REJECT lower field - degree certificate
+REJECT triple cut cost - degree certificate
+REJECT overstate decay - degree certificate
+REJECT halve parent cap - parent cap
+REJECT drop minimum term - interpolation identity
+REJECT wrong open weight - edge expansion
+REJECT smaller tree base - tree constant
+REJECT narrow sinc bound - sinc integral
+REJECT weaker tilt - low variance tilt
+REJECT halve uniform field - all-temperature bound
+PASS negative controls rejected: 10
+PASS finite checks only | asymptotic argument in proof.md

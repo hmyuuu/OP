@@ -1,0 +1,22 @@
+PASS 56 symplectic representation | 133 generators | filtered dimensions 92 16 0
+PASS spin and tensor completions | all 92 basis elements
+PASS polarized potential | all 5886 symmetric entries | rank 68 | nullity 40
+PASS frame projection | 90 twist directions
+PASS case 0 | gauge r,S,W,[S,S] (0, 0, 0, 0) | N,V0,scalars0 (8, 28, 70) | 256 states
+PASS case 1 | gauge r,S,W,[S,S] (1, 8, 4, 0) | N,V0,scalars0 (6, 16, 30) | 256 states
+PASS case 2 | gauge r,S,W,[S,S] (1, 16, 2, 0) | N,V0,scalars0 (4, 10, 26) | 256 states
+PASS case 3 | gauge r,S,W,[S,S] (2, 16, 4, 4) | N,V0,scalars0 (4, 8, 14) | 256 states
+PASS case 4 | gauge r,S,W,[S,S] (2, 14, 8, 8) | N,V0,scalars0 (2, 6, 10) | 256 states
+PASS case 5 | gauge r,S,W,[S,S] (2, 16, 8, 8) | N,V0,scalars0 (0, 4, 6) | 256 states
+PASS closure, locality, axion action, Hessian nullity, 39366 signed channel checks
+PASS finite color trace extraction | 4332 ordered words
+PASS nonzero pure degree three sample | consistent | obstructed
+PASS four massive external legs | BCJ = KLT = 2484/25
+REJECT trace coefficient 7 to 6 | polarized potential
+REJECT noncommuting compact pair | embedding equivariance
+REJECT add magnetic charge | mutual locality
+REJECT remove tensor slots | embedding equivariance
+REJECT flip opposite momentum | signed internal momentum
+REJECT exchange right little spins | six-dimensional character
+REJECT omit scalar contact | kinematic Jacobi
+PASS 7 negative controls rejected | finite exact checks complete
