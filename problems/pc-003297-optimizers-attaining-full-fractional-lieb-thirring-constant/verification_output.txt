@@ -1,0 +1,21 @@
+PC-003297 | exact finite arithmetic checks | Partial Result
+PASS 30 rational parameter pairs, kernel and Fourier budgets, phase recursion
+PASS deficit scaling, rank exponent and rank mass checks
+PASS extension jets and time splittings for dimensions 1, 2, 3, 4, 8
+PASS noncommuting Duhamel coefficients through order 16
+PASS 12 exact cap variation integrals
+PASS d=1 s=1/2 threshold 1+2C = 7393906198274538445317267027202681959966398894387101783801166840317851205632000000000001
+PASS gamma >= 10^88 gives C/(gamma-1) < 1/2 in this example
+REJECTED double stable lower bound -> stable kernel
+REJECTED oversize disk -> complex radius
+REJECTED short Fourier decay -> Fourier integrability
+REJECTED omit one outer kernel -> relative error budget
+REJECTED lower example -> example margin
+REJECTED drop last Taylor term -> Taylor matching
+REJECTED flip second insertion -> Duhamel identity
+REJECTED extra time step -> comparison time
+REJECTED wrong density exponent -> phase recursion
+REJECTED weaken spatial decay -> rank power
+REJECTED swap level sets -> cap variation
+PASS 11 negative controls rejected for the intended reasons
+Analytic estimates and infinite-dimensional arguments require review of proof.md.

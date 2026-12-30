@@ -1,0 +1,23 @@
+PC-3598 | Partial Result | exact finite checks
+Raw pair jets vs matching formula: 48 cases, k=2,4; common factor and hole checks pass
+Gaffnian permanent: N=2,4,6,8,10; both irrational split jets through N=8 pass
+Ranks for n=2..6 at distinct parameter values: 2 2 3 3 4
+Cluster coefficients and all lower orders from integer jets: 7 pass
+N=4 entire Slater expansion equals the paired polynomial at t=-3
+N=5 B hole, radius 1 in Gaussian units, t=1/2, Berry/(2*pi)=-8622316/14422109
+N=5 B hole, radius 1 in Gaussian units, t=2/9, Berry/(2*pi)=-13761437/23436313
+N=5 B hole, radius 1 in Gaussian units, t=-3, Berry/(2*pi)=-202892/483439
+N=6, radius 1, t=1/2, (Berry_center-Berry_infinity)/(2*pi)=289873609774187893381121/1309274869002197046184382
+N=6, radius 1, t=2/9, (Berry_center-Berry_infinity)/(2*pi)=6243625369944401788174082/28789153161414005353463169
+N=6, radius 1, t=-3, (Berry_center-Berry_infinity)/(2*pi)=1202514973557915692/8104062246312595031
+Equilibrium masses, potentials and response constants: k=2,4,...,20 pass
+REJECT omit current covariance
+REJECT unsigned shuffle
+REJECT omit d squared
+REJECT wrong Gaffnian sign
+REJECT triple constant
+REJECT hole dual
+REJECT component masses
+REJECT mutual coefficient
+REJECT equate finite Berry phases
+PASS | 9 negative controls rejected | asymptotic proofs are in proof.md
