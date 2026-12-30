@@ -1,0 +1,20 @@
+PC-9567 | exact finite certificates | Partial Result
+PASS thermal branches, circular eigenvectors and real probes: 63 Gram tests
+PASS Schmidt formula: 6 signed sums with exact phase and exponential cost
+PASS finite real orbit ranks: 8, 8, joint 16 (both orientations)
+PASS packet geometry and leakage: squared norm < 1/512 (rational pi enclosure)
+PASS cyclotomic strip cancellation: 46 exact evaluations, including outside modes
+PASS compact corrections: 12 exact moment equations, common pointwise modulus
+PASS pair protocol: 4 grids, full snapshot, unique peak and complete returns
+REJECT reflection | reflected branch
+REJECT polarization | circular eigenchannel
+REJECT drop_adjoint | Schmidt identity
+REJECT duplicate | joint orbit rank
+REJECT width | packet contraction
+REJECT switch | switch clearance
+REJECT no_filter | geometric leakage
+REJECT omit_root | alias cancellation
+REJECT signs | steering basis
+REJECT return | complete returns
+PASS 7 groups, 10/10 mutations rejected
+Scope: finite checks only; no gravitational spectral input certified.
