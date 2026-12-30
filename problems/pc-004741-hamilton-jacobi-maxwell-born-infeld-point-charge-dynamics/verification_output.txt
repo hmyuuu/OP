@@ -1,0 +1,15 @@
+PASS    null inverse and binomial weights for 66 monomials
+PASS    moving flux through degree 7, 127 nonzero coefficients, charge and cone C1 matching
+PASS    moving flux through degree 10, 44 nonzero coefficients, charge and cone C1 matching
+PASS    moving flux through degree 11, 18 nonzero coefficients, charge and cone C1 matching
+PASS    Gauss, both Ampere components and leading Lorenz traces
+PASS    mass shell, label transport and clock compensation
+REJECT  drop convective term  [Faraday at (0, 2, 1) -> 2/49]
+REJECT  reverse magnetic sign  [Faraday at (0, 2, 1) -> 8/49]
+REJECT  omit BI scale  [Faraday at (0, 5, 0) -> -4/7]
+REJECT  reverse radial shift  [Faraday at (1, 1, 1) -> -16/49]
+REJECT  drop angular shift  [Faraday at (1, 1, 1) -> 8/49]
+REJECT  shift cone  [null cone at (1, 0, 1) -> 2/7]
+REJECT  opposite clock  [synchronized HJ at (1, 1, 0) -> 24]
+REJECT  freeze label  [synchronized HJ at (4, 0, 0) -> -24]
+PASS    8/8 negative controls rejected. Finite checks only.
