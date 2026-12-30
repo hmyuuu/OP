@@ -1,0 +1,20 @@
+PC-12949 | deterministic finite checks | integers and rational numbers
+PASS expanding contact and free motion: 72
+PASS ordered hit graphs vs inclusion-exclusion: 2198
+PASS (vertices, ordered trees, decreasing trees): [(2, 1, 1), (3, 6, 4), (4, 96, 36), (5, 3000, 576)]
+PASS exact paired signed histories: 19636
+PASS cut multiplicities: 2080 | Young grid: 2100
+PASS factorial bound through 64 links, geometric budget, label tilt
+PASS placement paths: 1729 | covariances: 12 | off-support gain
+REJECT no shrink | incoming speed
+REJECT energy sign | peculiar energy
+REJECT area power | contact Jacobian
+REJECT ignore cutoff | void coefficient
+REJECT truncate new | void coefficient
+REJECT early flip | last outside edge
+REJECT no partner | cut factorial
+REJECT overtilt | collision-label tilt
+REJECT weak Young | moment closure
+REJECT omit increment | conditional covariance
+PASS all 10 negative controls rejected
+Scope: finite checks only. Analytic limit arguments require review.
