@@ -1,0 +1,77 @@
+PC-6220 verifier: interval arithmetic, P = 110 bits, stdlib only
+
+== A. exact kinematic identities ==
+[PASS] A1 <y^-2>=1, <y^-3>=gamma, <y^-4>=(4gamma^2-1)/3 (exact rational)
+[PASS] A2 n=3 closed form of the source paper reproduced (exact rational)
+[PASS] A3 Gauss/Lobatto exactness degrees and sign of first error (exact rational)
+
+== B. Theorem 1: universal window artanh(v)/(gamma v) < T~/T < gamma(1+v) ==
+[PASS] B1 single-frequency ratio inside the window and increasing (48 grid points)
+[PASS] B2 v=1/10: 1/gamma < artanh(v)/(gamma v) < 1 < gamma(1+v)  1/gamma [0.99498, 0.99499]  window [0.99832, 0.99833] .. [1.10554, 1.10555]
+[PASS] B2 v=1/2: 1/gamma < artanh(v)/(gamma v) < 1 < gamma(1+v)  1/gamma [0.86602, 0.86603]  window [0.95142, 0.95143] .. [1.73205, 1.73206]
+[PASS] B2 v=4/5: 1/gamma < artanh(v)/(gamma v) < 1 < gamma(1+v)  1/gamma [0.59999, 0.60001]  window [0.82395, 0.82396] .. [2.99999, 3.00001]
+[PASS] B2 v=9/10: 1/gamma < artanh(v)/(gamma v) < 1 < gamma(1+v)  1/gamma [0.43588, 0.43589]  window [0.71302, 0.71303] .. [4.35889, 4.35890]
+[PASS] B3 sign threshold, v->0: root of x coth x = 3/2 in (1.28783, 1.28784)
+[PASS] B4 sign threshold x*(v=1/2) in (1.29641, 1.29642)
+[PASS] B4 sign threshold x*(v=4/5) in (1.33985, 1.33986)
+[PASS] B4 sign threshold x*(v=9/10) in (1.40364, 1.40365)
+
+== C. Theorem 2: finite-zone emulator hierarchy ==
+[PASS] C1 G1 < G2 < G3 < exact < L4 < L3 < L2 for <n(lam y)> (20 (v,lam) pairs)
+
+== D. SiC nanosphere (data-dependent; intervals enclose the MODEL) ==
+     Froehlich wavenumber [931.406, 931.407] cm^-1, T_F [1340.085, 1340.086] K, Gamma/omega_F [0.0051104, 0.0051105]
+[PASS] D1 T=  60 K, v=1/2: T~/T in (1.362, 1.370)
+[PASS] D1 T= 150 K, v=1/2: T~/T in (1.190, 1.195)
+[PASS] D1 T= 300 K, v=1/2: T~/T in (1.0620, 1.0650)
+[PASS] D1 T= 500 K, v=1/2: T~/T in (1.0010, 1.0050)
+[PASS] D1 T= 540 K, v=1/2: T~/T in (0.9950, 0.9990)
+[PASS] D1 T=1000 K, v=1/2: T~/T in (0.9650, 0.9682)
+[PASS] D1 T=  40 K, v=4/5: T~/T in (2.095, 2.125)
+[PASS] D1 T= 300 K, v=4/5: T~/T in (1.1545, 1.1600)
+[PASS] D1 T=1000 K, v=4/5: T~/T in (0.8820, 0.8870)
+[PASS] D2 sign reversal: T~>T at 510 K and T~<T at 530 K (v=1/2)
+     emulator, v=1/2: zone temperatures T/y_i
+[PASS] D3 T= 150 K, rule G2: T_em/T in (1.110, 1.115)  zones(K) [182.6, 182.7], [100.8, 100.9]
+[PASS] D3 T= 150 K, rule G3: T_em/T in (1.177, 1.182)  zones(K) [212.0, 212.1], [129.9, 130.0], [93.6, 93.7]
+[PASS] D3 T= 150 K, rule L4: T_em/T in (1.207, 1.212)  zones(K) [259.8, 259.9], [167.3, 167.4], [106.1, 106.2], [86.6, 86.7]
+[PASS] D3 T= 150 K, rule L3: T_em/T in (1.287, 1.293)  zones(K) [259.8, 259.9], [129.9, 130.0], [86.6, 86.7]
+[PASS] D3 T= 300 K, rule G2: T_em/T in (1.0370, 1.0400)  zones(K) [365.2, 365.3], [201.6, 201.7]
+[PASS] D3 T= 300 K, rule G3: T_em/T in (1.0600, 1.0630)  zones(K) [424.0, 424.1], [259.8, 259.9], [187.2, 187.3]
+[PASS] D3 T= 300 K, rule L4: T_em/T in (1.0647, 1.0677)  zones(K) [519.6, 519.7], [334.6, 334.7], [212.3, 212.4], [173.2, 173.3]
+[PASS] D3 T=1000 K, rule L3: T_em/T in (0.9780, 0.9810)  zones(K) [1732.0, 1732.1], [866.0, 866.1], [577.3, 577.4]
+[PASS] D4 gold, source model, T=2650 K, v=1/2: T~/T in (1.357, 1.366) [source: 36% peak]
+[PASS] D5 gold, source model, T=300 K, v=1/2: T~/T in (1.176, 1.183) [source: 1.18]
+
+== E. Theorem 3: photon budget, and SiC time and path length ==
+[PASS] E1 h = max s^3/(e^s-1) in (1.42143, 1.42145)  [1.4214354, 1.4214357]
+[PASS] E2 lam^3 <n(lam y)> < h*gamma on 295 grid points
+[PASS] E3 universal floor: SiC, 300 K, v=1/2, 300->318.6 K needs a path > 30 m  floor [37.67, 37.68] m
+[PASS] E4 T= 300 K, v=1/2: relaxation time in (0.36, 0.40) s  tau [0.3772, 0.3797] s, path/1e6 m [65.29, 65.72]
+[PASS] E5 T= 300 K, v=1/2: flight path for one e-folding in (6.2e7, 6.9e7) m
+     radius 50 nm: radiative conductance [3.112, 3.133] fW/K; absorbed stray power that shifts T' by 1%: [9.93, 10.00] fW
+     estimate: N2 pressure where gas conduction is 1% of radiative conductance: [0.83, 0.84] mPa
+[PASS] E4 T=1000 K, v=1/2: relaxation time in (0.19, 0.21) s  tau [0.1998, 0.2012] s, path/1e6 m [34.58, 34.82]
+[PASS] E5 T=1000 K, v=1/2: flight path for one e-folding in (3.3e7, 3.7e7) m
+     radius 50 nm: radiative conductance [9.837, 9.903] fW/K; absorbed stray power that shifts T' by 1%: [95.09, 95.73] fW
+     estimate: N2 pressure where gas conduction is 1% of radiative conductance: [4.80, 4.84] mPa
+     SiC emission at 300 K: [3.394, 3.417] 1e8 W/m^3
+     estimate: H density that heats a v=1/2 particle as much as 300 K radiation: [2.68, 2.71] 1e10 m^-3
+
+== F. negative controls (same checks, wrong input; each must be certified false) ==
+[REJECTED] F1  'T~ >= T always' (lower bound 1)
+[REJECTED] F2  upper bound gamma instead of gamma(1+v)
+[REJECTED] F3  Planck-Einstein value T~ = T/gamma as an upper bound
+[REJECTED] F4  inverted Doppler factor: <y^-4> replaced by <y^4>
+[REJECTED] F5  <y^-3> = 1 (photon budget without gamma)
+[REJECTED] F6  photon-budget lemma with 1/gamma instead of gamma
+[REJECTED] F7  two-zone nodes at +-1/sqrt(2) instead of +-1/sqrt(3)
+[REJECTED] F8  Gauss rule claimed to be an upper bound
+[REJECTED] F9  Lobatto rule claimed to be a lower bound
+[REJECTED] F10 sign threshold x* in (1.40, 1.50) at v->0
+[REJECTED] F11 SiC, 150 K, v=1/2: stationary value T~/T in (0.99, 1.01)
+[REJECTED] F12 SiC phonon frequencies raised by 20%: 300 K bracket (1.0620, 1.0650)
+[REJECTED] F13 two-zone emulator claimed exact: G2 value in the exact 150 K bracket
+
+SUMMARY: 40 positive checks, 13 negative controls, 0 failures
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,125 @@
+========================================================================
+PC-3998 verifier: core residence vs elastic delay; kinetic sum rule
+========================================================================
+
+[S0] Rigorous constants
+PASS  pi enclosure width < 1e-30
+PASS  pi in [3.14159265358979, 3.14159265358980]
+  abar/beta (Gribakin-Flambaum) via lemniscate AGM = [4.780e-01, 4.780e-01]
+PASS  abar/beta: AGM formula and Gamma(5/4) integral enclosures overlap
+PASS  abar/beta in [0.47798, 0.47800]
+
+[S1] Theorem 1 (exact algebraic split), MQDT model of Xu-Bohn
+PASS  Q == Qcore + Qlr exactly at 360 random rational points
+PASS  Qcore > 0 at all sample points (A>0, Ksr' > 0)
+PASS  Qcore == -2 d(delta)/d(eps) for rigid shift of closed levels (exact)
+PASS  k*Qlr -> -2 a_s with error O(k^2) (relative error < 50 k^2 for k=1e-2..1e-7)
+PASS  Qcore/(2 abar k S2) -> 1 with error O(k) (relative error < 50 k)
+PASS  single level: Qcore/Qlr = (2E/Delta0)(1+O(k)) near threshold
+
+[S2] Lattice Hamiltonian: Qcore = 2 pi hbar <psi_E|P_closed|psi_E> (exact)
+PASS  lattice: 2*pi*P_closed == Qcore (80 exact points)
+PASS  lattice: Wigner delay Q == Qcore + Qlr (exact)
+PASS  lattice: eigen-equation at the coupling site satisfied (exact)
+PASS  lattice: Pythagorean parametrisation c^2+s^2 = 1
+
+[S3] Thermal weights: Boltzmann(flux) vs Maxwell-Boltzmann
+PASS  <E^-1/2>_B = sqrt(pi) (kT)^-1/2
+PASS  <E^-1/2>_MB = 2/sqrt(pi) (kT)^-1/2  [Gamma(1)/Gamma(3/2), Gamma(3/2)=sqrt(pi)/2]
+  ratio <E^-1/2>_B/<E^-1/2>_MB = pi/2 ; ratio <E^1/2>_B/<E^1/2>_MB = pi/4 (exact)
+PASS  Gamma(2) == 1 and Gamma(3/2) == sqrt(pi)/2 (for the pi/4 ratio)
+
+[S4] Survival law S(t): exact Taylor-coefficient identity
+PASS  S(a) series == closed form through order a^29 (exact)
+PASS  large-t tail S ~ 2/a^2 - 12/a^4 + 120/a^6
+PASS  int_0^inf S dt = sqrt(pi) tau*,  -S'(0) = Gamma(3/2)/tau* = sqrt(pi)/(2 tau*)
+
+[S5] Inputs (SI; exact where defined)
+  reduced mass mu(Rb + KRb) [u] = [5.158e+01, 5.158e+01]
+PASS  mu(Rb+KRb) in [51.5778, 51.5780] u
+
+[S6] Benchmark: KRb + Rb at 480 nK
+  h/(k_B T)                 [s]     = [9.998e-05, 9.998e-05]
+  lambda_th                 [m]     = [3.509e-07, 3.509e-07]
+  K_unit = lambda^3 k_BT/h  [cm^3/s] = [4.320e-10, 4.320e-10]
+PASS  h/(k_B T) at 480 nK in [9.99e-5, 1.0e-4] s
+PASS  K_unit = lambda^3 kT/h equals <v pi/k^2>_MB (enclosures overlap, width<1e-20)
+  gamma_L tau_c at 11.3 kW/cm^2         = [1.753e+03, 2.695e+03]
+PASS  gamma_L tau_c > 1500 so k_f = k_ma (1 + 1/(gamma_L tau_c)) within 0.07%
+  <T>_B = k_f/K_unit (experiment)       = [1.412e-01, 1.737e-01]
+PASS  <T>_B in [0.13, 0.20]
+  N_eff = k_f tau_c / lambda^3          = [4.662e-01, 7.818e-01]
+PASS  N_eff (1 sigma box) in [0.40, 0.85]
+PASS  N_eff < 1: a single fully-thermal state can in principle saturate it
+PASS  N_eff > 0.4: needs >= 0.4 states of full weight in the thermal window
+  naive RRKM inversion rho*kT = tau/(h/kT) = [3.301e+00, 4.501e+00]
+PASS  identity: (tau kT/h) / (k_f tau/lambda^3) == K_unit/k_f (exact, point values)
+PASS  naive RRKM inversion exceeds the sum-rule N_eff by 1/<T>_B in [5.7, 7.1]
+  required d_eff = k_BT/N_eff   [uK]    = [6.140e-01, 1.030e+00]
+  shortfall vs 90 uK (144 spin states)  = [8.741e+01, 1.466e+02]
+  shortfall vs 12 mK (rovibrational)    = [1.165e+04, 1.954e+04]
+PASS  d_eff in [0.5, 1.3] uK
+PASS  spin-counted DOS short by factor > 69
+PASS  rovibrational DOS short by factor > 9000
+  d = 12 mK (rovib)      tau_RRKM = [3.999e-09, 3.999e-09] s ; h rho/<T> = [2.302e-08, 2.831e-08] s ; tau_c/that = [1.165e+04, 1.954e+04]
+  d = 90 uK (x144 spin)  tau_RRKM = [5.332e-07, 5.332e-07] s ; h rho/<T> = [3.070e-06, 3.775e-06] s ; tau_c/that = [8.741e+01, 1.466e+02]
+PASS  even with <T> correction, 90 uK DOS gives tau <= 4.2 us (>= 78x short)
+  T = 430 nK: N_eff = [3.953e-01, 6.629e-01]
+  T = 530 nK: N_eff = [5.409e-01, 9.070e-01]
+  beta (from E_beta = 45 uK) [a0]       = [1.932e+02, 1.932e+02]
+PASS  beta from E_beta=45uK in [190, 197] a0
+  abar * k_T                             = [4.937e-02, 4.937e-02]
+  Xu-Bohn Q_char(x=1) [s]                = [5.106e-07, 5.106e-07]
+PASS  Q_char(x=1) reproduces Xu-Bohn's 527 ns within 5%
+PASS  Xu-Bohn |a_s| = 0.58 abar reproduces their 54 a0 within 2%
+PASS  tau_RRKM = h/d for d = 12 mK reproduces Xu-Bohn's ~4 ns (3.9-4.1 ns)
+  <4 abar k>_B (QDT, E_beta=45uK)        = [1.750e-01, 1.750e-01]  vs experiment [1.412e-01, 1.737e-01]
+PASS  QDT transmission with E_beta = 45 uK lies within 25% of measured <T>
+  sparse RMT, x=1, d=90uK: <Qcore>_B [s] = [1.104e-08, 1.104e-08]
+  sparse RMT N_eff                       = [1.104e-04, 1.104e-04]
+PASS  sparse-RMT (x=1, |Delta0|=0.4 d, d=90 uK) N_eff < 2e-4
+PASS  sparse-RMT N_eff short of experiment by > 2000x
+  implied kinetic tau_c = <Qcore>_B/<T>  = [6.354e-08, 7.814e-08]
+  core fraction of elastic delay kT/|Delta0| = [1.333e-02, 1.333e-02]
+PASS  core fraction of the Xu-Bohn elastic delay < 1.4% (typical level)
+  P_RMT(N_eff >= 0.4), x=1, d=90uK  <= [1.224e-02, 1.224e-02]
+PASS  RMT probability of N_eff >= 0.4 (threshold formula) below 2% for x=1
+  single state must lie at E_r <= kT ln(1/N_eff,min) [nK] = [3.663e+02, 3.663e+02]
+PASS  single-state scenario needs 0 < E_r < 450 nK
+  |delta mu| allowed to stay within 4kT over 270 G [mu_B] = [1.059e-04, 1.059e-04]
+PASS  a field-robust single state needs |delta mu| < 1.1e-4 mu_B
+  Table S1, B= 30 G: R=[1.600e-02, 2.000e-02] ; beta1*I=[1.490e-02, 1.680e-02] ; R-beta1*I=[-8.010e-04, 5.101e-03] us^-1
+  Table S1, B=300 G: R=[1.500e-02, 1.900e-02] ; beta1*I=[1.490e-02, 1.680e-02] ; R-beta1*I=[-1.801e-03, 4.101e-03] us^-1
+PASS  Table S1: dark rate at 300 G is compatible with zero (weak constraint)
+  dense single-channel survival: tau* = (sqrt(pi)/2) tau_c = [2.925e-04, 3.988e-04]
+  <Qcore>_B = <T>_B tau_c   [s]          = [4.661e-05, 7.816e-05]
+PASS  <Qcore>_B (experiment-implied) in [45, 80] us
+  |<Qlr>_B|  per |a_s|=100 a0 [s]        = [1.508e-06, 1.508e-06]
+  |<Qlr>_MB| per |a_s|=100 a0 [s]        = [9.600e-07, 9.600e-07]
+PASS  long-range delay per 100 a0 is < 2 us (B) and its B/MB ratio is pi/2
+  survival after formation stops: dense single-channel S(t) vs exp(-t/tau_c)
+  (tau_c defined by the initial decay rate; a = t/tau* = 2 (t/tau_c)/sqrt(pi))
+    t/tau_c =  1 : S = [4.158e-01, 4.158e-01] ; exp = [3.679e-01, 3.679e-01]
+    t/tau_c =  2 : S = [2.102e-01, 2.102e-01] ; exp = [1.353e-01, 1.353e-01]
+    t/tau_c =  5 : S = [5.364e-02, 5.364e-02] ; exp = [6.738e-03, 6.738e-03]
+    t/tau_c = 10 : S = [1.502e-02, 1.502e-02] ; exp = [4.540e-05, 4.540e-05]
+PASS  S(t) exceeds exp(-t/tau_c) for t >= 2 tau_c (heavy t^-2 tail)
+
+[S7] Negative controls (each must FAIL its check)
+OK    mutation detected: M1 sign of dG/dE flipped in Qlr
+OK    mutation detected: M2 factor A dropped from Qcore
+OK    mutation detected: M3 lattice energy-normalisation N^2 = 1/(2 pi s)
+OK    mutation detected: M4 lattice dG/dE sign flipped
+OK    mutation detected: M5 non-Pythagorean parametrisation s = 2t/(1-t^2)
+OK    mutation detected: M6 survival series with Gamma(n/2) instead of Gamma(1+n/2)
+OK    mutation detected: M7 Maxwell-Boltzmann instead of flux weighting in K_unit
+OK    mutation detected: M8 hbar instead of h in lambda_th
+OK    mutation detected: M9 a_s = +abar Ksr(0) (wrong sign)
+OK    mutation detected: M10 Qcore = +2 d(delta)/d(eps)
+OK    mutation detected: M11 abar/beta from AGM(2,1)
+OK    mutation detected: M12 sum rule with K_unit in place of measured k_f
+PASS  all 12 negative-control mutations detected
+
+========================================================================
+checks run: 50 ; failures: 0 ; negative controls: 12
+RESULT: ALL CHECKS PASSED
