@@ -19,6 +19,15 @@ Properties
 Run:   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
 Optional (NOT part of the certified run, uses floats):  python3 -I -B verify_all.py --egpe
   re-runs the exploratory float eGPE stripe solver that produced the data in Part D.
+
+Scope of Part C (revision 2)
+  * f_s = 0.90 of He et al. (arXiv:2512.13280) is a SIMULATED Leggett-bound value for the metastable
+    trapped stripe state produced by a real-time teGPE ramp (no temperature or noise term; the
+    experimental thermal cloud is absent from the simulation).  It is not measured and not finite-T.
+  * C4/C5 are certified arithmetic on a CONDITIONAL input (a continuous stripe branch with C = 0.436
+    at the nbar = 100 um^-2 roton parameters).  C6 certifies that no such branch bifurcates there:
+    the uniform state of the infinite-system T = 0 eGPE is linearly stable at nbar = 100 um^-2.
+    C7 certifies that mean field alone (no LHY) is roton-unstable there.
 """
 import sys
 from fractions import Fraction as Fr
@@ -669,6 +678,52 @@ def lambda2(T_nK):
     return I(H * H) / (2 * PI * M_ER * KB * T)
 
 
+def roton_gap(nb, theta_deg, a, b, lhy=True, nsub=6, nq=16):
+    """Certified enclosure of min_k nbar r(k) / (hbar omega_z) for the uniform state of the
+    quasi-2D eGPE used in Part D (same model and same LHY form as the --egpe float solver).
+    Lengths in units of l_z, n = nbar l_z^2, add = a_dd/l_z, a_s = add/eps_dd, X = n add:
+        nbar r(q) = q^2/2 + g0 X [ (1/eps + 3cos^2 - 1) - 3 cos^2 F(q) ] + K X^{3/2} add,
+        g0 = 2 sqrt(2pi),   q = k_y l_z/sqrt2,   d = 3 g0 X cos^2 (as in d_param),
+        K X^{3/2} add = (15/4) c_L n^{3/2},  c_L = (2/5) gamma sqrt(2pi/5) pi^{-5/4},
+        gamma = (32/3) 4 pi a_s sqrt(a_s^3/pi) (1 + (3/2) eps^2)  =>
+        K = (15/4)(2/5)(128/3) sqrt(pi) (1 + 3 eps^2/2) eps^{-5/2} sqrt(2pi/5) pi^{-5/4}.
+    k along y minimizes U(k) at fixed |k|, so this is the global minimum over 2D k.
+    d/dq of q^2/2 - d F(q) is the roton function h(q), which is < 0 below and > 0 above the
+    certified root interval [a, b] (valid for the whole parameter box), so the minimum over
+    q in [0, inf) lies in [a, b].  The box a_dd in [65,66] a0, omega_z in 2pi[813,827] Hz is split
+    into nsub x nsub sub-boxes and [a, b] into nq pieces; on a piece [p, p'] the lower bound uses
+    p^2/2 and F(p') (F increasing, cos^2 > 0)."""
+    s, c = sincos_deg(theta_deg)
+    eps = EPS_DD
+    g0 = 2 * sqrt_I(2 * PI)
+    br0 = 1 / I(eps) + 3 * c * c - 1
+    c3 = 3 * c * c
+    K = (Fr(15, 4) * Fr(2, 5) * Fr(128, 3) * SQRTPI * (1 + Fr(3, 2) * eps * eps)
+         * sqrt_I(2 * PI / 5) / (PI * sqrt_I(SQRTPI)) / (I(eps) * I(eps) * sqrt_I(I(eps))))
+    a, b = Fr(a), Fr(b)
+    qs = [a + (b - a) * k / nq for k in range(nq + 1)]
+    Fp = [F_all(I(q))[0] for q in qs]
+    lo_all, hi_all = None, None
+    for i in range(nsub):
+        add_a0 = I(65 + Fr(i, nsub), 65 + Fr(i + 1, nsub))
+        for j in range(nsub):
+            w = 2 * PI * I(813 + Fr(14 * j, nsub), 813 + Fr(14 * (j + 1), nsub))
+            l = sqrt_I(HBAR / (M_ER * w))
+            add = add_a0 * A0 / l
+            X = I(Fr(nb) * 10 ** 12) * l * l * add
+            L = K * X * sqrt_I(X) * add if lhy else I(0)
+            lo_box, hi_box = None, None
+            for k in range(nq):
+                p, pp = qs[k], qs[k + 1]
+                lo = (I(p) * I(p) / 2 + g0 * X * (br0 - c3 * Fp[k + 1]) + L).lo
+                hi = (I(pp) * I(pp) / 2 + g0 * X * (br0 - c3 * Fp[k]) + L).hi
+                lo_box = lo if lo_box is None else min(lo_box, lo)
+                hi_box = hi if hi_box is None else min(hi_box, hi)
+            lo_all = lo_box if lo_all is None else min(lo_all, lo_box)
+            hi_all = hi_box if hi_all is None else max(hi_all, hi_box)
+    return I(lo_all, max(lo_all, hi_all))
+
+
 # ==================================================================================
 # PART D.  Stored output of the exploratory float eGPE solver (theta=70 deg, eps_dd=1.46,
 #          omega_z=2pi*820 Hz, nbar=200 um^-2, G l_z = 0.305).  Certified arithmetic only.
@@ -780,8 +835,15 @@ def main():
                % (nb, fmt(d, 5), fmt(I(a, b), 5), fmt(I(a, b) * SQRT2 / (l * 10 ** 6), 4)), ok_root)
         print("      Phi(q*) = %s   kappa = tan(theta) Phi/4 = %s" % (fmt(Ph, 5), fmt(kappa, 5)))
     kappa = kap[100][0]
-    C_fs = sqrt_I(Fr(19, 100))          # single-harmonic contrast with f_s = 0.90
-    print("contrast with Leggett f_s=0.90 (single harmonic): C = sqrt(0.19) = %s" % fmt(C_fs, 5))
+    # f_s = 0.90 is the SIMULATED Leggett-bound value of He et al. (real-time teGPE ramp, no
+    # temperature or noise term, thermal cloud absent; the trapped stripe state is metastable).
+    # It is not a measured value and not a finite-temperature value.
+    C_fs = sqrt_I(Fr(19, 100))          # single-harmonic contrast with f_s = sqrt(1-C^2) = 0.90
+    print("simulated f_s=0.90 (He et al.: T=0 real-time teGPE ramp, metastable trapped stripe; not measured)")
+    print("single-harmonic contrast with Leggett f_s=0.90: C = sqrt(0.19) = %s" % fmt(C_fs, 5))
+    print("CONDITIONAL ILLUSTRATION (not a certified prediction for the experiment): weak-contrast law")
+    print("  of Theorem 7 evaluated at nbar=100 um^-2, as if a continuous stripe branch with contrast C existed")
+    print("  there; in this model the uniform state is linearly stable at nbar=100 (see C6)")
     pref = PI * HBAR * HBAR * (Fr(100) * 10 ** 12) / (2 * M_ER * KB) * 10 ** 9   # nK
     rows = []
     for Cv in (Fr(1, 5), Fr(3, 10), None, Fr(6, 10)):
@@ -800,9 +862,19 @@ def main():
     report("C3 Prokof'ev-Svistunov D_c = ln(380/g~) < 12.1 (since 380/g~ < e^12.1)",
            (380 / gt).hi < e121.lo)
     CC, Tm, Dm = rows[2]
-    report("C4 f_s=0.90 stripe: D_m=4/(kappa C^2) = %s > 25 > D_c -> stripes melt first" % fmt(Dm, 2),
-           Dm.lo > 25)
-    report("C5 f_s=0.90 stripe: T_m^(0) = %s nK < 70 nK" % fmt(Tm, 2), Tm.hi < 70)
+    report("C4 [conditional illustration] C=0.436 on a continuous branch: D_m=4/(kappa C^2) = %s > 25 > D_c"
+           % fmt(Dm, 2), Dm.lo > 25)
+    report("C5 [conditional illustration] same assumption: T_m^(0) = %s nK < 70 nK" % fmt(Tm, 2), Tm.hi < 70)
+    gap100 = roton_gap(100, 70, kap[100][1], kap[100][2])
+    report("C6 uniform state at nbar=100 um^-2 linearly stable: min_k nbar r(k)/(hbar w_z) = %s > 0"
+           % fmt(gap100, 5), gap100.pos())
+    print("      -> no stripe branch bifurcates at nbar=100 (roton gap open); Theorem 7 is not applicable")
+    print("         there, so C4/C5 are conditional numbers, not certified values for the experiment")
+    gapMF = roton_gap(100, 70, kap[100][1], kap[100][2], lhy=False)
+    report("C7 same model without LHY (mean field, He et al. Eq. 1): min_k nbar r(k)/(hbar w_z) = %s < 0"
+           % fmt(gapMF, 5), gapMF.neg())
+    print("      -> mean field alone is roton-unstable at nbar=100 (the 'RI' label of He et al. Fig. 1a);")
+    print("         the LHY term reopens the gap in the infinite-system eGPE")
     print()
     print("== PART D: strongly modulated eGPE stripe (nbar=200 um^-2, float data, certified arithmetic) ==")
     d, Axx, Jphi, Jcrit, rnum = part_D()
@@ -842,6 +914,8 @@ def main():
          lambda: certify_root(kap[100][3], Fr(30, 100), Fr(40, 100))),
         ("N13 untilted dipoles theta=0: positive orientational stiffness",
          lambda: orient_positive(Fr(0))),   # sin^2(0) = 0 exactly -> J^x = 0
+        ("N14 roton gap at nbar=100 without the LHY term: uniform state stable",
+         lambda: roton_gap(100, 70, kap[100][1], kap[100][2], lhy=False).pos()),
     ]
     neg_ok = True
     nfail = 0
@@ -952,6 +1026,17 @@ def egpe_float():
     fGn = ((tab[1.02][1][2] - tab[1.02][1][0]) - (tab[0.98][1][2] - tab[0.98][1][0])) / (2 * h * 2 * dn)
     fnn = (tab[1.02][1][1] - 2 * E0[1] + tab[0.98][1][1]) / dn ** 2
     print("J^y/(hbar^2 nbar/m) fixed n: %.4f ; fixed mu: %.4f" % (fGG / n, (fGG - fGn ** 2 / fnn) / n))
+    # Revision 2: search for a stationary stripe at nbar = 100 um^-2 (the He et al. reference density).
+    # Strong seeds (amp 0.9, C ~ 0.99) at G l_z in [0.20, 0.40] and a weak seed (amp 0.22, C ~ 0.44)
+    # at the roton G* l_z ~ 0.27 all relax to the uniform state (C -> 0, E -> E_uniform).
+    P = params(70, 1.46, 820, 100)
+    n = P['n']
+    Eu = 0.5 * Uy(0, P) * n * n + P['cL'] * n ** 2.5
+    print("nbar=100 um^-2: uniform E/area = %.9f" % Eu)
+    for G, amp in ((0.20, 0.9), (0.25, 0.9), (0.30, 0.9), (0.35, 0.9), (0.40, 0.9), (0.27, 0.22)):
+        E, rho, dens = solve(P, G, amp=amp)
+        print("  seed amp=%.2f G l_z=%.2f -> C=%.4f  E-E_uniform=%.2e"
+              % (amp, G, (max(dens) - min(dens)) / (max(dens) + min(dens)), E - Eu))
 
 
 if __name__ == "__main__":

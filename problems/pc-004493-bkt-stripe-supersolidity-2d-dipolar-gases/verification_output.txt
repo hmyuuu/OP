@@ -36,7 +36,11 @@ tan/(4 sqrt2)     = [0.4856, 0.4857]  (lower bound on kappa from Phi >= 1/sqrt2)
       Phi(q*) = [0.92473, 0.93927]   kappa = tan(theta) Phi/4 = [0.63517, 0.64515]
 [PASS] C1 nbar=200 um^-2: d=[0.32847, 0.33639], unique roton root q*=[0.28984, 0.32094], G*=[1.4974, 1.6724] um^-1
       Phi(q*) = [1.02683, 1.09774]   kappa = tan(theta) Phi/4 = [0.70530, 0.75401]
-contrast with Leggett f_s=0.90 (single harmonic): C = sqrt(0.19) = [0.43588, 0.43589]
+simulated f_s=0.90 (He et al.: T=0 real-time teGPE ramp, metastable trapped stripe; not measured)
+single-harmonic contrast with Leggett f_s=0.90: C = sqrt(0.19) = [0.43588, 0.43589]
+CONDITIONAL ILLUSTRATION (not a certified prediction for the experiment): weak-contrast law
+  of Theorem 7 evaluated at nbar=100 um^-2, as if a continuous stripe branch with contrast C existed
+  there; in this model the uniform state is linearly stable at nbar=100 (see C6)
       C=[0.200, 0.200] : kappa C^2=[0.0254, 0.0259]  T_m^(0)=[11.66, 11.86] nK  D_m=4/(kappa C^2)=[155.00, 157.44]
       C=[0.300, 0.300] : kappa C^2=[0.0571, 0.0581]  T_m^(0)=[26.25, 26.67] nK  D_m=4/(kappa C^2)=[68.89, 69.98]
       C=[0.435, 0.436] : kappa C^2=[0.1206, 0.1226]  T_m^(0)=[55.41, 56.29] nK  D_m=4/(kappa C^2)=[32.63, 33.15]
@@ -44,8 +48,14 @@ contrast with Leggett f_s=0.90 (single harmonic): C = sqrt(0.19) = [0.43588, 0.4
       nbar lambda_T^2 at T=30 nK, nbar=100 um^-2: [61.22, 61.23]
 [PASS] C2 effective 2D coupling g~ = sqrt(8pi)(a_s/l_z)(1+eps(3cos^2-1)) = [0.00225, 0.00232] > 0
 [PASS] C3 Prokof'ev-Svistunov D_c = ln(380/g~) < 12.1 (since 380/g~ < e^12.1)
-[PASS] C4 f_s=0.90 stripe: D_m=4/(kappa C^2) = [32.63, 33.15] > 25 > D_c -> stripes melt first
-[PASS] C5 f_s=0.90 stripe: T_m^(0) = [55.41, 56.29] nK < 70 nK
+[PASS] C4 [conditional illustration] C=0.436 on a continuous branch: D_m=4/(kappa C^2) = [32.63, 33.15] > 25 > D_c
+[PASS] C5 [conditional illustration] same assumption: T_m^(0) = [55.41, 56.29] nK < 70 nK
+[PASS] C6 uniform state at nbar=100 um^-2 linearly stable: min_k nbar r(k)/(hbar w_z) = [0.00708, 0.00809] > 0
+      -> no stripe branch bifurcates at nbar=100 (roton gap open); Theorem 7 is not applicable
+         there, so C4/C5 are conditional numbers, not certified values for the experiment
+[PASS] C7 same model without LHY (mean field, He et al. Eq. 1): min_k nbar r(k)/(hbar w_z) = [-0.01121, -0.01022] < 0
+      -> mean field alone is roton-unstable at nbar=100 (the 'RI' label of He et al. Fig. 1a);
+         the LHY term reopens the gap in the infinite-system eGPE
 
 == PART D: strongly modulated eGPE stripe (nbar=200 um^-2, float data, certified arithmetic) ==
       d = [0.32847, 0.33639] ; q1 = G l/sqrt2 = [0.21566, 0.21567]
@@ -71,6 +81,7 @@ contrast with Leggett f_s=0.90 (single harmonic): C = sqrt(0.19) = [0.43588, 0.4
 [correctly FAILED] N11 F without e^{q^2} against quadrature
 [correctly FAILED] N12 roton root claimed in [0.30,0.40] (nbar=100)
 [correctly FAILED] N13 untilted dipoles theta=0: positive orientational stiffness
+[correctly FAILED] N14 roton gap at nbar=100 without the LHY term: uniform state stable
 
-checks passed: 32/32 ; negative controls failing as required: 13/13
+checks passed: 34/34 ; negative controls failing as required: 14/14
 ALL CHECKS PASSED

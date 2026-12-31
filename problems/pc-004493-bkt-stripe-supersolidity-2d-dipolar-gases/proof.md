@@ -2,7 +2,9 @@
 
 **Contributor (sole):** Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
 
-**Status: Partial Result.** This is not a full solution. The card asks for experimental data, and this work has no new data. It gives exact structural theorems, exact mean-field stiffness formulas, a quantitative ordering criterion, and certified numbers for the parameters of He et al. (arXiv:2512.13280). Section 9 lists the open gaps.
+**Status: Partial Result.** This is not a full solution. The card asks for experimental data, and this work has no new data. It gives exact structural theorems, exact mean-field stiffness formulas, a quantitative ordering criterion, and certified numbers at the parameters of He et al. (arXiv:2512.13280). The weak-contrast "stripes melt first" numbers for the He et al. 70° state are a conditional illustration, not a certified prediction for the experiment (Section 8). Section 9 lists the open gaps.
+
+*Revision 2.* (i) f_s = 0.90 is now described correctly. It is a simulated Leggett-bound value from the real-time teGPE ramp of He et al. That equation has no temperature or noise term. The thermal cloud is absent from the simulation. The stripe state is metastable. The value is not measured and not a finite-temperature value. (ii) The C = 0.436 numbers (T_m^(0), D_m) are restated as a conditional extrapolation. New certified checks C6–C7 show why: at n̄ = 100 μm⁻² the uniform state of the infinite-system T = 0 eGPE is linearly stable. So no stripe branch bifurcates there for Theorem 7 to act on. The exploratory float solver also finds no stationary stripe with C = 0.436 there.
 
 ---
 
@@ -25,11 +27,11 @@ Main results:
    This is strictly positive for 0 < θ < 90°. So the tilt pins the stripe direction, and stripe quasi-order survives at T > 0. (An isotropic 2D smectic has no such order at T > 0; see Toner and Nelson.)
 5. **Weak-contrast law (Theorem 7).** Near a continuous stripe onset, K_Θ/K_φ = κ C² + O(C⁴). Here κ = (tan θ/4) Φ(q*) and Φ(q)² = [F/(qF')]·[1 − qF''/F']/2. Φ ≥ 1/√2 for all q (Lemma 6). C is the density contrast. q* = G* l_z/√2 is the dimensionless roton momentum.
 6. **Ordering criterion (Corollary 8).** Stripe melting happens at a phase-space density D ≥ D_m = 4/(κC²). The coherence transition happens at D_c. If D_m > D_c, the stripes melt first.
-7. **He et al. parameters (certified).** ¹⁶⁶Er, θ = 70°, ε_dd = 1.46, ω_z = 2π×820(7) Hz, n̄ = 100 μm⁻². These give l_z = 272.6 nm, q* ∈ [0.1888, 0.1966], Φ(q*) ∈ [0.925, 0.940], κ ∈ [0.635, 0.646]. For the reported Leggett superfluid fraction f_s = 0.90 (single-harmonic contrast C = 0.436): T_m^(0) ∈ [55.4, 56.3] nK and D_m ∈ [32.6, 33.2]. For the uniform gas, D_c ≤ 12.1. **Prediction: in this weakly modulated regime the stripes melt first. Phase coherence is lost later, at the BKT point of the unmodulated gas.**
+7. **He et al. parameters (certified) and a conditional illustration.** ¹⁶⁶Er, θ = 70°, ε_dd = 1.46, ω_z = 2π×820(7) Hz, n̄ = 100 μm⁻². These give l_z = 272.6 nm, q* ∈ [0.1888, 0.1966], Φ(q*) ∈ [0.925, 0.940], κ ∈ [0.635, 0.646]. For the uniform gas, D_c ≤ 12.1. At n̄ = 100 μm⁻² the uniform state of the infinite-system T = 0 eGPE is linearly stable. Its certified roton gap is min_k n̄ r(k) ∈ [0.0070, 0.0081] ħω_z (C6). Without the LHY term the gap is negative, [−0.0113, −0.0102] ħω_z (C7). That matches the mean-field "roton instability" label of He et al. Fig. 1a. So at n̄ = 100 μm⁻² no stripe branch bifurcates from the uniform state, and Theorem 7 has nothing to act on. The exploratory float solver also finds no stationary stripe there. *Conditional illustration, not a certified prediction for the experiment:* suppose a stripe with single-harmonic contrast C = 0.436 lay on a continuous branch with the n̄ = 100 μm⁻² roton parameters. (C = 0.436 is the single-harmonic contrast that gives Leggett f_s = 0.90.) Then T_m^(0) ∈ [55.4, 56.3] nK and D_m ∈ [32.6, 33.2] > D_c, so the stripes would melt first. The value f_s = 0.90 ± 0.01 of He et al. comes from a simulation, not a measurement. It is a Leggett bound for a metastable trapped stripe state. A zero-temperature real-time teGPE ramp produces that state. The ramp has no thermal noise, and the experimental thermal cloud is absent from it. That state is outside this equilibrium model (Section 8, G3).
 8. **Strong-contrast regime (eGPE numerics + certified arithmetic).** At the same interaction parameters, the infinite-system T = 0 eGPE has a strongly first-order stripe onset. The onset lies between n̄ = 150 and 180 μm⁻². The stripe state has C ≈ 0.99 and f_s ≈ 0.06–0.12. At n̄ = 200 μm⁻²: J_Θ^x = 51.4, J_φ = 0.2506, and J_Θ^y ≈ 0.518, all in units of ħ²n̄/m. The ratio is J_Θ/J_φ ≈ 20.6. **In this regime coherence is lost first, and a normal (incoherent) stripe phase is left over a wide temperature range.** This is consistent with the incoherent stripes that He et al. observe at θ = 80°.
 9. **Diagnostic (Section 7).** The one-body momentum distribution has peaks at k = jG₀ŷ. Their algebraic exponents obey the sum rule η_j = η_φ + j² η_G. A single coherence measurement of the central and first side peaks therefore gives both η_φ and η_G. So it tells which order is lost first.
 
-All exact identities, all interval enclosures, and 13 negative controls are in `verify_all.py`. Its output is in `verification_output.txt`.
+All exact identities, all interval enclosures (34 checks), and 14 negative controls are in `verify_all.py`. Its output is in `verification_output.txt`.
 
 ---
 
@@ -190,7 +192,7 @@ Separately: J_Θ^x/(ħ²n̄/m) = (C²/4) d tan²θ F(q*)/q*² and J_Θ^y/(ħ²n�
 
 *Proof.* |ρ₁|² = n̄²C²/4. The curvatures are ∂²_{k_x} r = (ħ²/(mn̄)) d tan²θ F/q² and ∂²_{k_y} r = (ħ²/(2mn̄))(1 − dF''). The superfluid side is J_φ = (ħ²n̄/m)(1 − C²)^{1/4} + O(C⁴) (verifier A7: ⟨1/ν⟩ = (1 − C²)^{−1/2}; f_s = (1 − C²)^{1/2} to all orders for a single harmonic; N8 fails). ∎
 
-So K_Θ is O(C²) and vanishes at the onset, while K_φ stays near n̄. Weakly modulated stripes always melt first. The prefactor κ ≥ tan θ/(4√2) depends only on the tilt and the roton momentum.
+So K_Θ is O(C²) and vanishes at the onset, while K_φ stays near n̄. Near a continuous onset, weakly modulated stripes therefore melt first. (This needs a continuous stripe branch. Section 8 shows that the infinite-system model has no such branch at n̄ = 100 μm⁻² for the He et al. parameters.) The prefactor κ ≥ tan θ/(4√2) depends only on the tilt and the roton momentum.
 
 **Corollary 8 (phase-space-density criterion).** Suppose J_Θ does not grow under renormalization. Then T_m ≤ T_m^(0) := π ħ² K_Θ^{bare}/(2 m k_B). Equivalently, the stripes melt at a phase-space density D ≥ D_m := 4 n̄/K_Θ^{bare} = 4/(κC²) (weak contrast). Let D_c be the phase-space density of the coherence transition. If D_m > D_c, then T_m < T_φ.
 
@@ -204,14 +206,21 @@ The converse statement is also useful. "Coherence first" (T_φ < T_m) needs a su
 2. **Momentum-peak sum rule.** Theorems 1 and 3 imply that the one-body density matrix, averaged over position, contains Σ_j c_j² e^{ijG₀Δy} |Δ|^{−η_φ}|Δ|^{−j²η_G}. So the momentum distribution near k = jG₀ŷ diverges as |k − jG₀ŷ|^{η_j − 2}, with η_j = η_φ + j² η_G (verifier A6; N7 shows that a φ–Θ cross covariance would break the rule). In a box of size L the peak height scales as L^{2 − η_j}. The difference η₁ − η₀ = η_G. So one interference measurement gives both exponents.
    - *Stripes first (weak contrast):* η₁ − η₀ reaches 1/4 while η₀ < 1/4. Above T_m the side peaks lose their power law and the central peak keeps it. The central exponent reaches 1/4 later, at T_φ.
    - *Coherence first (strong contrast):* η₀ reaches 1/4 while the stripe structure factor S(k ≈ G₀) still has j²η_G < 1/4. Above T_φ, every interference peak goes away. The density stripes stay ("normal stripe" phase, as at θ = 80° in He et al.).
-3. **g₁ ellipticity.** The contours of g₁ are ellipses x²/J_φ^x + y²/J_φ^y = const. Their axis ratio is (n_s^{xx}/n_s^{yy})^{1/2}. In mean field it is (⟨ν⟩⟨1/ν⟩)^{1/2}: 1.05 for f_s = 0.90 and 3.99 for the strongly modulated eGPE state (Part D).
+3. **g₁ ellipticity.** The contours of g₁ are ellipses x²/J_φ^x + y²/J_φ^y = const. Their axis ratio is (n_s^{xx}/n_s^{yy})^{1/2}. In mean field it is (⟨ν⟩⟨1/ν⟩)^{1/2}: 1.05 for a single-harmonic profile with Leggett f_s = 0.90, and 3.99 for the strongly modulated eGPE state (Part D).
 4. **Finite size.** Over N_s stripes the stripe-phase correlation is about N_s^{−η_G}. At η_G = 1/4 and N_s = 3 this is 0.76. So 2–4 stripes cannot show the melting transition. A box with N_s ≳ 20, plus finite-size scaling of S(G₀) ∝ L^{2 − η_G}, is needed.
 
 ---
 
 ## 8. Application to the experiment of He et al. (arXiv:2512.13280)
 
-**Inputs.** ¹⁶⁶Er (m = 165.93029(1) u), a_dd = 65.5 a₀ (widened to [65, 66] a₀), ε_dd = 1.46, θ = 70°, ω_z = 2π×820(7) Hz. h and k_B are exact SI values. u and a₀ are CODATA values with ±1σ intervals. Reference density n̄ = 100 μm⁻²; this is the value used in the paper's stability diagram, which also gives l_z = 272 nm.
+**Inputs.** ¹⁶⁶Er (m = 165.93029(1) u), a_dd = 65.5 a₀ (widened to [65, 66] a₀), ε_dd = 1.46, θ = 70°, ω_z = 2π×820(7) Hz. h and k_B are exact SI values. u and a₀ are CODATA values with ±1σ intervals. Reference density n̄ = 100 μm⁻²; this is the value used in the paper's stability diagram (Fig. 1a), which also gives l_z = 272 nm. That diagram is computed from the mean-field Bogoliubov spectrum (Eq. (1) of He et al., no LHY term).
+
+**What the value f_s = 0.90 is (checked in arXiv:2512.13280v1).**
+- The value is in the main text: "In the simulation, the stripe crystals at 70° are connected through a pronounced density in between, giving a large superfluid fraction according to Leggett’s bounds [41, 42, 5] (f_s = 0.90 ± 0.01)." (He et al., main text, paragraph after Fig. 2; quote typography as in the arXiv HTML.) So it is a simulated Leggett-bound value. It is not a measured value.
+- Supplement §3 gives the simulation. It solves the time-dependent extended GPE (teGPE) for the condensate wave function in the 3D trap with N = 32000. It uses "a 10ms linear ramp of the scattering length from an initial value to a final one plus a holding time of 15ms". For θ = 70°, ε_dd goes from 1.2 to 1.466. The initial state comes from the imaginary-time eGPE. Eq. (1) has no temperature term and no noise term. So this is a zero-temperature, real-time, deterministic simulation.
+- Supplement §6: the theory–experiment discrepancy "is due to the experimental thermal cloud, which is absent in the simulations".
+- Supplement §4: imaginary-time solutions show that the Fig. 2 stripe states "are metastable states". For θ = 70° the ground state "is given by an elongated gas". The main text also says the teGPE "suggests the metastability of the stripe state".
+- So f_s = 0.90 belongs to a metastable stripe state that the ramp produces dynamically. It is not a finite-temperature value, and it is not an equilibrium value.
 
 **Certified outputs (`verify_all.py` Part C).**
 
@@ -226,50 +235,61 @@ The converse statement is also useful. "Coherence first" (T_φ < T_m) needs a su
 | κ (n̄ = 200 μm⁻², q* ∈ [0.290, 0.321]) | [0.705, 0.754] |
 | D at 30 nK, n̄ = 100 μm⁻² | [61.22, 61.23] |
 
-Stripe-melting scales from the weak-contrast law (n̄ = 100 μm⁻²):
+**Reconciliation with Part D (certified, verifier C6–C7).** The uniform state of the same infinite-system quasi-2D eGPE as Part D has the inverse static response
+
+n̄ r(k) = ħ²k²/(4m) + n̄[g_s + g_dd(3cos²θ − 1) − 3 g_dd cos²θ F(k l_z/√2)] + (15/4) c_L n̄^{3/2}
+
+for k along y. The term c_L n^{5/2} is the Gaussian-averaged LHY energy. It uses Q₅ ≈ 1 + (3/2)ε_dd², the same as the float solver. Along y, Ũ is smallest at fixed |k|. The q-derivative of the k-dependent part is the roton function h(q), so the minimum over k lies in the certified root interval of q*. The verifier subdivides the box a_dd ∈ [65, 66] a₀, ω_z ∈ 2π×[813, 827] Hz. It certifies:
+- C6: min_k n̄ r(k) ∈ [0.00708, 0.00809] ħω_z > 0 at n̄ = 100 μm⁻². The uniform state is linearly stable, so it is a strict local minimum, and no stripe branch bifurcates there. With the exact Re Q₅(1.46) = 4.43 instead of 4.20, the LHY term is larger, and the float gap rises from 0.0076 to 0.0086 ħω_z.
+- C7: without the LHY term, min_k n̄ r(k) ∈ [−0.01121, −0.01022] ħω_z < 0. Mean field alone is roton-unstable at n̄ = 100 μm⁻². This agrees with the "RI" label of He et al. Fig. 1a. Negative control N14 confirms that C6 fails without the LHY term.
+
+The float solver of Part D agrees (exploratory, `verify_all.py --egpe`). At n̄ = 100 μm⁻², imaginary-time relaxation always ends in the uniform state, with C → 0 and E − E_uniform ≈ 10⁻¹⁷. This holds for strong seeds (C ≈ 0.99) at G l_z ∈ {0.20, 0.25, 0.30, 0.35, 0.40}. It also holds for a weak seed (C ≈ 0.44) at the roton wavevector G* l_z ≈ 0.27. The first stripe state below the uniform energy appears between n̄ = 150 and 180 μm⁻², with C ≈ 0.99. **So at n̄ = 100 μm⁻² this model has no continuous stripe branch (certified, C6), and the float search finds no stationary stripe at all, in particular none with C = 0.436. Theorem 4 and Proposition 5 therefore cannot be evaluated on such a state.** The only stripe minimizers that were found are strongly modulated, and they are treated below. The trapped f_s = 0.90 state of He et al. is metastable and made dynamically. Its contrast is set by the trap and by the ramp. Neither is in this model. Evaluating Theorem 4 and Proposition 5 on that simulated trapped profile would give its real stiffness ratio. The profile is not public, so this was not done (gap G3).
+
+**Conditional illustration: the weak-contrast law at the n̄ = 100 μm⁻² roton parameters.** The table below is certified arithmetic on a hypothetical input. The input is a continuous stripe branch with contrast C at q* ∈ [0.1888, 0.1966]. By C6, no such branch bifurcates from the uniform state at n̄ = 100 μm⁻² in this model. So these numbers are an illustrative extrapolation of Theorem 7. They are not certified values for the experiment.
 
 | contrast C | κC² | T_m^(0) (nK) | D_m = 4/(κC²) |
 |---|---|---|---|
 | 0.20 | [0.0254, 0.0259] | [11.7, 11.9] | [155.0, 157.5] |
 | 0.30 | [0.0571, 0.0581] | [26.2, 26.7] | [68.9, 70.0] |
-| 0.436 (f_s = 0.90) | [0.1206, 0.1226] | [55.4, 56.3] | [32.6, 33.2] |
+| 0.436 (single-harmonic C for Leggett f_s = 0.90) | [0.1206, 0.1226] | [55.4, 56.3] | [32.6, 33.2] |
 | 0.60 | [0.2286, 0.2323] | [105.0, 106.7] | [17.2, 17.5] |
 
 **Coherence transition of the unmodulated gas.** The effective 2D coupling is g̃ = √(8π)(a_s/l_z)[1 + ε_dd(3cos²θ − 1)] ∈ [0.00225, 0.00232]. The Prokof'ev–Ruebenacker–Svistunov result for weakly interacting 2D gases, D_c = ln(380/g̃), then gives D_c < 12.1 (certified, C3). With only the contact coupling g̃ is ≈ 0.044 and D_c ≈ 9.1. Using this formula for tilted dipoles near a roton is a heuristic (gap G4).
 
-**Conclusion for the weakly modulated state** (the reported f_s = 0.90 and C ≈ 0.44). D_m ≈ 33 > 25 > D_c (C4). So the stripes reach their BKT point at a phase-space density where the gas is still deep in the superfluid regime. For the opposite order, the superfluid fraction would have to fall below κC² ≈ 0.12 at D > 33. In a weakly interacting 2D gas the jump happens at f_s = 4/D_c ≳ 0.33. **Prediction: on heating, the stripes melt first, near or below T_m^(0) ≈ 56 nK if C stays at 0.44. Algebraic phase coherence survives, and is lost later by the BKT transition of the unmodulated anisotropic gas.** This matches the cylindrical PIMC of arXiv:2610.23687 (modulation lost first, superfluid signal remains above melting) in its weak-modulation regime.
+**Conditional reading for a weakly modulated state.** Assume a weakly modulated equilibrium stripe state with C ≈ 0.44 on a continuous branch with these roton parameters. Then D_m ≈ 33 > 25 > D_c (C4, a certified inequality on this conditional input). The stripes would reach their BKT point while the gas is still deep in the superfluid regime. For the opposite order, the superfluid fraction would have to fall below κC² ≈ 0.12 at D > 33. In a weakly interacting 2D gas the jump happens at f_s = 4/D_c ≳ 0.33. **Under this assumption, the stripes would melt first on heating, near or below T_m^(0) ≈ 56 nK, if C stayed at 0.44. Algebraic phase coherence would survive, and would be lost later by the BKT transition of the unmodulated anisotropic gas.** This is a conditional extrapolation, not a prediction certified for the He et al. sample. The assumption fails in the infinite-system model at n̄ = 100 μm⁻² (C6). The f_s = 0.90 state is a metastable trapped state from a zero-temperature real-time ramp. Its finite-temperature contrast C(T) is unknown. The conditional ordering agrees in direction with the cylindrical PIMC of arXiv:2610.23687 in its weak-modulation regime: modulation is lost first, and a superfluid signal remains above melting.
 
-**Strongly modulated regime (Part D).** I scanned the infinite-system T = 0 eGPE with an exploratory float solver (embedded in `verify_all.py --egpe`) at the same interaction parameters. The uniform state is linearly stable up to n̄ ≈ 210 μm⁻². But a strongly modulated stripe state already has lower energy between n̄ = 150 and 180 μm⁻². The onset is therefore strongly first order, directly into C ≈ 0.99 and f_s ≈ 0.06–0.12. At n̄ = 200 μm⁻² (G₀ l_z = 0.305) the verifier certifies, for the stored profile:
+**Strongly modulated regime (Part D).** I scanned the infinite-system T = 0 eGPE with an exploratory float solver (embedded in `verify_all.py --egpe`) at the same interaction parameters. The uniform state is linearly stable up to n̄ ≈ 210 μm⁻² (float). At n̄ = 100 μm⁻² this is certified (C6). But a strongly modulated stripe state already has lower energy between n̄ = 150 and 180 μm⁻². The onset is therefore strongly first order, directly into C ≈ 0.99 and f_s ≈ 0.06–0.12. At n̄ = 200 μm⁻² (G₀ l_z = 0.305) the verifier certifies, for the stored profile:
 - J_Θ^x ∈ [50.76, 51.98] ħ²n̄/m (Theorem 4),
 - J_φ ∈ [0.2506, 0.2507] ħ²n̄/m (Leggett).
 
-So J_Θ > J_φ whenever J_Θ^y > 0.00124 ħ²n̄/m. The float finite-difference value at fixed μ is J_Θ^y = 0.518 ħ²n̄/m. That is more than 400 times the threshold. The stiffness ratio is J_Θ/J_φ ≈ 20.6. **In this regime coherence is lost first.** A wide normal-stripe window follows. This matches the incoherent stripes of He et al. at θ = 80°, and the 2D stripe PIMC result (Bombín et al. 2019, as summarized in arXiv:2610.23687 Sec. V) that superfluidity disappears before the modulation.
+So J_Θ > J_φ whenever J_Θ^y > 0.00124 ħ²n̄/m. The float finite-difference value at fixed μ is J_Θ^y = 0.518 ħ²n̄/m. That is more than 400 times the threshold. The stiffness ratio is J_Θ/J_φ ≈ 20.6. **In this regime coherence is lost first.** A wide normal-stripe window follows. This is qualitatively consistent with the θ = 80° stripes of He et al. Those are disconnected in their simulation and show random interference in their experiment. It is also consistent with the 2D stripe PIMC result (Bombín et al. 2019, as summarized in arXiv:2610.23687 Sec. V) that superfluidity disappears before the modulation.
 
-**Crossover.** The single-harmonic version of the bound Ξ (Part E, an illustration only) crosses 1 between C = 0.90 (Ξ = 0.889) and C = 0.95 (Ξ = 1.212). So, in mean field at θ = 70°, the change from "stripes first" to "coherence first" happens only for strong modulation: C ≈ 0.9–0.99, f_s ≈ 0.06–0.4. There the multicritical point T_φ = T_m must lie, along any path of contrasts.
+**Crossover.** The single-harmonic version of the bound Ξ (Part E, an illustration only) crosses 1 between C = 0.90 (Ξ = 0.889) and C = 0.95 (Ξ = 1.212). So, in this single-harmonic mean-field illustration at θ = 70°, the change from "stripes first" to "coherence first" happens only for strong modulation: C ≈ 0.9–0.99, f_s ≈ 0.06–0.4. In this illustration, the multicritical point T_φ = T_m lies in that range. This is not a certified statement about the experiment.
 
 **Answer to the card, as far as this theory goes.**
 - The loss of algebraic phase coherence is a BKT transition with the universal jump K_φλ_T² = 4 and η_φ = 1/4, in all regimes.
 - It does not happen at the same temperature as stripe melting, except on a fine-tuned multicritical line.
-- Weakly modulated stripes (like the reported 70° state, f_s ≈ 0.9) melt first. Coherence is then lost at the BKT point of the unmodulated gas at the same density and confinement.
-- Strongly modulated stripes (f_s ≲ 0.1) lose coherence first, while stripe quasi-order persists. In that case T_φ is set by K_φ ≈ n̄ f_s^{1/2}, which is far below the unmodulated value.
+- Near a continuous onset, weakly modulated stripes melt first (Theorem 7). Coherence is then lost at the BKT point of the unmodulated gas at the same density and confinement.
+- This work does not decide whether the 70° state of He et al. is in that regime. Its f_s = 0.90 is a simulated value for a metastable state. A zero-temperature real-time teGPE ramp produces that state, with no thermal noise and no thermal cloud. The infinite-system model has no weak-contrast stripe branch at n̄ = 100 μm⁻² (C6). The numbers T_m^(0) ≈ 56 nK and D_m ≈ 33 for C = 0.436 are a conditional illustration only.
+- Strongly modulated stripes (f_s ≲ 0.1, the only stripe minimizers found in Part D) lose coherence first, while stripe quasi-order persists. In that case T_φ is set by K_φ ≈ n̄ f_s^{1/2}, which is far below the unmodulated value.
 
 ---
 
 ## 9. What is proven, what is assumed, and open gaps
 
-**Proven (exact, given the stated model):** Lemma 6; Theorem 1 (quadratic order); Theorem 2; Theorem 4 (given a unique, continuous minimizer); Proposition 5; the algebra of Theorem 7; all certified numbers in Parts B–E.
+**Proven (exact, given the stated model):** Lemma 6; Theorem 1 (quadratic order); Theorem 2; Theorem 4 (given a unique, continuous minimizer); Proposition 5; the algebra of Theorem 7; all certified numbers in Parts B–E. C4 and C5 are certified arithmetic on a conditional input. They are not certified properties of the He et al. sample (Section 8). C6 and C7 certify the roton gap of the uniform state at n̄ = 100 μm⁻², with and without LHY, in the stated model.
 
 **Assumed from established external theory:** KT renormalization of 2D vector Coulomb gases: the universal jump, η = 1/4, the monotone decrease of K, and the irrelevance of higher couplings by power counting. These are standard but not proven for this continuum model. Fröhlich–Spencer prove a KT phase only for lattice models.
 
 **Open gaps.**
 - **G1.** A first-order transition could preempt either BKT transition. This is not excluded.
 - **G2.** All stiffness values are mean-field (T = 0 eGPE) or Landau/RPA values. The actual T_m and T_φ need renormalized finite-T stiffnesses. They would come from classical-field or PIMC simulations, which I did not run.
-- **G3.** The weak-contrast law assumes a continuous onset. In the infinite system at the He et al. parameters, the T = 0 onset is first order (Part D). The weakly modulated trapped state (f_s = 0.90, from finite-T teGPE) involves trap and thermal effects outside this model. The contrast must therefore be taken at the temperature of interest. Thermal promotion of modulation (arXiv:2606.13502) can make C(T) larger than C(0).
+- **G3.** The weak-contrast law assumes a continuous onset. At the He et al. parameters the infinite-system T = 0 eGPE has a linearly stable uniform state at n̄ = 100 μm⁻² (C6). Its stripe onset is first order and lies at a higher density (Part D). So the C = 0.436 numbers (T_m^(0), D_m) are a conditional illustration only. The f_s = 0.90 ± 0.01 of He et al. is a simulated Leggett-bound value, not a measured one. A real-time teGPE ramp produces it: a 10 ms linear ramp of a_s, then a 15 ms hold. The equation has no temperature or noise term, so the simulation is at zero temperature. The experimental thermal cloud is absent from the simulation. The supplement calls the resulting stripe state metastable. At θ = 70° the ground state is an elongated, unmodulated gas. So f_s = 0.90 is neither a finite-temperature value nor an equilibrium value. The trap geometry and the ramp dynamics set its contrast. Neither is in this model. A real test needs an equilibrium or long-lived stripe state at the temperature of interest. It also needs Theorem 4 and Proposition 5 evaluated on that state's profile, for example the simulated trapped profile. Thermal promotion of modulation (arXiv:2606.13502) can make C(T) larger than C(0).
 - **G4.** D_c uses the contact-gas Prokof'ev–Svistunov formula with an effective coupling. This is a heuristic for tilted dipoles near a roton.
 - **G5.** The Part D profile, and especially J_Θ^y, come from a float solver. Only the arithmetic on them is certified. The 400× margin makes the conclusion insensitive to J_Θ^y.
 - **G6.** Trapped samples with 2–4 stripes show crossovers, not transitions (Section 7.4).
 - **G7.** Competition with 2D droplet crystals (triangular or honeycomb) was not studied. Only unidirectional stripes are considered.
-- **G8.** No new data. The card's question is ultimately experimental. This work gives the criterion, the predictions, and a measurement protocol that can decide it.
+- **G8.** No new data. The card's question is ultimately experimental. This work gives the criterion, regime-level predictions (Theorem 7 near a continuous onset; Part D for strong modulation), and a measurement protocol that can decide it.
 
 **Novelty statement.** I checked the card, the linked repository, and the four cited papers. To my knowledge these are new: the exact orientational-stiffness identity, the weak-contrast law with κ = tanθ Φ(q*)/4, the Z² defect argument that separates dipolar stripes from LO/SOC stripes, the momentum-peak sum rule as a diagnostic of the order, and the quantitative split into a "stripes-first" and a "coherence-first" regime. I did not do a full literature search.
 
