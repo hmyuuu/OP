@@ -14,6 +14,8 @@ Every numbered statement below is one of three types.
 
 Heuristic statements and open gaps are marked as such.
 
+*Revision 2 (reply to pc-intake:revision-1).* Theorem 4(a), the depth-only no-go at the crossing, now states its hypothesis: the reference sweep is halted at the zone edge. Without that hypothesis the claim is false. Theorem 4(c) gives depth-only readouts at the crossing with the sweep running. The reviewer pointed out this route. New checks: `E3`, `G5`, `H4`; new negative controls: `N11`, `N12`.
+
 ---
 
 ## 0. Model, units and notation
@@ -156,13 +158,30 @@ The stop is sudden, so the readout duration does not limit the time resolution i
 
 [D+CA] `D1`: designs for 12 stop times, $u_s\in\{-2,\dots,4\}$, at $V_p=1$, with exact rational phases $e^{i\chi}=((1-t^2)+2it)/(1+t^2)$, $t\in\mathbb Q$, and rational $T_p$. The rigorous crosstalk $|\langle e|U\phi_-\rangle|$ is below $10^{-12}$. The rigorous readout of the true state equals $P_2(u_s)$ to within $10^{-9}$. Lab numbers are in README Table 1.
 
-**Theorem 4 (depth-only readout) [T + CA `E1`, `E2`].**
+**Theorem 4 (depth-only readout) [T + CA `E1`–`E3`, `G5`, `H4`].** In this theorem "depth-only" means that only $V(t)\ge0$ is controlled. There is no lattice phase step ($\chi=0$) and no frequency step.
 
-(a) *No-go at the crossing.* Suppose the sweep is frozen at the zone edge, $\delta_s=0$, and only $V(t)\ge0$ is controlled. Then every reachable unitary is a rotation about $\hat{\mathbf x}$, and it keeps $m_x$ fixed. A map of the SA pair onto the momentum pair needs $m_x=0$. Any such readout has crosstalk population at least $\big(1-\sqrt{1-m_x^2}\big)/2$. For $n=2$, $m_x=0.8969$ and the bound is 0.2789 (CA; check `E1` asserts at least 0.25). So phase or frequency control **is required** at the crossing. The same argument holds for any other $n\le6$, because $m_x\ne0$ there.
+(a) *No-go at the crossing, when the reference sweep is halted at the zone edge.* Hypothesis: at $u_s=0$ the reference sweep is halted at the zone edge, so $\delta_s=0$ and $\dot\delta=0$ during the readout. Then every reachable unitary is a rotation about $\hat{\mathbf x}$, and it keeps $m_x$ fixed. A map of the SA pair onto the momentum pair needs $m_x=0$. Any such readout has crosstalk population at least $\big(1-\sqrt{1-m_x^2}\big)/2$. For $n=2$, $m_x=0.8969$ and the bound is 0.2789 (CA; check `E1` asserts at least 0.25). So, **when the reference sweep is halted at the zone edge**, depth control alone cannot do the readout at the crossing; a phase step or a further detuning control is then needed. The same argument holds for any other $n\le6$, because $m_x\ne0$ there. The bound uses the hypothesis. It is false for a running sweep; see (c).
 
-(b) *Away from the crossing.* With the sweep frozen at $\delta_s\ne0$, a two-segment depth-only sequence exists. First turn the lattice off for $T_1\in[0,2\pi/|\delta_s|)$; this is a $z$-rotation. Then apply depth $V_2$ for $T_2$; this is a rotation about $(V_2/2,0,\delta_s)$. A solution exists whenever $\tan\theta_2\ge\tan(\Theta'/2)$. Here $\theta_2$ is the polar angle of the second axis and $\Theta'$ is the angle from $\mathbf m$ to the chosen pole. The total time is bounded by $2\pi/|\delta_s|+2\pi/\sqrt{V_2^2/4+\delta_s^2}$, so it grows like $1/|u_s|$ near the crossing. [CA] For $u_s=-1,1,2,3$ at $V_2=2$ the crosstalk is below $10^{-10}$. The free times are 258, 159, 88 and 61 µs.
+(b) *Away from the crossing, sweep halted.* With the sweep halted at $\delta_s\ne0$, a two-segment depth-only sequence exists. First turn the lattice off for $T_1\in[0,2\pi/|\delta_s|)$; this is a $z$-rotation. Then apply depth $V_2$ for $T_2$; this is a rotation about $(V_2/2,0,\delta_s)$. A solution exists whenever $\tan\theta_2\ge\tan(\Theta'/2)$. Here $\theta_2$ is the polar angle of the second axis and $\Theta'$ is the angle from $\mathbf m$ to the chosen pole. The total time is bounded by $2\pi/|\delta_s|+2\pi/\sqrt{V_2^2/4+\delta_s^2}$, so it grows like $1/|u_s|$ near the crossing. [CA] For $u_s=-1,1,2,3$ at $V_2=2$ the crosstalk is below $10^{-10}$. The free times are 258, 159, 88 and 61 µs.
+
+(c) *At the crossing, sweep running (depth-only readout exists).* The reviewer (pc-intake:revision-1) pointed out this route, and the designs below follow it. Keep the force on, so $B_z=u$ keeps growing after $u_s=0$. At $u_s$, switch the lattice off for $\Delta u_1$. Then set the depth to $V_2$ for $\Delta u_2$. Then switch the lattice off suddenly and image. In $u$-units the readout field is $(g(V),\,0,\,u)$ with $g(V)=3V/2$ at the design point. There is no phase step and no frequency step. [D+CA] Two exact rational designs, both with readout peak $|\kappa\rangle$:
+
+| design | $V_2$ ($E_{\rm rec}$) | $\Delta u_1$ (dark) | $\Delta u_2$ (at $V_2$) | dark (µs) | at $V_2$ (µs) | total (µs) | $\kappa$ at switch-off |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R1 (reviewer's depth) | 13/5 = 2.60 | 1.2260634873 | 0.4106387175 | 180.79 | 60.55 | 241.34 | 1.1364 |
+| R2 (on/off at $V_0$) | 1 | 0.6725110076 | 1.2120788161 | 99.16 | 178.72 | 277.89 | 1.1570 |
+
+R1 reproduces the reviewer's numbers: $V\approx2.60\,E_{\rm rec}$, $\Delta u_1\approx1.226$, $\Delta u_2\approx0.41$. R2 is our addition. It only switches the sweep lattice off and back on at the sweep depth $V_0$.
+
+* `E3` (two-level, rigorous): for R1 and R2, $|\langle\kappa|U\phi_-^{(2)}(0)\rangle|\le8.7\times10^{-15}$, so the crosstalk population is below $10^{-28}$; $|\langle\kappa|U\phi_+^{(2)}(0)\rangle|>1-10^{-12}$; and the readout of the true LZ state equals $P_2(0)$ to within $10^{-9}$. With the reviewer's rounded values $(1.226,\,0.41)$ the rigorous crosstalk population is $1.595\times10^{-6}$ ($|\eta|=1.26\times10^{-3}$). By Lemma 4.1 that is an error of about $0.0075\,P_f$ at $u_s=0$, so the durations need more than three digits. Float sensitivities are $|\partial\eta/\partial\Delta u_{1,2}|\le1.95$. A timing error of 0.1 µs then gives at most about $0.008\,P_f$ (R1) or $0.003\,P_f$ (R2).
+* `G5` (10 plane waves $j=-5,\dots,4$, Duhamel bound, same sweep as Theorem 5): R2 gives $|P_{\rm meas}-P_2(0)|=0.0191\,P_f$, inside the $0.035\,P_f$ tolerance of `G3`; its side peaks hold $6.8\times10^{-3}$ of the atoms. R1 gives $0.0554\,P_f$ (rigorous lower bound $0.05\,P_f$), outside that tolerance; its side peaks hold $2.8\times10^{-2}$. The plain Bragg pulse at $u_s=0$ gives $0.0116\,P_f$. Interpretation (not proved): during the running readout $\kappa$ moves away from 1, so the symmetry of Lemma 5.1 is lost, and a deeper $V_2$ couples more strongly to higher bands. A float scan at $V_2=1,\,1.5,\,2,\,2.6$ gives $0.019,\,0.025,\,0.030,\,0.055\,P_f$.
+* `H4` (quasimomentum spread, exact binomial kernels): an offset $\delta u$ shifts the whole running readout in $u$. At $u_s=0$ the bias is $0.103$ (R1) and $0.083$ (R2) $P_f$ at $\sigma_\kappa=0.0052$, and $0.409$ and $0.329\,P_f$ at $\sigma_\kappa=0.0104$. That is at least twice the plain Bragg bias ($0.036$, $0.143\,P_f$) and much larger than the composite bias ($0.006$, $0.027\,P_f$).
+
+So depth-only readout at the crossing is possible with a running sweep. It is exact in the two-level model. In the 10-plane-wave model the on/off design R2 meets the same tolerance as the Bragg readout. It is more sensitive to quasimomentum spread than the phase-controlled readouts of §3 and §6. These remain the recommended readouts for the test at $u_s=1/2$.
 
 *Proof of (a).* With $\chi=0$ and $\delta=0$, $\mathbf B=(V/2,0,0)$. The Lie algebra generated is one-dimensional. Under a rotation about $\hat{\mathbf x}$, the image of $-\mathbf m$ has $|z|\le\sqrt{1-m_x^2}$. The crosstalk population $(1+z)/2$ for target $+\hat{\mathbf z}$ is therefore at least $(1-\sqrt{1-m_x^2})/2$. The same bound holds for target $-\hat{\mathbf z}$. $\square$
+
+*Why (c) escapes (a).* With the sweep running, $\mathbf B(u)=(g(V(u)),0,u)$. The dark segment is a $z$-rotation by $\int u\,du=\big((u_s+\Delta u_1)^2-u_s^2\big)/2$. This is not zero for $\Delta u_1>0$, so $\sigma_x$ and $\sigma_z$ both appear and $m_x$ is no longer conserved. The hypothesis of (a) is exactly what removes the $z$-rotation. Negative control `N11` applies the R1 schedule with the sweep halted; its crosstalk population stays above 0.25 (float value 0.279), as (a) requires. Negative control `N12` reverses the sweep direction in R2 ($B_z=-u$); its crosstalk population becomes about 0.80 (float).
 
 ---
 
@@ -206,12 +225,13 @@ where $\lambda_\pm=\langle\pm,0|e^{-iH_\pm T}|\pm,0\rangle$. Each $\lambda_\pm$ 
 | 2 | $2.34\times10^{-3}$ | $2.09\times10^{-3}$ | 0.99265 |
 | 4 | $9.17\times10^{-3}$ | $6.97\times10^{-3}$ | 0.97144 |
 
-**Theorem 5 (full plane-wave protocol) [CA, `G1`–`G4`].** Take plane waves $j=-5,\dots,4$ with the Duhamel bound. The total enclosure radius is $1.29\times10^{-7}$, almost all of it from the truncation bound (check `G1` asserts below $10^{-6}$). Use $V_0=1$, $F_0=\pi/36$, the start state the lowest Bloch state at $\kappa=0$ (eigen-residual $5\times10^{-17}$), and a sudden force onset. Then:
+**Theorem 5 (full plane-wave protocol) [CA, `G1`–`G5`].** Take plane waves $j=-5,\dots,4$ with the Duhamel bound. The total enclosure radius is $1.29\times10^{-7}$, almost all of it from the truncation bound (check `G1` asserts below $10^{-6}$). Use $V_0=1$, $F_0=\pi/36$, the start state the lowest Bloch state at $\kappa=0$ (eigen-residual $5\times10^{-17}$), and a sudden force onset. Then:
 
 * the population outside the pair during the sweep is at most $1.37\times10^{-3}$ (`G2` asserts at most $2\times10^{-3}$);
 * with the plain readout ($V_p=1$), the pair-normalised readout satisfies $|P_{\rm meas}-P_2|\le0.035\,P_f$ at all 12 stop times (`G3`); the computed maximum is $0.0254\,P_f$;
 * with the composite readout of §6 the same bound holds (`G4`); the computed maximum is $0.0245\,P_f$;
 * the side peaks ($\kappa+2$, $\kappa-4$) after readout hold at most $5.3\times10^{-3}$ (plain) and $1.3\times10^{-2}$ (composite) of the atoms. They are spatially separate in time of flight, so they are counted directly. This is the leakage calibration.
+* `G5` the running-sweep depth-only readouts of Theorem 4(c) at $u_s=0$: R2 ($V_2=V_0$) deviates by $0.0191\,P_f$, inside the same $0.035\,P_f$ tolerance; R1 ($V_2=2.6$) deviates by $0.0554\,P_f$, outside it.
 
 The residual is mostly a small positive shift of the whole history. It is consistent with a renormalised $g_{\rm eff}$. Float runs suggest it scales as $V_0^2$: about 0.5 % of $P_f$ at $V_0=0.5$, 2.5 % at $V_0=1$ and 10 % at $V_0=2$. That scaling is not proved.
 
@@ -219,7 +239,7 @@ The residual is mostly a small positive shift of the whole history. It is consis
 
 ## 6. Finite resolution: quasimomentum spread
 
-**Lemma 6.1 (time-shift covariance) [T].** An atom with quasimomentum offset $\delta\kappa$ follows the same LZ problem with $u\mapsto u+\delta u$, where $\delta u=4\delta\kappa/\sqrt\alpha$. For the design point, $\delta u=12\,\delta\kappa$. During the frozen readout the atom sees the extra detuning $\delta=4\delta\kappa=\sqrt\alpha\,\delta u$.
+**Lemma 6.1 (time-shift covariance) [T].** An atom with quasimomentum offset $\delta\kappa$ follows the same LZ problem with $u\mapsto u+\delta u$, where $\delta u=4\delta\kappa/\sqrt\alpha$. For the design point, $\delta u=12\,\delta\kappa$. During the zone-edge (halted-sweep) readout the atom sees the extra detuning $\delta=4\delta\kappa=\sqrt\alpha\,\delta u$. During a running-sweep readout (Theorem 4(c)) the offset shifts the whole readout in $u$: the atom sees $B_z=u+\delta u$ for the full readout.
 
 *Proof.* $B_z=4(\kappa_s+\delta\kappa-1)+\alpha t=\sqrt\alpha(u+\delta u)$. The frequency step at $t_s$ is the same for all atoms. $\square$
 
@@ -237,13 +257,14 @@ A readout with $\eta_1=\eta'(0)=0$ removes the first two terms. Only the term pr
 
 [CA] `D2`: for every design, $|\eta'(0)|<10^{-9}$ (float), and rigorously the crosstalk is below $10^{-12}$ and the readout equals $P_2$ to within $10^{-9}$.
 
-**Theorem 6 (finite resolution) [CA, `H1`–`H3`].** Use exact binomial kernels on the $u$-grid with step $1/16$. They give $\sigma_\kappa=0.0052$ for $B(4)$ and $\sigma_\kappa=0.0104$ for $B(16)$. Evaluate at $u_s=0,\tfrac12,1$:
+**Theorem 6 (finite resolution) [CA, `H1`–`H4`].** Use exact binomial kernels on the $u$-grid with step $1/16$. They give $\sigma_\kappa=0.0052$ for $B(4)$ and $\sigma_\kappa=0.0104$ for $B(16)$. Evaluate at $u_s=0,\tfrac12,1$:
 
 * plain readout bias $\ge0.0211\,P_f$ ($\sigma_\kappa=0.0052$) and $\ge0.0834\,P_f$ ($\sigma_\kappa=0.0104$); check `H1` asserts $\ge0.015$ and $\ge0.06$;
 * composite bias $\le0.0061\,P_f$ and $\le0.027\,P_f$ respectively, at least 3 times smaller at every point;
 * after smoothing with $\sigma_\kappa=0.0104$, the SA history at $u_s=1/2$ still exceeds Berry's smoothed erf by at least $0.12\,P_f$. That is more than 6 times the composite bias there.
+* `H4` the running-sweep depth-only readouts of Theorem 4(c) at $u_s=0$ have bias $0.083$–$0.103\,P_f$ ($\sigma_\kappa=0.0052$) and $0.329$–$0.409\,P_f$ ($\sigma_\kappa=0.0104$). That is at least twice the plain bias.
 
-The finite-τ_i structure of the SA history is therefore resolvable at realistic momentum widths.
+The finite-τ_i structure of the SA history is therefore resolvable at realistic momentum widths with the phase-controlled readouts.
 
 **Depth calibration [CA, `J1`].** Apply the nominal designs ($g=3/2$) at $g_{\rm true}=g(1\pm1\%)$. The result differs from $P_2(u;g_{\rm true})/P_f(g_{\rm true})$ by at most $0.0166$ at $u_s=0,\tfrac12,1$ (check `J1` asserts at most 0.02). Calibrate $V_0$ to about 1 %, or fit $g$ from the measured plateau $P_f$.
 
@@ -270,3 +291,4 @@ With a per-shot noise $\sigma_1$ on $\hat P$, resolving a difference $\Delta P$ 
 5. **Berry's original basis.** Berry's iterative definition can give different $O(\varepsilon^{n+1})$ finite-τ_i structure. Statement `C4` applies to the projector-series definition of §1.
 6. **Not modelled:** transverse motion, depth noise, AOM switching transients, and imaging resolution. The peaks are separated by $2\hbar k_L/m=10.9$ mm/s, so they are well resolved after a few ms of time of flight.
 7. **Growth law.** The late-term law (Observation 1.4) and the $\tau_i^{-1/2}$ scaling of the deviation from Berry's law are numerical. They are not proved.
+8. **Running-sweep depth-only readout.** It is designed and certified only at $u_s=0$ (Theorem 4(c)). Designs at other stop times were not made. No running-sweep design with $\partial\eta/\partial\delta=0$ (the analogue of the composite readout) was made, so its quasimomentum bias (`H4`) is not reduced. The cause of its larger higher-band error (`G5`, R1) is interpreted, not proved.

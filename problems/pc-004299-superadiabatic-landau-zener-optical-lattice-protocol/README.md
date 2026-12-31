@@ -9,11 +9,13 @@
 
 This is a theoretical and numerical construction with rigorous computer-assisted verification. **It contains no experimental data.** The card asks for a measurement. This work gives the full protocol, exact pulse designs with lab numbers, a calibration scheme, an error budget, and rigorous predictions that the measurement can test. The measurement itself is still open.
 
+**Revision 2 (reply to pc-intake:revision-1).** The depth-only no-go at the crossing (§2 item 4, Theorem 4(a)) now states its hypothesis: the reference sweep is halted at the zone edge. If the sweep keeps running, depth-only readout at the crossing is possible. The reviewer pointed out this route. Two certified running-sweep designs are added (Table 3b; checks `E3`, `G5`, `H4`; negative controls `N11`, `N12`).
+
 | File | Content |
 |---|---|
 | `README.md` | This summary, the lab protocol, the design tables and the open gaps. |
 | `proof.md` | Statements and proofs. Each claim is marked [T] theorem, [CA] computer-assisted, or [D] float design. |
-| `verify_all.py` | Standalone verifier. Python standard library only, no network, single thread, exact rationals and interval arithmetic. 36 checks plus 10 negative controls. |
+| `verify_all.py` | Standalone verifier. Python standard library only, no network, single thread, exact rationals and interval arithmetic. 39 checks plus 12 negative controls. |
 | `verification_output.txt` | Byte-for-byte stdout of the command below. |
 
 The `scratch/` folder holds prototypes and run logs. It is not part of the deliverables.
@@ -24,7 +26,7 @@ The `scratch/` folder holds prototypes and run logs. It is not part of the deliv
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
 ```
 
-It runs in about 25 s with Python 3.14 and needs only the standard library (`fractions`, `math`, `sys`). The last line is `ALL CHECKS PASSED` (36 / 36). The output is deterministic.
+It runs in about 25 s with Python 3.14 and needs only the standard library (`fractions`, `math`, `sys`). The last line is `ALL CHECKS PASSED` (39 / 39). The output is deterministic.
 
 ---
 
@@ -37,7 +39,9 @@ Tayebirad et al. (2010) measured Landau–Zener (LZ) tunnelling of a BEC in an a
 1. **Exact SA series for LZ, with a structure theorem** (proof.md §1, checks `A1`–`A7`). The SA Bloch vector is a series $\sum_k g^{-2k}\mathbf f_k(\theta)$ with $u=g\tan\theta$. Odd orders lie along $y$ only. Even orders lie in the $x$–$z$ plane. Every $\mathbf f_k$ carries the factor $\cos^{2k+1}\theta$. The late terms grow with the Dingle law. The singulant is $\tau_i=\pi g^2/4$, so the optimal order is $n^*={\rm nint}(\pi g^2/4)$.
 2. **Rigorous SA-basis histories from $u=-\infty$** (§2, `B`, `C`). They include a rigorous far-past bound, $3\times10^{-22}$. At the experimental value $g=3/2$, the optimal order $n^*=2$ is the best order, and it is still **measurably non-universal**. At $u=1/2$ the SA population is $0.678\,P_f$. Berry's error function gives $0.514\,P_f$. This difference is a falsifiable prediction.
 3. **Exact readout theorem** (§3, `D1`). One zone-edge-resonant Bragg pulse maps the SA pair exactly onto the two momentum peaks $|\kappa\rangle$, $|\kappa-2\rangle$. Its lattice phase step $\chi$ and area $A$ come from the SA Bloch angles in closed form. Exact rational designs and lab numbers are given for 12 stop times.
-4. **Depth-only no-go at the crossing** (Theorem 4, `E1`). With depth control only, the crosstalk population is at least 0.2789 at $n=2$. Phase or frequency control is therefore necessary. Away from the crossing, an explicit depth-only two-segment design exists (`E2`).
+4. **Depth-only readout: a no-go when the sweep is halted, and running-sweep designs** (Theorem 4, `E1`–`E3`, `G5`, `H4`).
+   * *Halted sweep.* When the reference sweep is halted at the zone edge and only the depth is controlled, every readout at the crossing has crosstalk population at least 0.2789 at $n=2$ (`E1`). With a halted sweep, a phase step or a further detuning control is then needed. Away from the crossing, a halted-sweep two-segment depth-only design exists (`E2`).
+   * *Running sweep (route pointed out by the reviewer).* If the force stays on, depth-only control does the readout at the crossing. Switch the lattice off for $\Delta u_1$, then set depth $V_2$ for $\Delta u_2$, then switch off and image. Design R1 uses the reviewer's depth $V_2=2.60\,E_{\rm rec}$ with $\Delta u_1=1.22606$ and $\Delta u_2=0.41064$. Design R2 uses $V_2=V_0$, so it only switches the lattice off and on. Both have rigorous two-level crosstalk amplitude below $10^{-14}$ (`E3`). In 10 plane waves, R2 is within $0.019\,P_f$ of $P_2(0)$ and R1 within $0.055\,P_f$ (`G5`). Both are at least twice as sensitive to quasimomentum spread as the plain Bragg pulse (`H4`).
 5. **Higher bands at the zone edge** (§5, `F`). A reflection symmetry $j\to-1-j$ makes the light shifts of the two peaks equal to all orders. So the higher bands only rescale the pulse area and remove norm. Rigorous leakage after a π/2 pulse: $5.8\times10^{-4}$ ($V_p=1$), $2.3\times10^{-3}$ ($V_p=2$), $9.2\times10^{-3}$ ($V_p=4$).
 6. **Rigorous full plane-wave enclosure of the whole protocol** (Theorem 5, `G`). The model uses 10 plane waves plus a Duhamel truncation bound. It covers the sweep from $\kappa=0$, the stop and the readout. The readout reproduces the two-level SA population to within $0.035\,P_f$ (computed maximum $0.025\,P_f$) at all 12 stop times.
 7. **Composite readout that cancels the quasimomentum-spread bias** (§6, `D2`, `H`). A momentum offset $\delta\kappa$ equals a time shift. Two Bragg pulses with $d\eta/d\delta=0$ remove the first-order bias. At $\sigma_\kappa=0.0104$ the bias is $\le0.027\,P_f$, against up to $0.144\,P_f$ for the single pulse.
@@ -106,9 +110,9 @@ Use the same frequency step as in Table 1. Pulse A has phase $\chi_A$ and durati
 | 3.0 | 1.0208 | 75.04 | −2.6475 | 39.21 | 114.3 | κ |
 | 4.0 | 1.0717 | 60.43 | −2.5565 | 32.05 | 92.5 | κ |
 
-### Table 3: depth-only readout (no phase control; sweep frozen; not possible at $u_s=0$)
+### Table 3: depth-only readout, sweep halted (no phase control; at $u_s=0$ only with a running sweep, Table 3b)
 
-First turn the lattice off for $T_{\rm free}$. Then hold depth $2\,E_{\rm rec}$ for $T_{\rm depth}$.
+Halt the sweep at $u_s$ (end the acceleration; no frequency step). First turn the lattice off for $T_{\rm free}$. Then hold depth $2\,E_{\rm rec}$ for $T_{\rm depth}$.
 
 | $u_s$ | $T_{\rm free}$ (µs) | $T_{\rm depth}$ (µs) | peak |
 |---:|---:|---:|:---:|
@@ -117,7 +121,18 @@ First turn the lattice off for $T_{\rm free}$. Then hold depth $2\,E_{\rm rec}$ 
 | 2 | 87.8 | 30.4 | κ |
 | 3 | 61.3 | 22.6 | κ |
 
-At $u_s=0$ no depth-only readout exists. The crosstalk population is at least 0.2789 (`E1`).
+At $u_s=0$ no depth-only readout exists **when the reference sweep is halted at the zone edge**. The crosstalk population is then at least 0.2789 (`E1`). With the sweep running, depth-only readout at $u_s=0$ exists; see Table 3b.
+
+### Table 3b: depth-only readout at the crossing $u_s=0$, sweep running (route pointed out by the reviewer)
+
+Do **not** stop the sweep: keep the force $F_0=\pi/36$ on, with no frequency step and no phase step. At $t_s=0$, switch the lattice off for the dark time. Then set the depth to $V_2$ for the time in the next column. Then switch the lattice off suddenly and image. The readout peak is $\kappa$, where $\kappa$ is the quasimomentum at switch-off. The durations are exact rationals in the verifier; give them to at least 0.1 µs.
+
+| design | $V_2$ ($E_{\rm rec}$) | dark time (µs) | time at $V_2$ (µs) | total (µs) | $\kappa$ at switch-off | peak | 2-level crosstalk $\lvert\eta\rvert$ | 10-plane-wave $\lvert P_{\rm meas}-P_2\rvert/P_f$ |
+|---|---:|---:|---:|---:|---:|:---:|---:|---:|
+| R1 (reviewer's depth) | 2.60 | 180.79 | 60.55 | 241.34 | 1.1364 | κ | ≤ 8.7e-15 | 0.0554 |
+| R2 (on/off, $V_2=V_0$) | 1 | 99.16 | 178.72 | 277.89 | 1.1570 | κ | ≤ 7.4e-15 | 0.0191 |
+
+In $u$-units the durations are $\Delta u_1=1.2260634873$, $\Delta u_2=0.4106387175$ (R1) and $\Delta u_1=0.6725110076$, $\Delta u_2=1.2120788161$ (R2). The reviewer's rounded values $(1.226,\,0.41)$ give a rigorous crosstalk population of $1.6\times10^{-6}$ ($|\eta|=1.26\times10^{-3}$), which is about $0.0075\,P_f$ by Lemma 4.1. R2 is the better choice in the 10-plane-wave model. Both running designs have a larger quasimomentum-spread bias than the plain Bragg pulse (`H4`; §5). So the phase-controlled readouts (Tables 1 and 2) stay the recommended ones.
 
 ## 5. Predictions and error budget (all values in units of $P_f$, $g=3/2$)
 
@@ -140,6 +155,9 @@ At $u_s=0$ no depth-only readout exists. The crosstalk population is at least 0.
 | Quasimomentum spread $\sigma_\kappa=0.0052$, plain / composite | 0.021–0.037 / ≤ 0.006 | `H1`, `H2` |
 | Quasimomentum spread $\sigma_\kappa=0.0104$, plain / composite | 0.083–0.144 / ≤ 0.027 | `H1`, `H2` |
 | Depth miscalibration ±1 % | ≤ 0.017 | `J1` |
+| Running-sweep depth-only readout at $u_s=0$ (Table 3b), higher bands, R2 / R1 | 0.019 / 0.055 | `G5` |
+| Running-sweep depth-only readout at $u_s=0$, $\sigma_\kappa=0.0052$, R2 / R1 (plain Bragg 0.036) | 0.083 / 0.103 | `H4` |
+| Running-sweep depth-only readout at $u_s=0$, $\sigma_\kappa=0.0104$, R2 / R1 (plain Bragg 0.143) | 0.329 / 0.409 | `H4` |
 | Leakage into side peaks after readout (fraction of atoms) | ≤ 0.005 plain, ≤ 0.013 composite | `G` |
 
 The signal to resolve is the SA-minus-Berry difference at $u_s=1/2$. It is $0.14$–$0.16\,P_f$ after smoothing ($\ge0.12\,P_f$ rigorously, `H3`), about $4\times10^{-3}$ in absolute population. If all biases of the composite readout are added linearly, the worst case is $0.025+0.027+0.017\approx0.07\,P_f$. That is half the signal. The TD baseline (step 7) measures part of it directly. With a per-shot noise of $3\times10^{-3}$, about 7 shots per stop time give 3σ. Twelve stop times, each with a signal run and a baseline run, need about 170 shots in total.
@@ -160,7 +178,7 @@ The signal to resolve is the SA-minus-Berry difference at $u_s=1/2$. It is $0.14
   * the power windows for $k\le40$;
   * the $0.18/\sqrt{\tau_i}$ scaling of the deviation from Berry's law;
   * the $V_0^2$ scaling of the multi-band shift.
-* **Negative controls:** 10 mutations of the claims must each fail, and all 10 do (`N1`–`N10`). Examples: a flipped cross product, a wrong normalisation coefficient, a wrong Berry width, a wrong LZ exponent, $\chi\to-\chi$, a halved pulse, the adiabatic-basis design, an off-edge symmetry, a depth-only readout at the crossing, and $n=1$ in place of $n^*$.
+* **Negative controls:** 12 mutations of the claims must each fail, and all 12 do (`N1`–`N12`). Examples: a flipped cross product, a wrong normalisation coefficient, a wrong Berry width, a wrong LZ exponent, $\chi\to-\chi$, a halved pulse, the adiabatic-basis design, an off-edge symmetry, a depth-only readout at the crossing with the sweep halted, $n=1$ in place of $n^*$, the running-sweep schedule R1 applied with the sweep halted (`N11`), and the schedule R2 with the sweep direction reversed (`N12`).
 
 ## 7. Open gaps (stated plainly)
 
@@ -170,6 +188,7 @@ The signal to resolve is the SA-minus-Berry difference at $u_s=1/2$. It is $0.14
 4. The composite readout was checked against quasimomentum spread only in the two-level model. It was checked against higher bands separately. The joint effect is not computed.
 5. The SA basis used is the projector series (Nenciu; Betz–Teufel). Berry's original iterative basis agrees to order $n$. At finite $\tau_i$ its history can differ at order $n+1$. The readout works for any chosen basis, because only the target Bloch vector changes.
 6. Not modelled: transverse motion, depth noise, AOM transients, imaging resolution.
+7. The running-sweep depth-only readout is designed only at $u_s=0$. No running-sweep design that cancels the first-order quasimomentum bias was made.
 
 ## 8. Competing work
 

@@ -1,0 +1,131 @@
+==============================================================================
+PC-2338 verifier: closed-form NLO epsilon expansion of the unitary-gas critical point
+==============================================================================
+Section B: certified constants (rational intervals, outward rounding 2^-256)
+  pi        = [3.141592653589793238462643, 3.141592653589793238462644]
+  ln 2      = [0.693147180559945309417232, 0.693147180559945309417233]
+  ln 3      = [1.098612288668109691395245, 1.098612288668109691395246]
+  gamma     = [0.577215664901532860606512, 0.577215664901532860606513]
+  zeta(3)   = [1.202056903159594285399738, 1.202056903159594285399739]
+  zeta'(2)  = [-0.937548254315843753702575, -0.937548254315843753702574]
+  zeta'(3)  = [-0.198126242885636853330682, -0.198126242885636853330681]
+  zeta(3/2) = [2.612375348685488343348567, 2.612375348685488343348568]
+  zeta(5/2) = [1.341487257250917179756769, 1.341487257250917179756770]
+  [PASS] Euler-Maclaurin zeta(2) encloses pi^2/6 (DLMF 25.6.1)
+  [PASS] Euler-Maclaurin zeta(3) agrees with Apery series (DLMF 25.6.9)
+  [PASS] (gamma+ln 2pi)/12 - zeta'(2)/(2pi^2) matches ln A, A = 1.28242 71291 00622 63687... (DLMF 5.17.6)
+
+Section C: Theorem 1 -- the two NLO constants in closed form
+  [PASS] angular lemma: 2(a-|u^2-v^2|)/b^2 == 1/max(u,v)^2 exactly (16 rational pairs)
+  [PASS] angular lemma float sanity (64-pt Gauss-Legendre, |err| < 1e-12)  [sanity only]
+  I_A enclosure (series)  = [0.3005132729, 0.3005151793]   zeta(3)/4  = [0.300514225789, 0.300514225790]
+  I_B enclosure (series)  = [0.4507713124, 0.4507713649]   3zeta(3)/8 = [0.450771338684, 0.450771338685]
+  [PASS] I_A = zeta(3)/4 inside independent rigorous series enclosure
+  [PASS] I_B = 3 zeta(3)/8 inside independent rigorous series enclosure
+  [PASS] formal: I_A=z3/4, J=-5z3/8, I_B=3z3/8, C_P=4I_A+16I_B=7z3, C_N=8T1=4ln^2 2
+  raw two-loop integrals (float quadrature): C_P ~ 8.4168 , C_N ~ 1.9218122
+  [PASS] raw C_N integral (float) agrees with 4 ln^2 2 to 1e-5  [sanity only]
+  [PASS] raw C_P integral (float) agrees with 7 zeta(3) to 3e-3 (slow angular convergence)  [sanity only]
+  C_N = 4 ln^2 2 = [1.9218120556728056986684, 1.9218120556728056986685]
+  C_P = 7 zeta(3) = [8.4143983221171599977981, 8.4143983221171599977982]
+  [PASS] C_N = 4 ln^2 2 reproduces published C_N ~ 1.92181 (Nishida thesis eq. 9.13; review D)
+  [PASS] C_P = 7 zeta(3) reproduces published C_P ~ 8.4144 (Nishida thesis eq. 9.5)
+  [PASS] C_N - 2 ln^2 2 = 2 ln^2 2 > 0 (net two-loop + mu-insertion density shift)
+
+Section D: exact assembly of the NLO coefficients (formal identity tests)
+  [PASS] LO density at T_c: N = (3pi^2/2)(mT/2pi)^2  [8/9 bosons, 1/9 fermions]
+  [PASS] NLO density reproduces Nishida eq. (9.14) at Pi_T=0 with symbolic C_N
+  [PASS] T_c/eps_F coefficient K reproduces Nishida eq. (9.16) form (symbolic C_N)
+  [PASS] pressure at T_c reproduces Nishida eq. (9.6) with symbolic C_P
+  [PASS] pressure coefficient kappa_P equals the stated closed form
+  [PASS] with C_N=4ln^2 2: density at T_c = ideal Fermi+Bose mixture(d) - 2 ln^2 2 * eps
+  [PASS] T_c/T_BEC: LO ratio^2 = 8/9 (Nishida eq. 9.18)
+  [PASS] T_c/T_BEC NLO coefficient = (1/8) ln(8/9) + 2 ln^2 2/(3 pi^2)   [NEW closed form]
+  [PASS] Glaisher form: K = 3 ln A + (ln 3 - 5 ln 2 - 3)/8 - 2 ln^2 2/(3 pi^2) (gamma, ln pi cancel)
+
+Section E: certified numbers (interval arithmetic)
+  T_c/eps_F    = a0 + a1 eps
+     a0 = sqrt(2/(3pi^2))         = [0.25989893374455870263, 0.25989893374455870264]
+     K  (closed form, gamma)      = [0.04291960063175351279, 0.04291960063175351280]
+     K  (Glaisher form)           = [0.04291960063175351279, 0.04291960063175351280]
+     a1 = -K a0                   = [-0.01115475844093502606, -0.01115475844093502605]
+  T_c/T_BEC    = sqrt(8/9) [1 + kappa eps]
+     kappa = ln(8/9)/8 + 2ln^2 2/(3pi^2) = [0.01773049924609923606, 0.01773049924609923607]
+  P/(n eps_F) at T_c = p0 (1 + kP eps)
+     p0 = (11/2) zeta(3) (2/(3pi^2))^{3/2} = [0.11606498234676977067, 0.11606498234676977068]
+     kP                           = [0.16183645305537951522, 0.16183645305537951523]
+     p1 = p0 kP                   = [0.01878354506693645815, 0.01878354506693645816]
+  E/(n eps_F) at T_c = e0 + e1 eps :  e0 = [0.232129964693, 0.232129964694]  e1 = [-0.020465401040, -0.020465401039]
+  mu/eps_F at T_c   = m1 eps       :  m1 = [0.180148213155, 0.180148213156]
+  S/N at T_c        = s0 + s1 eps  :  s0 = [1.339732110569, 1.339732110570]  s1 = [-0.642117605697, -0.642117605696]
+  [PASS] K: gamma-form and Glaisher-form enclosures overlap
+  [PASS] a0 rounds to published 0.260 (eq. 9.16)
+  [PASS] a1 rounds to published -0.0112 (eq. 9.16)
+  [PASS] a0+a1 rounds to published naive extrapolation 0.249
+  [PASS] sqrt(8/9) rounds to 0.943 and kappa to 0.0177 (eq. 9.18)
+  [PASS] sqrt(8/9)*kappa rounds to 0.0167 (eq. 9.18)
+  [PASS] p0 rounds to 0.116 and p1 to 0.0188 (eq. 9.23)
+  [PASS] e0 rounds to 0.232 and e1 to -0.0205 (eq. 9.24)
+  [PASS] mu/eps_F coefficient rounds to 0.180 (eq. 9.25)
+  [PASS] s0 rounds to 1.340 and s1 to -0.642 (eq. 9.26)
+  [PASS] NLO values at eps=1 round to Table 9.1 row (0.249, 0.135, 0.212, 0.180, 0.698)
+  [PASS] NLO corrections are small at eps=1: |a1/a0| < 0.05, |kappa| < 0.02, |kP| < 0.17
+
+Section F: resummation schemes at d = 3 (certified evaluation of each scheme; the
+           spread between NLO-equivalent schemes is a HEURISTIC truncation-error estimate)
+  T_BEC/eps_F (d=3, ideal dimers)           = [0.2180329612, 0.2180329613]
+  S1 truncated series        T_c/eps_F      = [0.2487441753, 0.2487441754]   P/(n eps_F) = [0.1348485274, 0.1348485275]
+  S2 exact-kinematics hybrid T_c/eps_F      = [0.2126063115, 0.2126063116]   P/(n eps_F) = [0.1021794488, 0.1021794489]
+     (same without interaction, ideal mixture T_c/eps_F = [0.2041706228, 0.2041706229])
+  S3 T_BEC(3) sqrt(8/9)(1+kappa) T_c/eps_F  = [0.2092081897, 0.2092081898]
+  [PASS] T_BEC/eps_F(d=3) rounds to 0.218 (Goulko-Wingate quote T_BEC = 0.218 eps_F)
+  [PASS] S2 interaction shift raises T_c: S2_T > ideal-mixture value
+  two-sided Pade (T_c): [2/0] = [0.17291225, 0.17291226]  [0/2] = [0.17451637, 0.17451638]
+                        [1/1] pole at eb* = [1.87953032, 1.87953033] (inside (0,2): inadmissible)
+  [PASS] [2/0] value rounds to published 0.173 (review eq. 48)
+  [PASS] [0/2] Pade value rounds to published 0.175 (review eq. 48)
+  [PASS] [0/2] denominator certified root-free on [0,2]
+  [PASS] [1/1] Pade certified inadmissible: pole eb* in (1,2)
+  two-sided Pade P/(n eps_F) [3/0] = [0.15647837, 0.15647838]  admissible(certified)=True
+  two-sided Pade P/(n eps_F) [2/1] = [0.18432373, 0.18432374]  admissible(certified)=True
+  two-sided Pade P/(n eps_F) [1/2] = [0.25577969, 0.25577970]  admissible(certified)=False
+  two-sided Pade P/(n eps_F) [0/3] = [0.17907214, 0.17907215]  admissible(certified)=True
+  [PASS] P Pade: [3/0],[2/1],[0/3] certified pole-free; [1/2] has a pole in [0,2]
+
+Section H: HEURISTIC float section (reproduces the published Borel-Pade value; certifies nothing)
+  Borel-Pade [0/2]: q1 = -0.767473 q2 = 0.377545 (q1^2-4q2 = -0.9212 < 0: no pole on t>0)  T_c/eps_F(d=3) = 0.1922
+  [PASS] Borel-Pade [0/2] reproduces published 0.192 (thesis sec. 9.5)  [heuristic float]
+
+Section I: comparison with published benchmarks (values transcribed from primary sources)
+  T_c/T_F  Ku et al. 2012 experiment (arXiv:1110.3309)              = 0.167 +/- 0.013
+  T_c/T_F  Burovski et al. 2006 DDMC (cond-mat/0602224)             = 0.152 +/- 0.007
+  T_c/T_F  Goulko-Wingate 2010 DDMC (arXiv:1008.3348)               = 0.173 +/- 0.006
+  T_c/T_F  Jensen-Gilbreth-Alhassid 2024 AFMC (arXiv:2408.16676)    = 0.16 +/- 0.01
+  P/(n eps_F) at T_c: Burovski et al. eq.(8) = 0.207(7); Goulko-Wingate 2E/3 from E/(N eps_F)=0.276(14) -> 0.184(9)
+  hull of NLO-equivalent schemes for T_c/eps_F at d=3: [0.1729, 0.2488]
+  hull of admissible two-sided interpolants (T_c)    : [0.1729, 0.1923]
+  hull of admissible two-sided interpolants (P)      : [0.1564, 0.1844]
+    Ku et al. 2012 experiment (arXiv:1110.3309)              1-sigma window overlaps two-sided hull: True
+    Burovski et al. 2006 DDMC (cond-mat/0602224)             1-sigma window overlaps two-sided hull: False
+    Goulko-Wingate 2010 DDMC (arXiv:1008.3348)               1-sigma window overlaps two-sided hull: True
+    Jensen-Gilbreth-Alhassid 2024 AFMC (arXiv:2408.16676)    1-sigma window overlaps two-sided hull: False
+  [PASS] two-sided T_c hull overlaps the 1-sigma windows of Ku et al. and Goulko-Wingate only (not Burovski, not JGA)
+  [PASS] naive d=4 truncation (0.249) lies outside every benchmark 3-sigma window (S1 is not adequate alone)
+  [PASS] two-sided P hull overlaps Goulko-Wingate 0.184(9)
+
+Section N: negative controls (each mutation MUST be detected, i.e. its check must FAIL)
+  [DETECTED] mutation: C_P = 6 zeta(3)
+  [DETECTED] mutation: C_N = 2 ln^2 2
+  [DETECTED] mutation: angular average = 1/min(u,v)^2
+  [DETECTED] mutation: I_A = zeta(3)/2
+  [DETECTED] mutation: I_B = zeta(3)/4
+  [DETECTED] mutation: psi(3) = 3/2 + gamma
+  [DETECTED] mutation: drop 2 ln2 * mu/T density term
+  [DETECTED] mutation: eta(s) = (1-2^{-s}) zeta(s)
+  [DETECTED] mutation: E = (3/2) P in the 4-eps expansion
+  [DETECTED] mutation: kappa = ln(8/9)/8 only
+  [DETECTED] mutation: F'(2) with flipped sign in [2/0]
+  [DETECTED] mutation: K = -3 ln A + ...
+
+Summary: 45 main checks, 45 passed; 12 negative controls, 12 detected
+ALL CHECKS PASSED

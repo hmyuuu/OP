@@ -21,6 +21,12 @@ Rigour model
     the claimed property is verified rigorously for that rational design.
 Every claim is a CHECK. Section N runs >= 5 mutated variants (negative
 controls); each mutated variant must FAIL its check.
+
+Revision 2 (pc-intake:revision-1): the depth-only no-go E1 holds only when the
+reference sweep is halted at the zone edge. With the sweep running, depth-only
+readout at the crossing exists (route pointed out by the reviewer): checks E3
+(two-level, exact rationals), G5 (10 plane waves), H4 (quasimomentum spread),
+negative controls N11, N12.
 """
 import math
 import sys
@@ -1127,8 +1133,10 @@ def main(argv):
           "< 1e-12 and readout = P_2 to 1e-9 at all 12 stop times", ok_c)
 
     # ------------------------------------------------------------------ E
-    hdr("E. Depth-only readout: no-go at the crossing, explicit two-segment design elsewhere")
+    hdr("E. Depth-only readout: no-go at the crossing only if the sweep is halted at the zone edge; "
+        "running-sweep design at the crossing; halted-sweep design elsewhere")
     ok_ng = True
+    print("  sweep HALTED at the zone edge (delta = 0):")
     print("   n   m_x(u=0)          min crosstalk population of any x-rotation  (1-sqrt(1-m_x^2))/2")
     for n in range(0, 7):
         m = unit_iv(M_iv(F, g, 0, n))
@@ -1137,9 +1145,10 @@ def main(argv):
         print("   %d   %s   %s" % (n, fmt(m[0], 6), fmt(lb, 4)))
     m = unit_iv(M_iv(F, g, 0, 2))
     lb2 = (I(1) - sqrt0(I(1) - m[0].sq())) / 2
-    check("E1 no-go: at u_s = 0 with the sweep frozen at the zone edge, depth-only pulses are "
-          "rotations about x; m_x != 0 for n=0..6, so any such readout has crosstalk population "
-          ">= (1-sqrt(1-m_x^2))/2; for n*=2 this is >= 0.25", ok_ng and lb2.lo >= Fr(1, 4))
+    check("E1 no-go, HYPOTHESIS: the reference sweep is halted at the zone edge (delta = 0, no ramp). "
+          "Then at u_s = 0 depth-only pulses are rotations about x; m_x != 0 for n=0..6, so any such "
+          "readout has crosstalk population >= (1-sqrt(1-m_x^2))/2; for n*=2 this is >= 0.25 "
+          "(not valid for a running sweep: see E3)", ok_ng and lb2.lo >= Fr(1, 4))
     def depth_only(g, u, n, V2=Fr(2)):
         m, php, phm = sa_states(g, u, n)
         mf = [x.f() for x in m]
@@ -1185,8 +1194,128 @@ def main(argv):
         ok_do = ok_do and xt.hi < Fr(1, 10 ** 10)
         print("  %5.1f  %9.1f  %9.1f                %4s   %.1e" % (float(u), float(T1) * TU_US,
               float(T2) * TU_US, "k" if tgt == 0 else "k-2", float(xt.hi)))
-    check("E2 depth-only two-segment designs (lattice off, then depth 2 E_rec, sweep frozen) reach "
+    check("E2 depth-only two-segment designs (lattice off, then depth 2 E_rec, sweep halted at delta_s = u_s/3) reach "
           "crosstalk < 1e-10 at u_s = -1, 1, 2, 3", ok_do)
+
+    # Running-sweep depth-only readout at the crossing (route pointed out by the reviewer,
+    # pc-intake:revision-1).  The reference sweep is NOT halted: the force stays on, so
+    # B_z = u keeps growing.  Only the depth is switched: lattice off for du1, then depth V2
+    # for du2, then sudden switch-off.  u-units: H = (1/2)(g(V) sx + u sz), g(V) = 3V/2.
+    print("  running-sweep depth-only readout at u_s = 0 (sweep NOT halted; credit: reviewer,")
+    print("  pc-intake:revision-1): lattice off for du1, then depth V2 for du2, then switch off")
+
+    def H_run(g_, sgn=1):
+        H1r = RatMat({(0, 0): (Fr(sgn, 2), 0), (1, 1): (Fr(-sgn, 2), 0)})
+        return lambda u: (RatMat({(0, 0): (sgn * u / 2, 0), (1, 1): (-sgn * u / 2, 0),
+                                  (0, 1): (g_ / 2, 0), (1, 0): (g_ / 2, 0)}), H1r)
+
+    def run_readout(cen, rho, u_a, d1, V2, d2, sgn=1):
+        g2 = Fr(3, 2) * Fr(V2)
+        c_, r_, _ = evolve(cen, rho, H_run(Fr(0), sgn), u_a, u_a + d1, HSTEP)
+        c_, r_, _ = evolve(c_, r_, H_run(g2, sgn), u_a + d1, u_a + d1 + d2, HSTEP)
+        return c_, r_
+
+    def run_eta_f(us, d1, V2, d2, tgt, nrk=2000):
+        """float design model: exact z-phase for the dark segment, RK4 for the depth segment."""
+        st = st_f([-x for x in mhat_f(F, 1.5, us, 2)])
+        ph = ((us + d1) ** 2 - us ** 2) / 4
+        p = [st[0] * complex(math.cos(ph), -math.sin(ph)), st[1] * complex(math.cos(ph), math.sin(ph))]
+        g2 = 1.5 * V2
+        h = d2 / nrk
+        uu = us + d1
+
+        def rr(u_, q):
+            return [-0.5j * (u_ * q[0] + g2 * q[1]), -0.5j * (g2 * q[0] - u_ * q[1])]
+        for _ in range(nrk):
+            k1 = rr(uu, p)
+            k2 = rr(uu + h / 2, [p[i] + h / 2 * k1[i] for i in range(2)])
+            k3 = rr(uu + h / 2, [p[i] + h / 2 * k2[i] for i in range(2)])
+            k4 = rr(uu + h, [p[i] + h * k3[i] for i in range(2)])
+            p = [p[i] + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) for i in range(2)]
+            uu += h
+        return p[tgt]
+
+    def run_design(V2, seed):
+        """float Newton for eta(du1, du2) = 0 at fixed V2 (two real equations, two unknowns)."""
+        x = list(seed)
+        for _ in range(30):
+            e0 = run_eta_f(0.0, x[0], float(V2), x[1], 0)
+            if abs(e0) < 1e-14:
+                break
+            Jr = [[0.0, 0.0], [0.0, 0.0]]
+            for j in range(2):
+                xp = list(x)
+                xp[j] += 1e-7
+                ep_ = run_eta_f(0.0, xp[0], float(V2), xp[1], 0)
+                Jr[0][j] = (ep_.real - e0.real) / 1e-7
+                Jr[1][j] = (ep_.imag - e0.imag) / 1e-7
+            det = Jr[0][0] * Jr[1][1] - Jr[0][1] * Jr[1][0]
+            x = [x[0] - (Jr[1][1] * e0.real - Jr[0][1] * e0.imag) / det,
+                 x[1] - (-Jr[1][0] * e0.real + Jr[0][0] * e0.imag) / det]
+        return ratapprox(x[0]), ratapprox(x[1])
+
+    RUN_TGT = 0                     # readout peak |kappa> for both designs
+    m0r, php0, phm0 = sa_states(g, Fr(0), 2)
+
+    def run_amps(d1, V2, d2, sgn=1):
+        cm, rm = ball_from_ivec(phm0)
+        cm, rm = run_readout(cm, rm, Fr(0), d1, V2, d2, sgn)
+        cp, rp = ball_from_ivec(php0)
+        cp, rp = run_readout(cp, rp, Fr(0), d1, V2, d2, sgn)
+        return amp_ball(cm, rm, RUN_TGT), amp_ball(cp, rp, RUN_TGT)
+
+    # R1: the reviewer's design (V2 = 2.60 E_rec; seed = the reviewer's rounded du1, du2).
+    # R2: on/off design: the lattice is switched off and back on at the sweep depth V2 = V0.
+    RUN = {"R1": (Fr(13, 5), run_design(Fr(13, 5), (1.226, 0.41))),
+           "R2": (Fr(1), run_design(Fr(1), (0.6725, 1.2121)))}
+    p2_0 = amp_SA(g, Fr(0), 2).sq() / Pf
+    ok_r = True
+    RUNB = {}
+    print("   P_2(0)/P_f = %s; readout peak k (no frequency step, no phase step, force kept on)"
+          % fmt(p2_0, 10))
+    print("   des  V2[E_rec]  du1           dark[us]  du2           at V2[us]  total[us]  kappa_end  "
+          "|<k|U phi_->|  readout/P_f (true state)")
+    for key in ("R1", "R2"):
+        V2, (d1, d2) = RUN[key]
+        xt_r, hit_r = run_amps(d1, V2, d2)
+        cen, rho = LZ[g][Fr(0)]
+        cr_, rr_ = run_readout(cen, rho, Fr(0), d1, V2, d2)
+        pm_r = amp_ball(cr_, rr_, RUN_TGT).sq() / Pf
+        ok_r = ok_r and xt_r.hi < Fr(1, 10 ** 12) and hit_r.lo > 1 - Fr(1, 10 ** 12)
+        ok_r = ok_r and (pm_r - p2_0).mag() < Fr(1, 10 ** 9)
+        print("   %s   %-9s  %.10f  %7.2f   %.10f  %7.2f    %7.2f    %.4f     %.1e        %s"
+              % (key, V2, float(d1), 3 * float(d1) * TU_US, float(d2), 3 * float(d2) * TU_US,
+                 3 * float(d1 + d2) * TU_US, 1 + float(d1 + d2) / 12, float(xt_r.hi), fmt(pm_r, 10)))
+    # the reviewer's rounded numbers, as given (information only)
+    xt_rv, _ = run_amps(Fr(1226, 1000), Fr(13, 5), Fr(41, 100))
+    print("   R1 with the reviewer's rounded values (du1 = 1.226, du2 = 0.41): crosstalk population in %s"
+          % fmt(xt_rv.sq(), 9))
+    check("E3 running-sweep depth-only readout at the crossing u_s = 0 (g=3/2, n=2; sweep NOT halted; "
+          "lattice off for du1, then depth V2 for du2; exact rationals), R1: V2 = 13/5 E_rec (reviewer), "
+          "R2: V2 = V0 = 1 E_rec (on/off): crosstalk |amp| < 1e-12, |<k|U phi_+>| > 1-1e-12, "
+          "readout of the true state = P_2(0) to 1e-9", ok_r)
+    for key in ("R1", "R2"):
+        V2, (d1, d2) = RUN[key]
+        # timing tolerance (float, design information)
+        sens = []
+        for dv in ([1e-6, 0, 0], [0, 0, 1e-6], [0, 1e-6, 0]):
+            ep_ = run_eta_f(0.0, float(d1) + dv[0], float(V2) + dv[1], float(d2) + dv[2], 0)
+            sens.append(abs(ep_) / 1e-6)
+        print("   %s sensitivity (float): |d eta/d du1| = %.3f, |d eta/d du2| = %.3f, "
+              "|d eta/d V2| = %.3f per E_rec" % ((key,) + tuple(sens)))
+        # quasimomentum spread: an offset du shifts the whole running readout in u
+        for nb in (4, 16):
+            wts = [Fr(math.comb(nb, i), 2 ** nb) for i in range(nb + 1)]
+            offs = [Fr(i - nb // 2, 16) for i in range(nb + 1)]
+            ar, as_ = I(0), I(0)
+            for wgt, du in zip(wts, offs):
+                cen, rho = LZ[g][du]
+                c2, r2 = run_readout(cen, rho, du, d1, V2, d2)
+                ar = ar + I(wgt) * amp_ball(c2, r2, RUN_TGT).sq()
+                as_ = as_ + I(wgt) * amp_SA(g, du, 2).sq()
+            RUNB[(key, nb)] = (ar - as_) / Pf
+            print("   %s quasimomentum spread B(%2d), sigma_k = %.4f: readout bias at u_s=0 = %s P_f"
+                  % (key, nb, math.sqrt(nb / 4) / 16 / 12, fmt(RUNB[(key, nb)], 4)))
 
     # ------------------------------------------------------------------ F
     hdr("F. Multi-band Bragg pulse at the zone edge: parity reduction and rigorous leakage")
@@ -1336,6 +1465,34 @@ def main(argv):
           "readout (side peaks k+2, k-4): plain %.2e, composite %.2e"
           % (float(max(devs)), float(max(devc)), float(max(x[0] for x in LEAKS)),
              float(max(x[1] for x in LEAKS))))
+    # running-sweep depth-only readouts (E3 designs R1, R2) in the same 10-plane-wave model: the
+    # force stays on (kappa = 1 + t/36 keeps growing); lattice off for 3*du1, then V2 for 3*du2.
+    p2_0 = amp_SA(g, Fr(0), 2).sq() / Pf
+    bragg0 = devs[US.index(Fr(0))]
+    RUNMB = {}
+    for key in ("R1", "R2"):
+        V2, (d1, d2) = RUN[key]
+        c, r = recs[Fr(0)]
+        t_a = Fr(0)
+        for Vseg, dseg in ((Fr(0), d1), (V2, d2)):
+            def Hrun_mb(t, Vseg=Vseg):
+                return H_mb(1 + KDOT * t, KDOT, Vseg, (Fr(1), Fr(0)))
+            c, r, _ = evolve(c, r, Hrun_mb, t_a, t_a + 3 * dseg, Fr(1, 64),
+                             track=[idx[JMIN], idx[JMAX]], vcoup=Vseg / 4)
+            t_a += 3 * dseg
+        pair_r = pop_fix(c, r, [idx[0], idx[-1]])
+        prun = amp_ball(c, r, idx[0]).sq() / pair_r / Pf
+        RUNMB[key] = ((prun - p2_0).mag(), (prun - p2_0).mig(), (I(1) - pair_r).hi)
+        print("  running-sweep depth-only readout %s (V2 = %s E_rec) at u_s = 0, 10 plane waves: "
+              "P_meas/P_f = %s (P_2(0)/P_f = %s)" % (key, V2, fmt(prun, 4), fmt(p2_0, 4)))
+        print("    |P_meas - P_2|/P_f in [%.4f, %.4f] (plain Bragg at u_s=0: %.4f); side peaks after "
+              "readout: %s; enclosure radius %.2e"
+              % (float(RUNMB[key][1]), float(RUNMB[key][0]), float(bragg0), fmt(I(1) - pair_r, 6), r / ONE))
+    check("G5 full plane-wave protocol (j=-5..4, Duhamel bound), running-sweep depth-only readouts at "
+          "u_s = 0: R2 (V2 = V0) |P_meas - P_2(0)| <= 0.035 P_f (G3 tolerance), side peaks <= 1e-2; "
+          "R1 (V2 = 2.6, reviewer) 0.05 P_f <= |P_meas - P_2(0)| <= 0.06 P_f, side peaks <= 3e-2",
+          RUNMB["R2"][0] <= Fr(35, 1000) and RUNMB["R2"][2] <= Fr(1, 100)
+          and Fr(5, 100) <= RUNMB["R1"][1] and RUNMB["R1"][0] <= Fr(6, 100) and RUNMB["R1"][2] <= Fr(3, 100))
 
     # ------------------------------------------------------------------ H
     hdr("H. Finite resolution: quasimomentum spread (two-level, exact binomial kernels)")
@@ -1384,6 +1541,18 @@ def main(argv):
     check("H3 after smoothing (sigma_k=0.0104) the SA history exceeds Berry's erf at u_s=1/2 by "
           ">= 0.12 P_f, more than 6x the composite readout bias at that point",
           dres.lo >= Fr(12, 100) and dres.lo > 6 * bch)
+    # running-sweep depth-only readouts (E3) against the zone-edge Bragg pulse at u_s = 0
+    okh4 = True
+    for nb, lo in ((4, Fr(8, 100)), (16, Fr(3, 10))):
+        bpl = (HB[(nb, Fr(0))][0] - HB[(nb, Fr(0))][2]).mag()
+        for key in ("R1", "R2"):
+            okh4 = okh4 and RUNB[(key, nb)].mig() >= lo and RUNB[(key, nb)].mig() >= 2 * bpl
+        print("  u_s = 0, B(%2d): bias plain %.4f, composite %.4f, running R1 %.4f, running R2 %.4f  [P_f]"
+              % (nb, float(bpl), float((HB[(nb, Fr(0))][1] - HB[(nb, Fr(0))][2]).mag()),
+                 float(RUNB[("R1", nb)].mag()), float(RUNB[("R2", nb)].mag())))
+    check("H4 the running-sweep depth-only readouts R1, R2 at u_s = 0 are MORE sensitive to quasimomentum "
+          "spread than the plain Bragg pulse: bias >= 0.08 P_f (sigma_k=0.0052), >= 0.3 P_f "
+          "(sigma_k=0.0104), and >= 2x the plain bias", okh4)
 
     # ------------------------------------------------------------------ I
     hdr("I. Transitionless (TD) reference sweep and amplitude-level reconstruction lemma")
@@ -1532,11 +1701,24 @@ def main(argv):
                all(diag_mb(Fr(105, 100), j) == diag_mb(Fr(105, 100), -1 - j) for j in range(-8, 8))))
     # N9 depth-only at the crossing: claim m_x < 0.9 for n=2 (needed for x-rotation access) -> fails
     m = unit_iv(M_iv(F, g, 0, 2))
-    nc.append(("N9 depth-only (x-rotation) readout at the crossing reaches crosstalk population < 0.25",
+    nc.append(("N9 depth-only (x-rotation) readout at the crossing, sweep halted, reaches crosstalk population < 0.25",
                ((I(1) - sqrt0(I(1) - m[0].sq())) / 2).hi < Fr(1, 4)))
     # N10 wrong optimal order: claim n=1 beats n*=2 at g=3/2
     nc.append(("N10 n=1 gives a smaller sup deviation than n*=2 at g=3/2",
                DEV[(Fr(3, 2), 1)][0].hi < min(DEV[(Fr(3, 2), k)][0].lo for k in range(7) if k != 1)))
+    # N11 the E3 depth schedule with the sweep HALTED at the zone edge (B_z = 0 throughout):
+    #     Theorem 4(a) forbids it, so the crosstalk population stays >= 0.2789
+    V2r, (d1r, d2r) = RUN["R1"]
+    cm, rm = ball_from_ivec(phm0)
+    cm, rm = apply_const(cm, rm, H2_lattice(0, (Fr(1), Fr(0)), 0), 3 * d1r)
+    cm, rm = apply_const(cm, rm, H2_lattice(V2r, (Fr(1), Fr(0)), 0), 3 * d2r)
+    nc.append(("N11 E3 depth schedule R1 with the sweep halted at the zone edge has crosstalk population < 0.25",
+               amp_ball(cm, rm, RUN_TGT).sq().hi < Fr(1, 4)))
+    # N12 the E3 on/off schedule R2 with the running sweep reversed (B_z = -u) -> E3 crosstalk fails
+    V2r, (d1r, d2r) = RUN["R2"]
+    xt_m, _ = run_amps(d1r, V2r, d2r, sgn=-1)
+    nc.append(("N12 E3 depth schedule R2 with the sweep direction reversed has crosstalk < 1e-12",
+               xt_m.hi < Fr(1, 10 ** 12)))
     SILENT[0] = False
     nfail = 0
     for name, res in nc:

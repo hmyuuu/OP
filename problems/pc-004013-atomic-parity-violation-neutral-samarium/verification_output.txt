@@ -45,6 +45,7 @@ SECTION C. PV-Stark interference on a J=0 -> J=0 line (exact, I = 7/2)
   [PASS] C2 linear polarisation: zeta-linear excitation rate vanishes for ANY ground density matrix
   [PASS] C3 linear pump + unpolarised ground state: no zeta-linear term anywhere in rho(5D0)
   [PASS] C4 linear pump + polarised ground state: zeta-linear rho_e = i a0 zeta (E.eps)[eps.I, rho_g]
+  [PASS] C9 scope: linear pump + ORIENTED ground state gives a NONZERO first-order PV term in rho(5D0) (orientation along eps x <I>_g), with zero PV rate
   [PASS] C5 hfs-induced M1' x PV, linear light: rho_e gets -zeta m (k.I) (orientation along k; invisible to alignment probes)
   [PASS] C6 hfs-induced M1' x PV, circular light: CD = -(2/3) zeta m I(I+1)(2I+1)(k.s)
   [PASS] C7 Eq.(4) invariant (eps_p.eps_pr)((E x eps_p).eps_pr) appears only through beta' (J-mixing vector polarisability)
@@ -85,6 +86,10 @@ SECTION F. Semi-empirical numbers (rational interval arithmetic)
      |E1_PV(7F0->5D1)| <= 2.24e-10 e a0 ; |D_leak^B| <= 1.07e-15 e a0
      |kappa_leak^B| <= 3.98e-02 (central NSD value) ; <= 5.31e-01 (smallest published NSD value)
   [PASS] F3 measured R_628 bounds the 5D1-branch leakage: |kappa_leak^B| < 0.04 (central NSD)
+  arXiv:2605.22318v3 Eq.(46): |C(149Sm)| = 1.02e-4 |mu| = [6.76e-05, 6.86e-05]  (our eta = [6.17e-05, 1.32e-04])
+  [PASS] F8 the computed 7F1 mixing of arXiv:2605.22318v3, |C(149Sm)|, lies inside our Elliott-Stevens bracket for eta (independent cross-check)
+  v3 Eq.(52): |<7F0||d_PV||5D1>| ~ sqrt(3) x 9.30e-13 x 0.93 = [1.49e-12, 1.50e-12] e a0 ; our R_628 ceiling 2.24e-10 e a0 ; ceiling/v3 = [1.49e+02, 1.50e+02]
+  [PASS] F9 the empirical R_628 ceiling is > 100x above the v3 computed 7F0->5D1 PV amplitude (consistent; the bound is model-independent but much weaker)
   hfs-induced M1' coefficient m (per unit I, 149Sm): 7F1 branch [2.42e-06, 6.24e-06], 5D1 branch <= 7.60e-07,
      total m in [1.66e-06, 7.00e-06] mu_B = [6.07e-09, 2.56e-08] e a0
   effective R(0-0) = D/m for kappa = 0.1 and the central NSD value: [1.0e-07, 4.5e-07]
@@ -100,13 +105,17 @@ SECTION F. Semi-empirical numbers (rational interval arithmetic)
 SECTION G. Five optical-rotation lines: model-independent content
 ==============================================================================
   natural Sm: <N> = 88.4481 ; isotope-averaged Q_W = -83.179
-  662 nm  7F2->5D1 : |R|_95 <= 5.63e-08 ; |E1_PV| <= 9.66e-11 e a0 ; |k| <= 1.17e-12 e a0/|Q_W| (= 10.1 x Cs) ; 2-sigma threshold k > 7.42e-13
-  628 nm  7F0->5D1 : |R|_95 <= 3.84e-07 ; |E1_PV| <= 2.24e-10 e a0 ; |k| <= 2.70e-12 e a0/|Q_W| (= 23.4 x Cs) ; 2-sigma threshold k > 1.82e-12
+  Cs 6s-7s per unit |Q_W|: m=1/2 component 1.151e-13 ; reduced (x sqrt 6) [2.819e-13, 2.820e-13] e a0
+  662 nm  7F2->5D1 : |R|_95 <= 5.63e-08 ; |E1_PV| <= 9.66e-11 e a0 ; |k| <= 1.17e-12 e a0/|Q_W| ; 2-sigma threshold k > 7.42e-13
+        reduced/reduced vs Cs: bound = [4.11e+00, 4.12e+00] x Cs ; threshold = [2.63e+00, 2.64e+00] x Cs
+  628 nm  7F0->5D1 : |R|_95 <= 3.84e-07 ; |E1_PV| <= 2.24e-10 e a0 ; |k| <= 2.70e-12 e a0/|Q_W| ; 2-sigma threshold k > 1.82e-12
+        reduced/reduced vs Cs: bound = [9.55e+00, 9.56e+00] x Cs ; threshold = [6.47e+00, 6.48e+00] x Cs
   611 nm  7F3->5D2 : |R|_95 <= 2.17e-07
   569 nm  7F1->5D2 : |R|_95 <= 7.58e-07
   558 nm  7F4->5D3 : |R|_95 <= 2.96e-07
   [PASS] G1 662 nm: |E1_PV| <= 9.66e-11 e a0 and |k| <= 1.17e-12 e a0 per |Q_W| (95%, natural Sm)
-  [PASS] G2 a 2-sigma detection of Q_W(SM) at 662 nm needs |k| > 7.4e-13 (> 6x the Cs 6s-7s factor)
+  [PASS] G2 a 2-sigma detection of Q_W(SM) at 662 nm needs |k| > 7.4e-13 = 2.6x the Cs 6s-7s factor (reduced vs reduced, like for like)
+  [PASS] G3 Edmonds factor (1/2 1 1/2; -1/2 0 1/2)^2 = 1/6: Cs 6s-7s reduced = sqrt(6) x 1.151e-13 = 2.82e-13 e a0 per |Q_W|
   conversion rule:  Q_W = R |M1| / k ;  with |k| below threshold, no Q_W constraint results.
 ==============================================================================
 SECTION H. 147Sm/149Sm ratio: atomic-theory residuals and physics content
@@ -119,6 +128,8 @@ SECTION H. 147Sm/149Sm ratio: atomic-theory residuals and physics content
   [PASS] H2 the ratio is almost blind to the anapole coupling: |r(2g_n) - r(g_n)| < 4e-3
   long-range hf leakage enters r as (kappa_hf^long/kappa)(149) x [1.95e-01, 2.05e-01]
   [PASS] H3 leakage residual factor (mu147 Q147 kappa149)/(mu149 Q149 kappa147) - 1 in [0.19, 0.21]
+  with v3 delta kappa_hfs = 0.004, kappa = 0.08: leakage residual in r = [9.77e-03, 1.03e-02] ; anapole-doubling shift <= 2.25e-03
+  [PASS] H5 with the v3 close-level estimate the non-cancelling leakage residual in r (~1e-2) exceeds the anapole-doubling shift by > 4x
   d(kappa_A)/kappa_A = (kappa/kappa_A) d(Sigma)/Sigma with kappa/kappa_A = [1.915e+00, 1.917e+00]
   [PASS] H4 kappa/kappa_A in [1.9, 1.95]: a 50% anapole determination needs Sigma to <= 26%
 ==============================================================================
@@ -155,6 +166,8 @@ SECTION N. Negative controls (deliberate mutations; each must FAIL)
   [FAILED as expected] N7 Eq.(21) prefactor with a single 6j -> sqrt(14) check
   [FAILED as expected] N8 rank-2 admixture replaced by rank-1 -> 'no E1 to J=0' check
   [FAILED as expected] N9 off-diagonal hfs replaced by the diagonal |A(7F1)| -> 'M1'/E2' > 500' check
+  [FAILED as expected] N10 reduced k_662 vs the m=1/2 Cs component (no sqrt 6) -> 'like-for-like ratio in [2.5, 2.7]' check
+  [FAILED as expected] N11 'linear light: zero first-order PV term in rho(5D0)' extended to an oriented ground state -> exact construction
 ==============================================================================
-SUMMARY: 43/43 positive checks passed; 9/9 negative controls failed as expected.
+SUMMARY: 48/48 positive checks passed; 11/11 negative controls failed as expected.
 OVERALL: ALL VERIFIED

@@ -537,6 +537,12 @@ D["f_9F1"] = Fr("28.2e-4")
 # --- NSD reduced amplitude of arXiv:2605.22318 Eq.(2)/(24) and its Table 4 spread (units i*kappa*e*a0) ---
 D["NSD_red"] = Fr("3e-13")
 D["NSD_spread"] = Iv(Fr("2.25e-14"), Fr("3e-13"))
+# --- arXiv:2605.22318v3 (8 Sep 2026), Methods Sec. .3: close-level hfs x NSI estimate (not in v2) ---
+D["v3_C_per_mu"] = Iv(Fr("1.015e-4"), Fr("1.025e-4"))  # |C| = 1.02e-4 |mu|, Eq.(46) (rounding bracket)
+D["v3_dPV_7F0_5D1"] = Fr("9.30e-13")                     # <7F0|d_PV,z|5D1>, units (-Q_W/N) i e a0, Eq.(52)
+D["v3_QWN"] = Fr("0.93")                                 # (-Q_W/N) used in v3, text after Eq.(56)
+D["v3_dkappa_close"] = Fr("0.004")                       # effective delta kappa_hfs from Eqs.(47),(55)
+D["v3_kappa"] = Fr("0.08")                               # kappa ~ 0.08, text after Eq.(56)
 # --- electroweak couplings (PDG SM values) and natural Sm composition (IUPAC) ---
 D["C1u"], D["C1d"] = Fr("-0.1887"), Fr("0.3419")
 D["abund"] = {144: Fr("0.0307"), 147: Fr("0.1499"), 148: Fr("0.1124"), 149: Fr("0.1382"),
@@ -711,6 +717,19 @@ def photon_spin(eps):
     return [S.i(1) * x for x in cross(eps, vconj(eps))]
 
 
+def linear_pump_oriented_rho_e(i_on_pv=True):
+    """zeta-linear rho(5D0) for linear eps = (3/5, 4/5, 0), E = (1, 2, -1), and the oriented
+    ground state rho_g = (1 + I_x/2)/(2I+1)."""
+    J = spin_mats(D["I2"])
+    n = len(J["Ms"])
+    E = _vec(1, 2, -1)
+    eps = _vec(Fr(3, 5), Fr(4, 5), 0)
+    k = _vec(0, 0, 1)
+    rho = msc(Fr(1, n), madd(mid(n), msc(Fr(1, 2), J["x"])))
+    A = lambda z: amp_operator(J, E, eps, k, Fr(3), z, 0, 0, i_on_pv=i_on_pv)
+    return zeta_linear(lambda z: mm(mm(A(z), rho), dag(A(z)))), J
+
+
 def section_C(i_on_pv=True, quiet=False):
     if not quiet:
         say("=" * 78)
@@ -768,6 +787,12 @@ def section_C(i_on_pv=True, quiet=False):
     Y = vdot_op(eps, J)
     pred = msc(S.i(a0) * dot(E, eps), madd(mm(Y, rho), msc(-1, mm(rho, Y))))
     res["C4"] = meq(rho_e1, pred) and mtr(rho_e1).iszero()
+    # C9: scope of the "no PV signal with linear light" statement.  Linear pump, ground state
+    #     ORIENTED along x: the zeta-linear rho_e is NONZERO (first-order PV rotation of the
+    #     transferred orientation; here a 5D0 orientation along eps x x_hat ~ z), while the
+    #     zeta-linear excitation rate is still zero.
+    rho_e9, J9 = linear_pump_oriented_rho_e(i_on_pv=i_on_pv)
+    res["C9"] = (not mzero_q(rho_e9)) and mtr(rho_e9).iszero() and not mtr(mm(rho_e9, J9["z"])).iszero()
     # C5: hyperfine-induced M1' (real m) x PV, linear eps perpendicular to k, |eps|=1:
     #     zeta-linear (A A^dag) = - zeta m (k.I) ; no zeta-linear rate.
     m1 = Fr(5, 7)
@@ -832,6 +857,8 @@ def section_C(i_on_pv=True, quiet=False):
     check("C3 linear pump + unpolarised ground state: no zeta-linear term anywhere in rho(5D0)", res["C3"])
     check("C4 linear pump + polarised ground state: zeta-linear rho_e = i a0 zeta (E.eps)[eps.I, rho_g]",
           res["C4"])
+    check("C9 scope: linear pump + ORIENTED ground state gives a NONZERO first-order PV term in rho(5D0) "
+          "(orientation along eps x <I>_g), with zero PV rate", res["C9"])
     check("C5 hfs-induced M1' x PV, linear light: rho_e gets -zeta m (k.I) (orientation along k; "
           "invisible to alignment probes)", res["C5"])
     check("C6 hfs-induced M1' x PV, circular light: CD = -(2/3) zeta m I(I+1)(2I+1)(k.s)", res["C6"])
@@ -1148,6 +1175,16 @@ def section_F():
         % (sci(ratioBc, 3, "up"), sci(ratioB, 3, "up")))
     check("F3 measured R_628 bounds the 5D1-branch leakage: |kappa_leak^B| < 0.04 (central NSD)",
           ratioBc < Fr("0.04"))
+    # cross-checks against arXiv:2605.22318v3 Sec. .3, which evaluates the same two J=1 branches
+    Cv3 = D["v3_C_per_mu"] * D["mu149"].absv()
+    say("  arXiv:2605.22318v3 Eq.(46): |C(149Sm)| = 1.02e-4 |mu| = %s  (our eta = %s)" % (ivs(Cv3, 3), ivs(eta149, 3)))
+    check("F8 the computed 7F1 mixing of arXiv:2605.22318v3, |C(149Sm)|, lies inside our Elliott-Stevens "
+          "bracket for eta (independent cross-check)", eta149.lo < Cv3.lo and Cv3.hi < eta149.hi)
+    v3red = isqrt_iv(3) * D["v3_dPV_7F0_5D1"] * D["v3_QWN"]     # reduced <= sqrt(3) x z-component (J=0 -> J=1)
+    say("  v3 Eq.(52): |<7F0||d_PV||5D1>| ~ sqrt(3) x 9.30e-13 x 0.93 = %s e a0 ; our R_628 ceiling %s e a0 ;"
+        " ceiling/v3 = %s" % (ivs(v3red, 3), sci(E1_628.hi, 3, "up"), ivs(Iv(E1_628.hi) / v3red, 3)))
+    check("F9 the empirical R_628 ceiling is > 100x above the v3 computed 7F0->5D1 PV amplitude "
+          "(consistent; the bound is model-independent but much weaker)", (Iv(E1_628.hi) / v3red).lo > 100)
     # hyperfine-induced M1' amplitude (coefficient of (k x eps).I), mu_B units
     mA = D["M1_701"] * red149 / dE1 / 3
     mB = Iv(0, T5D.hi * D["M1_628"].hi / dEB.lo / 3)
@@ -1198,7 +1235,14 @@ def section_G():
     Nbar = sum(x * (A - 62) for A, x in D["abund"].items())
     QWbar = QW(62, Nbar)
     say("  natural Sm: <N> = %s ; isotope-averaged Q_W = %s" % (fx(Nbar, 4), fx(QWbar, 3)))
-    k_cs = Fr("0.8977e-11") / 78            # Cs 6s-7s E1_PV per unit |Q_W|  (|Q_W|/N normalisation)
+    # Cs 6s-7s: 0.8977e-11 (-Q_W/N) e a0 is the m = m' = 1/2 component <7s 1/2|d_z|6s 1/2>.
+    # Like-for-like with the REDUCED k_l of Sm, convert it with the Edmonds Wigner-Eckart factor:
+    #   <1/2 1/2|d_z|1/2 1/2> = (1/2 1 1/2; -1/2 0 1/2) <||d||>,  (3j)^2 = 1/6  ->  reduced = sqrt(6) x component.
+    w3 = threej(1, 2, 1, -1, 0, 1)
+    k_cs_comp = Fr("0.8977e-11") / 78       # per unit |Q_W| (|Q_W|/N normalisation, N = 78)
+    k_cs_red = Iv(k_cs_comp) * isqrt_iv(6)  # reduced, Edmonds convention (same as k_662 and |M1| = 0.47 mu_B)
+    say("  Cs 6s-7s per unit |Q_W|: m=1/2 component %s ; reduced (x sqrt 6) %s e a0"
+        % (sci(k_cs_comp, 4), ivs(k_cs_red, 4)))
     out = {}
     for lam in (662, 628, 611, 569, 558):
         Rc, Rs = D["R"][lam]
@@ -1211,15 +1255,23 @@ def section_G():
             E1 = R95 * M1.hi * muB
             kmax = E1 / abs(QWbar)
             kthr = thr * M1.lo * muB / abs(QWbar)
-            line += " ; |E1_PV| <= %s e a0 ; |k| <= %s e a0/|Q_W| (= %s x Cs) ; 2-sigma threshold k > %s" % (
-                sci(E1, 3, "up"), sci(kmax, 3, "up"), fx(kmax / k_cs, 1), sci(kthr, 3, "down"))
+            line += " ; |E1_PV| <= %s e a0 ; |k| <= %s e a0/|Q_W| ; 2-sigma threshold k > %s" % (
+                sci(E1, 3, "up"), sci(kmax, 3, "up"), sci(kthr, 3, "down"))
+            say(line)
+            say("        reduced/reduced vs Cs: bound = %s x Cs ; threshold = %s x Cs"
+                % (ivs(kmax / k_cs_red, 3), ivs(kthr / k_cs_red, 3)))
             out[lam] = (E1, kmax, kthr)
-        say(line)
+        else:
+            say(line)
     E1_662, k662, thr662 = out[662]
     check("G1 662 nm: |E1_PV| <= 9.66e-11 e a0 and |k| <= 1.17e-12 e a0 per |Q_W| (95%, natural Sm)",
           E1_662 <= Fr("9.66e-11") and k662 <= Fr("1.17e-12"))
-    check("G2 a 2-sigma detection of Q_W(SM) at 662 nm needs |k| > 7.4e-13 (> 6x the Cs 6s-7s factor)",
-          thr662 > Fr("7.4e-13") and thr662 / k_cs > 6)
+    g2r = Iv(thr662) / k_cs_red
+    check("G2 a 2-sigma detection of Q_W(SM) at 662 nm needs |k| > 7.4e-13 = 2.6x the Cs 6s-7s factor "
+          "(reduced vs reduced, like for like)", thr662 > Fr("7.4e-13") and g2r.lo > Fr("2.5") and g2r.hi < Fr("2.7"))
+    check("G3 Edmonds factor (1/2 1 1/2; -1/2 0 1/2)^2 = 1/6: Cs 6s-7s reduced = sqrt(6) x 1.151e-13 "
+          "= 2.82e-13 e a0 per |Q_W|", w3 * w3 == S.r(Fr(1, 6)) and k_cs_red.lo > Fr("2.81e-13")
+          and k_cs_red.hi < Fr("2.83e-13"))
     say("  conversion rule:  Q_W = R |M1| / k ;  with |k| below threshold, no Q_W constraint results.")
 
 
@@ -1263,6 +1315,13 @@ def section_H(F):
     say("  long-range hf leakage enters r as (kappa_hf^long/kappa)(149) x %s" % ivs(rho - 1, 3))
     check("H3 leakage residual factor (mu147 Q147 kappa149)/(mu149 Q149 kappa147) - 1 in [0.19, 0.21]",
           (rho - 1).lo > Fr("0.19") and (rho - 1).hi < Fr("0.21"))
+    # with the close-level estimate of arXiv:2605.22318v3 (delta kappa_hfs ~ 0.004, kappa ~ 0.08):
+    leak_r = (rho - 1) * (D["v3_dkappa_close"] / D["v3_kappa"])
+    anap = max(abs(dr.lo), abs(dr.hi))
+    say("  with v3 delta kappa_hfs = 0.004, kappa = 0.08: leakage residual in r = %s ; anapole-doubling shift <= %s"
+        % (ivs(leak_r, 3), sci(anap, 3, "up")))
+    check("H5 with the v3 close-level estimate the non-cancelling leakage residual in r (~1e-2) exceeds "
+          "the anapole-doubling shift by > 4x", leak_r.lo > 4 * anap)
     # error propagation to the anapole term: kappa_A = kappa_eff - kappa_ax - kappa_hf, kappa_eff = D/Sigma
     amp = k149 / kA(F["A23_149"], gn)
     say("  d(kappa_A)/kappa_A = (kappa/kappa_A) d(Sigma)/Sigma with kappa/kappa_A = %s" % ivs(amp, 4))
@@ -1539,6 +1598,16 @@ def negative_controls():
     E2red = Iv(Fr("8e-10")) * Iv(Fr("0.067"), Fr("0.083"))
     nc("N9 off-diagonal hfs replaced by the diagonal |A(7F1)| -> 'M1'/E2' > 500' check",
        (M1n / E2red).lo > 500)
+    # N10: the revision-1 mismatch -- reduced k_662 compared with the m=1/2 Cs COMPONENT
+    Nbar = sum(x * (A - 62) for A, x in D["abund"].items())
+    thr = 2 * D["R"][662][1] / 10 ** 8 * D["M1_662"].lo * (C["alpha"] / 2) / abs(QW(62, Nbar))
+    g2_bad = Iv(thr) / Iv(Fr("0.8977e-11") / 78)
+    nc("N10 reduced k_662 vs the m=1/2 Cs component (no sqrt 6) -> 'like-for-like ratio in [2.5, 2.7]' check",
+       g2_bad.lo > Fr("2.5") and g2_bad.hi < Fr("2.7"))
+    # N11: over-broad claim "linear light gives zero first-order PV signal for any ground state"
+    rho_e9, _ = linear_pump_oriented_rho_e()
+    nc("N11 'linear light: zero first-order PV term in rho(5D0)' extended to an oriented ground state "
+       "-> exact construction", mzero_q(rho_e9))
     return fails
 
 
