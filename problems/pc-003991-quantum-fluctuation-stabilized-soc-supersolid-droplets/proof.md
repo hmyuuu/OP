@@ -4,7 +4,7 @@
 
 **Contributor:** Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
 
-**Verifier:** `verify_all.py` (stdlib only, exact arithmetic). Its output is `verification_output.txt`. Check labels such as S1 and S5 below refer to sections of that output.
+**Verifier:** `verify_all.py` (stdlib only, exact arithmetic). Its output is `verification_output.txt`. Check labels such as S1 and S5b below refer to sections of that output.
 
 ---
 
@@ -24,8 +24,10 @@ This document gives:
 * **Lemma 2.** This is an exact series for the stripe average of n^{5/2}. All coefficients after the second are negative. A(1) = 64√2/(15π). It gives two-sided polynomial bounds.
 * **Proposition 2.** On the balanced-stripe branch, the single-harmonic ansatz fails only through δg = g + g₁₂ and the LHY term. The large spin coupling g − g₁₂ does not enter. At δg = 0 the ansatz is an exact Gross–Pitaevskii (GP) eigenstate.
 * **Proposition 3.** This covers unequal intraspecies couplings (g₁₁ ≠ g₂₂), as in real ³⁹K. The balanced stripe branch maps exactly onto the symmetric model. We give a closed formula for the two-photon detuning δ_c that compensates the asymmetry. We give a sufficient curvature condition. We give the exact extra attraction that the balanced stripe needs: (√a₁₁ − √a₂₂)²/2.
-* **Theorem 4.** This is a model-exact bound for any alkali atom and any two-beam Raman geometry. It covers spontaneous photon scattering per Raman Rabi frequency: Γ_sc/Ω_R ≥ Γ g(x)/(√2 κ Δ_FS) ≥ 2Γ/(κ Δ_FS). Here g(x) ≥ 2√2, with equality exactly at x = −2 ± √2. At the scalar tune-out point, g = 3 exactly. A π + σ pair of beams at 90° attains the geometric bound.
-* **Section 7.** This is a ³⁹K design point, |1,−1⟩ + |1,0⟩ near 56.5 G, with Raman light at the tune-out wavelength 768.97 nm. The numbers are certified within the model. Raman photon scattering is about 0.646 s⁻¹ per atom at 30 % stripe contrast. The estimated three-body rate at the droplet density is 4–2500 s⁻¹. So in ³⁹K, Raman heating is **not** the limiting timescale. This answers the entry point within the model.
+* **Theorem 4.** This covers photon scattering per Raman Rabi frequency, for any alkali atom and any two-beam geometry. It has two separate bounds.
+  * *Spin-averaged:* Γ̄_sc/Ω_R ≥ Γ g(x)/(√2 κ Δ_FS) ≥ 2Γ/(κ Δ_FS). Here g(x) ≥ 2√2, with equality exactly at x = −2 ± √2. At the scalar tune-out point, g = 3 exactly.
+  * *State-resolved:* the exact rate of any dressed pseudo-spin state, with the vector term and the coherence cross term. Its exact minimum over all two-beam geometries at fixed Ω_R follows. It is lower than the spin-averaged bound when ⟨σ_z⟩ ≠ 0.
+* **Section 7.** This is a ³⁹K design point, |1,−1⟩ + |1,0⟩ near 56.5 G, with Raman light at the tune-out wavelength 768.97 nm. The numbers are certified within the model. At 30 % stripe contrast, the stripe scatters 0.632 s⁻¹ per atom with a σ⁺ beam and 0.609 s⁻¹ with a σ⁻ beam. The spin average is 0.646 s⁻¹. Every pseudo-spin state lies between 0.54 and 0.76 s⁻¹. The estimated three-body rate at the droplet density is 4–2400 s⁻¹. So in ³⁹K, Raman photon scattering is **not** the limiting timescale. This answers the entry point within the model.
 * **Section 8.** This is a proposed experimental protocol. It is not proven or executed.
 * **Section 9.** This is a complete list of open gaps.
 
@@ -51,7 +53,7 @@ We write s = sin2θ, c = cos2θ, u = 4C₊²C₋² ∈ [0,1], and β = C₊² �
 
 **(M4) Bulk limit.** We compute energies per particle of a homogeneous (flat-top) liquid. "Self-bound" means three things. The energy per particle is minimised at a finite density n₀. The pressure is zero there. The energy is below the dilute-gas ground energy −E_r s₀².
 
-**(M5) Raman light model.** This is used only in Section 6. Alkali ground state J = ½. Detunings Δ₁ (from D1) and Δ₂ (from D2) are large compared with all hyperfine splittings and the Raman frequency difference. They are small compared with the optical frequency (rotating-wave approximation). The D2:D1 line strength is 2:1, and both lines have one common linewidth Γ.
+**(M5) Raman light model.** This is used only in Section 6. Alkali ground state J = ½. Detunings Δ₁ (from D1) and Δ₂ (from D2) are large compared with all hyperfine splittings and the Raman frequency difference. They are small compared with the optical frequency (rotating-wave approximation). The D2:D1 line strength is 2:1, and both lines have one common linewidth Γ. The nuclear spin is a spectator during scattering. The rate Γ_sc counts every spontaneously scattered photon, elastic or not. It is summed over all final states.
 
 ---
 
@@ -233,50 +235,101 @@ These are checked in S4 and S7. NC12 fails.
 
 ### Theorem 4 (Raman photon scattering per Rabi frequency; any alkali, any two-beam geometry; M5)
 
-Write the total field as ℰ = √I_a ε_a e^{−iω_a t} + √I_b ε_b e^{−iω_b t}. For a J = ½ ground state, the light-shift operator is
+Write the total field as ℰ = √I_a ε_a e^{−iω_a t} + √I_b ε_b e^{−iω_b t}, with unit vectors ε_a, ε_b. For any field e, define ζ(e) = −i e*×e. This vector is real. For σ⁺ light it is +ẑ; for σ⁻ light it is −ẑ; for linear light it is zero. σ is the Pauli vector of the **electron** spin. The quantisation axis z is along B.
 
- V = K′[(2/Δ₂ + 1/Δ₁)|ℰ|² + (1/Δ₂ − 1/Δ₁) i(ℰ*×ℰ)·σ].
+**(a) Operators.** For a J = ½ ground state, the light shift and the photon-scattering rate are the operators
 
-The spin-averaged photon scattering rate is Γ̄_sc = (K′Γ/ħ)(2/Δ₂² + 1/Δ₁²)(I_a + I_b).
+ V = K′[(2/Δ₂ + 1/Δ₁)|ℰ|² + (1/Δ₂ − 1/Δ₁) ζ(ℰ)·σ],
 
-For σ± light, V reduces to Grimm, Weidemüller and Ovchinnikov [P3, Eq. (19)], U = (πc²Γ/2ω₀³)[(2 + 𝒫g_Fm_F)/Δ_{2,F} + (1 − 𝒫g_Fm_F)/Δ_{1,F}]I, with 𝒫 g_F m_F → ±2m_J when the nuclear spin is a spectator. For linear polarisation, Γ̄_sc is their Eq. (21), Γ_sc = (πc²Γ²/2ħω₀³)(2/Δ²_{2,F} + 1/Δ²_{1,F})I, which does not depend on m_F. For other polarisations, the spin average is the same, because the vector part of the scattering operator is traceless. This last step is our derivation.
+ Γ̂_sc = (K′Γ/ħ)[(2/Δ₂² + 1/Δ₁²)|ℰ|² + (1/Δ₂² − 1/Δ₁²) ζ(ℰ)·σ].
 
-Let |a⟩, |b⟩ be ground states with m_b = m_a + 1, and κ = |⟨b|S₊|a⟩| ≤ 1. Let x = Δ₂/Δ_FS, so Δ₁ = Δ₂ + Δ_FS. Then the resonant Raman Rabi frequency satisfies
+**(b) Spin-averaged bound.** The spin average of Γ̂_sc is Γ̄_sc = (K′Γ/ħ)(2/Δ₂² + 1/Δ₁²)(I_a + I_b). Let |a⟩, |b⟩ be ground states with m_b = m_a + 1, and κ = |⟨b|S₊|a⟩| ≤ 1. Let x = Δ₂/Δ_FS, so Δ₁ = Δ₂ + Δ_FS. Then the resonant Raman Rabi frequency satisfies
 
  Γ̄_sc / Ω_R ≥ Γ g(x) / (√2 κ Δ_FS),  g(x) = (3x² + 4x + 2)/|x(x+1)| ≥ 2√2.
 
-So Γ̄_sc/Ω_R ≥ 2Γ/(κΔ_FS).
+So Γ̄_sc/Ω_R ≥ 2Γ/(κΔ_FS). **This is a statement about the spin average only.** It is not a lower bound for one given spin state.
+
+**(c) State-resolved rate.** Take a dressed state ψ_a|a⟩ + ψ_b|b⟩ in the frame that rotates with the Raman beat note. Let p_a, p_b be the populations. Let σ_a = ⟨a|σ_z|a⟩, σ_b = ⟨b|σ_z|b⟩ and σ̄ = p_aσ_a + p_bσ_b. Let the Raman energy per particle be −(ħΩ_R/2)s. In the LPS family, s is the contrast parameter sin2θ of (M3). Average over the beat period and over the stripe. Then
+
+ Γ_sc = Γ̄_sc + (K′Γ/ħ)(1/Δ₂² − 1/Δ₁²)(I_aζ_{a,z} + I_bζ_{b,z}) σ̄ − (Γ/2)(1/Δ₂ + 1/Δ₁) Ω_R s.
+
+The second term is the **vector term**. The third term is the **coherence cross term**. It is Γ(1/Δ₂ + 1/Δ₁)/ħ times the Raman energy, so it does not depend on phase conventions.
+
+**(d) State-resolved optimum.** Let v(x) = (2x+1)/(3x²+4x+2). It satisfies −1 ≤ v ≤ ½. Let q = v(x)σ̄, with |q| < 1. At fixed Ω_R, σ̄ and s, for every pair of polarisations and intensities,
+
+ Γ_sc/Ω_R ≥ (Γ/Δ_FS) [ g(x)√(1−|q|)/(√2 κ) − (2x+1)s/(2x(x+1)) ].
+
+This bound is attained. So it is the exact minimum over all two-beam geometries. For every detuning x it also gives
+
+ Γ_sc/Ω_R ≥ (2Γ/(κΔ_FS)) [ √(1−|σ̄|) − κ|s|/√2 ],
+
+whenever the bracket is positive.
 
 **Equality cases.**
 
 * g(x) = 2√2 if and only if x = −2 − √2 (red of D1 by (1+√2)Δ_FS) or x = −2 + √2 (between the lines).
-* At the scalar tune-out point x = −2/3, g = 3 exactly. Working at tune-out costs a factor 3/(2√2) ≈ 1.061.
-* The geometric inequality is an equality for I_a = I_b with a π beam (polarised along B) and a σ beam (circular, propagating along B). This is a 90° crossing, so k_r = k_L/√2.
+* At the scalar tune-out point x = −2/3, g = 3 exactly. Working at tune-out costs a factor 3/(2√2) ≈ 1.061 in the spin-averaged bound. Also v = −½ and Δ_FS(1/Δ₂ + 1/Δ₁) = 3/2.
+* In (b), the geometric inequality is an equality for I_a = I_b with a π beam (polarised along B) and a σ beam (circular, propagating along B). This is a 90° crossing, so k_r = k_L/√2.
+* In (d), the geometric inequality is an equality for a π beam and a σ^h beam with helicity h = −sign(q) and I_σ/I_π = 1/(1−|q|).
 
 *Proof.*
 
-(1) **Cross term.** The cross term of i(ℰ*×ℰ) is w e^{−iΔωt} + c.c., with w = i√(I_aI_b)(ε_a*×ε_b). In the rotating-wave approximation, ħΩ_R/2 = K′|1/Δ₂ − 1/Δ₁| |⟨b|w·σ|a⟩|. Since σ = 2S, w·σ = (w_x − iw_y)S₊ + (w_x + iw_y)S₋ + 2w_zS_z. Only S₊ connects m_a to m_a + 1. So |⟨b|w·σ|a⟩| = κ|w_x − iw_y|.
+(1) **Operators.** Light with polarisation e excites the ground state to |L=1, e⟩⊗|χ⟩. Here χ is the electron spin. The upper fine-structure levels are selected by the projectors P_{3/2} = (2 + L·σ)/3 and P_{1/2} = (1 − L·σ)/3. With (L_k)_{ij} = −iε_{kij}, the expectation value ⟨e|L|e⟩ is −i e*×e = ζ(e). So
 
-(2) **Geometric bound.** |w_x − iw_y|² ≤ 2(|w_x|² + |w_y|²) ≤ 2|w|². The Lagrange identity for complex vectors gives |w|² ≤ I_aI_b. And 2√(I_aI_b) ≤ I_a + I_b. As a check on the operator norm, (w·σ)†(w·σ) = |w|² + i(w*×w)·σ, with |i w*×w| ≤ |w|².
+ 3⟨e|P_{3/2}|e⟩ = 2|e|² + ζ·σ,  3⟨e|P_{1/2}|e⟩ = |e|² − ζ·σ.
 
-(3) **Detuning bound.** With Δ_FS = Δ₁ − Δ₂: (2/Δ₂² + 1/Δ₁²)/|1/Δ₂ − 1/Δ₁| = g(x)/Δ_FS.
+V is the sum of these two terms with weights 1/Δ₂ and 1/Δ₁. The scattering amplitude into polarisation e′ and spin χ′ is ⟨e′χ′|(P_{3/2}/Δ₂ + P_{1/2}/Δ₁)|eχ⟩. Sum its square over all e′ and χ′. The projectors are orthogonal, so the D1–D2 interference cancels in this sum. What remains is P_{3/2}/Δ₂² + P_{1/2}/Δ₁². This gives Γ̂_sc. The vector part is traceless, so it drops out of the spin average.
 
-(4) **Sum-of-squares identities** in Q(√2):
+*Checks against the source.* For σ^h light the line strengths are (2 + hσ_z)/3 for D2 and (1 − hσ_z)/3 for D1. These are the strengths in [P3, Sec. II B]. With 𝒫 g_Fm_F → 2𝒫m_J, V is [P3, Eq. (19)]. [P3] states that the same strengths apply to the scattering rate. For linear light, Γ̂_sc is [P3, Eq. (21)].
+
+(2) **Cross term and Rabi frequency.** The beat part of ζ(ℰ) is w e^{−i(ω_b−ω_a)t} + c.c., with w = −i√(I_aI_b)(ε_a*×ε_b). In the rotating-wave approximation, ħΩ_R/2 = K′|1/Δ₂ − 1/Δ₁| |⟨b|w·σ|a⟩|. Since σ = 2S, w·σ = (w_x − iw_y)S₊ + (w_x + iw_y)S₋ + 2w_zS_z. Only S₊ connects m_a to m_a + 1. So |⟨b|w·σ|a⟩| = κ|w_x − iw_y|.
+
+(3) **Proof of (c).** |a⟩ and |b⟩ have different m. So σ_z has no matrix element between them, and σ_x, σ_y have no diagonal element. The single-beam terms are static. They keep only the diagonal part, ζ_zσ̄. The transverse parts of ζ_a and ζ_b meet the a–b coherence, which rotates at the beat frequency. They average to zero. The two-beam terms rotate too. Only the S₊ part, multiplied by the a–b coherence, is static. The same matrix element appears in V with factor K′(1/Δ₂ − 1/Δ₁), and in Γ̂_sc with factor (K′Γ/ħ)(1/Δ₂² − 1/Δ₁²). The ratio of the two factors is Γ(1/Δ₂ + 1/Δ₁)/ħ. The V term is the Raman energy −(ħΩ_R/2)s. In the LPS stripe, the e^{±2ik₁x} parts of the coherence average to zero over the stripe, and ⟨σ_x⟩ = −s in pseudo-spin space for every C±.
+
+(4) **Geometric bound for (b).** |w_x − iw_y|² ≤ 2(|w_x|² + |w_y|²) ≤ 2|w|². The Lagrange identity for complex vectors gives |w|² ≤ I_aI_b. And 2√(I_aI_b) ≤ I_a + I_b. As a check on the operator norm, (w·σ)†(w·σ) = |w|² + i(w*×w)·σ, with |i w*×w| ≤ |w|².
+
+(5) **Geometric bound for (d).** Let e₀, e₊, e₋ be the π, σ⁺, σ⁻ components of a polarisation e. By (c), beam j has the static weight (2/Δ₂²+1/Δ₁²) I_j Q(ε_j), with Q(e) = |e|² + qζ_z(e) = |e₀|² + (1+q)|e₊|² + (1−q)|e₋|². A direct expansion gives |(ε_a*×ε_b)_x − i(ε_a*×ε_b)_y|² = 2|b₀a₋* − a₀*b₊|². By Cauchy–Schwarz,
+
+ |b₀a₋* − a₀*b₊|² ≤ (|b₀|² + (1+q)|b₊|²)(|a₋|² + |a₀|²/(1+q)) ≤ Q(ε_b) Q(ε_a)/(1−|q|).
+
+The last step uses 1/(1+q) ≤ 1/(1−|q|) and 1 ≤ (1−q)/(1−|q|). Then I_aQ(ε_a) + I_bQ(ε_b) ≥ 2√(I_aI_bQ(ε_a)Q(ε_b)) ≥ √2 √(1−|q|) |w_x − iw_y|. For q = 0 this is the bound used in (b). The coherence term depends only on Ω_R, s and x. So it does not change the optimisation.
+
+(6) **Detuning bound.** With Δ_FS = Δ₁ − Δ₂: (2/Δ₂² + 1/Δ₁²)/|1/Δ₂ − 1/Δ₁| = g(x)/Δ_FS. Also Δ_FS(1/Δ₂ + 1/Δ₁) = (2x+1)/(x(x+1)), whose modulus is g(x)|v(x)|. The range of v follows from 1 + v = 3(x+1)²/(3x²+4x+2) and 1 − 2v = 3x²/(3x²+4x+2). The all-detuning form of (d) uses |v| ≤ 1 and g ≥ 2√2.
+
+(7) **Sum-of-squares identities** in Q(√2):
 
 * 3x² + 4x + 2 − 2√2 x(x+1) = ((√2−1)x + √2)², used when x(x+1) > 0;
 * 3x² + 4x + 2 + 2√2 x(x+1) = ((√2+1)x + √2)², used when x(x+1) < 0.
 
 These prove g ≥ 2√2, with zeros exactly at x = −2 ∓ √2.
 
-All parts are verified exactly in S5. NC6 and NC9 fail. ∎
+**Verified exactly:** S5 checks part (b). S5b checks parts (a), (c) and (d). It builds the 6×6 projectors, and sums the squared amplitudes over all final states. It also averages the full two-beam field over the beat period and the stripe, in six dressed-atom cases, and compares the result with (c). The geometry lemma is proved above; S5b tests it on 64 beam pairs and 6 values of q. NC6, NC9, NC13–NC17 and NC21 fail. ∎
+
+*Correction.* The first version of this document wrote the vector part of V as +i(ℰ*×ℰ)·σ. For the e^{−iωt} convention the correct sign is −i. The sign does not affect Ω_R, κ or part (b). It decides which helicity is favourable in (c) and (d). NC14 tests it.
+
+*Prior work.* The detuning dependence in (b) is known in a related setting. Ozeri et al. [P4, Eqs. (4), (5)] give the scattering probability per π pulse for an ion clock qubit with linearly polarised beams. It has the same function g(x) and the same minimum 2√2, at the same detuning between the lines. Wei and Mueller [P5, Eq. (3)] study the ratio of the Raman Rabi rate to the scattering rate for alkali atoms in a magnetic field. They add the scattering of the two beams without a cross term between them. Our parts (c) and (d) are our own derivation.
 
 **Corollary 4.1 (³⁹K, |1,−1⟩ ↔ |1,0⟩).** We use exact Breit–Rabi eigenvectors of the F = 1 manifold, enclosed with intervals (S6).
 
 * κ(B = 0)² = 1/8 (NC7 fails).
 * κ(56.0 G) = 0.37245…, κ(56.5 G) = 0.37250…, κ(57.3 G) = 0.37258…
-* At 56.5 G: Raman resonance E₀ − E₋₁ = −40.8795 MHz. Differential slope −0.70484 MHz/G. The third level |1,+1⟩ is 5.92 MHz off resonance (quadratic Zeeman), which is ≫ Ω_R/2π ≈ 5 kHz.
+* **Electron-spin polarisation.** At B = 0, ⟨σ_z⟩ = 2⟨S_z⟩ is +½ for |1,−1⟩ and 0 for |1,0⟩. At finite field it does not cancel:
+
+| B (G) | ⟨σ_z⟩ of \|1,−1⟩ | ⟨σ_z⟩ of \|1,0⟩ | balanced mean σ̄ |
+|---|---|---|---|
+| 56.0 | +0.1818 | −0.3218 | −0.0700 |
+| 56.5 | +0.1784 | −0.3244 | −0.0730 |
+| 57.3 | +0.1731 | −0.3285 | −0.0777 |
+
+  In terms of ⟨S_z⟩, the 56.5 G values are +0.0892 and −0.1622. The Hellmann–Feynman slope dE/dB gives the same values (S6). NC18 and NC19 fail.
+* At 56.5 G: Raman resonance E₀ − E₋₁ = −40.8795 MHz, without light shifts. Differential slope −0.70484 MHz/G. The third level |1,+1⟩ is 5.92 MHz off resonance (quadratic Zeeman), which is ≫ Ω_R/2π ≈ 5 kHz.
 * Γ/Δ_FS = (A_ki/2π)/Δ_FS = 6.0145 MHz / 1.730111 THz = 3.4764 × 10⁻⁶. The D2 Einstein coefficient A_ki = 3.779 × 10⁷ s⁻¹ and the 4p levels are from NIST ASD [N2].
-* At tune-out: Γ̄_sc/Ω_R ≥ 1.9797 × 10⁻⁵ (interval [1.9794, 1.9800] × 10⁻⁵).
+* At tune-out, spin-averaged: Γ̄_sc/Ω_R ≥ 1.9797 × 10⁻⁵ (interval [1.9794, 1.9800] × 10⁻⁵).
+* At tune-out, π + σ^h beams at 90° with equal intensity:
+
+   Γ_sc/Γ̄_sc = 1 − (h/4)σ̄ − (√2κ/4)s,  √2κ/4 = 0.1317.
+
+* For the balanced stripe with s = 0.30, at any detuning and in any geometry: Γ_sc/Ω_R ≥ 0.883 × 2Γ/(κΔ_FS).
 
 The model's tune-out x = −2/3 gives λ = 768.969 nm. This matches the measured value of 768.97 nm used by ICFO with ⁴¹K [E3] to better than 0.01 nm. This is an independent check of (M5).
 
@@ -305,23 +358,41 @@ Each input is taken from the primary source named, and is used as an interval wh
 * E_r/h = 4329.8 Hz (certified);
 * stripe period at Ω → 0: d₀ = λ/√2 = 543.74 nm;
 * ħΩ = 1.2 E_r, so s₀ = 0.30 and Ω_R = 3.2645 × 10⁴ s⁻¹;
-* Raman photon scattering ≥ 0.6462 s⁻¹ per atom (certified interval [0.6462, 0.6464] s⁻¹ for the bound; it is attained in the optimal geometry);
-* 0.0162 photons per atom in 25 ms.
+* spin-averaged photon-scattering rate Γ̄_sc = 0.646 s⁻¹ per atom (certified interval [0.6461, 0.6464] s⁻¹, equal beam intensities).
 
-Each scattered photon carries a recoil energy of about E_r ≫ E_D. So each scattering event removes the atom. During a 25 ms hold the droplet loses at least 1.6 % of its atoms to Raman light. In the optimal geometry it loses exactly 1.6 % (within the model).
+**State-resolved photon scattering (56.5 G, equal intensities).** The two helicities use different sidebands. |1,0⟩ lies 40.88 MHz below |1,−1⟩. So a σ⁺ beam must be 40.88 MHz below the π beam, and a σ⁻ beam must be 40.88 MHz above it. All values are certified within the model, in s⁻¹ per atom.
 
-| δa_b / a₀ | n₀ (m⁻³) | E_D/h (Hz) | E_D/E_r | r | s_PW | 3-body rate (est., s⁻¹) | Raman Γ_sc (s⁻¹) |
-|---|---|---|---|---|---|---|---|
-| −1 | 1.49 × 10²⁰ | 2.14 | 4.9 × 10⁻⁴ | 0.0137 | 0.9947 | 3.9 | 0.65 |
-| −2 | 5.95 × 10²⁰ | 17.1 | 4.0 × 10⁻³ | 0.0385 | 0.9894 | 62 | 0.65 |
-| −3 | 1.33 × 10²¹ | 57.8 | 1.3 × 10⁻² | 0.0708 | 0.9842 | 3.1 × 10² | 0.65 |
-| −5 | 3.71 × 10²¹ | 267 | 6.2 × 10⁻² | 0.152 | 0.9741 | 2.4 × 10³ | 0.65 |
+| state | σ⁺ + π | σ⁻ + π |
+|---|---|---|
+| \|1,−1⟩ alone | 0.617 | 0.675 |
+| \|1,0⟩ alone | 0.699 | 0.594 |
+| 50:50 mixture, no coherence | 0.658 | 0.635 |
+| **balanced stripe, s = 0.30** | **0.632–0.633** | **0.608–0.610** |
+| every pseudo-spin state (range) | 0.563–0.753 | 0.540–0.730 |
+
+* **Vector term.** For the balanced stripe it is +1.8 % (σ⁺) or −1.8 % (σ⁻) of Γ̄_sc. For |1,0⟩ alone it is ±8.1 %. For |1,−1⟩ alone it is ∓4.5 %. NC20 tests that the average is not the rate of any of these states.
+* **Coherence cross term.** It is −3.95 % of Γ̄_sc at s = 0.30, for both helicities. It is negative because the droplet occupies the lower Raman band, and 1/Δ₂ + 1/Δ₁ > 0 at tune-out. So for the stripe it is larger than the vector term.
+* **Total.** The stripe rate is 0.979 Γ̄_sc (σ⁺) or 0.942 Γ̄_sc (σ⁻). The photon number per atom in 25 ms is 0.0158 (σ⁺) or 0.0152 (σ⁻). It is below 0.019 for every pseudo-spin state.
+* **Every pseudo-spin state.** The range in the last row comes from the two eigenvalues of the 2×2 rate matrix. It covers any composition, any coherence and any contrast.
+* **Best geometry.** At fixed Ω_R, the exact minimum over all two-beam geometries (Theorem 4(d)) is 0.609 s⁻¹ for this stripe. It is reached with the σ⁻ beam and I_σ/I_π = 1.038. Equal intensities are worse by less than 0.03 %. For any pseudo-spin state and any geometry at this wavelength and this Ω_R, the rate is at least 0.506 s⁻¹.
+* **Vector light shift.** The scalar light shift vanishes at tune-out. The vector shift of the σ beam does not. It moves the Raman resonance E₀ − E₋₁ by +2.48 kHz × h. This is a constant offset for a uniform beam, and it is absorbed in δ. It is comparable to the detuning tolerance below. So the resonance must be calibrated with the Raman light on. A 1 % change of the beam intensities changes the offset by about 25 Hz.
+
+We count every scattering event as the loss of the atom. The reason is that the recoil energy per event is of order E_r ≫ E_D. So during a 25 ms hold the droplet loses 1.6 % (σ⁺) or 1.5 % (σ⁻) of its atoms to Raman photon scattering, within the model.
+
+The table below uses the whole certified contrast window s* of each row. The last column divides the three-body estimate by the stripe rate (range over both helicities) and by the largest rate of any pseudo-spin state.
+
+| δa_b / a₀ | n₀ (m⁻³) | E_D/h (Hz) | E_D/E_r | r | s_PW | 3-body rate (est., s⁻¹) | stripe Γ_sc, σ⁺ (s⁻¹) | stripe Γ_sc, σ⁻ (s⁻¹) | 3-body/Γ_sc: stripe; any state |
+|---|---|---|---|---|---|---|---|---|---|
+| −1 | 1.49 × 10²⁰ | 2.14 | 4.9 × 10⁻⁴ | 0.0137 | 0.9947 | 3.9 | 0.632–0.633 | 0.608–0.610 | 6.1–6.4; > 5.1 |
+| −2 | 5.95 × 10²⁰ | 17.1 | 4.0 × 10⁻³ | 0.0385 | 0.9894 | 62 | 0.631–0.634 | 0.607–0.611 | 97–102; > 82 |
+| −3 | 1.33 × 10²¹ | 57.8 | 1.3 × 10⁻² | 0.0708 | 0.9842 | 3.1 × 10² | 0.630–0.635 | 0.607–0.611 | 494–517; > 417 |
+| −5 | 3.71 × 10²¹ | 267 | 6.2 × 10⁻² | 0.152 | 0.9741 | 2.4 × 10³ | 0.628–0.637 | 0.604–0.613 | 3.8–4.1 × 10³; > 3.2 × 10³ |
 
 **Certified in every row:**
 
 * the hypotheses of Theorem 1: E_D < 8E_r/3 and s₀(1+r) < s_PW;
 * the β-curvature condition of Proposition 3(c);
-* Raman Γ_sc < the three-body estimate. The three-body rate is estimated as K₃(n₀/2)². Other K₃ conventions differ by factors up to 3! = 6, and they make three-body loss even faster.
+* state-resolved Raman Γ_sc below the three-body estimate. This holds for both helicities, over the whole window s*, and for every pseudo-spin state. The three-body rate is estimated as K₃(n₀/2)². Other K₃ conventions differ by factors up to 3! = 6, and they make three-body loss even faster.
 
 **At δa_b = −3 a₀:**
 
@@ -332,7 +403,14 @@ Each scattered photon carries a recoil energy of about E_r ≫ E_D. So each scat
 * Estimate (linear response): the detuning error for |β| < 0.1 (stripe contrast reduced by less than 0.5 %) is ≈ 2.1 kHz. This corresponds to a field stability of ≈ 3 mG.
 * Estimate (flat-top, N = 5 × 10⁴): radius ≈ 2.1 µm, so about 7.6 stripe periods across the droplet.
 
-**Answer to the entry point (within the models).** Take ³⁹K with tune-out Raman light at 30 % contrast. In the optimal 90° π + σ geometry, the Raman photon-scattering time is 1.547–1.548 s. Theorem 4 says no geometry gives a longer time. A geometry that is worse by a factor f divides this time by f. The estimated three-body lifetime of the droplet is 0.4–260 ms, for δa_b from −5 to −1 a₀. So the Raman time is 6 to 3700 times longer than the three-body lifetime. For δa_b ≤ −2 a₀, the margin is at least 94. So a stripe droplet would be limited by three-body loss, as ordinary ³⁹K droplets are, and not by Raman heating. The practical bottlenecks are elsewhere:
+**Answer to the entry point (within the models).** Take ³⁹K at 56.5 G with tune-out Raman light, 90° π + σ beams and 30 % contrast.
+
+* The photon-scattering time of the stripe is 1.580–1.582 s with σ⁺ and 1.641–1.643 s with σ⁻. The spin average is 1.547–1.548 s. For any pseudo-spin state it is at least 1.32 s.
+* **What geometry can change.** At fixed Ω_R, no two-beam geometry gives this stripe more than 1.643 s, and none gives any pseudo-spin state more than 1.975 s. The first version said that no geometry exceeds the spin-averaged time of 1.548 s. That was wrong (NC22).
+* **"Fixed Ω_R" matters.** At fixed contrast s₀, Ω_R = 4s₀E_r/ħ is proportional to E_r. A smaller beam angle lowers E_r, and so lowers the scattering rate for the same contrast. It also makes the stripe period longer. So the times above are limits for the 90° value of E_r, not for all beam angles.
+* The estimated three-body lifetime of the droplet is 0.4–260 ms, for δa_b from −5 to −1 a₀. So the Raman time of the stripe is 6 to 4000 times longer. For δa_b ≤ −2 a₀ the margin is at least 97. For the worst pseudo-spin state the margins are at least 5.1 (δa_b = −1 a₀) and 82 (δa_b ≤ −2 a₀).
+
+So the conclusion does not change: a stripe droplet would be limited by three-body loss, as ordinary ³⁹K droplets are, and not by Raman photon scattering. The practical bottlenecks are elsewhere:
 
 * the detuning stability of a few mG;
 * the small number of stripes per droplet, about 7–8 at d₀ = 0.54 µm;
@@ -342,8 +420,8 @@ Each scattered photon carries a recoil energy of about E_r ≫ E_D. So each scat
 
 ## 8. Proposed experimental protocol (not executed; not proven)
 
-1. Prepare a ³⁹K BEC in |1,−1⟩ at B ≈ 57.3 G, where δa > 0 [E1, E5]. Switch on two 768.97 nm Raman beams crossing at 90°. Align B along the σ beam, and polarise the π beam along B. The Raman resonance is near 41 MHz (S6).
-2. Ramp ħΩ to about 1.2 E_r over tens of ms, as in the ICFO protocol [E3]. Set δ to resonance plus δ_c(n₀). This prepares the balanced stripe.
+1. Prepare a ³⁹K BEC in |1,−1⟩ at B ≈ 57.3 G, where δa > 0 [E1, E5]. Switch on two 768.97 nm Raman beams crossing at 90°. Align B along the σ beam, and polarise the π beam along B. The Raman resonance is near 41 MHz (S6). Use σ⁻ light, 41 MHz above the π beam: it gives the lower scattering rate of the stripe (Section 7).
+2. Ramp ħΩ to about 1.2 E_r over tens of ms, as in the ICFO protocol [E3]. Set δ to the resonance, measured with the Raman light on, plus δ_c(n₀). This includes the vector light shift of about 2.5 kHz. This prepares the balanced stripe.
 3. Ramp B into the region δa_b ≈ −2 to −3 a₀ (B near 56.5 G; the exact value comes from the ³⁹K coupled-channel model). Then switch off the confinement along one or more axes.
 4. **Bound after release:** the size stays constant for 10–25 ms. Controls: (i) the same protocol at δa > 0, which must expand; (ii) Ω = 0, an ordinary droplet.
 5. **Spontaneous stripes:** image in situ with matter-wave magnification [E3]. Expected:
@@ -361,7 +439,14 @@ Each scattered photon carries a recoil energy of about E_r ≫ E_D. So each scat
 * **G3 — LHY model.** We use the Petrov LHY on the δg = 0 line, in LDA across the stripe. At the design point, healing length / period ≈ 0.3, so LDA is only marginally valid. We do not compute the SOC-modified Bogoliubov LHY. Sánchez-Baena et al. find Ω-dependent LHY corrections [S2]. Exact facts that constrain any correction: at Ω = 0 the SOC is removed by the gauge transformation e^{ik_r x σ_z}, so the corrections vanish there; and σ_z conjugation maps Ω → −Ω, so they are even in Ω.
 * **G4 — Bulk limit only.** We do not compute surface energy, critical atom number, finite-size shape, or trap release dynamics.
 * **G5 — Asymmetric mixtures.** We do not prove joint stability in (β, n̄, s). δ_c depends on density, so a finite droplet sees a position-dependent effective detuning near its surface.
-* **G6 — Light model.** Equal Γ for D1 and D2. NIST gives A_ki = 3.734 × 10⁷ s⁻¹ for D1 and 3.779 × 10⁷ s⁻¹ for D2, that is 5.943 vs 6.0145 MHz; we use the D2 value. The NIST level energies are for the element, which is 93 % ³⁹K; isotope shifts of order 10² MHz change Δ_FS by under 10⁻⁴ in relative terms. Rotating-wave approximation. Two beams only. Spin-averaged scattering: the vector correction is proportional to ⟨σ⟩ and vanishes for ⟨σ_z⟩ = 0, but a transverse part of order s may remain. No technical noise (intensity or B noise) beyond the 3 mG estimate.
+* **G6 — Light model.** Equal Γ for D1 and D2. NIST gives A_ki = 3.734 × 10⁷ s⁻¹ for D1 and 3.779 × 10⁷ s⁻¹ for D2, that is 5.943 vs 6.0145 MHz; we use the D2 value. The NIST level energies are for the element, which is 93 % ³⁹K; isotope shifts of order 10² MHz change Δ_FS by under 10⁻⁴ in relative terms. Rotating-wave approximation. Two beams only. Resolved in this version: the scattering is now state-resolved. The vector term (⟨σ_z⟩ = +0.178 and −0.324 at 56.5 G) and the transverse coherence term are computed in Theorem 4(c) and Section 7. What remains open is the size of the model errors, compared with these 2–8 % terms:
+  - *Linewidths.* The dipole strengths per unit weight, A_ki/ν³, agree to 0.13 % between D1 and D2. So the equal-strength assumption is good. The scattered photon has the laser frequency, so the common Γ should carry the factor (ω/ω₀)³ of [P3, Eq. (11)]. This lowers all rates by about 0.9 % (estimate). It cancels in the ratios Γ_sc/Γ̄_sc.
+  - *Ground hyperfine splitting* is neglected against Δ₁ ≈ 577 GHz. The relative size is 8 × 10⁻⁴.
+  - *Geometry.* The numbers assume pure π and pure σ polarisation, uniform beams, and B exactly along the σ beam.
+  - *Loss model.* We count each scattered photon as one lost atom. We do not follow atoms that are pumped to other hyperfine states.
+  - *Composition.* The stripe numbers are for β = 0. The range for every pseudo-spin state covers β ≠ 0.
+
+  No technical noise (intensity or B noise) beyond the 3 mG estimate.
 * **G7 — Scattering lengths.** The design uses the 56.000 G values [E4] as illustration. The true a_{ij}(56.5 G) must come from the coupled-channel model.
 * **G8 — Three-body loss.** This is an estimate only. Its convention is uncertain by up to a factor of 6, and the effect of Raman dressing on it is unknown.
 * **G9 — Superfluid coherence.** We do not compute it. For example, we do not compute the superfluid fraction of the SOC stripe droplet, where spin–orbit currents also reduce it.
@@ -370,13 +455,15 @@ Each scattered photon carries a recoil energy of about E_r ≫ E_D. So each scat
 
 ## 10. Sources
 
-Every source below was opened in this work. Bibliographic data (authors, title, journal reference, DOI) were checked against the arXiv API record or the publisher/NIST page. The equation numbers cited were read in the arXiv HTML full text.
+Every source below was opened in this work. Bibliographic data (authors, title, journal reference, DOI) were checked against the arXiv API record or the publisher/NIST page. The equation numbers cited were read in the arXiv full text (HTML or PDF).
 
 **Primary sources for the model and the constants**
 
 * [P1] D. S. Petrov, *Quantum Mechanical Stabilization of a Collapsing Bose-Bose Mixture*, Phys. Rev. Lett. 115, 155302 (2015), arXiv:1506.08419, doi:10.1103/PhysRevLett.115.155302. Used: Eq. (5) (LHY functional, ħ = 1) and Eq. (7) (equilibrium densities, equal masses). The paper gives no closed-form E/N.
 * [P2] Y. Li, L. P. Pitaevskii, S. Stringari, *Quantum Tricriticality and Phase Transitions in Spin-Orbit Coupled Bose-Einstein Condensates*, Phys. Rev. Lett. 108, 225301 (2012), arXiv:1202.3036, doi:10.1103/PhysRevLett.108.225301. Used: Eqs. (2), (3), (6), (7), (9), (11), and G₁ = n(g+g_ab)/4, G₂ = n(g−g_ab)/4.
-* [P3] R. Grimm, M. Weidemüller, Yu. B. Ovchinnikov, *Optical dipole traps for neutral atoms*, Adv. At. Mol. Opt. Phys. 42, 95–170 (2000), arXiv:physics/9902072. Used: Eqs. (12), (13), (19), (21).
+* [P3] R. Grimm, M. Weidemüller, Yu. B. Ovchinnikov, *Optical dipole traps for neutral atoms*, Adv. At. Mol. Opt. Phys. 42, 95–170 (2000), arXiv:physics/9902072. Used: Eqs. (11), (12), (13), (19), (21), and the line strengths for circular light in Sec. II B.
+* [P4] R. Ozeri, W. M. Itano, R. B. Blakestad, J. Britton, J. Chiaverini, J. D. Jost, C. Langer, D. Leibfried, R. Reichle, S. Seidelin, J. H. Wesenberg, D. J. Wineland, *Errors in trapped-ion quantum gates due to spontaneous photon scattering*, Phys. Rev. A 75, 042329 (2007), arXiv:quant-ph/0611048, doi:10.1103/PhysRevA.75.042329. Used: Eqs. (4), (5), as a comparison for g(x) and its minimum.
+* [P5] R. Wei, E. J. Mueller, *Magnetic-field dependence of Raman coupling in alkali-metal atoms*, Phys. Rev. A 87, 042514 (2013), arXiv:1303.0061, doi:10.1103/PhysRevA.87.042514. Used: Eq. (3), as context.
 * [N1] NIST, *Atomic Weights and Isotopic Compositions for Potassium*, https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=K — ³⁹K relative atomic mass 38.963 706 4864(49).
 * [N2] NIST Atomic Spectra Database, K I lines and levels (https://physics.nist.gov/cgi-bin/ASD/lines1.pl, https://physics.nist.gov/cgi-bin/ASD/energy1.pl). Data used: 4p ²P₃/₂ 13 042.896 027 cm⁻¹; 4p ²P₁/₂ 12 985.185 724 cm⁻¹; vacuum wavelengths 766.700 8906 nm and 770.108 3536 nm; A_ki = 3.779 × 10⁷ s⁻¹ (D2) and 3.734 × 10⁷ s⁻¹ (D1), grade AAA; 4s ²S₁/₂ Landé g = 2.002295. NIST names Sansonetti (2008) as the source of the levels and wavelengths.
 * [N3] M. Peper, F. Helmrich, J. Butscher, J. A. Agner, H. Schmutz, F. Merkt, J. Deiglmayr, *Precision measurement of the ionization energy and quantum defects of ³⁹K I*, Phys. Rev. A 100, 012501 (2019), arXiv:1907.02776, doi:10.1103/PhysRevA.100.012501 — ³⁹K 4s₁/₂ hyperfine splitting 461.719700(5) MHz.

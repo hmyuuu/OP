@@ -1,0 +1,105 @@
+================================================================================================
+PC-3355 verifier: excess momentum tails of spin impurities co-expanding with a He* BEC
+================================================================================================
+
+[S0] constants and derived scales
+PASS [INTERVAL] pi enclosure width < 1e-30 :: pi in [3.14159265358979323846, 3.14159265358979323846]
+PASS [INTERVAL] hbar/m(4He) in um^2/ms :: [15.86660771, 15.86663947]
+PASS [INTERVAL] a_BB = 142 a0 in nm :: 7.5143164 nm
+
+[S1] Theorem 2: d/dt [ sum_i lamdot_i^2/w_i^2 + 2/Lambda ] = 0 on Castin-Dum orbits
+PASS [EXACT] invariant derivative is identically 0 (200 random rational states)
+PASS [EXACT] edge force = m R_i lamddot_i and sum (m R_i lamdot_i)^2 = 2 m mu sum (lamdot_i/w_i)^2
+PASS [EXACT] isotropic energy integral and polynomials P_d (d=1,2,3)
+
+[S2] Theorem 4: momentum amplification eta_d for isotropic d-dim Thomas-Fermi expansion
+PASS [INTERVAL] eta_1 = 2 :: [2.000000000, 2.000000000]
+PASS [INTERVAL] eta_2 = pi/2 (method cross-check) :: [1.5707952, 1.5707974]
+PASS [INTERVAL] eta_3 = B(1/3,1/2)/3 enclosure width < 1e-5 :: [1.4021805, 1.4021837]
+PASS [NUMERICAL] Gamma-function form Gamma(1/3)Gamma(1/2)/(3Gamma(5/6)) lies in eta_3 enclosure :: 1.4021821053
+
+[S3] Certified Castin-Dum enclosure: c_i = lamdot_i(inf)/w_i, eta_i = lamdot_i(inf) int_0^inf dt/lam_i^2
+    axis x: c = [0.35211, 0.35215]   eta = [1.11043, 1.11075]
+    axis y: c = [0.95355, 0.95366]   eta = [1.52408, 1.52445]
+    axis z: c = [0.98313, 0.98324]   eta = [1.54869, 1.54907]
+PASS [INTERVAL] enclosure of sum_i c_i^2 contains the exact value 2 (Theorem 2 cross-check) :: [1.999774, 2.000226]
+PASS [INTERVAL] all enclosures narrower than 2e-3
+PASS [INTERVAL] eta_i > 1 on every axis (thermal momenta are amplified, not damped)
+PASS [INTERVAL] isotropic: c = sqrt(2/3) inside enclosure :: [0.816447, 0.816547]
+PASS [INTERVAL] isotropic: ODE enclosure of eta overlaps eta_3 quadrature enclosure :: [1.40199, 1.40237]
+
+[S4] Thomas-Fermi scales (inputs: trap 110/400/420 Hz, a = 142 a0)
+    N_BEC=4.5e5: n0 = 26.907 um^-3, mu/kB = 307.9 nK, xi = 0.4436 um, R = (51.7, 14.23, 13.55) um
+    far-field TF edges k_edge,i <= (0.794, 2.150, 2.216) um^-1 ; sqrt(2)/xi = 3.188 um^-1
+PASS [DECIMAL] TF n0(N=4.5e5) agrees with paper's density scale (20-35 um^-3) and xi ~ 0.4 um
+PASS [DECIMAL] fit window [2,6] um^-1 lies at k xi in [0.8, 2.7] (not the Tan regime k xi >> 1) :: k xi in [0.887, 2.662]
+PASS [INTERVAL] in-trap Bogoliubov depletion at k=2 um^-1 is < 45% of its C/k^4 asymptote :: ratio in [0.2560, 0.2560]
+
+[S5] Theorem 1 (window sum rules) applied to digitised data
+PASS [EXACT] sum-rule coefficient (number) 1/k1-1/k2 vs exact Riemann sum on [2,6]
+PASS [EXACT] sum-rule coefficient (energy)  k2-k1     vs exact Riemann sum on [2,6]
+    Fig4a (N_BEC=5.5e5, TF n0=29.16 um^-3; in-trap contact A_c/N_I = 4.192e-04 um^-1):
+      N_I=  355.0  A_I=  27.70 um^-1  A_I/N_I=0.0780  window fraction=0.327  E_window/N_I=238 nK  excess over contact=186
+      N_I=  674.5  A_I=  49.05 um^-1  A_I/N_I=0.0727  window fraction=0.305  E_window/N_I=221 nK  excess over contact=173
+      N_I= 1065.0  A_I=  87.34 um^-1  A_I/N_I=0.0820  window fraction=0.344  E_window/N_I=250 nK  excess over contact=196
+      N_I= 1775.0  A_I= 187.16 um^-1  A_I/N_I=0.1054  window fraction=0.442  E_window/N_I=321 nK  excess over contact=252
+    Fig4b (N_I=770):
+      n_BEC=12.139 um^-3  A_I= 51.06  A_I/N_I=0.0663  window fraction=0.278  excess over contact=380
+      n_BEC=18.473 um^-3  A_I= 55.10  A_I/N_I=0.0716  window fraction=0.300  excess over contact=269
+      n_BEC=26.651 um^-3  A_I= 74.04  A_I/N_I=0.0962  window fraction=0.403  excess over contact=251
+PASS [DECIMAL] impurity tail exceeds in-trap contact by factor 150-400 at every Fig.4 point :: min 173, max 380
+PASS [DECIMAL] Fig4a: impurity window fraction 4pi(A_I/N_I)(1/2-1/6) in [0.25, 0.45] :: 0.327, 0.305, 0.344, 0.442
+    Fig5a (N_BEC=4e5): BEC tail per impurity
+      N_I=  250.0  A_BEC=  103.1  A_BEC/N_I=0.413  BEC atoms in window per impurity=1.73  energy/N_I=1256 nK
+      N_I=  426.0  A_BEC=  360.1  A_BEC/N_I=0.845  BEC atoms in window per impurity=3.54  energy/N_I=2575 nK
+      N_I=  674.5  A_BEC=  392.3  A_BEC/N_I=0.582  BEC atoms in window per impurity=2.44  energy/N_I=1772 nK
+      N_I= 1526.5  A_BEC=  509.0  A_BEC/N_I=0.333  BEC atoms in window per impurity=1.40  energy/N_I=1016 nK
+      N_I= 2201.0  A_BEC=  722.0  A_BEC/N_I=0.328  BEC atoms in window per impurity=1.37  energy/N_I=999 nK
+      N_I= 2591.5  A_BEC=  872.5  A_BEC/N_I=0.337  BEC atoms in window per impurity=1.41  energy/N_I=1025 nK
+      f_I=0.05% point: N_I=100.0 A_BEC=34.4 A_BEC/N_I=0.344
+PASS [DECIMAL] BEC tail carries >= 1 bath atom per impurity in [2,6] um^-1 (all Fig.5a points) :: min 1.37
+    N_BEC=4e5: mu/kB=293.8 nK, max k_edge=2.165 um^-1; bath atoms per impurity beyond TF support: 1.53, 3.14, 2.16, 1.24, 1.22, 1.25 ; their energy per impurity (units of mu): 4.10, 8.40, 5.78, 3.32, 3.26, 3.35
+PASS [DECIMAL] Fig5a: >= 1 bath atom per impurity lies outside the TF hydrodynamic support (Cor. 3b) :: min 1.22
+PASS [DECIMAL] Fig6 y-calibration: intermediate ticks 178.739 (1e-4), 125.467 (1e-3) within 0.002 pt
+PASS [DECIMAL] Fig6 x-calibration: all 392 markers sit on bin centres 0.05+0.1j um^-1 (|dev|<0.002)
+    NI650   plotted integral=0.720  bg=4.51e-05 N_I um^3  self-normalised: core=0.0546 um^3  P(k>=2)=0.267  P(k>=3.5)=0.0398  P(k>=4.5)=0.0011
+    NI1400  plotted integral=0.677  bg=3.09e-05 N_I um^3  self-normalised: core=0.0492 um^3  P(k>=2)=0.317  P(k>=3.5)=0.0567  P(k>=4.5)=0.0174
+    NI1500  plotted integral=0.690  bg=3.12e-05 N_I um^3  self-normalised: core=0.0699 um^3  P(k>=2)=0.325  P(k>=3.5)=0.1056  P(k>=4.5)=0.0369
+    NI2050  plotted integral=0.691  bg=2.71e-05 N_I um^3  self-normalised: core=0.0382 um^3  P(k>=2)=0.374  P(k>=3.5)=0.0848  P(k>=4.5)=0.0286
+PASS [DECIMAL] Fig6 plotted rho_I/N_I integrates to 0.6-0.8, not 1 (normalisation caveat, see proof.md)
+
+[S6] NUMERICAL (not certified): classical thermal impurities in the Castin-Dum TF potential, N_BEC=4.5e5
+    data NI650    Q = P[2,3]/P[0.2,1] = 0.988   R = P[4,6]/P[2,3] = 0.092
+    data NI1400   Q = P[2,3]/P[0.2,1] = 1.405   R = P[4,6]/P[2,3] = 0.126
+    data NI1500   Q = P[2,3]/P[0.2,1] = 0.689   R = P[4,6]/P[2,3] = 0.359
+    data NI2050   Q = P[2,3]/P[0.2,1] = 1.690   R = P[4,6]/P[2,3] = 0.197
+PASS [DECIMAL] data: Q in [0.6, 1.8] and R in [0.09, 0.40] for all four Fig.6 sets :: Q_max=1.690 R_min=0.092
+    T=  1 nK: Q=0.180  R=0.0000 (99% upper 0.2217)  max|dk_i|/k_edge,i=0.955  -> excluded by Q
+    T= 25 nK: Q=0.933  R=0.0000 (99% upper 0.0564)  max|dk_i|/k_edge,i=0.945  -> excluded by R
+    T= 50 nK: Q=1.630  R=0.0000 (99% upper 0.0395)  max|dk_i|/k_edge,i=0.943  -> excluded by R
+    T= 75 nK: Q=2.729  R=0.0000 (99% upper 0.0290)  max|dk_i|/k_edge,i=0.908  -> excluded by Q+R
+    T=100 nK: Q=3.339  R=0.0000 (99% upper 0.0249)  max|dk_i|/k_edge,i=0.944  -> excluded by Q+R
+    T=150 nK: Q=5.048  R=0.0094 (99% upper 0.0403)  max|dk_i|/k_edge,i=0.886  -> excluded by Q+R
+    T=200 nK: Q=7.231  R=0.1117 (99% upper 0.1892)  max|dk_i|/k_edge,i=0.803  -> excluded by Q
+    T=300 nK: Q=10.941  R=0.3226 (99% upper 0.4567)  max|dk_i|/k_edge,i=0.739  -> excluded by Q
+PASS [NUMERICAL] Theorem 3 holds on every simulated trajectory: |dk_i| <= k_edge,i
+PASS [NUMERICAL] no impurity temperature 1-300 nK reproduces both data shape statistics Q and R
+
+[S7] negative controls (each mutated claim must FAIL)
+NEG-OK  N1 Castin-Dum ODE without 1/Lambda keeps invariant                             -> mutated claim fails, as required
+NEG-OK  N2 invariant constant 3 instead of 2                                           -> mutated claim fails, as required
+NEG-OK  N3 eta_3 = pi/2 (2D value) claimed for 3D                                      -> mutated claim fails, as required
+NEG-OK  N4 wrong polynomial P_3 = 3-3v+2v^2                                            -> mutated claim fails, as required
+NEG-OK  N5 mis-specified 2D integrand still encloses pi/2                              -> mutated claim fails, as required
+NEG-OK  N6 Fig6 x-calibration decade length 210 pt still gives bin centres             -> mutated claim fails, as required
+NEG-OK  N7 contact compared without (2pi)^3 still shows excess 150-400                 -> mutated claim fails, as required
+NEG-OK  N8 a_BB = 1420 a0 (x10) still gives excess 150-400                             -> mutated claim fails, as required
+NEG-OK  N9 window count formula 4piA(k2-k1) matches Riemann sum                        -> mutated claim fails, as required
+NEG-OK  N10 mean-field force x1.5 still obeys kick bound                               -> mutated claim fails, as required
+NEG-OK  N11 hot model (T=300 nK) excluded by the tail statistic R alone                -> mutated claim fails, as required
+NEG-OK  N12 Bogoliubov '<45% of asymptote' claim moved to k=6 um^-1 (k xi = 2.66)      -> mutated claim fails, as required
+
+================================================================================================
+main checks: 30 passed, 0 failed ; negative controls: 12/12 failed as required
+RESULT: ALL CHECKS PASSED
+================================================================================================

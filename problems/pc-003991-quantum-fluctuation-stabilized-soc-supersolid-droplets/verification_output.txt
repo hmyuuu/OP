@@ -43,7 +43,7 @@ S4. Bulk minimisation over density (Lemma 4) and Petrov consistency
   [PASS] Lemma 1 == LPS Eq. (6) with beta=u/4; branch minima == LPS Eq. (9); equal at LPS Eq. (11)
   [PASS] (gbar+g12)(gbar-g12) - (g11-g22)^2/4 == g11 g22 - g12^2 (exact)
 
-S5. Raman heating figure of merit (Theorem 4)
+S5. Raman photon scattering: spin-averaged bound (Theorem 4(b))
   [PASS] 3x^2+4x+2 - 2sqrt2 x(x+1) == ((sqrt2-1)x+sqrt2)^2
   [PASS] 3x^2+4x+2 + 2sqrt2 x(x+1) == ((sqrt2+1)x+sqrt2)^2
   [PASS] g(-2-sqrt2) = 2 sqrt2 exactly
@@ -52,6 +52,20 @@ S5. Raman heating figure of merit (Theorem 4)
   [PASS] g(-2/3) = 3 exactly (tune-out costs factor 3/(2 sqrt2) ~ 1.0607)
   [PASS] (w.s)^dag(w.s) = |w|^2 + i(w* x w).s, |i w* x w| <= |w|^2, |w_x-iw_y|^2<=2|w|^2
   [PASS] pi + sigma beams (90 deg): |w|^2 = |ea|^2|eb|^2 and |w_x-iw_y|^2 = 2|w|^2
+
+S5b. State-resolved photon scattering (Theorem 4(a),(c),(d))
+  [PASS] P_{3/2} = (2+L.s)/3 and P_{1/2} = (1-L.s)/3 are orthogonal projectors of rank 4 and 2, sum = 1
+  [PASS] light shift from projectors == (2/D2+1/D1)|E|^2 + (1/D2-1/D1) zeta.s, zeta = -i E* x E
+  [PASS] sum over final states of |Kramers-Heisenberg amplitude|^2 == (2/D2^2+1/D1^2)|E|^2 + (1/D2^2-1/D1^2) zeta.s
+  [PASS] sigma^h light: D2, D1 line strengths (2 + h s_z)/3, (1 - h s_z)/3 (Grimm et al., Sec. II B)
+  [PASS] dressed atom, 6 cases: full-field average over x and beat period == closed form, rate and light shift (exact)
+  [PASS] the coherence term is nonzero in cases 1,2,4,5,6 and zero in case 3 (wrong sideband)
+  [PASS] balanced stripe at tune-out, pi + sigma^h: formula used in S7 == direct dressed-atom average (I_sigma = 2 I_pi, exact)
+  [PASS] v(x) = (2x+1)/(3x^2+4x+2) with 1+v = 3(x+1)^2/N, 1-2v = 3x^2/N  =>  -1 <= v <= 1/2
+  [PASS] at tune-out: v = -1/2 and Delta_FS (1/D2 + 1/D1) = 3/2
+  [PASS] |w_x - i w_y|^2 == 2 |b_0 a_-^* - a_0^* b_+|^2 (exact, 64 beam pairs)
+  [PASS] geometry lemma 2 Q_q(a) Q_q(b) >= (1-|q|) |w_x - i w_y|^2 (64 pairs x 6 values of q)
+  [PASS] equality: pi + sigma beams with helicity h = -sign(q)
 
 S6. 39K data: model tune-out wavelength, Breit-Rabi kappa, Zeeman slopes
   NIST D lines: nu_D2 in [3.910161858e+14, 3.910161861e+14] Hz ; nu_D1 in [3.892860745e+14, 3.892860747e+14] Hz ; Delta_FS in [1.7301111e+12, 1.7301116e+12] Hz ; Gamma/2pi in [6.0136e+06, 6.0153e+06] Hz
@@ -66,25 +80,48 @@ S6. 39K data: model tune-out wavelength, Breit-Rabi kappa, Zeeman slopes
   [PASS] kappa(56.5 G) in [0.37, 0.38]
   [PASS] third level |1,+1> off-resonant: |quadratic Zeeman offset| > 5 MHz at 56.5 G
   quadratic-Zeeman offset of |1,+1> at 56.5 G: [5.9233e+00, 5.9236e+00] MHz
+  [PASS] <sigma_z>(B=0) = +1/2, 0, -1/2 for m = -1, 0, +1
+  B=5.600e+01 G: <sigma_z> = 2<S_z>: |1,-1> in [1.8176e-01, 1.8177e-01] ; |1,0> in [-3.2184e-01, -3.2183e-01] ; balanced mean in [-7.004e-02, -7.003e-02]
+  B=5.650e+01 G: <sigma_z> = 2<S_z>: |1,-1> in [1.7842e-01, 1.7843e-01] ; |1,0> in [-3.2441e-01, -3.2440e-01] ; balanced mean in [-7.300e-02, -7.299e-02]
+  B=5.730e+01 G: <sigma_z> = 2<S_z>: |1,-1> in [1.7307e-01, 1.7308e-01] ; |1,0> in [-3.2852e-01, -3.2851e-01] ; balanced mean in [-7.772e-02, -7.771e-02]
+  [PASS] 56.5 G: <sigma_z> is +0.178 for |1,-1>, -0.324 for |1,0>, mean -0.073 (each to 0.001)
+  [PASS] <sigma_z> agrees with the Hellmann-Feynman energy slope to 1e-3 (independent route)
   [PASS] analytic Zeeman slope agrees with centred difference to 1e-4 MHz/G
 
 S7. 39K design point (Theorem 1 hypotheses + feasibility numbers)
   Raman: lambda = tune-out, 90-degree pi+sigma geometry; E_r/h in [4.32980e+03, 4.32981e+03] Hz ; d0 = [5.43743e-07, 5.43744e-07] m
   Gamma_sc/Omega_R at tune-out with kappa(56.5G): [1.9794e-05, 1.9800e-05]
   hbar*Omega = 1.20e+00 E_r ; target contrast s0 = 3.00e-01
-  Raman Rabi frequency Omega_R = [3.2645e+04, 3.2646e+04] rad/s ; photon scattering rate >= [6.4619e-01, 6.4638e-01] 1/s
-  photons per atom in 25 ms: [1.615e-02, 1.616e-02]
-  [PASS] optimal 90-deg pi+sigma geometry (bound attained): photons per atom in 25 ms < 0.05
+  Raman Rabi frequency Omega_R = [3.2645e+04, 3.2646e+04] rad/s ; SPIN-AVERAGED photon scattering rate Gbar = [6.4619e-01, 6.4638e-01] 1/s
+  state-resolved rates, pi + sigma^h beams of equal intensity at 90 deg, B = 56.5 G:
+    rate/Gbar = 1 - (h/4)<sigma_z> - (sqrt2 kappa/4) s   (balanced stripe: <sigma_z> = mean)
+    coherence coefficient sqrt2 kappa/4 = [1.3170e-01, 1.3171e-01] ; coherence term at s0: -[3.951e-02, 3.952e-02]
+    sigma+: |1,-1> [6.173e-01, 6.176e-01] ; |1,0> [6.986e-01, 6.988e-01] ; incoherent 50:50 [6.579e-01, 6.582e-01] ; stripe s0 [6.324e-01, 6.327e-01] 1/s
+      stripe/Gbar [9.787e-01, 9.788e-01] ; stripe time [1.580e+00, 1.582e+00] s ; photons per stripe atom in 25 ms [1.58e-02, 1.59e-02]
+      range over ALL pseudo-spin states: 5.636e-01 to 7.525e-01 1/s
+    sigma-: |1,-1> [6.750e-01, 6.753e-01] ; |1,0> [5.937e-01, 5.940e-01] ; incoherent 50:50 [6.344e-01, 6.346e-01] ; stripe s0 [6.088e-01, 6.091e-01] 1/s
+      stripe/Gbar [9.422e-01, 9.423e-01] ; stripe time [1.641e+00, 1.643e+00] s ; photons per stripe atom in 25 ms [1.52e-02, 1.53e-02]
+      range over ALL pseudo-spin states: 5.401e-01 to 7.290e-01 1/s
+  exact minimum over all two-beam geometries at fixed Omega_R, stripe s0: [6.087e-01, 6.090e-01] 1/s -> time <= [1.642e+00, 1.643e+00] s
+  lower bound, any geometry and any pseudo-spin state at fixed Omega_R: [5.063e-01, 5.066e-01] 1/s -> time <= [1.974e+00, 1.975e+00] s
+  [PASS] q = v <sigma_z> > 0 for the stripe: sigma- is the favourable helicity, stripe minimum < Gbar
+  [PASS] stripe rates: sigma+ in [0.632, 0.633], sigma- in [0.608, 0.610] 1/s; both differ from Gbar = 0.646
+  [PASS] every pseudo-spin state, either helicity: 0.54 < rate < 0.76 1/s; photons in 25 ms < 0.02
+  all-detuning stripe bound: Gsc/Omega_R >= f * 2 Gamma/(kappa Delta_FS), f >= 8.837e-01
+  [PASS] all-detuning state-resolved bound is positive: f > 0.88
+  vector light shift of the Raman resonance, E(0)-E(-1), equal intensities: h * [2.479e+03, 2.480e+03] Hz
+  model error: D1:D2 dipole strength ratio per unit weight [1.0013e+00, 1.0014e+00] ; Gamma(omega_L)/Gamma(D2) = [9.9117e-01, 9.9118e-01]
+  [PASS] equal reduced dipole strengths for D1 and D2 hold to 0.2 percent (nominal NIST A_ki)
 
   table (abar = 46.5 a0; da = abar + a12 is the balanced-stripe attraction):
-  da/a0 | n0 [m^-3] | E_D/h [Hz] | E_D/E_r | r=sqrt(3E_D/8E_r) | s_PW | 3-body rate est. [1/s] | Gsc [1/s]
-     -1 | [1.48e+20, 1.49e+20] | 2.14e+00 | [4.94e-04, 4.95e-04] | [1.36e-02, 1.37e-02] | [9.946e-01, 9.947e-01] | [3.8e+00, 3.9e+00] | [6.4e-01, 6.5e-01]
-     -2 | [5.95e+20, 5.96e+20] | 1.71e+01 | [3.95e-03, 3.96e-03] | [3.84e-02, 3.85e-02] | [9.894e-01, 9.895e-01] | [6.1e+01, 6.2e+01] | [6.4e-01, 6.5e-01]
-     -3 | [1.33e+21, 1.34e+21] | 5.78e+01 | [1.33e-02, 1.34e-02] | [7.07e-02, 7.08e-02] | [9.842e-01, 9.843e-01] | [3.1e+02, 3.2e+02] | [6.4e-01, 6.5e-01]
-     -5 | [3.71e+21, 3.72e+21] | 2.67e+02 | [6.17e-02, 6.18e-02] | [1.52e-01, 1.53e-01] | [9.741e-01, 9.742e-01] | [2.4e+03, 2.5e+03] | [6.4e-01, 6.5e-01]
-  [PASS] Theorem 1 hypotheses (E_D<8E_r/3, s0(1+r)<s_PW), beta-curvature condition, and Gsc(optimal geometry) < 3-body estimate hold for da in {-1,-2,-3,-5} a0
+  da/a0 | n0 [m^-3] | E_D/h [Hz] | E_D/E_r | r=sqrt(3E_D/8E_r) | s_PW | 3-body rate est. [1/s] | stripe Gsc sigma+ [1/s] | stripe Gsc sigma- [1/s] | 3-body/Gsc: stripe, any state
+     -1 | [1.48e+20, 1.49e+20] | 2.14e+00 | [4.94e-04, 4.95e-04] | [1.36e-02, 1.37e-02] | [9.946e-01, 9.947e-01] | [3.87e+00, 3.88e+00] | [6.32e-01, 6.33e-01] | [6.08e-01, 6.10e-01] | [6.12e+00, 6.37e+00], > 5.14e+00
+     -2 | [5.95e+20, 5.96e+20] | 1.71e+01 | [3.95e-03, 3.96e-03] | [3.84e-02, 3.85e-02] | [9.894e-01, 9.895e-01] | [6.19e+01, 6.20e+01] | [6.31e-01, 6.34e-01] | [6.07e-01, 6.11e-01] | [9.78e+01, 1.02e+02], > 8.23e+01
+     -3 | [1.33e+21, 1.34e+21] | 5.78e+01 | [1.33e-02, 1.34e-02] | [7.07e-02, 7.08e-02] | [9.842e-01, 9.843e-01] | [3.13e+02, 3.14e+02] | [6.30e-01, 6.35e-01] | [6.07e-01, 6.11e-01] | [4.94e+02, 5.17e+02], > 4.17e+02
+     -5 | [3.71e+21, 3.72e+21] | 2.67e+02 | [6.17e-02, 6.18e-02] | [1.52e-01, 1.53e-01] | [9.741e-01, 9.742e-01] | [2.42e+03, 2.43e+03] | [6.28e-01, 6.37e-01] | [6.04e-01, 6.13e-01] | [3.80e+03, 4.01e+03], > 3.21e+03
+  [PASS] Theorem 1 hypotheses (E_D<8E_r/3, s0(1+r)<s_PW), beta-curvature condition, and state-resolved Gsc (both helicities, whole s* window, and every pseudo-spin state) < 3-body estimate hold for da in {-1,-2,-3,-5} a0
   at da = -3 a0: contrast s* in [2.787e-01, 2.788e-01] .. [3.212e-01, 3.213e-01] ; binding >= E_D(1-3s0^2/8) = 5.580e+01 Hz
-  Raman photon-scattering time 1/Gsc (optimal geometry) in [1.547e+00, 1.548e+00] s
+  spin-averaged photon-scattering time 1/Gbar in [1.547e+00, 1.548e+00] s
   G2/h = [5.544e+03, 5.545e+03] Hz ; MF part of compensating detuning delta_c/2pi = [2.633e+03, 2.634e+03] Hz
   |G1|/h = [1.732e+02, 1.733e+02] Hz ; lower bound on beta-curvature E''(0)/h = [1.007e+04, 1.008e+04] Hz
   estimate: detuning error tolerance for |beta|<0.1 ~ [2.11e+03, 2.12e+03] Hz -> field stability ~ [2.99e-03, 3.00e-03] G
@@ -108,6 +145,16 @@ S8. Negative controls (each mutated claim must FAIL)
   [PASS] NC10 plane-wave branch self-bound at s0 (alpha_P<0), da=-3 -> mutation detected
   [PASS] NC11 delta g != 0 stripe has no 3k1 residual -> mutation detected
   [PASS] NC12 balanced stripe needs less attraction than Petrov (da_b < da_P) -> mutation detected
+  [PASS] NC13 vector term cancels: dressed rate == scalar + coherence terms only -> mutation detected
+  [PASS] NC14 vector term with the sign of +i E* x E (sign in the first version) -> mutation detected
+  [PASS] NC15 no coherence cross term in the stripe -> mutation detected
+  [PASS] NC16 coherence cross term with opposite sign -> mutation detected
+  [PASS] NC17 coherent D1+D2 total rate ~ (2/D2+1/D1)^2 (would vanish at tune-out) -> mutation detected
+  [PASS] NC18 <sigma_z> = 0 for both bare states at 56.5 G -> mutation detected
+  [PASS] NC19 <sigma_z> of the balanced stripe is zero at 56.5 G -> mutation detected
+  [PASS] NC20 spin-averaged rate equals the rate of |1,-1>, |1,0> or the stripe (any helicity) -> mutation detected
+  [PASS] NC21 geometry lemma without the factor (1-|q|) -> mutation detected
+  [PASS] NC22 no geometry gives a longer time than 1/Gbar -> mutation detected
 
-SUMMARY: 58 checks passed, 0 failed, 12 negative controls
+SUMMARY: 87 checks passed, 0 failed, 22 negative controls
 ALL CHECKS PASSED

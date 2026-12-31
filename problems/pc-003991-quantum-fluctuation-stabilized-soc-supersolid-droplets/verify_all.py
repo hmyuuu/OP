@@ -535,6 +535,169 @@ def cross(u, v):
 
 
 # ---------------------------------------------------------------------------
+# State-resolved light shift and photon scattering of a J = 1/2 ground state
+# ---------------------------------------------------------------------------
+# Space: (L=1 Cartesian index j) x (electron spin).  (L_k)_{ij} = -i eps_{kij}.
+# P_{3/2} = (2 + L.sigma)/3 and P_{1/2} = (1 - L.sigma)/3 project on the D2 and D1
+# upper fine-structure levels.  Rates below are in units K' Gamma / hbar, energies
+# in units K' (these units absorb the factor 3).
+EPS = {(0, 1, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1, (0, 2, 1): -1, (2, 1, 0): -1, (1, 0, 2): -1}
+DELTA = [[C(1), C(0)], [C(0), C(1)]]
+
+
+def fs_projectors():
+    """6x6 matrices (3 P_{3/2}, 3 P_{1/2}); index = 2*j + spin (0 = up, 1 = down)."""
+    P3 = [[C(0)] * 6 for _ in range(6)]
+    P1 = [[C(0)] * 6 for _ in range(6)]
+    for i in range(3):
+        for j in range(3):
+            for a in range(2):
+                for b in range(2):
+                    ls = C(0)
+                    for k in range(3):
+                        ls = ls + C(0, -EPS.get((k, i, j), 0)) * SIG[k][a][b]
+                    one = C(1 if (i == j and a == b) else 0)
+                    P3[2 * i + a][2 * j + b] = 2 * one + ls
+                    P1[2 * i + a][2 * j + b] = one - ls
+    return P3, P1
+
+
+P3X3, P1X3 = fs_projectors()
+
+
+def mm(A, B):
+    return [[sum((A[i][k] * B[k][j] for k in range(len(B))), C(0))
+             for j in range(len(B[0]))] for i in range(len(A))]
+
+
+def contract(P, e):
+    """2x2 spin matrix <e| P |e> for a complex field vector e."""
+    return [[sum((e[i].conj() * P[2 * i + a][2 * j + b] * e[j]
+                  for i in range(3) for j in range(3)), C(0)) for b in range(2)] for a in range(2)]
+
+
+def zeta(e, f=None):
+    """zeta = -i e* x f; for e = f it is real, +z for sigma+ light (e^{-i omega t} convention)."""
+    f = e if f is None else f
+    return [C(0, -1) * x for x in cross([x.conj() for x in e], f)]
+
+
+def norm2(e):
+    return sum(x.abs2() for x in e)
+
+
+def spin_op(e, c2, c1, sign=1):
+    """(2 c2 + c1)|e|^2 + sign (c2 - c1) zeta.sigma  as a 2x2 matrix."""
+    M = mat_wsig(zeta(e))
+    return [[C((2 * c2 + c1) * norm2(e)) * DELTA[a][b] + C(sign * (c2 - c1)) * M[a][b]
+             for b in range(2)] for a in range(2)]
+
+
+def scatter_by_channels(e, D2, D1):
+    """Sum over emitted polarisation q and final spin of |Kramers-Heisenberg amplitude|^2.
+
+    The amplitude is <q, m'| (P_{3/2}/D2 + P_{1/2}/D1) |e, m>.  Factor 3: rate units."""
+    amp = [[(P3X3[r][c] * C(1 / D2) + P1X3[r][c] * C(1 / D1)) * C(F(1, 3)) for c in range(6)]
+           for r in range(6)]
+    col = [[sum((amp[r][2 * j + b] * e[j] for j in range(3)), C(0)) for b in range(2)] for r in range(6)]
+    return [[3 * sum((col[r][a].conj() * col[r][b] for r in range(6)), C(0)) for b in range(2)]
+            for a in range(2)]
+
+
+ROOTS4 = [C(1), C(0, 1), C(-1), C(0, -1)]
+
+
+def dressed_direct(Ea, Eb, D2, D1, up, dn, hya, hyb):
+    """Exact average over space and over the beat period of the TOTAL field.
+
+    Atom: up(x)|a> + dn(x) e^{-i tau}|b>, with |a> = ca|+,-3/2> + sa|-,-1/2> and
+    |b> = cb|+,-1/2> + sb|-,+1/2> in the |m_S, m_I> basis.  Light: Ea + Eb e^{-i tau}.
+    Returns (scattering rate, light-shift energy) per particle, both from the projectors.
+    All harmonics in x and tau have |order| <= 2, so 4-point averages are exact."""
+    ca, sa = hya
+    cb, sb = hyb
+    rate = C(0)
+    ener = C(0)
+    for z in ROOTS4:
+        A = sum((C(v) * (z if j == 1 else z.conj()) for j, v in up.items()), C(0))
+        B0 = sum((C(v) * (z if j == 1 else z.conj()) for j, v in dn.items()), C(0))
+        for q in ROOTS4:
+            B = B0 * q
+            E = [x + y * q for x, y in zip(Ea, Eb)]
+            m3, m1 = contract(P3X3, E), contract(P1X3, E)
+            for sp in ((A * C(ca), C(0)), (B * C(cb), A * C(sa)), (C(0), B * C(sb))):
+                for i in range(2):
+                    for j in range(2):
+                        w = sp[i].conj() * sp[j]
+                        rate = rate + w * (m3[i][j] * C(1 / D2 ** 2) + m1[i][j] * C(1 / D1 ** 2))
+                        ener = ener + w * (m3[i][j] * C(1 / D2) + m1[i][j] * C(1 / D1))
+    assert rate.im == 0 and ener.im == 0
+    return rate.re / 16, ener.re / 16
+
+
+def dressed_closed(Ea, Eb, D2, D1, up, dn, hya, hyb, vec=1, coh=1):
+    """Closed form of Theorem 4(c). vec, coh = 1; other values are mutations."""
+    ca, sa = hya
+    cb, sb = hyb
+    pa = sum(v * v for v in up.values())
+    pb = sum(v * v for v in dn.values())
+    sbar = pa * (ca * ca - sa * sa) + pb * (cb * cb - sb * sb)
+    s = -2 * sum(up[j] * dn[j] for j in (1, -1))       # LPS contrast parameter, <sigma_x> = -s
+    w = zeta(Ea, Eb)
+    wm = w[0] - IU * w[1]
+    X = -s * cb * sa * wm.re
+    tot = (pa + pb) * (norm2(Ea) + norm2(Eb))          # pa + pb = norm of the atomic state
+    zz = zeta(Ea)[2].re + zeta(Eb)[2].re
+    raman = (1 / D2 - 1 / D1) * X                      # = -(hbar Omega/2) s
+    rate = (2 / D2 ** 2 + 1 / D1 ** 2) * tot + vec * (1 / D2 ** 2 - 1 / D1 ** 2) * zz * sbar \
+        + coh * (1 / D2 + 1 / D1) * raman
+    ener = (2 / D2 + 1 / D1) * tot + (1 / D2 - 1 / D1) * zz * sbar + raman
+    return rate, ener
+
+
+def pyth(t):
+    t = F(t)
+    return (1 - t * t) / (1 + t * t), 2 * t / (1 + t * t)
+
+
+def lps_spinor(t, r):
+    """r = None: balanced stripe C+ = C- = 1 (norm 2, keeps the amplitudes rational)."""
+    ct, st = pyth(t)
+    cp, cm = (F(1), F(1)) if r is None else pyth(r)
+    return {1: cp * ct, -1: cm * st}, {1: -cp * st, -1: -cm * ct}
+
+
+POLS = [  # complex rational field vectors (not normalised)
+    [C(1), C(0, 1), C(0)], [C(1), C(0, -1), C(0)], [C(0), C(0), C(1)], [C(1), C(0), C(0)],
+    [C(1, 2), C(F(-1, 3), 1), C(F(1, 2), -2)], [C(F(2, 7), -1), C(3, F(1, 4)), C(-1, F(5, 3))],
+    [C(1), C(F(9, 10), F(1, 5)), C(F(1, 10))], [C(0, 1), C(1, F(1, 8)), C(F(3, 2), F(-1, 2))]]
+
+DRESSED = [  # (Ea, Eb, D2, D1, theta-par, C-par, hyperfine-par a, hyperfine-par b)
+    # cases 1, 2: tune-out, balanced stripe, pi + sigma^h beams (h = +1, -1) on the resonant sideband,
+    # beam phase chosen so that the Raman energy is negative (lower band), I_pi = 1, I_sigma = 2.
+    # Balanced cases have norm 2, so rate and energy are those of two atoms.
+    (POLS[2], POLS[0], F(-2, 3), F(1, 3), F(1, 7), None, F(3, 5), F(2, 3)),
+    ([C(-1), C(0, 1), C(0)], POLS[2], F(-2, 3), F(1, 3), F(1, 7), None, F(3, 5), F(2, 3)),
+    # case 3: sigma- light on the wrong sideband (no resonant Raman coupling)
+    (POLS[2], POLS[1], F(-2, 3), F(1, 3), F(1, 7), None, F(3, 5), F(2, 3)),
+    (POLS[4], POLS[5], F(-3, 5), F(2, 5), F(2, 9), F(1, 3), F(1, 2), F(4, 7)),
+    (POLS[5], POLS[7], F(5, 4), F(9, 4), F(1, 5), F(2, 3), F(3, 4), F(1, 3)),
+    (POLS[6], POLS[4], F(-7, 2), F(-5, 2), F(1, 4), F(0), F(2, 5), F(5, 6))]
+
+
+def dressed_case(cs, **kw):
+    Ea, Eb, D2, D1, t, r, ha, hb = cs
+    up, dn = lps_spinor(t, r)
+    return dressed_direct(Ea, Eb, D2, D1, up, dn, pyth(ha), pyth(hb)), \
+        dressed_closed(Ea, Eb, D2, D1, up, dn, pyth(ha), pyth(hb), **kw)
+
+
+def weight(e, q):
+    """|e0|^2 + (1+q)|e+|^2 + (1-q)|e-|^2 = |e|^2 + q zeta_z."""
+    return norm2(e) + q * zeta(e)[2].re
+
+
+# ---------------------------------------------------------------------------
 # Breit-Rabi for the 39K ground state, F=1 lower manifold, m=-1 and m=0
 # ---------------------------------------------------------------------------
 # Sources (all opened and checked; see proof.md Sec. 10):
@@ -571,6 +734,12 @@ def kappa_sq(B):
     return w_m * w_0
 
 
+def sigma_z(B, m):
+    """Exact <sigma_z> = 2 <S_z> of the lower Breit-Rabi state with quantum number m."""
+    D, _, R = breit_rabi(B, m)
+    return -D / R
+
+
 def lower_energy(B, m):
     D, _, R = breit_rabi(B, m)
     return -A_HF / 4 + MU_B * F(B) * G_I * m - R
@@ -582,7 +751,7 @@ def lower_slope(B, m):
 
 
 # ---------------------------------------------------------------------------
-# Physical constants (exact SI definitions or CODATA-2018 / standard values)
+# Physical constants (exact SI definitions or CODATA 2022 / NIST values)
 # ---------------------------------------------------------------------------
 # CODATA 2022 (NIST, physics.nist.gov/cuu/Constants): h, c exact; u, a0 recommended values.
 H_PL = F("6.62607015e-34")       # J s (exact)
@@ -595,6 +764,8 @@ NU_D2 = C_L * 100 * I(F("13042.896023"), F("13042.896031"))   # Hz
 NU_D1 = C_L * 100 * I(F("12985.185722"), F("12985.185726"))   # Hz
 # NIST ASD K I lines: A_ki(D2) = 3.779e7 s^-1 (grade AAA); Gamma = A_ki; stored as Gamma/2pi in Hz
 GAM_D2 = I(F("3.7785e7"), F("3.7795e7")) / (2 * PI)
+A_KI_D2 = F("3.779e7")           # s^-1, NIST ASD, nominal
+A_KI_D1 = F("3.734e7")           # s^-1, NIST ASD, nominal
 DFS = NU_D2 - NU_D1              # Hz, fine-structure splitting (/2pi)
 K3_10 = F("7e-40")               # m^6/s, |1,0> three-body coefficient (Semeghini et al.)
 HBAR = H_PL / (2 * PI)
@@ -777,7 +948,7 @@ def main():
             Om2c = 4 * (k0 * k0 + G1) * (k0 * k0 - 2 * G2) * 2 * G2 / (G1 + 2 * G2)
             ok &= (G1 - Om2c / (8 * (k0 * k0 + G1))) == (G1 + G2 - Om2c / (8 * (k0 * k0 - 2 * G2)))
     check("Lemma 1 == LPS Eq. (6) with beta=u/4; branch minima == LPS Eq. (9); equal at LPS Eq. (11)", ok)
-    # composition identity (Lemma 6)
+    # composition identity (Proposition 3(d))
     ok = True
     for (g11, g22, g12) in [(F(35), F(58), F(-53)), (F(2), F(7), F(-5)), (F(1), F(1), F(-3, 2))]:
         gb = (g11 + g22) / 2
@@ -786,7 +957,7 @@ def main():
     print()
 
     # ------------------------------------------------------------------ S5
-    print("S5. Raman heating figure of merit (Theorem 4)")
+    print("S5. Raman photon scattering: spin-averaged bound (Theorem 4(b))")
     # SOS identities in Q(sqrt2)
     N = [Q2(2), Q2(4), Q2(3)]                       # 3x^2 + 4x + 2
     xx1 = [Q2(0), Q2(1), Q2(1)]                     # x(x+1)
@@ -830,11 +1001,98 @@ def main():
     # pi + sigma example attains the bound
     ea = [C(0), C(0), C(1)]
     eb = [C(1), C(0, 1), C(0)]          # sqrt2 * sigma polarisation; normalise via |eb|^2 = 2
-    w = [IU * x for x in cross([x.conj() for x in ea], eb)]
+    w = zeta(ea, eb)
     w2 = sum(x.abs2() for x in w)
     eb2 = sum(x.abs2() for x in eb)
     check("pi + sigma beams (90 deg): |w|^2 = |ea|^2|eb|^2 and |w_x-iw_y|^2 = 2|w|^2",
           w2 == eb2 and mat_wsig(w)[0][1].abs2() == 2 * w2)
+    print()
+
+    # ----------------------------------------------------------------- S5b
+    print("S5b. State-resolved photon scattering (Theorem 4(a),(c),(d))")
+    one6 = [[C(1 if i == j else 0) for j in range(6)] for i in range(6)]
+    zero6 = [[C(0)] * 6 for _ in range(6)]
+    ok = mm(P3X3, P3X3) == [[3 * x for x in r] for r in P3X3]
+    ok &= mm(P1X3, P1X3) == [[3 * x for x in r] for r in P1X3]
+    ok &= mm(P3X3, P1X3) == zero6
+    ok &= all(P3X3[i][j] + P1X3[i][j] == 3 * one6[i][j] for i in range(6) for j in range(6))
+    ok &= sum((P3X3[i][i] for i in range(6)), C(0)) == C(12) and sum((P1X3[i][i] for i in range(6)), C(0)) == C(6)
+    check("P_{3/2} = (2+L.s)/3 and P_{1/2} = (1-L.s)/3 are orthogonal projectors of rank 4 and 2, sum = 1", ok)
+    ok = okc = True
+    mut_sign = mut_amp = True
+    for e in POLS:
+        for (D2, D1) in ((F(-2, 3), F(1, 3)), (F(3, 7), F(10, 7)), (F(-9, 4), F(-5, 4))):
+            shift = [[contract(P3X3, e)[a][b] * C(1 / D2) + contract(P1X3, e)[a][b] * C(1 / D1)
+                      for b in range(2)] for a in range(2)]
+            ok &= shift == spin_op(e, 1 / D2, 1 / D1)
+            mut_sign &= shift == spin_op(e, 1 / D2, 1 / D1, sign=-1)
+            chan = scatter_by_channels(e, D2, D1)
+            okc &= chan == spin_op(e, 1 / D2 ** 2, 1 / D1 ** 2)
+            mut_amp &= (chan[0][0] + chan[1][1]).re / 2 == (2 / D2 + 1 / D1) ** 2 * norm2(e) / 3
+    check("light shift from projectors == (2/D2+1/D1)|E|^2 + (1/D2-1/D1) zeta.s, zeta = -i E* x E", ok)
+    check("sum over final states of |Kramers-Heisenberg amplitude|^2 == "
+          "(2/D2^2+1/D1^2)|E|^2 + (1/D2^2-1/D1^2) zeta.s", okc)
+    ok = True
+    for h, e in ((1, POLS[0]), (-1, POLS[1])):          # |e|^2 = 2
+        for a, sz in ((0, 1), (1, -1)):
+            ok &= contract(P3X3, e)[a][a] == C(2 * (2 + h * sz))
+            ok &= contract(P1X3, e)[a][a] == C(2 * (1 - h * sz))
+    check("sigma^h light: D2, D1 line strengths (2 + h s_z)/3, (1 - h s_z)/3 (Grimm et al., Sec. II B)", ok)
+    res = [dressed_case(cs) for cs in DRESSED]
+    check("dressed atom, 6 cases: full-field average over x and beat period == closed form, "
+          "rate and light shift (exact)", all(d == c for d, c in res))
+    check("the coherence term is nonzero in cases 1,2,4,5,6 and zero in case 3 (wrong sideband)",
+          [dressed_case(cs, coh=0)[1][0] == r[1][0] for cs, r in zip(DRESSED, res)]
+          == [False, False, True, False, False, False])
+    ok = True
+    for h, cs, r in ((1, DRESSED[0], res[0]), (-1, DRESSED[1], res[1])):
+        up_, dn_ = lps_spinor(cs[4], cs[5])
+        (ca_, sa_h), (cb_, sb_h) = pyth(cs[6]), pyth(cs[7])
+        s_ = -sum(up_[j] * dn_[j] for j in (1, -1))      # norm 2: s = -2 <up* dn> / 2
+        sb_m = ((ca_ ** 2 - sa_h ** 2) + (cb_ ** 2 - sb_h ** 2)) / 2
+        ok &= sum(v * v for v in up_.values()) == sum(v * v for v in dn_.values()) == 1 and s_ > 0
+        # Gsc/Gbar = 1 - (h/2) f sbar - kappa s sqrt(I_pi I_sig)/(sqrt2 (I_pi+I_sig)), f = I_sig/(I_pi+I_sig) = 2/3
+        ok &= r[0][0] / 2 / (F(27, 2) * 3) == 1 - F(h, 2) * F(2, 3) * sb_m - cb_ * sa_h * s_ / 3
+    check("balanced stripe at tune-out, pi + sigma^h: formula used in S7 == direct dressed-atom average (I_sigma = 2 I_pi, exact)", ok)
+    MUT_NOVEC = all(d[0] == dressed_case(cs, vec=0)[1][0] for cs, (d, _) in zip(DRESSED, res))
+    MUT_VSIGN = mut_sign
+    MUT_NOCOH = all(d[0] == dressed_case(cs, coh=0)[1][0] for cs, (d, _) in zip(DRESSED, res))
+    MUT_CSIGN = all(d[0] == dressed_case(cs, coh=-1)[1][0] for cs, (d, _) in zip(DRESSED, res))
+    MUT_AMP = mut_amp
+    # v(x) = (2x+1)/(3x^2+4x+2), range [-1, 1/2]
+    ok = True
+    for x in (F(-2, 3), F(-1, 2), F(3), F(-5), F(1, 9)):
+        vv = (1 / x ** 2 - 1 / (x + 1) ** 2) / (2 / x ** 2 + 1 / (x + 1) ** 2)
+        ok &= vv == (2 * x + 1) / (3 * x * x + 4 * x + 2)
+        ok &= 1 / x + 1 / (x + 1) == (2 * x + 1) / (x * (x + 1))
+    for x in (F(-1), F(0), F(1)):                       # two quadratic identities, 3 points each
+        ok &= (3 * x * x + 4 * x + 2) + (2 * x + 1) == 3 * (x + 1) ** 2
+        ok &= (3 * x * x + 4 * x + 2) - 2 * (2 * x + 1) == 3 * x * x
+    check("v(x) = (2x+1)/(3x^2+4x+2) with 1+v = 3(x+1)^2/N, 1-2v = 3x^2/N  =>  -1 <= v <= 1/2", ok)
+    vt = (2 * xt + 1) / (3 * xt * xt + 4 * xt + 2)
+    check("at tune-out: v = -1/2 and Delta_FS (1/D2 + 1/D1) = 3/2", vt == F(-1, 2) and 1 / xt + 1 / (xt + 1) == F(3, 2))
+    # geometry optimum
+    ok = okw = True
+    for ea in POLS:
+        for eb in POLS:
+            wv = zeta(ea, eb)
+            wm = (wv[0] - IU * wv[1]).abs2()
+            bp = eb[0] - IU * eb[1]                     # sqrt2 * e_+ component of beam b
+            am = ea[0] + IU * ea[1]                     # sqrt2 * e_- component of beam a
+            okw &= wm == (eb[2] * am.conj() - ea[2].conj() * bp).abs2()
+            for q in (F(0), F(1, 27), F(-1, 27), F(1, 6), F(-1, 2), F(9, 10)):
+                ok &= 2 * weight(ea, q) * weight(eb, q) >= (1 - abs(q)) * wm
+    check("|w_x - i w_y|^2 == 2 |b_0 a_-^* - a_0^* b_+|^2 (exact, 64 beam pairs)", okw)
+    check("geometry lemma 2 Q_q(a) Q_q(b) >= (1-|q|) |w_x - i w_y|^2 (64 pairs x 6 values of q)", ok)
+    ok = True
+    for q in (F(1, 27), F(-1, 27), F(1, 6), F(-1, 2)):
+        ea, eb = (POLS[1], POLS[2]) if q > 0 else (POLS[2], POLS[0])     # sigma- for q>0, sigma+ for q<0
+        wv = zeta(ea, eb)
+        ok &= 2 * weight(ea, q) * weight(eb, q) == (1 - abs(q)) * (wv[0] - IU * wv[1]).abs2()
+    check("equality: pi + sigma beams with helicity h = -sign(q)", ok)
+    # original claim: no geometry beats the spin-averaged optimum, i.e. 2 Q Q >= |w-|^2 also for q != 0
+    MUT_GEOM = all(2 * weight(ea, q) * weight(eb, q) >= (zeta(ea, eb)[0] - IU * zeta(ea, eb)[1]).abs2()
+                   for ea in POLS for eb in POLS for q in (F(1, 27), F(-1, 27)))
     print()
 
     # ------------------------------------------------------------------ S6
@@ -875,6 +1133,27 @@ def main():
     check("third level |1,+1> off-resonant: |quadratic Zeeman offset| > 5 MHz at 56.5 G",
           qz.gt(5) or qz.lt(-5))
     print("  quadratic-Zeeman offset of |1,+1> at 56.5 G: %s MHz" % qz.fmt(5))
+    # electron-spin polarisation of the two states (reviewer point)
+    check("<sigma_z>(B=0) = +1/2, 0, -1/2 for m = -1, 0, +1",
+          sigma_z(F(0), -1).contains(F(1, 2)) and sigma_z(F(0), 0).contains(0) and sigma_z(F(0), 1).contains(F(-1, 2)))
+    for B in (F("56.0"), F("56.5"), F("57.3")):
+        sa_, sb_ = sigma_z(B, -1), sigma_z(B, 0)
+        print("  B=%s G: <sigma_z> = 2<S_z>: |1,-1> in %s ; |1,0> in %s ; balanced mean in %s"
+              % (sci(B, 4), sa_.fmt(5), sb_.fmt(5), ((sa_ + sb_) / 2).fmt(4)))
+    sza, szb = sigma_z(F("56.5"), -1), sigma_z(F("56.5"), 0)
+    szm = (sza + szb) / 2
+    check("56.5 G: <sigma_z> is +0.178 for |1,-1>, -0.324 for |1,0>, mean -0.073 (each to 0.001)",
+          sza.gt(F("0.177")) and sza.lt(F("0.179")) and szb.gt(F("-0.325")) and szb.lt(F("-0.323"))
+          and szm.gt(F("-0.074")) and szm.lt(F("-0.072")))
+    ok = True
+    for m_, sz_ in ((-1, sza), (0, szb)):               # Hellmann-Feynman: dE/dB = mu_B (g_J <S_z> + g_I <I_z>)
+        hB_ = F(1, 100)
+        fd_ = (lower_energy(F("56.5") + hB_, m_) - lower_energy(F("56.5") - hB_, m_)) / (2 * hB_)
+        sz2 = 2 * (fd_ / MU_B - G_I * m_) / (G_J - G_I)
+        ok &= sz2.lo - F(1, 10 ** 3) <= sz_.hi and sz_.lo <= sz2.hi + F(1, 10 ** 3) and sz2.hi - sz2.lo < F(1, 10 ** 2)
+    check("<sigma_z> agrees with the Hellmann-Feynman energy slope to 1e-3 (independent route)", ok)
+    MUT_CANCEL = szm.contains(0)
+    MUT_BARE0 = sza.contains(0) and szb.contains(0)
     # slope via finite difference consistency (exact enclosures)
     hB = F(1, 100)
     fd = ((lower_energy(F("56.5") + hB, 0) - lower_energy(F("56.5") + hB, -1)) -
@@ -899,14 +1178,62 @@ def main():
     print("  hbar*Omega = %s E_r ; target contrast s0 = %s" % (sci(WE, 3), sci(s0, 3)))
     OmR = WE * ErH * 2 * PI                 # rad/s
     Gsc = ratio_min * OmR
-    print("  Raman Rabi frequency Omega_R = %s rad/s ; photon scattering rate >= %s 1/s"
+    print("  Raman Rabi frequency Omega_R = %s rad/s ; SPIN-AVERAGED photon scattering rate Gbar = %s 1/s"
           % (OmR.fmt(5), Gsc.fmt(5)))
-    print("  photons per atom in 25 ms: %s" % (Gsc * F(25, 1000)).fmt(4))
-    check("optimal 90-deg pi+sigma geometry (bound attained): photons per atom in 25 ms < 0.05",
-          (Gsc * F(25, 1000)).lt(F(5, 100)))
+    print("  state-resolved rates, pi + sigma^h beams of equal intensity at 90 deg, B = 56.5 G:")
+    print("    rate/Gbar = 1 - (h/4)<sigma_z> - (sqrt2 kappa/4) s   (balanced stripe: <sigma_z> = mean)")
+    cohf = SQRT2 * kap565 / 4
+    print("    coherence coefficient sqrt2 kappa/4 = %s ; coherence term at s0: -%s" % (cohf.fmt(5), (cohf * s0).fmt(4)))
+    rate = {}
+    env = []
+    for h in (1, -1):
+        fa = 1 - F(h, 4) * sza
+        fb = 1 - F(h, 4) * szb
+        fm = 1 - F(h, 4) * szm
+        fs = fm - cohf * s0
+        rate[h] = (Gsc * fa, Gsc * fb, Gsc * fm, Gsc * fs)
+        disc = (((fa - fb) / 2) ** 2 + cohf ** 2).sqrt()
+        env.append((Gsc * (fm - disc), Gsc * (fm + disc)))
+        lab = "sigma+" if h == 1 else "sigma-"
+        print("    %s: |1,-1> %s ; |1,0> %s ; incoherent 50:50 %s ; stripe s0 %s 1/s"
+              % (lab, rate[h][0].fmt(4), rate[h][1].fmt(4), rate[h][2].fmt(4), rate[h][3].fmt(4)))
+        print("      stripe/Gbar %s ; stripe time %s s ; photons per stripe atom in 25 ms %s"
+              % (fs.fmt(4), rate[h][3].inv().fmt(4), (rate[h][3] * F(25, 1000)).fmt(3)))
+        print("      range over ALL pseudo-spin states: %s to %s 1/s"
+              % (sci(env[-1][0].lo, 4, "down"), sci(env[-1][1].hi, 4, "up")))
+    qst = vt * szm                                      # q = v(x) <sigma_z>, balanced stripe at tune-out
+    gmin = Gsc * ((1 - qst).sqrt() - cohf * s0)         # q > 0, so |q| = q
+    print("  exact minimum over all two-beam geometries at fixed Omega_R, stripe s0: %s 1/s -> time <= %s s"
+          % (gmin.fmt(4), gmin.inv().fmt(4)))
+    qmax = -szb / 2
+    glow = Gsc * ((1 - qmax).sqrt() - cohf)
+    print("  lower bound, any geometry and any pseudo-spin state at fixed Omega_R: %s 1/s -> time <= %s s"
+          % (glow.fmt(4), glow.inv().fmt(4)))
+    check("q = v <sigma_z> > 0 for the stripe: sigma- is the favourable helicity, stripe minimum < Gbar",
+          qst.gt(0) and gmin.lt(Gsc) and rate[-1][3].lt(rate[1][3]) and gmin.lo <= rate[-1][3].hi)
+    check("stripe rates: sigma+ in [0.632, 0.633], sigma- in [0.608, 0.610] 1/s; both differ from Gbar = 0.646",
+          rate[1][3].gt(F("0.632")) and rate[1][3].lt(F("0.633")) and rate[-1][3].gt(F("0.608"))
+          and rate[-1][3].lt(F("0.610")) and Gsc.gt(F("0.646")))
+    gall = env[0][1]                                    # sigma+ envelope top is the largest
+    check("every pseudo-spin state, either helicity: 0.54 < rate < 0.76 1/s; photons in 25 ms < 0.02",
+          all(e[0].gt(F("0.54")) and e[1].lt(F("0.76")) and (e[1] * F(25, 1000)).lt(F(2, 100)) for e in env)
+          and env[1][1].lt(gall))
+    brk = (1 + szm).sqrt() - kap565 * s0 / SQRT2
+    print("  all-detuning stripe bound: Gsc/Omega_R >= f * 2 Gamma/(kappa Delta_FS), f >= %s" % sci(brk.lo, 4, "down"))
+    check("all-detuning state-resolved bound is positive: f > 0.88", brk.gt(F("0.88")))
+    vls = WE * ErH * (sza - szb) / (2 * SQRT2 * kap565)
+    print("  vector light shift of the Raman resonance, E(0)-E(-1), equal intensities: h * %s Hz" % vls.fmt(4))
+    MUT_AVG = any(r[i].lo <= Gsc.hi and Gsc.lo <= r[i].hi for r in rate.values() for i in (0, 1, 3))
+    MUT_LONGEST = Gsc.inv().hi >= rate[-1][3].inv().lo
+    lsr = A_KI_D1 * NU_D2 ** 3 / (A_KI_D2 * NU_D1 ** 3)
+    gfac = (NU_D2 + xt * DFS) ** 3 / NU_D2 ** 3
+    print("  model error: D1:D2 dipole strength ratio per unit weight %s ; Gamma(omega_L)/Gamma(D2) = %s"
+          % (lsr.fmt(5), gfac.fmt(5)))
+    check("equal reduced dipole strengths for D1 and D2 hold to 0.2 percent (nominal NIST A_ki)",
+          lsr.gt(F("0.998")) and lsr.lt(F("1.002")))
     print()
     print("  table (abar = 46.5 a0; da = abar + a12 is the balanced-stripe attraction):")
-    print("  da/a0 | n0 [m^-3] | E_D/h [Hz] | E_D/E_r | r=sqrt(3E_D/8E_r) | s_PW | 3-body rate est. [1/s] | Gsc [1/s]")
+    print("  da/a0 | n0 [m^-3] | E_D/h [Hz] | E_D/E_r | r=sqrt(3E_D/8E_r) | s_PW | 3-body rate est. [1/s] | stripe Gsc sigma+ [1/s] | stripe Gsc sigma- [1/s] | 3-body/Gsc: stripe, any state")
     allok = True
     for da in (F(-1), F(-2), F(-3), F(-5)):
         a = abar * A0
@@ -923,18 +1250,24 @@ def main():
         smax = s0 * (1 + rr)
         stab = ((abar - a12) * (1 - smax * smax)).gt(F(15, 16) * smax * smax * abs(da))
         g3 = K3_10 * (n0 / 2) ** 2
-        allok &= hyp1 and hyp2 and stab and (Gsc.hi < g3.lo)
-        print("  %5s | %s | %s | %s | %s | %s | %s | %s" % (
-            str(da), n0.fmt(3), sci(EDH, 3), rho.fmt(3), rr.fmt(3), sPW.fmt(4), g3.fmt(2), Gsc.fmt(2)))
+        smin = s0 * (1 - rr)
+        gp, gm = [I((Gsc * (1 - F(h, 4) * szm - cohf * smax)).lo, (Gsc * (1 - F(h, 4) * szm - cohf * smin)).hi)
+                  for h in (1, -1)]
+        allok &= hyp1 and hyp2 and stab and gp.hi < g3.lo and gm.hi < g3.lo and gall.hi < g3.lo
+        mst = I((g3 / gp).lo, (g3 / gm).hi)
+        print("  %5s | %s | %s | %s | %s | %s | %s | %s | %s | %s, > %s" % (
+            str(da), n0.fmt(3), sci(EDH, 3), rho.fmt(3), rr.fmt(3), sPW.fmt(4), g3.fmt(3), gp.fmt(3), gm.fmt(3),
+            mst.fmt(3), sci((g3 / gall).lo, 3, "down")))
         if da == -3:
             ED3, rho3, rr3, n03, a123 = EDH, rho, rr, n0, a12
     check("Theorem 1 hypotheses (E_D<8E_r/3, s0(1+r)<s_PW), beta-curvature condition, and "
-          "Gsc(optimal geometry) < 3-body estimate hold for da in {-1,-2,-3,-5} a0", allok)
+          "state-resolved Gsc (both helicities, whole s* window, and every pseudo-spin state) < 3-body estimate "
+          "hold for da in {-1,-2,-3,-5} a0", allok)
     # contrast window and binding at da = -3 a0
     print("  at da = -3 a0: contrast s* in %s ; binding >= E_D(1-3s0^2/8) = %s Hz"
           % ((s0 * (1 - rr3)).fmt(4) + " .. " + (s0 * (1 + rr3)).fmt(4),
              sci(ED3 * (1 - F(3, 8) * s0 * s0), 4)))
-    print("  Raman photon-scattering time 1/Gsc (optimal geometry) in %s s" % Gsc.inv().fmt(4))
+    print("  spin-averaged photon-scattering time 1/Gbar in %s s" % Gsc.inv().fmt(4))
     # MF part of the compensating detuning and field tolerance (linear response, labelled estimate)
     G2H = n03 * (abar - a123) * A0 * H_PL / (4 * PI * M39)   # G2/h = n (abar-a12) a0 hbar/(2m h)
     dcH = -n03 * dA * A0 * H_PL / (2 * PI * M39)              # hbar delta_c/h (MF part) = -n(g11-g22)/(2h)
@@ -994,6 +1327,16 @@ def main():
     negs.append(("NC10 plane-wave branch self-bound at s0 (alpha_P<0), da=-3", NEG_PW))
     negs.append(("NC11 delta g != 0 stripe has no 3k1 residual", NEG_RESID))
     negs.append(("NC12 balanced stripe needs less attraction than Petrov (da_b < da_P)", NEG_BAL))
+    negs.append(("NC13 vector term cancels: dressed rate == scalar + coherence terms only", MUT_NOVEC))
+    negs.append(("NC14 vector term with the sign of +i E* x E (sign in the first version)", MUT_VSIGN))
+    negs.append(("NC15 no coherence cross term in the stripe", MUT_NOCOH))
+    negs.append(("NC16 coherence cross term with opposite sign", MUT_CSIGN))
+    negs.append(("NC17 coherent D1+D2 total rate ~ (2/D2+1/D1)^2 (would vanish at tune-out)", MUT_AMP))
+    negs.append(("NC18 <sigma_z> = 0 for both bare states at 56.5 G", MUT_BARE0))
+    negs.append(("NC19 <sigma_z> of the balanced stripe is zero at 56.5 G", MUT_CANCEL))
+    negs.append(("NC20 spin-averaged rate equals the rate of |1,-1>, |1,0> or the stripe (any helicity)", MUT_AVG))
+    negs.append(("NC21 geometry lemma without the factor (1-|q|)", MUT_GEOM))
+    negs.append(("NC22 no geometry gives a longer time than 1/Gbar", MUT_LONGEST))
     for name, passed in negs:
         check(name + " -> mutation detected", not passed)
     print()

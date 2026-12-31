@@ -1,0 +1,85 @@
+PC-4907 verify_all.py  (exact Fraction / interval arithmetic, stdlib only)
+== A. Morse exact vibrational layer
+[PASS] A1 Laguerre-Gamma moments <y^k>, k<=6, equal hypervirial recursion exactly (30 states)
+[PASS] A2 <u>_n = <u^2>_n = (n+1/2)/lam exactly (all states)
+[PASS] A3 <u^3>_n = 1 - w(6 - 2w^2 + 1/(2 lam^2))/4, w = 1-(n+1/2)/lam (all states)
+[PASS] A4 quadratic-in-u PV curve: E_n linear in n, step (p1+p2)/lam = 0.014668259
+[PASS] A5 dE(1<-0) = (hbar/2mu w)(P2 - P1 V3/(mu w^2)) is exact for Morse + quadratic-in-u E_PV
+[PASS] A6 <u^3>_1-<u^3>_0 = 3/lam^2 - 3/(2 lam^3) exactly (lam=61/2: 0.003172072; leading 3/lam^2 = 0.003224940)
+== B. Harmonic + cubic first-order vibrational kernel (dimensionless normal coordinate)
+[PASS] B1 zeroth order: <q^2>_n = n+1/2, <q^4>_n = (3/2)(n^2+n+1/2)
+[PASS] B2 first order: <q>_n = -(3g/w)(n+1/2)  [Ehrenfest <V'> = 0]
+[PASS] B3 first order: <q^3>_n = -(g/w)[(15/2)(n^2+n) + 11/4]
+[PASS] B4 first order: even moments unchanged by the cubic term
+[PASS] B5 kernel ratio for 1<-0: dM3 = 5 dM1 (dM1 = -3.000 g/w, dM3 = -15.000 g/w)
+== C. Transfer identity, offset invariance, sharp Lipschitz/W1 bound (exact discrete form)
+[PASS] C1 summation-by-parts identity T = -sum (delta_{i+1}-delta_i) G_i (6 random rational cases)
+[PASS] C2 offset invariance: adding a constant to E_PV leaves T unchanged
+[PASS] C3 bound |T| <= Lip(delta) * W1(rho_n, rho_n')
+[PASS] C4 sharpness: equality attained by delta' = -sign(G)
+== D. Published quasi-relativistic data (arXiv:2102.09897, C-F stretch), units 1e-12 cm^-1
+[PASS] D1 transcription: energy-fit b_k agree with gradient-fit a_k within 3x combined fit uncertainty + 2%
+   source discrepancy flagged: LDA CHBrFI b4 = -0.003719 (energy fit) vs 0.003720 (gradient fit)
+[PASS] D1b exactly one published sign discrepancy (LDA CHBrFI b4), equal magnitude within 0.2%
+[PASS] D2 transcription: Table IV '1<-0' row equals E(1)-E(0) within rounding (HF and LDA)
+   molecule   |b0(HF)-b0(LDA)|   |T(HF)-T(LDA)|   ratio
+   CHBrClF           1.9879           0.0140    0.00704
+   CHClFI           19.0795           0.1070    0.00561
+   CHBrFI           57.8435           0.3410    0.00590
+   CHAtFI         3279.5000           6.8300    0.00208
+[PASS] D3 HF->LDA change of T is < 2% of the change of E_PV(q_e) for all four molecules
+   H = b2 + 3 b4 (harmonic kernel), A = T(pub) - H (anharmonic remainder)
+   molecule  method  harmonic part H   anharmonic part A   T(pub)    kappa=(|H|+|A|)/|T|
+   CHBrClF   HF           -0.04185             0.08175     0.0399      3.098
+   CHBrClF   LDA          -0.03053             0.08443     0.0539      2.133
+   CHClFI    HF           -0.31258             0.82258     0.5100      2.226
+   CHClFI    LDA          -0.17973             0.58273     0.4030      1.892
+   CHBrFI    HF           -0.48010             1.44210     0.9620      1.998
+   CHBrFI    LDA          -0.29254             1.59554     1.3030      1.449
+   CHAtFI    HF          -70.53000            12.63000   -57.9000      1.436
+   CHAtFI    LDA         -50.84500            -0.22500   -51.0700      1.000
+[PASS] D4 cancellation: kappa > 1.4 in 7 of 8 transitions (> 1.8 for CHBrClF, CHClFI); CHAtFI-LDA none (<1.01)
+   HF->LDA transfer (dM2=1, dM3=5dM1, dM4=3; dM1 from HF only), interval arithmetic
+   molecule   dM1(HF)              T_LDA predicted          T_LDA published   rel.err enclosure
+   CHBrClF   [0.19353, 0.19439] [0.05246, 0.05305] [0.05385, 0.05395] [-0.02763, -0.01482]
+   CHClFI    [0.19750, 0.19833] [0.39775, 0.40029] [0.40295, 0.40305] [-0.01314, -0.00659]
+   CHBrFI    [0.20214, 0.20249] [1.27729, 1.28011] [1.30250, 1.30350] [-0.02013, -0.01718]
+   CHAtFI    [0.12562, 0.12790] [-48.64959, -48.31622] [-51.07500, -51.06500] [-0.05402, -0.04729]
+[PASS] D5 transfer: LDA transition predicted from HF transition + coefficient changes within 6% (all four)
+   joint kernel per molecule from (HF, LDA):   dM1 = Delta<q>,  dM2 = Delta<q^2>
+   CHBrClF   dM1 = 0.2030  enclosure [0.19831, 0.20788]   dM2 = 1.0902  enclosure [1.06242, 1.11863]
+   CHClFI    dM1 = 0.2047  enclosure [0.19963, 0.20985]   dM2 = 1.0889  enclosure [1.05874, 1.11997]
+   CHBrFI    dM1 = 0.2091  enclosure [0.20805, 0.21008]   dM2 = 1.0997  enclosure [1.09168, 1.10782]
+   CHAtFI    dM1 = 0.1757  enclosure [0.17227, 0.17920]   dM2 = 1.0702  enclosure [1.06101, 1.07951]
+[PASS] D6 kernel near-universality: dM1 in [0.17,0.22], dM2 in [1.06,1.11] for all four molecules
+   leave-one-molecule-out: kernel = mean of the other three joint kernels
+   molecule  method  predicted   published   rel.err    harmonic-only (dM1=0,dM2=1)
+   CHBrClF   HF        0.0373      0.0399    -0.065      -0.0419
+   CHBrClF   LDA       0.0512      0.0539    -0.050      -0.0305
+   CHClFI    HF        0.4744      0.5100    -0.070      -0.3126
+   CHClFI    LDA       0.3779      0.4030    -0.062      -0.1797
+   CHBrFI    HF        0.8660      0.9620    -0.100      -0.4801
+   CHBrFI    LDA       1.1944      1.3030    -0.083      -0.2925
+   CHAtFI    HF      -56.5031    -57.9000    -0.024     -70.5300
+   CHAtFI    LDA     -51.6463    -51.0700     0.011     -50.8450
+[PASS] D7 leave-one-out: all 8 published transitions reproduced within 10%
+[PASS] D8 harmonic-only kernel gives the wrong sign in 6 of 8 cases (>= 6 required)
+   worst rel. error  D5 transfer: 0.0540 (as printed) / 0.0540 (b4 sign flipped);  D7 LOO: 0.0997 / 0.0997
+   CHBrFI joint kernel with flipped b4: dM1 = 0.2029, dM2 = 1.0082
+[PASS] D9 conclusions D5 (<= 6%) and D7 (<= 10%) hold for either sign of LDA CHBrFI b4
+[PASS] D10 3-point local gradient curvature (Table S24) matches 2*b2 of the global fit within 2% (worst 0.0174)
+== E. Negative controls (each mutated check must FAIL)
+[MUTANT-KILLED] E1 Morse exponent s = lam - n (instead of lam - n - 1/2) breaks <u> = (n+1/2)/lam
+[MUTANT-KILLED] E2 hypervirial with +hbar^2/(4mu)<f'''> sign flipped disagrees with Laguerre moments
+[MUTANT-KILLED] E3 printed PT formula read with literal Maclaurin coefficients is not exact
+[MUTANT-KILLED] E4 sign-flipped cubic constant (k3/k = +3a) is not exact
+[MUTANT-KILLED] E5 kernel ratio dM3 = 3 dM1 is false
+[MUTANT-KILLED] E6 sign-flipped b2(HF, CHBrClF) is caught by the gradient-fit cross-check
+[MUTANT-KILLED] E7 mutated Table IV level E1(LDA, CHBrFI) is caught by the row check
+[MUTANT-KILLED] E8 off-by-one cumulative G_{i+1} breaks the transfer identity
+[MUTANT-KILLED] E9 a transition formula with weight on b0 is not offset invariant
+[MUTANT-KILLED] E10 harmonic-only kernel (dM1 = 0, dM2 = 1) fails the 10% reproduction test
+[MUTANT-KILLED] E11 dropping the b3 kernel term (dM3 = 0) pushes the CHAtFI HF->LDA transfer error above 6%
+[PASS] E* 11 of 11 negative-control mutations fail as required (>= 8 needed, all must fail)
+== SUMMARY: 27 checks, 0 failed
+ALL CHECKS PASSED
