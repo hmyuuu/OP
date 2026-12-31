@@ -1,0 +1,65 @@
+PC-4498 verification: LIQ versus motional collapse for the comb-dark O-centre
+
+A. Aliasing of the published 150 K comb scan (exact rationals)
+   predicted f_rep-75054000 (Hz): {'a': [7.1817], 'b': [7.7345], 'c': [7.6624], 'd': [7.9956], 'e': [5.6887]}
+PASS A1 lines a-d reproduce the four strong peaks within 6 mHz
+PASS A2 a narrow O line would lie inside the scan, >=6 MHz from every D line inside the scan  | x_O=8.2822 Hz
+PASS A3 293 K: O is >=8 MHz (mod f_rep) from each scanned line a-d; published windows are 3 MHz wide  | min 8.619 MHz
+PASS A4 293 K: O aliases onto the unscanned line e within 0.2 MHz  | 0.162 MHz
+
+B. O-centre spectrum with fluorine hopping, folded by the comb
+PASS B1 [float] rms quadrupole spread = 72.1 MHz (published 72.10)  | 72.058
+PASS B2 [float] 24-dim symmetry reduction equals the full 96-dim operator  | rel. diff < 1e-9
+PASS B3 [float] widths: ~1.1 MHz at 293 K, ~15 MHz at 196 K, 0.16 MHz at 473 K (published)  | 1.12 / 16.1 / 0.153 MHz
+   Certified bound B(k) >= max |S_fold/mean - 1| :
+   T=140 K  k=4.643e+07 /s  B=0.6302  |C(tau)|<=0.2453  tail norm g=1.4e-04
+   T=143 K  k=5.840e+07 /s  B=0.4677  |C(tau)|<=0.1909  tail norm g=2.0e-05
+   T=146 K  k=7.276e+07 /s  B=0.3282  |C(tau)|<=0.1402  tail norm g=1.8e-06
+   T=150 K  k=9.623e+07 /s  B=0.1811  |C(tau)|<=0.0818  tail norm g=3.4e-08
+   T=153 K  k=1.176e+08 /s  B=0.1015  |C(tau)|<=0.0474  tail norm g=1.1e-09
+   T=157 K  k=1.517e+08 /s  B=0.0548  |C(tau)|<=0.0263  tail norm g=6.1e-12
+   T=160 K  k=1.821e+08 /s  B=0.0861  |C(tau)|<=0.0421  tail norm g=4.3e-13
+   T=165 K  k=2.433e+08 /s  B=0.1940  |C(tau)|<=0.0903  tail norm g=1.3e-09
+   T=170 K  k=3.197e+08 /s  B=0.3521  |C(tau)|<=0.1526  tail norm g=1.9e-07
+PASS B4 rigorous: contrast at the 150 K hop rate < 0.19
+PASS B5 rigorous: contrast < 0.64 at all nine rates of the law between 140 and 170 K
+
+C. What the published scan allows at the O position
+   line-d drive-weighted area 12.54 ; area ratio O/d: CW 3.57, FWM 4.01
+   fitted O amplitude 0.29 +- 1.89 (counts/s MHz), point scatter 1.85 counts/s, 95% limit 11.95
+PASS C1 an unquenched static 1.06 MHz line is excluded by >15 sigma  | expected 44.8
+PASS C1b stress: lowest pass sensitivity and centre free within 1.1 MHz still exclude it at >3 sigma  | expected 15.0, 5.0 sigma
+PASS C2 collapse alone: pedestal < 1.3 counts/s and structure < 0.25 counts/s at 150 K (<0.85 for 140-170 K)  | pedestal 0.98, structure <= 0.18
+
+D. What LIQ alone would do to a static 1.06 MHz O line
+   scenario                          q_O (1/s)  F(q)   expected | sigma: nominal, centre free, weakest pass
+   X2 223 K (same crystal, warmer)   1.26e-03  0.806   36.1    | 13.1  9.2  4.6
+   C10 148 K central                 7.24e-03  0.371   16.6    | 6.2  3.1  2.3
+   C10 148 K, lifetime -1 sigma      1.04e-02  0.278   12.5    | 4.7  1.8  1.8
+PASS D1 nominal sensitivity: LIQ alone leaves a >4 sigma line in all three scenarios
+PASS D2 same-crystal LIQ rate: line still expected at >4 sigma under each single stress
+   rate that hides the line: 0.0306 /s at the predicted centre, 0.0110 /s with the centre free
+PASS D3 the centre-free hiding rate exceeds the C10-scaled rate >1.4x and the X2-scaled rate >8x  | ratios 1.5 and 8.7 (predicted centre: 4.2 and 24)
+   DECLARED GAP: C10-scaled LIQ is not excluded as sufficient under stress: weakest pass 2.3 sigma, 3x intensity 2.6 sigma
+
+E. Discriminating predictions (peak O / peak b in a comb scan at f_rep = 75.054 MHz) [float]
+   T=229 K  O width 5.11 MHz  ratio without LIQ 0.110
+   T=260 K  O width 2.47 MHz  ratio without LIQ 0.228
+   T=293 K  O width 1.42 MHz  ratio without LIQ 0.396
+   T=350 K  O width 0.78 MHz  ratio without LIQ 0.722
+   LIQ factor on that ratio at 293 K: 0.54 (X2-scaled) to 0.17 (C10-scaled)
+PASS E1 collapse: O signal grows with temperature; LIQ: falls with temperature (opposite signs)
+PASS E2 at 293 K the O line survives LIQ at >0.03 of line b in both scalings  | 0.069 to 0.213
+
+F. Negative controls (each mutation must break a claim)
+CAUGHT N1 freeze the hops (k=1e5/s): contrast claim  | no certified bound
+CAUGHT N2 use the 293 K hop rate: contrast claim  | no certified bound
+CAUGHT N3 remove the field gradient: contrast claim  | no certified bound
+CAUGHT N4 ten times larger f_rep: contrast claim  | B=7.92
+CAUGHT N5 set f_CEO to zero: alias claim A1
+CAUGHT N6 inject the unquenched line into the data: exclusion C1  | fit 45.1
+CAUGHT N7 raise the LIQ rate tenfold: insufficiency D1  | 1.1 sigma
+CAUGHT N8 wrong symmetry character: agreement B2
+
+checks failed: 0 ; negative controls caught: 8/8
+OVERALL: PASS
