@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Reproduce the rate-level certificates for PC-008550. Python 3.9+, stdlib only."""
+"""Reproduce the rate-level certificates for PC-008550 (revision 2). Python 3.9+, stdlib only.
+
+Revision 2 adds a magnetization check that withdraws the crystal A
+three-manifold model as an explanation of pure Sr2RuO4."""
 from collections import deque
 from fractions import Fraction as F
 from functools import lru_cache
@@ -104,6 +107,72 @@ LF 200 2422.02 3469.54 3362.98 3576.02
 """
 PAD = F("0.12")
 SCALE = 10**26
+
+# arXiv:cond-mat/0101367v1 (Minakata and Maeno), Fig. 1, page 6, content
+# stream object 94, units before the 0.1 page scale. Pure Sr2RuO4 (x = 0),
+# M/H at 10 kOe. Marker bounding-box centre x, y. Panel (a) H || c uses the
+# '+' series (two sweeps, all symbols kept). Panel (b) H || ab uses the open
+# triangle series. Only symbols in the 1.75-2.25 K and 9.5-10.5 K windows.
+MAG = """\
+C 1957.19 5468.07
+C 1978.79 5468.07
+C 1997.99 5468.07
+C 2017.19 5468.07
+C 2033.99 5465.67
+C 2002.79 5417.67
+C 1957.19 5468.07
+C 1978.79 5468.07
+C 1997.99 5468.07
+C 2017.19 5465.67
+C 2033.99 5465.67
+C 2588.39 5420.07
+C 2593.19 5420.07
+C 2595.59 5420.07
+C 2600.39 5420.07
+C 2605.19 5420.07
+C 2607.59 5420.07
+C 2612.39 5417.67
+C 2614.79 5417.67
+C 2619.59 5417.67
+C 2621.99 5417.67
+C 2588.39 5417.67
+C 2593.19 5417.67
+C 2595.59 5417.67
+C 2600.39 5417.67
+C 2605.19 5417.67
+C 2607.59 5417.67
+C 2612.39 5417.67
+C 2614.79 5417.67
+C 2619.59 5417.67
+C 2621.99 5417.67
+AB 1952.39 4008.87
+AB 1973.99 4004.07
+AB 1993.19 4006.47
+AB 2012.39 4006.47
+AB 2029.19 4006.47
+AB 2583.59 3956.07
+AB 2585.99 3956.07
+AB 2590.79 3956.07
+AB 2593.19 3956.07
+AB 2597.99 3956.07
+AB 2602.79 3956.07
+AB 2605.19 3956.07
+AB 2609.99 3956.07
+AB 2612.39 3953.67
+AB 2617.19 3953.67
+AB 2619.59 3953.67
+"""
+# x of the 1, 10 and 100 K ticks, y of M/H = 0, drawing units per 1e-3 emu/mol.
+PANEL = {"C": (F("1735.19"), F("2606.39"), F("3479.99"), F("5037.27"), 360),
+         "AB": (F("1730.39"), F("2601.59"), F("3472.79"), F("3225.27"), 720)}
+LN10 = (F("2.302585092994045"), F("2.302585092994046"))
+WINDOWS = ((F("1.75"), F("2.25")), (F("9.5"), F("10.5")))
+PADM = F("0.02")   # per plotted symbol, in 1e-3 emu/mol
+# Sr2RuO4 lattice constants in angstrom, Gardner et al., Physica C 252, 303
+# (1995), Table 2: 5 K a=3.8627(4), c=12.7176(8); 300 K a=3.8720(3), c=12.7345(7).
+# Low end: 5 K minus three sigma. High end: 300 K plus three sigma.
+LATTICE = ((F("3.8615"), F("12.7152")), (F("3.8729"), F("12.7366")))
+NA_CM3 = F("0.602214076")   # N_A * 1e-24 cm^3 per angstrom^3, exact SI
 
 
 class Failed(Exception):
@@ -369,7 +438,29 @@ def three_states(B,t,zeeman=F("16.65"),g=F("6.75")):
     return lo,hi,ml,mh
 
 
+def constants():
+    """Enclosures of pi, sqrt(3) and the dipolar mu0*M_sat in microtesla."""
+    def atan(n):
+        # atan(1/n) alternating series and Machin's identity.
+        x = sum(F((-1)**i,(2*i+1)*n**(2*i+1)) for i in range(16))
+        return x,x+F(1,33*n**33)
+    a,b = atan(5)
+    c,d = atan(239)
+    pl,pu = 16*a-4*d,16*b-4*c
+    sl = F(isqrt(3*10**32),10**16)
+    su = sl+F(1,10**16)
+    # gamma/2pi in MHz/T. lambda_sat = 33510 per second.
+    ml = 33510*9*sl/(4*pu**2*F("135.55"))
+    mh = 33510*9*su/(4*pl**2*F("135.53"))
+    check(97 < ml < mh < 98, "dipolar scale")
+    return pl,pu,sl,su,ml,mh
+
+
 def sample_A(rows,zeeman=F("16.65"),g=F("6.75"),show=False):
+    # Version-1 three-manifold model. In-sample TF agreement only. The model
+    # is withdrawn by magnetometry() below.
+    if show:
+        print("A three-manifold model (withdrawn), in-sample TF agreement")
     total = 0
     for name in ["A80","A200","A500","A1000"]:
         B = F(name[1:])/1000
@@ -384,36 +475,119 @@ def sample_A(rows,zeeman=F("16.65"),g=F("6.75"),show=False):
             print(name,"max abs residual / half-bar <=",digits(worst,6,True))
     if show:
         print("A sum of squared scaled residuals <=",digits(total,6,True))
-    # atan(1/n) alternating series and Machin's identity.
-    def atan(n):
-        x = sum(F((-1)**i,(2*i+1)*n**(2*i+1)) for i in range(16))
-        return x,x+F(1,33*n**33)
-    a,b = atan(5)
-    c,d = atan(239)
-    pl,pu = 16*a-4*d,16*b-4*c
-    sl = F(isqrt(3*10**32),10**16)
-    su = sl+F(1,10**16)
-    # gamma/2pi in MHz/T. Result here is in microtesla.
-    ml = 33510*9*sl/(4*pu**2*F("135.55"))
-    mh = 33510*9*su/(4*pl**2*F("135.53"))
-    check(97 < ml < mh < 98, "dipolar scale")
-    if show:
+        _,_,_,_,ml,mh = constants()
         print("A mu0 M_sat (microtesla)",bracket(ml,mh,3))
         print("A m_z (mu_B)",bracket(zeeman/F(".67172"),zeeman/F(".67171"),4))
-    for B,lo in [(".08","1.201"),(".20","1.713"),(".50","4.145"),("1","8.510")]:
-        B,lo = F(B),F(lo)
-        hi = lo+F(".001")
-        target = F("3.28")*B+F("33.51")/2
-        check(three_states(B,lo,zeeman,g)[0] > target > three_states(B,hi,zeeman,g)[1],
-              "occupancy crossing")
-        if show:
-            print("A",int(1000*B),"mT half-occupation T(K)",bracket(lo,hi,3))
+
+
+def parse_mag(raw=MAG):
+    """Fig. 1 symbols sorted into the low and high temperature windows."""
+    out = {k:([],[]) for k in PANEL}
+    for line in raw.splitlines():
+        k,x,y = line.split()
+        x,y = F(x),F(y)
+        x1,x10,x100,y0,scale = PANEL[k]
+        if x < x10:
+            u,base = (x-x1)/(x10-x1),1
+        else:
+            u,base = (x-x10)/(x100-x10),10
+        check(u >= 0, "Fig. 1 abscissa")
+        lo = base*exp_bounds(u*LN10[0])[0]
+        hi = base*exp_bounds(u*LN10[1])[1]
+        for j,(a,b) in enumerate(WINDOWS):
+            if a <= lo and hi <= b:
+                out[k][j].append((y-y0)/scale)
+                break
+        else:
+            raise Failed("Fig. 1 temperature window")
+    check([len(v) for k in ("C","AB") for v in out[k]] == [11,20,5,11], "Fig. 1 counts")
+    return out
+
+
+def down(x,n=6):
+    x = F(x)*10**n
+    return F(floor(x.numerator,x.denominator),10**n)
+
+
+def up(x,n=6):
+    x = F(x)*10**n
+    return F(ceil(x.numerator,x.denominator),10**n)
+
+
+def inplane(t,c,s,z):
+    """Longitudinal in-plane polarisation of the version-1 model at 1 T.
+    Five states each on +a,-a,+b,-b; c,s,z are (low,high) enclosures of
+    cos(phi), sin(phi) and the in-plane Zeeman scale in K/T."""
+    def sh(x):
+        a,b = exp_bounds(x)
+        p,q = exp_bounds(-x)
+        return (a-q)/2,(b-p)/2
+    def ch(x):
+        a,b = exp_bounds(x)
+        p,q = exp_bounds(-x)
+        return (a+p)/2,(b+q)/2
+    j = exp_bounds(-3/t)
+    n = exp_bounds(F("-2.04")/t)
+    num_lo = (c[0]*sh(z[0]*c[0]/t)[0]+s[0]*sh(z[0]*s[0]/t)[0])/2
+    num_hi = (c[1]*sh(z[1]*c[1]/t)[1]+s[1]*sh(z[1]*s[1]/t)[1])/2
+    den_lo = (ch(z[0]*c[0]/t)[0]+ch(z[0]*s[0]/t)[0])/2+F("1.7")*j[0]+F("6.75")*n[0]
+    den_hi = (ch(z[1]*c[1]/t)[1]+ch(z[1]*s[1]/t)[1])/2+F("1.7")*j[1]+F("6.75")*n[1]
+    return num_lo/den_hi,num_hi/den_lo
+
+
+def magnetometry(raw=MAG,pad=PADM,coupling=F(1),tmax=F("0.4143"),cells=200,show=False):
+    data = parse_mag(raw)
+    # Published rise, any symbol near 2 K minus any symbol near 10 K, padded.
+    rise = {k:(max(v[0])-min(v[1]), max(v[0])-min(v[1])+2*pad) for k,v in data.items()}
+    pl,pu,sl,su,ml,mh = constants()
+    vol = [a*a*c/2*NA_CM3 for a,c in LATTICE]
+    # Saturated M/H at 10 kOe in 1e-3 emu/mol: mu0 M (uT) * V_m / (4 pi 1000).
+    S = (ml*vol[0]/(4*pu*1000)/coupling, mh*vol[1]/(4*pl*1000)/coupling)
+    # m_ab/m_c = 2 pi/(3 sqrt 3), rounded outward.
+    r = (F("1.20919"),F("1.20921"))
+    check(3*r[0]*su < 2*pl and 2*pu < 3*r[1]*sl, "moment ratio enclosure")
+    z = (F("16.65")*r[0],F("16.65")*r[1])
+    def cax(t):
+        return three_states(F(1),F(t))[2:]
+    # f decreases with T at 1 T (proof.md, Sec. 5.2): bound every window pair.
+    lo_c = (cax(WINDOWS[0][1])[0]-cax(WINDOWS[1][0])[1])*S[0]
+    check(lo_c > rise["C"][1], "H||c magnetization conflict")
+    check((tmax+1)**2 > 2 and tmax < 1, "in-plane angle coverage")
+    worst = None
+    for k in range(cells):
+        t1,t2 = tmax*k/cells,tmax*(k+1)/cells
+        c = (down((1-t2*t2)/(1+t2*t2)),up((1-t1*t1)/(1+t1*t1)))
+        s = (down(2*t1/(1+t1*t1)),up(2*t2/(1+t2*t2)))
+        d = inplane(WINDOWS[0][1],c,s,z)[0]-inplane(WINDOWS[1][0],c,s,z)[1]
+        worst = d if worst is None else min(worst,d)
+    lo_ab = worst*r[0]*S[0]
+    check(lo_ab > rise["AB"][1], "H||ab magnetization conflict")
     if show:
-        for B,t in [(".08",".05"),(".2",".05"),(".3","1.2"),(".3","2"),(".5","3")]:
-            a,b,x,y = three_states(F(B),F(t),zeeman,g)
-            print("A B(T)",B,"T(K)",t,"rate",bracket(a,b,4),"mu0 M (uT)",bracket(ml*x,mh*y,3))
-    check(three_states(F(".08"),F(".6"))[1] < boxes(rows,"B80")[F(".6")][0],
-          "A parameters unexpectedly transfer")
+        for k,name in (("C","H||c"),("AB","H||ab")):
+            v = data[k]
+            print("Fig.1 pure",name,len(v[0]),"symbols 1.75-2.25 K",len(v[1]),"symbols 9.5-10.5 K",
+                  "rise",digits(rise[k][0]),"padded <=",digits(rise[k][1],5,True),"(1e-3 emu/mol)")
+        print("V_m (cm3/mol)",bracket(vol[0],vol[1],2),
+              "saturated M/H at 10 kOe (1e-3 emu/mol)",bracket(S[0],S[1],4))
+        c10,c2 = cax(10),cax(2)
+        print("model 10 K -> 2 K rise H||c",bracket((c2[0]-c10[1])*S[0],(c2[1]-c10[0])*S[1],4))
+        one,zero = (F(1),F(1)),(F(0),F(0))
+        h = (F("0.70710"),F("0.70711"))
+        check(2*h[0]**2 < 1 < 2*h[1]**2, "1/sqrt2 enclosure")
+        for label,c,s in (("H||[100]",one,zero),("H||[110]",h,h)):
+            a,b = inplane(F(2),c,s,z),inplane(F(10),c,s,z)
+            print("model 10 K -> 2 K rise",label,
+                  bracket((a[0]-b[1])*r[0]*S[0],(a[1]-b[0])*r[1]*S[1],4))
+        print("model rise T_lo <= 2.25 K, T_hi >= 9.5 K: H||c >=",digits(lo_c,4),
+              "every in-plane direction >=",digits(lo_ab,4))
+        print("model / published rise H||c >=",digits(lo_c/rise["C"][1],3),
+              "H||ab >=",digits(lo_ab/rise["AB"][1],3))
+        print("host decrease needed on cooling H||c >=",digits(lo_c-rise["C"][1],4),
+              "H||ab >=",digits(lo_ab-rise["AB"][1],4))
+        print("H||c conflict survives any per-symbol pad <",digits((lo_c-rise["C"][0])/2,4))
+        print("c-axis dipole width equivalent of padded H||c rise <=",
+              digits(rise["C"][1]/S[0]*F("33.51"),2,True),"rate units; model 10 K -> 2 K",
+              bracket((c2[0]-c10[1])*F("33.51"),(c2[1]-c10[0])*F("33.51"),2))
 
 
 def lf(rows,fast=F(".5788"),h=F(".0622"),show=False):
@@ -465,19 +639,32 @@ def negatives(rows):
     control("overstate curvature exclusion at 4.0 K",lambda:energy_span(H,F(4)),"energy curvature bound")
     control("raise LF fast share to 60 percent",lambda:lf(rows,fast=F(".6")),"LF witness outside box")
     control("replace narrow LF mode by 0.3 mT",lambda:lf(rows,h=F(".3")),"LF witness outside box")
+    control("assume 2.5-fold non-dipolar muon coupling",lambda:magnetometry(coupling=F("2.5")),
+            "H||c magnetization conflict")
+    control("pad Fig. 1 symbols by 0.08e-3 emu/mol",lambda:magnetometry(pad=F("0.08")),
+            "H||c magnetization conflict")
+    control("move a 2 K magnetization symbol to 2.4 K",
+            lambda:parse_mag(MAG.replace("C 1997.99 5468.07","C 2067.59 5468.07",1)),
+            "Fig. 1 temperature window")
+    control("stop the in-plane angle scan before [110]",lambda:magnetometry(tmax=F("0.2")),
+            "in-plane angle coverage")
+    return 12
 
 
 def main():
     rows = parse()
-    print("PC-008550 | exact rational checks on digitized figure coordinates")
+    print("PC-008550 revision 2 | exact rational checks on digitized figure coordinates")
     print("49 A TF + 33 B TF + 11 B LF | units 0.001/us | pad 0.12")
     shape(show=True)
     contrasts(rows,True)
     magnetism(rows,True)
     sample_A(rows,show=True)
+    print("magnetization check, arXiv:cond-mat/0101367 Fig. 1, 10 kOe, pure Sr2RuO4")
+    magnetometry(show=True)
+    print("RESULT A three-manifold model withdrawn for pure Sr2RuO4: magnetization conflict")
     lf(rows,show=True)
-    negatives(rows)
-    print("PASS | 8 negative controls rejected | conditional partial result")
+    n = negatives(rows)
+    print("PASS |",n,"negative controls rejected | conditional partial result")
 
 
 if __name__ == "__main__":

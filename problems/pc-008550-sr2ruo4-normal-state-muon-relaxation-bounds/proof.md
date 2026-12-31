@@ -1,16 +1,18 @@
 # Field polarization or changing magnetic populations in normal Sr₂RuO₄?
 
-**Partial Result for PC-8550 (PC-008550)**
+**Partial Result for PC-8550 (PC-008550) · Revision 2, 2026-12-31**
 
 Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
+
+**Revision note.** Review asked for a comparison of the crystal A model (Section 5 of version 1) with published magnetization of pure Sr₂RuO₄. The comparison is in the new Section 5. The model fails it. At 10 kOe its density, which the TF width fixes, gives a rise in $M/H$ between 10 K and 2 K of 0.30 (H∥c) and 0.29–0.43 (H∥ab) in units of $10^{-3}$ emu/mol. [Fig. 1 of arXiv:cond-mat/0101367](https://arxiv.org/pdf/cond-mat/0101367v1#page=6) shows 0.14 and 0.077 for the pure compound. The model is therefore **withdrawn** as an explanation of pure Sr₂RuO₄. The same applies to its predictions: the half-occupation temperatures, the 180 mT step and the extra TF targets. Sections 1–4 and 6 are unchanged. All their verified numbers are identical to version 1.
 
 ## Abstract
 
 A frozen moment that only reverses sign can shift a transverse-field line without broadening it. A rapidly averaging moment can broaden the line through the spatial distribution of its thermal mean. These scenarios make different predictions. I use all 82 transverse-field (TF) symbols in [Fig. 5 of the experimental preprint](https://arxiv.org/pdf/2611.27240#page=6) to study the distinction. Two inequalities fail for additive polarization models, one even for arbitrary nonnegative mixtures of Brillouin functions with distributed moment and nonnegative temperature offsets, plus separate arbitrary nonnegative functions of field and temperature. The inequalities use measured rates directly and avoid defining an onset.
 
-A different mechanism survives. A field can *change which magnetic configurations are occupied*. I give sharp two-field bounds on the required maximum moment in a static equilibrium class, including a construction attaining the bounds in closure. For crystal B the minimum cap on the absolute c-axis moment exceeds $8.87\,\mu_B$ if the configuration contribution cannot decrease with field, or $3.40\,\mu_B$ if it can. For crystal A an explicit three-manifold dipolar model accounts for all 49 TF symbols and predicts an excess magnetization step near 180 mT. Its parameters fail on B. I also give a nearly sharp bound on the narrow spectral contribution to B's separate 2 K longitudinal-field (LF) data.
+A different mechanism is not excluded by these tests. A field can *change which magnetic configurations are occupied*. I give sharp two-field bounds on the required maximum moment in a static equilibrium class, including a construction attaining the bounds in closure. For crystal B the minimum cap on the absolute c-axis moment exceeds $8.87\,\mu_B$ if the configuration contribution cannot decrease with field, or $3.40\,\mu_B$ if it can. These are necessary conditions, not a demonstration that the mechanism operates. Version 1 also gave an explicit three-manifold dipolar model for crystal A. It agreed in-sample with all 49 A symbols. It is withdrawn here, because its magnetization at 10 kOe rises between about 10 K and 2 K by at least 1.59 times (H∥c) and 2.36 times (H∥ab) the padded rise in published data on pure Sr₂RuO₄. I also give a nearly sharp bound on the narrow spectral contribution to B's separate 2 K longitudinal-field (LF) data.
 
-These are conditional statements about digitized rates, with a deterministic error budget below. The parameters are illustrative. The defect species, equilibration, line-shape assumptions and common origin of TF and LF remain open.
+These are conditional statements about digitized rates and digitized magnetization, with a deterministic error budget below. The defect species, equilibration, line-shape assumptions and common origin of TF and LF remain open. No explicit microscopic realization of the occupancy mechanism is proposed in this revision.
 
 ## 1. What was measured and what is tested
 
@@ -229,19 +231,21 @@ The endpoints are approximately 33.325, 35.844 and 36.918 for $u,w,v$. The inequ
 
 For a **single** species with equal width for all active configurations and zero width for all inactive ones there is a stronger interpretation. With constant offset $\beta$ and full species width $W$, the log odds $\log[(R-\beta)/(W+\beta-R)]$ equal the difference of the log active and log inactive partition functions. The same second derivative bound now uses only the **inactive** energy span. Its log-odds peak must be at least as high above the interpolated endpoints as the peak in $\log R$, because both endpoints are lower and the log-odds derivative with respect to $R$ is at least $1/R$. Thus the inactive spectrum alone needs span greater than 3.74 K. A single inactive energy cannot work on B, even if every energy and degeneracy in the active sector is refitted.
 
-## 5. An explicit magnetic reorientation and occupancy model for A
+## 5. The version-1 model for crystal A, and why it is withdrawn
 
-Consider Poisson-distributed defects with three groups of configurations. The groups have fixed zero-field energies and multiplicities. The state lasts longer than the muon measurement and can equilibrate during the experimental dwell. A moment locked to the plane has no linear Zeeman coupling to $B\parallel c$. A state with a c-axis moment gains energy from the field in its favored orientation.
+Version 1 gave one explicit realization of the occupancy mechanism, fitted to crystal A. Review pointed out that its magnetization disagrees with published data on pure Sr₂RuO₄. This section states the model, derives its magnetization at 10 kOe, digitizes the published curves and compares them. The result is a withdrawal. Sections 3, 4 and 6 do not use this model.
+
+### 5.1 The model and its in-sample agreement
+
+Poisson-distributed defects have three groups of configurations with fixed zero-field energies and multiplicities. The state lasts longer than the muon measurement and can equilibrate during the experimental dwell.
 
 | Configurations | Energy divided by $k_B$ in K | Multiplicity | Projected dipolar width when fully occupied |
 |---|---:|---:|---:|
-| In-plane, both signs on tetragonally related axes | 0 | 20 | 33.51 |
+| In-plane, five each on $+a,-a,+b,-b$ | 0 | 20 | 33.51 |
 | Nonmagnetic | 2.04 | 135 | 0 |
 | c-axis, two signs | $3\mp16.65B$ | 17 per sign | 33.51 |
 
-These integer ratios parameterize entropy differences. They do not count spectroscopically resolved states. For the projected dipole in (1), the angular averages for unit moments along $c$ and in-plane are respectively $\int_0^1|3u^2-1|du=4/(3\sqrt3)$ and $(2/\pi)\int_0^1 3u\sqrt{1-u^2}\,du=2/\pi$. Choosing $m_{ab}/m_c=2\pi/(3\sqrt3)$ gives equal widths. This is a model choice suggested by the similar cold rates. The c-axis moment is $16.65/\kappa\simeq24.79\,\mu_B$, so this represents an extended cluster or a complex with many spins.
-
-With an independent width proportional to $|B|$ (for example a Lorentzian spread of shifts), the prediction is
+Here $B\parallel c$. The c-axis moment is $m_c=16.65/\kappa\simeq24.79\,\mu_B$. The in-plane moment is $m_{ab}=m_c\,2\pi/(3\sqrt3)\simeq29.97\,\mu_B$. This ratio gives equal widths, since the angular averages of $|f|$ in (1) for unit moments along $c$ and in-plane are $4/(3\sqrt3)$ and $2/\pi$. Version 1 wrote "both signs on tetragonally related axes" for the in-plane group. The bounds below hold for every in-plane field direction, so they also cover the diagonal choice of axes. With an independent width proportional to $|B|$, the TF prediction is
 
 $$
 J=1.70e^{-3/T}\cosh(16.65B/T),\quad N=6.75e^{-2.04/T},\qquad
@@ -249,20 +253,7 @@ R=3.28|B|+33.51\,\frac{1+J}{1+J+N}.
 \tag{10}
 $$
 
-On cooling the entropically favored dark manifold loses weight. A field lowers one magnetic level and restores broadening at higher temperature. At fixed $T$, $J$ increases with $|B|$, so the magnetic width increases even though pure sign polarization would do nothing. In the zero-temperature limit the width of the defect term is the same on both sides of the orientation change. There is no fitted $T_\Lambda$ in (10).
-
-There is a unique temperature of half magnetic occupation. The derivative of the log active-to-inactive odds in $s=1/T$ equals $2.04-\langle E\rangle_{\rm active}$. The active mean starts at $3(1.7)/2.7<2.04$ at $s=0$ and decreases with derivative minus its variance. Thus the odds increase strictly on cooling from $2.7/6.75$ to infinity. Solving $1+J=N$ gives the following brackets.
-
-| Field in mT | Half magnetic occupation in K |
-|---:|---:|
-| 80 | 1.201–1.202 |
-| 200 | 1.713–1.714 |
-| 500 | 4.145–4.146 |
-| 1000 | 8.510–8.511 |
-
-This operational crossover is distinct from the paper's fitted onset. The last two are extrapolations beyond 2 K. The monotonicity is also why this realization misses B's reversal.
-
-I searched parameters against all A symbols by minimizing high powers of the absolute residual divided by $e_i$ with a simplex search and rounded to the above witness. Optimality plays no role. Direct substitution gives the following upper bounds **without** the 0.12 pad.
+Direct substitution gives these in-sample bounds without the 0.12 pad. The parameters were chosen after a simplex search on the same symbols.
 
 | TF in mT | Symbols | Maximum $\lvert R-r_i\rvert/e_i$ |
 |---:|---:|---:|
@@ -271,28 +262,108 @@ I searched parameters against all A symbols by minimizing high powers of the abs
 | 500 | 11 | 1.731 |
 | 1000 | 11 | 1.582 |
 
-The sum of squared scaled residuals is below 58.261. This describes in-sample agreement, with no likelihood interpretation. Transfer fails, for example at 0.60 K and 80 mT the model gives about 27.87 versus B's 38.32. A single common parameter set would need additional physics or systematic corrections. Section 4 allows much richer spectra on B.
+The sum of squared scaled residuals is below 58.261. In-sample agreement does not test the model. The magnetization test below does.
 
-### A quantitative test independent of the linewidth fit
+### 5.2 The magnetization that the model implies
 
-For c-axis moments (1) gives the saturated angular rate
-$\lambda_{\rm sat}=\gamma_\mu\mu_0\rho m_c\,2\pi/(9\sqrt3)$.
-With $\lambda_{\rm sat}=0.03351\,\mu{\rm s}^{-1}$ and [the muon frequency constant](https://www.psi.ch/sites/default/files/import/lmu/EducationLecturesEN/Chapter3-MuoniumSpectroscopy.pdf#page=1) $\gamma_\mu/(2\pi)$ in [135.53,135.55] MHz/T, this fixes $\mu_0 M_{\rm sat}$ near **97.62 µT**. No density or magnetization normalization remains free in the point-dipole model. The cluster contribution alone is
+For c-axis point dipoles, (1) gives the saturated rate $\lambda_{\rm sat}=\gamma_\mu\mu_0\rho m_c\,2\pi/(9\sqrt3)$. With $\lambda_{\rm sat}=0.03351\,\mu{\rm s}^{-1}$ and [the muon frequency constant](https://www.psi.ch/sites/default/files/import/lmu/EducationLecturesEN/Chapter3-MuoniumSpectroscopy.pdf#page=1) $\gamma_\mu/(2\pi)$ in [135.53,135.55] MHz/T, the saturation magnetization $M_{\rm sat}=\rho m_c\mu_B$ obeys $\mu_0M_{\rm sat}\in[97.615,97.630]$ µT. Only the product $\rho m_c$ enters the width, so the split between density and moment does not change this. In-plane states carry $r M_{\rm sat}$ with $r=2\pi/(3\sqrt3)$.
+
+A field along $c$ has no linear Zeeman coupling to the in-plane states. The longitudinal magnetization is
 
 $$
 \frac{M_c}{M_{\rm sat}}=\frac{1.70e^{-3/T}\sinh(16.65B/T)}{1+J+N}.
-\tag{11}
+\tag{11a}
 $$
 
-The ground states cross at $3/16.65=0.18018\ldots$ T. At 50 mK the predicted excess $\mu_0M_c$ changes from below 0.001 µT at 80 mT to 97.46 µT at 200 mT while the TF rate changes by less than 0.4 rate units. A c-axis magnetization sweep on A from 0.12 to 0.24 T, with particular attention to 0.16–0.20 T, can test this unusually large step against the smooth host background. A resolved absence at sufficient sensitivity would disfavor this realization. Contact couplings or finite-size fields could change the normalization.
+A field in the plane at angle $\phi$ from $a$ has no linear coupling to the Ising c-axis states. Put $x=16.65\,rB/T$, $p=x\cos\phi$ and $q=x\sin\phi$. Then
 
-| Additional TF target | $T$ | Predicted $R$ | Predicted cluster $\mu_0 M_c$ |
+$$
+\frac{M_\parallel}{rM_{\rm sat}}=
+\frac{[\cos\phi\sinh p+\sin\phi\sinh q]/2}{[\cosh p+\cosh q]/2+1.70e^{-3/T}+6.75e^{-2.04/T}} .
+\tag{11b}
+$$
+
+The SQUID measures this component along the field. By the symmetries $\phi\to-\phi$ and $\phi\to\pi/2-\phi$, $0\le\phi\le\pi/4$ suffices.
+
+For molar units I use the [lattice constants of Gardner et al., Physica C 252, 303 (1995), Table 2](https://warwick.ac.uk/fac/sci/physics/research/condensedmatt/supermag/pubs1995/physicac_vol252_pp303.pdf#page=4). At 5 K they give $a=3.8627(4)$ Å and $c=12.7176(8)$ Å. At 300 K they give $a=3.8720(3)$ Å and $c=12.7345(7)$ Å. With two formula units per I4/mmm cell, I take the molar volume $V_m=N_Aa^2c/2$ between the 5 K values minus three standard errors and the 300 K values plus three. This gives $V_m\in[57.08,57.53]$ cm³/mol. In CGS units $M=10^4\mu_0M/(4\pi)$ emu/cm³ with $\mu_0M$ in tesla. At $H=10$ kOe the saturated value is therefore $M_{\rm sat}V_m/H\in[0.4434,0.4470]\times10^{-3}$ emu/mol.
+
+**Lemma (monotone in temperature).** At $B=1$ T, (11a) and, for $0\le\phi\le\pi/2$, (11b) decrease strictly as $T$ increases.
+
+*Proof.* Let $s=1/T$ and $\beta=16.65$ K/T. For (11a), the reciprocal is $(e^{3s}+6.75e^{0.96s})/(1.70\sinh\beta s)+\coth\beta s$. The logarithmic $s$-derivative of the first term is at most $3-\beta\coth\beta s<0$. The second term also decreases. For (11b), let $P$ be its numerator and $D=[\cosh p+\cosh q]/2$. At 1 T, $p=\beta rs\cos\phi$ and $q=\beta rs\sin\phi$. The reciprocal of (11b) is $D/P+(1.70e^{-3s}+6.75e^{-2.04s})/P$. $P$ is positive and increases with $s$, so the second term decreases strictly. Since $dD/ds=\beta rP$ and $dP/ds=\beta r[\cos^2\!\phi\cosh p+\sin^2\!\phi\cosh q]/2$, the sign of $d(D/P)/ds$ is that of $P^2-D[\cos^2\!\phi\cosh p+\sin^2\!\phi\cosh q]/2$. Cauchy–Schwarz and $\sinh^2\le\cosh^2$ give
+$(\cos\phi\sinh p+\sin\phi\sinh q)^2\le(\cosh p+\cosh q)(\cos^2\!\phi\cosh p+\sin^2\!\phi\cosh q)$.
+So this sign is not positive. $\square$
+
+The lemma lets one temperature pair bound all pairs. If $T_{\rm lo}\le2.25$ K and $T_{\rm hi}\ge9.5$ K, the model rise $M(T_{\rm lo})-M(T_{\rm hi})$ is at least its value at 2.25 K and 9.5 K. The verifier encloses all exponentials with outward rational rounding. It encloses the in-plane minimum over $\phi$ with 200 cells in $t=\tan(\phi/2)\in[0,0.4143]$, which covers $0\le\phi\le\pi/4$. In each cell it uses the exact rational parametrization $\cos\phi=(1-t^2)/(1+t^2)$, $\sin\phi=2t/(1+t^2)$. It bounds the numerator and the denominator of (11b) separately by monotonicity in $\cos\phi$ and $\sin\phi$.
+
+| Field at 10 kOe | Model rise, 10 K to 2 K | Model rise, any $T_{\rm lo}\le2.25$ K and $T_{\rm hi}\ge9.5$ K |
+|---|---:|---:|
+| $H\parallel c$ | [0.2985, 0.3009] | ≥ 0.2871 |
+| $H\parallel[100]$ | [0.4283, 0.4319] | |
+| $H\parallel[110]$ | [0.2946, 0.2971] | |
+| every in-plane direction | | ≥ 0.2762 |
+
+Units are $10^{-3}$ emu/mol. These enclosures confirm the reviewer's estimates of 0.30 for $H\parallel c$ and 0.43 for $H\parallel ab$ with $H\parallel a$. Along [110] the in-plane value is lower, about 0.295. No in-plane direction brings it below 0.276 in the windows.
+
+### 5.3 Published magnetization of pure Sr₂RuO₄
+
+[Minakata and Maeno, arXiv:cond-mat/0101367v1](https://arxiv.org/abs/cond-mat/0101367v1), report SQUID (Quantum Design MPMS) DC magnetization of Sr₂Ru₁₋ₓTiₓO₄ crystals. Their Fig. 1 shows $M/H$ at $H=10$ kOe for (a) $H\parallel c$ and (b) $H\parallel ab$, including pure Sr₂RuO₄ ($x=0$). The text says the pure normal state shows "almost isotropic magnetization with weak temperature dependence". The in-plane direction for $x=0$ is not stated. The lemma and the in-plane minimum make the comparison independent of it.
+
+The input is the PDF from https://arxiv.org/pdf/cond-mat/0101367v1, 431,235 bytes, SHA-256
+**366a87dcba5bc5c748291338d23bffb9355a06cc0f07b75d763813ad05a97789**.
+Fig. 1 is vector art in the content stream of page 6 (object 94). I use stream units before the common 0.1 scale, with $y$ increasing upwards.
+
+| Panel | $y$ at $M/H=0$ | Units per $10^{-3}$ emu/mol | $x$ at 1, 10, 100 K |
+|---|---:|---:|---|
+| (a) $H\parallel c$ | 5037.27 | 360 | 1735.19, 2606.39, 3479.99 |
+| (b) $H\parallel ab$ | 3225.27 | 720 | 1730.39, 2601.59, 3472.79 |
+
+These values come from the major tick strokes. The factor two between panels agrees with the caption. Temperature is interpolated logarithmically within each decade. The lowest symbols then fall at 1.798 K and symbols at 2.003 K and near 10.03 K appear, which agrees with an MPMS sweep starting at 1.8 K. The position of a symbol is the centre of the bounding box of its subpaths.
+
+Panel (a) has five symbol series. These are circles (376), open squares (122), open triangles (166), filled symbols (203) and '+' symbols (509). The '+' series is the lowest curve at low temperature, from 0.95 to 1.20. It is the curve just above the label "Sr₂RuO₄ (x = 0)", so it is the pure crystal. It contains two sweeps that agree within 0.014 wherever both have a symbol at the same abscissa. One isolated '+' symbol is drawn between the 10.4 K and 56 K points of the first sweep. It sits at 2.03 K with $M/H=1.057$, which is the value of the neighbouring 10.2–10.4 K points. I keep it. It cannot raise the maximum used below. Panel (b) has four series. The open-triangle series (311 symbols, 0.865 to 1.088) lies between Sr₂TiO₄ near zero and the circles labelled $x=0.03$. It is the pure crystal.
+
+Take every pure-crystal symbol with temperature certified in [1.75, 2.25] K or in [9.5, 10.5] K. The published rise is at most the largest low-window value minus the smallest high-window value. I add 0.02 to each of the two symbols. This pad is 7.2 drawing units in (a) and 14.4 in (b). For comparison, the symbol half-height is 6 units and the coordinates lie on a 2.4-unit grid.
+
+| Pure Sr₂RuO₄, 10 kOe | Symbols, low / high window | Largest minus smallest | With pads |
 |---|---:|---:|---:|
-| 300 mT | 1.2 K | 28.34 | 65.13 µT |
-| 300 mT | 2 K | 20.32 | 38.84 µT |
-| 500 mT | 3 K | 23.03 | 51.58 µT |
+| $H\parallel c$ | 11 / 20 | 0.1400 | ≤ 0.1800 |
+| $H\parallel ab$ | 5 / 11 | 0.0767 | ≤ 0.1167 |
 
-The numbers are predictions of the specified parameters. Their numerical precision is not a physical uncertainty estimate.
+Units are $10^{-3}$ emu/mol. This confirms the reviewer's reading of "about 0.15 or less in either direction".
+
+### 5.4 Comparison and decision
+
+Write the measured $M/H$ as a host term plus the model's defect term. Assume that the host term does not decrease on cooling from the high window to the low window. Then the measured rise is at least the model rise. The verifier finds:
+
+* $H\parallel c$: model rise ≥ 0.2871, published rise ≤ 0.1800. The ratio is at least 1.59.
+* $H\parallel ab$, every in-plane direction: model rise ≥ 0.2762, published rise ≤ 0.1167. The ratio is at least 2.36.
+
+At exactly 10 K and 2 K, without pads, the numbers are 0.30 against 0.14 for $H\parallel c$. For $H\parallel ab$ they are 0.29–0.43 against 0.077. The H∥c conflict alone does not depend on the in-plane part of the model.
+
+The conflict is robust to the following changes:
+
+1. **Digitization.** The H∥c conflict survives any per-symbol pad below 0.0735, which is 26 drawing units in (a).
+2. **Temperature assignment.** The lemma covers every pair of symbols in the two windows.
+3. **Molar volume.** The full interval [57.08, 57.53] cm³/mol is used.
+
+For consistency, at least one of these, or a combination with the same total effect, would be necessary:
+
+1. The host susceptibility would have to fall on cooling by at least 0.107 (H∥c) and 0.159 (H∥ab) between the windows. That is about 10% and 16% of its value. I know of no evidence for such a fall in pure Sr₂RuO₄, and I do not assume one.
+2. The muon would have to couple to each moment at least 1.59 times (c-axis) and 2.36 times (in-plane) more strongly than a point dipole, so that a smaller $M_{\rm sat}$ gives the same width. Such a coupling is outside the model, and nothing here supports it.
+3. Crystal A would have to differ from the published pure crystal. Its own rise would have to exceed the padded published rise by the factors above, at least 1.59 (H∥c) and 2.36 (H∥ab).
+
+The last point needs care. The μSR preprint reports dc magnetization at 10 mT and 1 T on pieces from the same growth rods ([arXiv:2611.27240v1, Sec. IV B 3, citing Fig. S4 of its Supplementary Information](https://arxiv.org/pdf/2611.27240#page=9)). It estimates about 600 ppm SrRuO₃ and 1.3% Sr₃Ru₂O₇ signatures for sample A. The Supplementary Information is not in the arXiv v1 files. I checked the 14-page PDF and the source archive, which holds only the TeX file, seven figure PDFs and a build note. So crystal A's own 1 T curve could not be compared. An impurity phase with a non-monotone susceptibility could in principle hide part of a Curie-like rise in one crystal. I have not quantified this and do not rely on it. The preprint also states that the low-temperature increase of $\Lambda$ "is observed in all samples". It adds that sample C, with the weakest impurity signatures, shows a comparable or larger increase. An explanation that needs crystal-specific impurity phases would therefore not account for an effect seen across samples.
+
+**Decision.** The model of Section 5.1 is withdrawn as an explanation of the normal-state relaxation in pure Sr₂RuO₄. With it I withdraw the following claims of version 1:
+
+* its half-occupation temperatures (1.20–8.51 K);
+* the predicted magnetization step of about 98 µT near 180 mT;
+* the additional TF targets at 300 and 500 mT.
+
+The in-sample table in Section 5.1 remains a true statement about a curve, but it is not evidence for the model.
+
+What remains is unchanged. Contrast (3) on A and the B results of Sections 3.2 and 4 do not use this model. The bounds of Section 4 are necessary conditions for the reweighting class. Magnetization data can only remove more models from that class. I have not derived a combined bound for that class, because its spectra and width budget are unrestricted.
+
+Any future realization must pass this magnetization check. A rough guide follows from the point-dipole normalization of (1). A change $\Delta M$ in c-axis magnetization corresponds to fully polarized c-axis dipoles of width $33.51\,\Delta M/M_{\rm sat}$. So the padded H∥c bound allows at most 13.61 rate units of such polarized width to appear between the windows at 1 T, under the host assumption above. The withdrawn model has $33.51\,\Delta M_c/M_{\rm sat}$ in [22.55, 22.56] between 10 K and 2 K.
 
 ## 6. What the 2 K longitudinal scan can establish on its own
 
@@ -334,14 +405,16 @@ For comparison, in secular weak-coupling dynamics with the same field direction 
 
 ## 7. Interpretation and next observations
 
-The [posing study, Sec. IV](https://arxiv.org/pdf/2611.27240#page=8) already identifies dilute sources, magnetic regions at defects, slowing and modified muon sampling as possibilities. Its static dilute-field discussion and the classical Poisson line shape are prior ingredients. The additional results here are the rate inequalities (3)–(5), the sharp inverse constraint with unknown offsets and finite width budget, a specific reorientation mechanism with a normalized magnetometry test, and the two-sided LF fraction certificate. An [adjacent Commons result on PC-8551](https://github.com/OpenRSI-Foundation/physics-commons/issues/7049) studies local muon motion with a prescribed field scale. The present tests address different hypotheses.
+The [posing study, Sec. IV](https://arxiv.org/pdf/2611.27240#page=8) already identifies dilute sources, magnetic regions at defects, slowing and modified muon sampling as possibilities. Its static dilute-field discussion and the classical Poisson line shape are prior ingredients. The additional results here are the rate inequalities (3)–(5), the sharp inverse constraint with unknown offsets and finite width budget, a magnetization consistency test, and the two-sided LF fraction certificate. The magnetization test withdrew the only explicit occupancy model of version 1. An [adjacent Commons result on PC-8551](https://github.com/OpenRSI-Foundation/physics-commons/issues/7049) studies local muon motion with a prescribed field scale. The present tests address different hypotheses.
 
-A priority for B is to repeat the matched 80 and 200 mT scans at 0.60, 0.80, 0.90, 1.00, 1.90 and 2.00 K in interleaved field order. Publish the full time spectra, Gaussian–exponential fit covariance, magnetic history, background reference and thermometer offsets. The 0.8–1 K reversal can then be checked separately from the shifted crossover. Acquire LF and TF for the same field axis and temperature on this crystal, rotating the initial spin. Compare the TF modulus in early and late time windows after the nuclear and holder contributions are accounted for. Equation (1) predicts a window-independent exponential in its continuum limit. Switching within the window generally changes that prediction. On A, the magnetization sweep tests (11) without extracting a crossover from a relaxation fit.
+A priority for B is to repeat the matched 80 and 200 mT scans at 0.60, 0.80, 0.90, 1.00, 1.90 and 2.00 K in interleaved field order. Publish the full time spectra, Gaussian–exponential fit covariance, magnetic history, background reference and thermometer offsets. The 0.8–1 K reversal can then be checked separately from the shifted crossover. Acquire LF and TF for the same field axis and temperature on this crystal, rotating the initial spin. Compare the TF modulus in early and late time windows after the nuclear and holder contributions are accounted for. Equation (1) predicts a window-independent exponential in its continuum limit. Switching within the window generally changes that prediction. The preprint reports dc magnetization at 1 T on pieces of the μSR growth rods (its Fig. S4). Numerical curves between 2 and 10 K for both field axes would let the check of Section 5 be applied crystal by crystal. That includes any future occupancy realization for A or B.
 
-No assignment to a particular defect, structural environment, interaction or muon site follows from these calculations. In particular the LF witness and the TF occupancy models have not been derived from one joint microscopic noise process. No conclusion about broken time reversal in the superconducting phase is required.
+No assignment to a particular defect, structural environment, interaction or muon site follows from these calculations. In particular the LF witness and the TF occupancy class have not been derived from one joint microscopic noise process. No conclusion about broken time reversal in the superconducting phase is required.
 
 ## 8. Reproducibility and dependencies
 
 The companion verifier contains the complete coordinate table. It uses integers and rational arithmetic. For exponential enclosures it halves a nonnegative argument to at most $1/8$, uses the degree-20 Taylor sum with tail bounded by the first omitted term divided by $1-x/22$, then squares with directed rounding at scale $10^{26}$. Negative arguments use reciprocals. The mesh in (5) uses repeated outward multiplication by the enclosed step exponential and the rational identity $h(z)=(E+1)/(E-1)-4zE/(E-1)^2$ for $E=\exp(2z)$. For the dipolar normalization the code encloses $\pi$ by the arctangent identity $16\arctan(1/5)-4\arctan(1/239)$ using alternating series, and encloses $\sqrt3$ by integer square root.
 
-External inputs are the plotted coordinates, field and temperature assignments, physical constants and the stated physical approximations. The analysis also uses standard calculus, Jensen's inequality, the Poisson generating function and the Dirichlet integral. The script verifies the finite inequalities, witnesses and enclosures. It does not independently authenticate the PDF, run an optimizer, formally prove the continuous arguments or validate any Hamiltonian experimentally.
+For Section 5 the verifier embeds the 47 pure-crystal symbols of Fig. 1 of arXiv:cond-mat/0101367 that fall in the two temperature windows, with the panel calibrations. It certifies the window of each symbol through enclosures of $10^u$ with $\ln10\in[2.302585092994045,2.302585092994046]$, and it rejects any symbol outside both windows. The moment ratio $2\pi/(3\sqrt3)$ is rounded outward to [1.20919, 1.20921] and checked against the $\pi$ and $\sqrt3$ enclosures. $1/\sqrt2$ is enclosed by [0.70710, 0.70711]. Cell values of $\cos\phi$ and $\sin\phi$ are rounded outward to six decimals. The script uses the lemma of Section 5.2 but does not prove it.
+
+External inputs are the plotted coordinates of both preprints, field and temperature assignments, the Sr₂RuO₄ lattice constants, physical constants and the stated physical approximations. The analysis also uses standard calculus, Jensen's inequality, the Poisson generating function and the Dirichlet integral. The script verifies the finite inequalities, witnesses and enclosures. It does not independently authenticate the PDF, run an optimizer, formally prove the continuous arguments or validate any Hamiltonian experimentally.
