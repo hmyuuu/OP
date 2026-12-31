@@ -1,0 +1,41 @@
+PC-3055 verifier: path invariance of the Arrhenius crossover under density scaling
+==============================================================================
+[PASS] A1 Theorem 1 identity E_path=(E_V-T/2)(1+gamma a)+T/2-Ta/3, exact | 165/165 exact equalities
+[PASS] A2 Toy IPL-10 isobar: constant P, a = alpha_P*T from EOS, identity holds
+[PASS] A3 gamma(IPL n)=n/3 and LJ-isomorph gamma(rho0)=gamma0 exactly
+[PASS] A4 general prefactor form; p=(0,0) gives E_V/E_P = 1/(1+gamma a) [Casalini-Roland Eq.(3)]
+[PASS] B1 IPL n=10 polydisperse non-additive 3-body Verlet: trajectory maps exactly; Gamma and reduced time invariant
+[PASS] B2 smoothed-cutoff potential (c2 r^2 term) does NOT scale exactly
+[PASS] B3 IPL n=12 polydisperse non-additive 3-body Verlet: trajectory maps exactly; Gamma and reduced time invariant
+[PASS] C0 toy isobar closed forms (Gamma, a, g=dGamma/dbeta=h(1+gamma a), T) match exact AD; g increases on cooling
+[PASS] C1 Thm 2(ii) toy isobar: |E_P - b h(rho0)| -> 0 as T -> 0 | devs at r=1-1e-2..1e-6: 0.02681723, 0.00352514, 0.00036026, 0.00003610, 0.00000361
+[PASS] C2 Thm 2(iii) parabolic law: E_P on toy isobar grows without bound | E_P = 5.97, 68.25, 691.32, 6922.09, 69229.78
+[PASS] C3 Cor 3: same Gamma (hence same reduced-tau) crossover window on isochore and isobar; plateau threshold Gamma_x in (4.3, 5] | u-window on isobar [0.735294, 0.932836]
+[PASS] C4 Prop 4: rigorous enclosure of E_P on isobar window obeys [(1-d)b*min g + c_min, b*max g + c_max] | E_P in [1.0162, 1.0335], g=h(1+gamma a) in [0.9908, 1.0000], max/min E_P <= 1.0170, isochore max/min E_V <= 1.1207
+[PASS] C5 isobar with alpha_P>0: E_V - T/2 <= E_P - T/2 + Ta/3 = (E_V - T/2)(1+gamma a)
+[PASS] C6 Cor 6: isochoric slope L'(Gamma) reconstructed exactly from isobaric E_P and the equation of state
+[PASS] D1 Prop 5 fragility identity m_P = (m_V - 1/(2ln10))(1+gamma a_g) + (1/2 - a_g/3)/ln10, exact
+[PASS] D2 LJ-isomorph h(rho): gamma(rho) in (4, 8) on rho/rho0 in [0.95,1.25] for gamma0 in {5, 5.4}
+[PASS] D3 Lemma 5(b): constant gamma, alpha_P => d ln c/d ln T = -(gamma alpha_P T)^2/(1+gamma alpha_P T)
+------------------------------------------------------------------------------
+Main checks: 17/17 PASS
+==============================================================================
+Negative controls (each mutation must make >= 1 check FAIL):
+  M1 drop rho^(1/3) from reduced time unit                           DETECTED (A1)
+  M2 drop T^(1/2) from reduced time unit                             DETECTED (A1)
+  M3 use gamma = n/2 instead of n/3 in Theorem 1                     DETECTED (A1)
+  M4 sign error: (1 - gamma a) in Theorem 1                          DETECTED (A1)
+  M5 claim pointwise path independence E_P = E_V                     DETECTED (A1)
+  M6 IPL temperature scaling T' = lam^-12 T for n = 10               DETECTED (B1)
+  M7 IPL time scaling t' = lam^(n/2) t                               DETECTED (B1)
+  M8 wrong scaling function h = rho^(n/3) * r                        DETECTED (A3)
+  M9 toy EOS perturbed (r^12 instead of r^13): not an isobar         DETECTED (A2)
+  M10 LJ isomorph h with exponents 4 and 2 swapped                   DETECTED (A3)
+  M11 isobar uses a different L' than the isochore (DS violated)     DETECTED (C4)
+  M12 drop reduced-unit prefactor corrections T/2 - Ta/3             DETECTED (A1)
+  M13 isochoric reconstruction ignores factor (1 + gamma a)          DETECTED (C6)
+  M14 wrong closed form g = 13 r^10/(3 + 9u) in interval code        DETECTED (C0)
+  M15 claim first-order isobaric drift d ln c/d ln T = -gamma a      DETECTED (D3)
+------------------------------------------------------------------------------
+Negative controls detected: ALL
+OVERALL: PASS
