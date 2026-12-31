@@ -1,0 +1,76 @@
+PC-4493 verifier: BKT coherence loss vs stripe melting (2D tilted-dipole gas)
+arithmetic: exact Fractions + rational intervals, outward rounding 2^-320
+pi in [3.141592653589, 3.141592653590] (width < 1e-60: True)
+
+== PART A: exact algebra ==
+[PASS] A1 R[C1] has exact form with sign - on (0,inf)
+[PASS] A1 R[C2] has exact form with sign + on (0,inf)
+[PASS] A1 R[C3] has exact form with sign - on (0,inf)
+[PASS] A1 F'=(1+2q^2)(v-C2), F''=-2q(3+2q^2)(C3-v), F-qF'=2q^3(C1-v)
+[PASS] A2 bilinear phi-Theta couplings forbidden by T alone
+[PASS] A2 bilinear phi-Theta couplings forbidden by C2y+My alone
+[PASS] A2 full group {C2y,My,T}: stiffness matrix diagonal in (dx phi,dy phi,dx Th,dy Th)
+[PASS] A3 c0 != 0 (dipolar stripe, psi>=0): defect lattice is Z^2 (no half defects)
+[PASS] A3 contrast: c0 = 0 (LO/SOC-type stripe) admits (1/2,1/2) composites
+[PASS] A4 additive defect energies: a composite is relevant only if both elementary are
+[PASS] A5 universal jump: J=2kT/pi <=> K lambda^2 = 4, eta = 1/4
+[PASS] A6 momentum-peak sum rule eta_j = eta_phi + j^2 eta_G
+[PASS] A7 <1/nu>=(1-C^2)^-1/2, f_s=sqrt(1-C^2), <sin^2/nu>=(1-sqrt(1-C^2))/C^2 (to C^26)
+[PASS] A8 Landau compression stiffness E''(G*) = A0^2 r''(G*)
+[PASS] A9 orientational stiffness d2E/dalpha2 = 2 c A0^2 (no relaxation term)
+
+== PART B: interval facts about F(q) = sqrt(pi) q e^{q^2} erfc(q) ==
+[PASS] B1 F(1/4) series [0.341350, 0.341351] inside quadrature [0.3390, 0.3437]
+[PASS] B1 F(1/2) series [0.545641, 0.545642] inside quadrature [0.5433, 0.5479]
+[PASS] B1 F(3/2) series [0.854992, 0.854993] inside quadrature [0.8527, 0.8573]
+[PASS] B2 0<F<1, F'>0, F''<0 and C2 < v < C3 < C1 at q in {1/100,1/10,1/4,1/2,1,2,4}
+[PASS] B3 Phi(1e-4) = [0.707226, 0.707227] -> 1/sqrt2 = 0.707107 (Phi = 2^-1/2 (1 + 3q/sqrt(pi) + O(q^2)))
+[PASS] B4 Phi(q) on q in [0.15,0.40] enclosed in [0.8708, 1.2023]
+
+== PART C: He et al. parameters (166Er, theta=70 deg, eps_dd=1.46, omega_z=2pi*820(7) Hz) ==
+l_z [nm]          = [271.398, 273.726]
+tan(70 deg)       = [2.747477, 2.747478]
+[PASS] C0 orientational kernel coefficient 3 sin^2(70 deg) F(1/4) > 0
+tan/(4 sqrt2)     = [0.4856, 0.4857]  (lower bound on kappa from Phi >= 1/sqrt2)
+[PASS] C1 nbar=100 um^-2: d=[0.16423, 0.16820], unique roton root q*=[0.18878, 0.19657], G*=[0.9753, 1.0243] um^-1
+      Phi(q*) = [0.92473, 0.93927]   kappa = tan(theta) Phi/4 = [0.63517, 0.64515]
+[PASS] C1 nbar=200 um^-2: d=[0.32847, 0.33639], unique roton root q*=[0.28984, 0.32094], G*=[1.4974, 1.6724] um^-1
+      Phi(q*) = [1.02683, 1.09774]   kappa = tan(theta) Phi/4 = [0.70530, 0.75401]
+contrast with Leggett f_s=0.90 (single harmonic): C = sqrt(0.19) = [0.43588, 0.43589]
+      C=[0.200, 0.200] : kappa C^2=[0.0254, 0.0259]  T_m^(0)=[11.66, 11.86] nK  D_m=4/(kappa C^2)=[155.00, 157.44]
+      C=[0.300, 0.300] : kappa C^2=[0.0571, 0.0581]  T_m^(0)=[26.25, 26.67] nK  D_m=4/(kappa C^2)=[68.89, 69.98]
+      C=[0.435, 0.436] : kappa C^2=[0.1206, 0.1226]  T_m^(0)=[55.41, 56.29] nK  D_m=4/(kappa C^2)=[32.63, 33.15]
+      C=[0.600, 0.600] : kappa C^2=[0.2286, 0.2323]  T_m^(0)=[105.00, 106.66] nK  D_m=4/(kappa C^2)=[17.22, 17.50]
+      nbar lambda_T^2 at T=30 nK, nbar=100 um^-2: [61.22, 61.23]
+[PASS] C2 effective 2D coupling g~ = sqrt(8pi)(a_s/l_z)(1+eps(3cos^2-1)) = [0.00225, 0.00232] > 0
+[PASS] C3 Prokof'ev-Svistunov D_c = ln(380/g~) < 12.1 (since 380/g~ < e^12.1)
+[PASS] C4 f_s=0.90 stripe: D_m=4/(kappa C^2) = [32.63, 33.15] > 25 > D_c -> stripes melt first
+[PASS] C5 f_s=0.90 stripe: T_m^(0) = [55.41, 56.29] nK < 70 nK
+
+== PART D: strongly modulated eGPE stripe (nbar=200 um^-2, float data, certified arithmetic) ==
+      d = [0.32847, 0.33639] ; q1 = G l/sqrt2 = [0.21566, 0.21567]
+[PASS] D1 exact orientational stiffness J^x/(hbar^2 nbar/m) = [50.759, 51.982] > 40
+[PASS] D2 Leggett J_phi/(hbar^2 nbar/m) = <n><1/n>^-1/2 = [0.2506, 0.2507] < 0.26
+[PASS] D3 J_Theta > J_phi iff J^y/(hbar^2 nbar/m) > [0.001208, 0.001238] ; float value 5179/10000 exceeds it by > 300x
+      stiffness ratio J_Theta/J_phi with the float J^y: [20.45, 20.71]
+
+== PART E: single-harmonic model of the general bound (illustration) ==
+[PASS] E1 model Xi(0.90) = [0.8885, 0.8886] < 1 < Xi(0.95) = [1.2117, 1.2118]
+
+== NEGATIVE CONTROLS (each mutated claim must FAIL) ==
+[correctly FAILED] N1 wrong comparison function C3 = 2(1+q^2)/(q(3+q^2))
+[correctly FAILED] N2 wrong F'' claim 2q(3+q^2)v - 4(1+q^2)
+[correctly FAILED] N3 drop T and My (keep C2y only): decoupling
+[correctly FAILED] N4 LO/SOC-type stripe c0=0: Z^2 defect lattice
+[correctly FAILED] N5 bilinear cross stiffness: elementary defects unbind first
+[correctly FAILED] N6 wrong universal jump J = kT/pi
+[correctly FAILED] N7 nonzero phi-Theta cross covariance: sum rule
+[correctly FAILED] N8 Leggett f_s = 1 - C^2/2 (exact only to O(C^2))
+[correctly FAILED] N9 Landau stiffness with factor 1/2
+[correctly FAILED] N10 orientational stiffness with factor 1 (d2 sin^2/da2 = 1)
+[correctly FAILED] N11 F without e^{q^2} against quadrature
+[correctly FAILED] N12 roton root claimed in [0.30,0.40] (nbar=100)
+[correctly FAILED] N13 untilted dipoles theta=0: positive orientational stiffness
+
+checks passed: 32/32 ; negative controls failing as required: 13/13
+ALL CHECKS PASSED
