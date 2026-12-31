@@ -1,0 +1,116 @@
+PC-5961 verifier: counter-propagating 100 keV electron interferometer
+Arithmetic: exact Fraction + outward-rounded dyadic intervals (2^-200).
+
+== A. Constants (CODATA 2022, read from physics.nist.gov; measured ones taken as +/-3 sigma bands)
+  pi            in [3.141592653589793e+00, 3.141592653589794e+00]
+  hbar [J s]    in [1.05457181764e-34, 1.05457181765e-34]
+  m_e c^2 [eV]  in [5.1099895021000e+05, 5.1099895117000e+05]
+  [PASS] A1 m_e c^2 from kg value agrees with eV value  [5.10998950220e+05, 5.10998951163e+05]
+  [PASS] A2 eps0 = e^2/(2 alpha h c) agrees with CODATA eps0  [8.85418781483e-12, 8.85418782285e-12]
+  [PASS] A3 hbar = h/(2 pi) agrees with NIST 1.054571817...e-34
+  [PASS] A4 pi enclosure width < 1e-50
+  [DETECTED] NC: alpha mutated to 1/137 still gives a CODATA-consistent eps0
+  [PASS] A5 ln 2 enclosure lies in [0.69314718055994530941, 0.69314718055994530942]
+
+== B. Exact relativistic kinematics at T = 100 keV
+  gamma          in [1.195695117e+00, 1.195695119e+00]
+  beta           in [5.482208610e-01, 5.482208624e-01]
+  pc [eV]        in [3.349623710e+05, 3.349623714e+05]
+  E_tot [eV]     in [6.109989502e+05, 6.109989512e+05]
+  v [m/s]        in [1.643524794e+08, 1.643524799e+08]
+  lambda [m]     in [3.701436609e-12, 3.701436614e-12]
+  B*rho [T m]    in [1.117314202e-03, 1.117314204e-03]
+  E*rho [V]      in [1.836333594e+05, 1.836333601e+05]
+  [PASS] B1 E_tot^2 - (pc)^2 - (mc^2)^2 encloses 0
+  [PASS] B2 beta = sqrt(1 - 1/gamma^2) (interval agreement)
+  [PASS] B3 lambda in (3.70, 3.71) pm
+  [PASS] B4 v < c and beta in (0.548, 0.549)
+  [DETECTED] NC: non-relativistic momentum pc=sqrt(2 T mc^2) violates E^2=(pc)^2+(mc^2)^2
+  d_220(Si) [m] in [1.920155621e-10, 1.920155811e-10]
+  sin(theta_split) = lambda/d_220 in [1.927675134e-02, 1.927675326e-02]
+  arm separation after 50 mm drift ~ 2*L*sin(theta) [m] in [1.92767e-03, 1.92768e-03]
+  dipole field for 2 mm bend radius [T] in [5.58657e-01, 5.58658e-01]
+  [PASS] B5 split angle sin(theta) in (0.019, 0.020)
+
+== C. Exact geometry of the polygonal design (units: mm; plane y = 0)
+  arm lengths L_U = 36 mm, L_D = 36 mm
+  [PASS] C1 equal arm lengths (exact)
+  [PASS] C2 D(t) = C2x U(t) at all 145 sample times (exact)
+  [PASS] C3 D(t) = Pi_x U(T - t) at all sample times (exact)
+  [PASS] C4 both packets at the centre (0,0,0) at the same time s = 18 mm
+  [PASS] C5 directions there are -z (U) and +z (D): exactly opposite momenta
+  oriented lobe areas: right -48 mm^2, left 48 mm^2
+  [PASS] C6 oriented area of loop U - D is exactly 0 (figure-eight)
+  [PASS] C7 time-weighted centroid difference int_U r ds - int_D r ds = 0 (exact)
+  first moments of the oriented loop area: M_x = 192 mm^3, M_z = 0 mm^3
+  [PASS] C8 |M_x| = (2/3) X^2 H and M_z = 0
+  int_U x z ds = 160 mm^3, int_D x z ds = -160 mm^3
+  [PASS] C9 int_U xz ds - int_D xz ds = 2 l X H / 3
+  [PASS] C10 one top dipole turns U in (from S) and D out (to R); C2x-image bottom dipole does the converse
+  [PASS] C11 top dipole obeys Pi_x T symmetry: B(Pi_x r) = Pi_x B(r) for uniform B_y
+  [PASS] C12 U(T - t) = -U(t) (inversion) and velocity palindrome v_U(T - t) = v_U(t)
+  [DETECTED] NC: Sagnac-type layout (recombine on the split side) has zero loop area
+  [DETECTED] NC: recombiner displaced by 1 mm keeps loop area 0 and centroid balance
+  [DETECTED] NC: splitter displaced 1 mm along z keeps equal arm lengths (interval test)
+  [DETECTED] NC: bottom dipole with the same polarity as the top dipole still routes both arms
+
+== D. Spin-rotation pairing along arm U (planar design)
+  [PASS] D1 net momentum rotation along U is the identity
+  [PASS] D2 bends pair as (S,R), (T,B): equal element type, opposite angle -> net spin rotation 0
+  [DETECTED] NC: recombiner-side bend made electrostatic while splitter-side bend is magnetic
+
+== E. Certification of the off-diagonal element (finite exact instances)
+  [PASS] E1 P(phi) = a p_U + d p_D + 2 Re(b* c e^{-i phi}) on 200 random exact instances
+  [PASS] E2 fringe amplitude identity (P0-Ppi)^2+(Ppi/2-P3pi/2)^2 = 16|b|^2|c|^2
+  [PASS] E3 every sampled effect 0<=M<=1 has |M_DU| <= 1/2, hence peak-to-peak <= 2|rho_UD|
+  [PASS] E4 bound is tight: pure (|U>+|D>)/sqrt2 with projective readout gives peak-to-peak 1 = 2|rho_UD|
+  [DETECTED] NC: strengthened certificate 'peak-to-peak <= |rho_UD|' holds at the tight instance
+  [PASS] E5 Kraus completeness sum K^dag K = 1 for all test channels (exact)
+  [PASS] E6 ||sum_i A_i X B_i^dag||_1 <= ||X||_1 on 120 instances (arm-preserving channels)
+  [DETECTED] NC: an arm-mixing (non arm-preserving) channel cannot create U-D coherence
+
+== F. Coulomb pair phase: counter- vs co-propagating (straight-line eikonal model)
+  [PASS] F1 lab-frame prefactor (1+beta^2)/(2 beta) equals 1/w_rel and gamma_rel = gamma^2(1+beta^2) (exact)
+  [PASS] F2 asinh(a) - asinh(b) < ln(a/b) on 28 grid pairs (interval-rigorous)
+  K = alpha (1+beta^2)/beta              in [1.731153291e-02, 1.731153300e-02]
+  Phi(meet at centre), L=1 m, d=1 mm [rad] in [1.346773267e-01, 1.346773274e-01]
+  Phi(meet at |z_m| = L/4)          [rad] in [1.226778955e-01, 1.226778962e-01]
+  bound K ln 2 for eta = 1/2         [rad] in [1.199944023e-02, 1.199944029e-02]
+  [PASS] F3 variation over meeting points |z_m| <= L/4 is below K ln 2 (eta=1/2)
+  [PASS] F4 K ln 2 < 0.0121 rad (separation-insensitive to 1.2 percent of a radian)
+  [DETECTED] NC: halved bound (K ln 2)/2 still dominates the variation
+  Even-Haim et al. example (2.6 cm, 1 m), non-relativistic [rad] in [5.11960e-01, 5.11961e-01]
+  same example with co-moving relativistic factor 1/gamma^2  [rad] in [3.58092e-01, 3.58093e-01]
+  [PASS] F5 reproduces the quoted 0.51 rad of arXiv:2507.09243 (non-relativistic formula)
+  co-propagating pair phase, s = 1 cm / 4 cm [rad]: [9.18523e-01, 9.18524e-01] [2.23401e-01, 2.23402e-01]
+  [PASS] F6 co-propagating pair phase changes by > 0.5 rad between s = 1 cm and 4 cm
+  [DETECTED] NC: co-propagating pair phase obeys the same separation-independent bound K ln 2
+  free space, L = 1 m, d = 1 mm: Phi_same(0.1 m), Phi_same(0.5 m) [rad]: [8.37937e-02, 8.37938e-02] [9.31041e-03, 9.31042e-03]
+  free space, L = 1 m, d = 1 mm: Phi_cross(0.1 m), Phi_cross(0.5 m) [rad]: [1.32853e-01, 1.32854e-01] [1.22677e-01, 1.22678e-01]
+  twisting chi = Phi_same - Phi_cross at 0.1 m, 0.5 m [rad]: [-4.90597e-02, -4.90596e-02] [-1.13368e-01, -1.13367e-01]
+  [PASS] F7 cross-arm term varies by < K ln(9/5) between s = 0.1 m and 0.5 m (log-robust)
+  [PASS] F8 RESIDUAL (negative finding): same-arm term varies by > 0.07 rad over the same range
+
+== G. Coherence budget numbers for the design point
+  FWHM 3e-01 eV: sigma_E [eV] in [1.27398e-01, 1.27399e-01]; hbar v/sigma_E [m] in [8.49138e-07, 8.49139e-07]; dL_max(V>=0.9) [m] in [3.89791e-07, 3.89792e-07]
+  FWHM 7e-01 eV: sigma_E [eV] in [2.97262e-01, 2.97263e-01]; hbar v/sigma_E [m] in [3.63916e-07, 3.63917e-07]; dL_max(V>=0.9) [m] in [1.67053e-07, 1.67054e-07]
+  [PASS] G1 chromatic path tolerance for 0.3 eV FWHM lies in (0.3, 0.5) um
+  one-sided mirror 1 mm from the crossing: visibility exponent in [2.77378e+06, 2.77379e+06]
+  [PASS] G2 one-sided mirror layout: Gaussian visibility factor exp(-x) with x > 10^6
+  transit time of one arm [s] in [2.19041e-10, 2.19042e-10] ; crossing time [s] in [1.09520e-10, 1.09521e-10]
+  1 pA: P(another electron inside during transit) <= 2 r T in [2.73429e-03, 2.73430e-03]
+  [PASS] G3 single-electron regime at 1 pA: overlap probability < 3e-3
+  e/hbar [1/(T m^2)] in [1.519267447e+15, 1.519267448e+15]
+  figure-eight: phase per unit gradient dB_y/dx [rad/(T/m)] in [2.91699e+08, 2.91700e+08]
+  figure-eight: gradient-noise tolerance for 0.1 rad [T/m] in [3.42818e-10, 3.42819e-10]
+  Sagnac-type loop (area 96 mm^2): uniform-field tolerance for 0.1 rad [T] in [6.85637e-13, 6.85638e-13]
+  [PASS] G4 figure-eight rejects uniform B; gradient tolerance > 0.3 nT/m
+  [PASS] G5 Sagnac-type comparison loop would need uniform-field stability < 1 pT
+  Sagnac-type loop rotation sensitivity [rad per rad/s] in [1.98305e+00, 1.98306e+00] (figure-eight: 0 at first order)
+  electric quadrupole K_xz sensitivity [rad per V/m^2] in [2.95806e+00, 2.95807e+00]
+  phase knob: 1 mm electrode on one arm [rad per V] in [9.24395e+03, 9.24396e+03]
+  offset variant (d = 1 mm, 16 mm segment): uniform E_y sensitivity [rad per V/m] in [1.47903e+02, 1.47904e+02]
+  [PASS] G6 phase-knob scale is between 1e3 and 1e5 rad/V
+
+SUMMARY: 44/44 main checks passed; 11/11 negative-control mutations detected.
+RESULT: ALL CHECKS PASSED

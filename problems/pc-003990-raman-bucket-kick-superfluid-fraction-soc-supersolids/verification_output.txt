@@ -1,0 +1,60 @@
+========================================================================
+PC-3990 verifier: superfluid fraction of Raman-SOC stripe supersolids
+========================================================================
+[A] Theorem 1 (exact operator identities, symbolic over Q[p,q,kR,delta,Om])
+PASS  A1 twist identity h(p+q;d) = h(p;d-2kRq) + (qp+q^2/2)1
+PASS  A2 velocity operator dh/dp = p - kR*sigma_z (= P_lab per particle)
+PASS  A3 Raman block invariant under common twist
+[B] Theorem 2 (Schur identity for the crystal channel, symbolic)
+PASS  B1 min_pi e(q,pi) = (A - B^2/C) q^2/2  (f_L = f_pi - R^2/(m mu_c))
+PASS  B2 drift velocity at pi=0 is V = B*q (R = e_{q pi})
+PASS  B3 f_L <= f_pi with equality iff R = 0 (exact samples)
+[C] Theorem 3 (exact second-order stripe energy; 8x8 rational grid,
+    per-variable degree argument in proof.md Sec. 5.3 => identity in Gd,Gs)
+PASS  C1 Q0/Om^2  = -(Gd+2)/(16(Gd+1))
+PASS  C2 Qqq/Om^2 = -(Gd^2+2Gd+Gs+2)/(8(Gd+1)^2(Gs+1))
+PASS  C3 Qss/Om^2 = -Gd(Gd+Gs+1)/(8(Gd+1)^2(Gs+1))
+PASS  C4 Qqs/Om^2 = (Gd+Gs+1)/(8(Gd+1)(Gs+1))
+PASS  C5 dQ/dk /Om^2 = (Gd^2+Gd+1)/(8(Gd+1)^2)
+PASS  C6 no linear q or s terms (parity x spin-flip symmetry)
+PASS  C7 contrast: |u^T H^-1 b| = 1/(4(1+Gd))  => C = w/(1+Gd)
+[D] Cross-checks with Martone-Stringari second-order results (exact identities)
+PASS  D1 1-f_pi = a w^2 equals MS Eq.60 second order (c_dx^2/c_dperp^2)
+PASS  D2 spin susceptibility chi = 1/(Gs - b w^2) reproduces MS Eq.54
+PASS  D3 stripe wavevector k1 reproduces MS Eq.21
+PASS  D4 stripe contrast reproduces MS Eq.18
+PASS  D5 R/w^2 = gamma = 4(Qqs - D) = Gd(1-Gd Gs)/(2(1+Gd)^2(1+Gs))
+[E] Predicted signals (exact rationals; leading order in w^2 with Gs = O(w^2))
+  set: MS-Fig1-like (Gdd=1.2E_R, Gss=0.32E_R) ; w_c^2=0.3478  spinodal w^2=0.8999
+     w^2     f_pi     f_L    R=V/v_kick  m*mu_c   Leggett-bound [lo,hi]
+    0.050  0.9687  0.9685   0.00457     0.15111   [0.9902,0.9902]
+    0.100  0.9374  0.9368   0.00913     0.14222   [0.9803,0.9803]
+    0.200  0.8747  0.8720   0.01827     0.12444   [0.9601,0.9601]
+    0.300  0.8121  0.8051   0.02740     0.10666   [0.9396,0.9396]
+  set: small-g_ss (Gdd=0.4E_R, Gss=0.02E_R) ; w_c^2=0.0909  spinodal w^2=0.1202
+     w^2     f_pi     f_L    R=V/v_kick  m*mu_c   Leggett-bound [lo,hi]
+    0.020  0.9832  0.9829   0.00137     0.00834   [0.9930,0.9930]
+    0.040  0.9663  0.9652   0.00274     0.00667   [0.9860,0.9860]
+    0.060  0.9495  0.9461   0.00412     0.00501   [0.9789,0.9789]
+    0.080  0.9326  0.9236   0.00549     0.00334   [0.9718,0.9718]
+PASS  E1 all listed points: stable (m*mu_c>0), 0<f_L<f_pi<1, f_pi below Leggett bound
+PASS  E2 crystal/plane-wave-channel ratio at transition = 1/((1+Gd)(Gd^2+2Gd+2))
+[F] Lemma 4 (plateau extraction error bound), exact arithmetic
+PASS  F1 plateau error bound < 0.035 for the example design
+    example bound = 0.0275
+[G] Negative controls (each mutation MUST be detected)
+OK    mutation detected: N1 twist identity with wrong detuning shift (+2kRq)
+OK    mutation detected: N2 twist identity without boost term q*p
+OK    mutation detected: N3 velocity operator with wrong SOC sign (p + kR sz)
+OK    mutation detected: N4 Qqq closed form with +2Gs instead of +Gs
+OK    mutation detected: N5 dQ/dk closed form with Gd^2+2Gd+1
+OK    mutation detected: N6 two-harmonic (LPS) ansatz must NOT reproduce MS contrast
+OK    mutation detected: N7 Schur identity with + sign (f_L = f_pi + R^2/(m mu_c))
+OK    mutation detected: N8 Leggett-bound coefficient 1/(2(1+Gd)^2) in place of a(Gd,Gs)
+OK    mutation detected: N9 susceptibility coefficient off by factor 2
+OK    mutation detected: N10 gamma = 4(Qqs + D)
+OK    mutation detected: N11 wrong kinetic gap for the +3k harmonic
+OK    mutation detected: N12 Schur result dropped (f_L = f_pi): crystal channel must matter
+PASS  G0 at least 8 negative controls detected (12/12)
+========================================================================
+RESULT: ALL 22 CHECKS PASSED; 12/12 negative controls detected.

@@ -1,0 +1,41 @@
+PC-4007 verifier: sequential channels for the QTS Ar2+ offset
+interval precision 2^-200; pi in [3.14159265359, 3.14159265359]; I_au in [3.50944552e+16, 3.50944552e+16] W/cm^2
+hc = 1239.84198433 eV nm (exact SI); hw(1770nm)=0.700475697 eV; hw(2400nm)=0.516600827 eV
+------------------------------------------------------------------------------
+[PASS] C1  E(3s-hole)=29.2393645 eV, E(lowest bright Ar+*)=32.16611376 eV, E(Ar2+)=43.3892819 eV; min one-electron Ip(2S->Ar2+)=15.8869364 eV (to 3p4 1D); no Ar II level in (13.4798, 16.4065) eV
+[PASS] C2  first harmonic reaching (3s-hole, bright Ar+*, Ar2+): 1.77um@1760nm q=(43, 47, 63); 1.77um@1780nm q=(43, 47, 63); 2.4um@2380nm q=(58, 62, 84); 2.4um@2420nm q=(58, 64, 86); highest detected: H45 (1.77um, 31.521 eV), H56 (2.4um, 28.93 eV)
+[PASS] C3  Up(2.4um,13TW)=[6.992, 6.992] eV, Up(1.77um,31TW)=[9.068, 9.068], Up(1.77um,34TW)=[9.946, 9.946]; 3.17Up(2.4um,13TW)=[22.16, 22.23] eV in (16.41, 27.63); 3.17Up(1.77um,13.5TW)=[12.52, 12.56] eV < 13.48 eV; trajectory check KE_ret/Up >= 3.1722
+[PASS] C4  LP: all Ar+ levels with E>=16.952 eV are over-the-barrier at every measured LP point; CP(2.4um,14TW) cut E=[18.4831, 18.4831] eV (7 bright terms below it); CP(1.77um,25TW) cut E=[17.0563, 17.0563] eV; 2S doorway and ground Ar+ never OBI (max field 0.03418 a.u.)
+[PASS] C5  ground Ar+: P<=6.04e-14 (all LP points up to 41 TW); 3s-hole doorway (Ip_eff=15.88694 eV): P<= 0.00226 (1.77um,24TW,LP), 1.61e-06 (13.5TW), 0.0967 (34TW, reported only), 3.77e-07 (2.4um,14TW,LP), 4.64e-06 (1.77um,25TW,CP), 2.1e-11 (2.4um,14TW,CP)
+[PASS] C6  R_off(1.77um,24TW) >= 6.47e-05 per Ar+ (offset fraction [0.408, 0.591]); 3s-hole population <= 0.00402 per Ar+; R_3s <= 9.08e-06 => share <= 0.14
+[PASS] C7  bright-doorway route needs >= 0.000404 of the H23 photon number above 32.17 eV (DPI route: >= 0.000809 above 43.39 eV); geometric extrapolation of the measured cutoff (decay ratio <= 0.426 per order) gives <= 0.000125, i.e. required/extrapolated >= 3.23; measured content 29.2-31.5 eV: [0.000442, 0.00126]
+[PASS] C8  PRL Fig.5 (2.4um,14TW): CP/LP-offset <= 0.269; saturated sequential doorways and XUV-only channels give equal LP and CP yields => they carry <= 0.269 of the 2.4um offset; a CP-sensitive sequential channel needs the 2S doorway (q>=58) or a bright doorway (q>=62); highest detected harmonic q=56
+[PASS] C9  offset growth O(34)/O(13.5) >= 6.42 while N+ grows <= 3: N+-proportional (saturated or XUV-only) channels carry <= 0.467 of the 34 TW offset; same logic predicts CP/LP-offset(25TW) <= 0.497 vs Fig.4.11 value [0.953, 1.2] => tension
+[PASS] C10  min/max of XUV launch rate: 1.77um full APT <= 0.00254, 1.77um H>=23 only >= 0.156; 2.4um full APT <= 3.72e-05, H>=32 only >= 0.361, H>=30 <= 1.98e-05
+[PASS] C11  high-energy APT content 1.77um/2.4um >= 36.3; offset fraction 1.77um in [0.271, 0.731] vs 2.4um [0.14, 0.2] (ratio <= 5.22); a leakage-driven offset at both wavelengths would need the recollision peak per Ar+ to be >= 6.94 x larger at 1.77um
+[PASS] C12  offset(31TW) >= 0.641 (fig units, offset fraction >= 0.279); long-lived doorway share <= 0.655 (XUV-first = positive delay, baseline from the scan's own negative-delay points), <= 0.343 (baseline = NIR-only line), <= 0.156 (XUV-first = negative delay)
+[PASS] C13  1.77um, 13.5-34 TW: offset grows >= 6.42 x, but offset/modulation stays in [0.271, 0.731] (spread <= 2.7 x); central values 0.48, 0.47, 0.44, 0.49, 0.36, 0.36, 0.39
+------------------------------------------------------------------------------
+INFO (float Monte-Carlo, not certified): launch-rate min/max under digitization errors, 200 samples: 5th pct / median / 95th pct
+     1.77um H>=23  0.053 / 0.13 / 0.25
+     1.77um all    4.1e-05 / 0.0054 / 0.048
+     2.4um H>=32   0.23 / 0.38 / 0.53
+     2.4um H>=30   0.00012 / 0.007 / 0.056
+------------------------------------------------------------------------------
+CLAIMS: 13/13 verified
+------------------------------------------------------------------------------
+NEGATIVE CONTROLS (each mutation must make its target check FAIL)
+  [FAILED-AS-EXPECTED] N1 3s-hole level misplaced at 12.9 eV (threshold 28.66 eV)
+  [FAILED-AS-EXPECTED] N2 driver at 2.30-2.34 um instead of 2.38-2.42 um
+  [FAILED-AS-EXPECTED] N3 drop the 1/sqrt(2) circular-polarization field factor
+  [FAILED-AS-EXPECTED] N4 use Z=1 (neutral-like) barrier for the Ar+ -> Ar2+ step
+  [FAILED-AS-EXPECTED] N5 ignore the final-state shift: Ip(2S->Ar2+) = 27.63-13.48 = 14.15 eV
+  [FAILED-AS-EXPECTED] N6 assume CP level equals the LP offset at 2.4 um (as at 1.77 um)
+  [FAILED-AS-EXPECTED] N7 count the sub-threshold H21 as an argon-ionizing harmonic
+  [FAILED-AS-EXPECTED] N8 allow the Ar+ yield to grow 10x between 13.5 and 34 TW
+  [FAILED-AS-EXPECTED] N9 count H30 (0.26 eV below threshold) as ionizing in the 2.4 um floor
+  [FAILED-AS-EXPECTED] N10 let the long-delay yield stay at the overlap minimum (2.25e4)
+  [FAILED-AS-EXPECTED] N11 replace the 34 TW offset by a NIR-independent (13.5 TW-sized) offset
+NEGATIVE CONTROLS: 11/11 failed as expected
+------------------------------------------------------------------------------
+OVERALL: ALL CLAIMS VERIFIED; ALL NEGATIVE CONTROLS FAILED AS EXPECTED

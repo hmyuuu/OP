@@ -1,0 +1,113 @@
+PC-3991 / PC-003991 verifier: SOC stripe droplets -- partial result
+Exact rational, Q(sqrt2), Laurent-polynomial, Sturm and interval checks.
+pi enclosure (Machin): [3.1415926535897932384e+00, 3.1415926535897932385e+00]
+
+S1. LPS stripe ansatz: closed-form energy per particle (Lemma 1)
+  [PASS] sample 1: direct GP average == closed form (exact)
+  [PASS] sample 2: direct GP average == closed form (exact)
+  [PASS] sample 3: direct GP average == closed form (exact)
+  [PASS] sample 4: direct GP average == closed form (exact)
+  [PASS] sample 5: direct GP average == closed form (exact)
+  [PASS] k1 = kr*cos(2theta) gives E_r s^2 - (W/2) s
+  [PASS] delta g = 0: balanced LPS stripe is an exact GP eigenstate (no 3k1 harmonics)
+  [PASS] delta g != 0: 3k1 residual coefficient = (dg/2) nbar (s/2) a_+1 (exact)
+
+S2. Stripe average of the LHY term: A(s) = <(1+s cos phi)^(5/2)> (Lemma 2)
+  [PASS] <cos^(2k)> = C(2k,k)/4^k for k=1..8 (exact Laurent expansion)
+  [PASS] recurrence c_{k+1}/c_k = (p-2k)(p-2k-1)/(4(k+1)^2) matches binomials, k<=40
+  [PASS] c_1 = 15/16, c_2 = -15/1024, c_3 = -25/16384
+  [PASS] (4k-5)(4k-3)(k+1)^2 == 16k^4-33k^2-2k+15 (polynomial identity)
+  [PASS] 33k^2+2k-15 > 0 for k>=1  =>  |c_{k+1}| <= |c_k| (k/(k+1))^4 for k>=2
+  [PASS] ratio (4k-5)(4k-3)/(16(k+1)^2) > 0 for k>=2  =>  c_k < 0 for all k>=2
+  A(1) enclosure from series: [1.92067480780e+00, 1.92067480808e+00]
+  64*sqrt2/(15*pi)        : [1.92067480780e+00, 1.92067480781e+00]
+  [PASS] series enclosure of A(1) overlaps closed form 64 sqrt2/(15 pi)
+  [PASS] A(1) > 61/32  =>  A(s) >= 1 + 15s^2/16 - s^4/32 on [0,1]
+  partial sum of A'(1) series (upper bound): 1.800632962e+00
+  [PASS] A'(1) partial sum >= 4 sqrt2/pi (all later terms negative)
+
+S3. Polynomial bounds on R(s) = (1+s^2/2)^3 / A(s)^2, y = s^2 (Lemma 3)
+  P1/y coefficients: 3/8, 17/256, -47/256, 1/1024
+  [PASS] L(y) > 0 on [0,1]
+  [PASS] P1/y > 0 on [0,1]  =>  R(s) <= 1  (Sturm)
+  P2/y^2 coefficients: 309/512, 3859/8192, -11025/1048576, 675/8388608
+  [PASS] U(y) > 0 on [0,1]
+  [PASS] P2/y^2 > 0 on [0,1]  =>  R(s) >= 1 - 3 s^2/8  (Sturm)
+
+S4. Bulk minimisation over density (Lemma 4) and Petrov consistency
+  [PASS] min_n (alpha n + beta n^(3/2)) = 4 alpha^3/(27 beta^2) at sqrt(n) = -2alpha/(3beta)
+  [PASS] E_D = |dg|^3/(432 B^2) = (25 pi^2/49152) hbar^2 |da|^3/(m a^5) (Lemma 4 + Petrov Eq. (5))
+  [PASS] n0 = (25 pi/16384) da^2/a^5 (total density)
+  [PASS] our n0 == n_1 + n_2 of Petrov Eq. (7) at a11 = a22
+  [PASS] Petrov Eq. (5) at g12^2 = g11 g22 (equal masses): f = (1+y)^(5/2), i.e. (g11 n1 + g22 n2)^(5/2)
+  [PASS] Lemma 1 == LPS Eq. (6) with beta=u/4; branch minima == LPS Eq. (9); equal at LPS Eq. (11)
+  [PASS] (gbar+g12)(gbar-g12) - (g11-g22)^2/4 == g11 g22 - g12^2 (exact)
+
+S5. Raman heating figure of merit (Theorem 4)
+  [PASS] 3x^2+4x+2 - 2sqrt2 x(x+1) == ((sqrt2-1)x+sqrt2)^2
+  [PASS] 3x^2+4x+2 + 2sqrt2 x(x+1) == ((sqrt2+1)x+sqrt2)^2
+  [PASS] g(-2-sqrt2) = 2 sqrt2 exactly
+  [PASS] g(-2+sqrt2) = 2 sqrt2 exactly
+  [PASS] scalar tune-out at x=-2/3: 2/x + 1/(x+1) = 0
+  [PASS] g(-2/3) = 3 exactly (tune-out costs factor 3/(2 sqrt2) ~ 1.0607)
+  [PASS] (w.s)^dag(w.s) = |w|^2 + i(w* x w).s, |i w* x w| <= |w|^2, |w_x-iw_y|^2<=2|w|^2
+  [PASS] pi + sigma beams (90 deg): |w|^2 = |ea|^2|eb|^2 and |w_x-iw_y|^2 = 2|w|^2
+
+S6. 39K data: model tune-out wavelength, Breit-Rabi kappa, Zeeman slopes
+  NIST D lines: nu_D2 in [3.910161858e+14, 3.910161861e+14] Hz ; nu_D1 in [3.892860745e+14, 3.892860747e+14] Hz ; Delta_FS in [1.7301111e+12, 1.7301116e+12] Hz ; Gamma/2pi in [6.0136e+06, 6.0153e+06] Hz
+  model scalar tune-out (x=-2/3): lambda in [7.68969171e+02, 7.68969173e+02] nm
+  [PASS] model tune-out within 0.01 nm of the ICFO value 768.97 nm
+  optimal detunings: x=-2+sqrt2 -> lambda in [7.686932e-07, 7.686933e-07] m; x=-2-sqrt2 -> [7.784608e-07, 7.784609e-07] m
+  [PASS] Breit-Rabi at B=0 reproduces the hyperfine splitting 2A = 461.719700(5) MHz
+  [PASS] kappa^2(B=0) = 1/8 exactly-enclosed (low-field |<1,0|S+|1,-1>|^2)
+  B=5.600e+01 G: kappa in [3.7245e-01, 3.7246e-01] ; E(0)-E(-1) in [-4.05269e+01, -4.05268e+01] MHz ; E(+1)-E(0) in [-3.46942e+01, -3.46940e+01] MHz ; d(E0-E-1)/dB in [-7.0591e-01, -7.0590e-01] MHz/G
+  B=5.650e+01 G: kappa in [3.7250e-01, 3.7251e-01] ; E(0)-E(-1) in [-4.08796e+01, -4.08794e+01] MHz ; E(+1)-E(0) in [-3.49562e+01, -3.49560e+01] MHz ; d(E0-E-1)/dB in [-7.0484e-01, -7.0483e-01] MHz/G
+  B=5.730e+01 G: kappa in [3.7258e-01, 3.7259e-01] ; E(0)-E(-1) in [-4.14428e+01, -4.14426e+01] MHz ; E(+1)-E(0) in [-3.53734e+01, -3.53732e+01] MHz ; d(E0-E-1)/dB in [-7.0309e-01, -7.0308e-01] MHz/G
+  [PASS] kappa(56.5 G) in [0.37, 0.38]
+  [PASS] third level |1,+1> off-resonant: |quadratic Zeeman offset| > 5 MHz at 56.5 G
+  quadratic-Zeeman offset of |1,+1> at 56.5 G: [5.9233e+00, 5.9236e+00] MHz
+  [PASS] analytic Zeeman slope agrees with centred difference to 1e-4 MHz/G
+
+S7. 39K design point (Theorem 1 hypotheses + feasibility numbers)
+  Raman: lambda = tune-out, 90-degree pi+sigma geometry; E_r/h in [4.32980e+03, 4.32981e+03] Hz ; d0 = [5.43743e-07, 5.43744e-07] m
+  Gamma_sc/Omega_R at tune-out with kappa(56.5G): [1.9794e-05, 1.9800e-05]
+  hbar*Omega = 1.20e+00 E_r ; target contrast s0 = 3.00e-01
+  Raman Rabi frequency Omega_R = [3.2645e+04, 3.2646e+04] rad/s ; photon scattering rate >= [6.4619e-01, 6.4638e-01] 1/s
+  photons per atom in 25 ms: [1.615e-02, 1.616e-02]
+  [PASS] optimal 90-deg pi+sigma geometry (bound attained): photons per atom in 25 ms < 0.05
+
+  table (abar = 46.5 a0; da = abar + a12 is the balanced-stripe attraction):
+  da/a0 | n0 [m^-3] | E_D/h [Hz] | E_D/E_r | r=sqrt(3E_D/8E_r) | s_PW | 3-body rate est. [1/s] | Gsc [1/s]
+     -1 | [1.48e+20, 1.49e+20] | 2.14e+00 | [4.94e-04, 4.95e-04] | [1.36e-02, 1.37e-02] | [9.946e-01, 9.947e-01] | [3.8e+00, 3.9e+00] | [6.4e-01, 6.5e-01]
+     -2 | [5.95e+20, 5.96e+20] | 1.71e+01 | [3.95e-03, 3.96e-03] | [3.84e-02, 3.85e-02] | [9.894e-01, 9.895e-01] | [6.1e+01, 6.2e+01] | [6.4e-01, 6.5e-01]
+     -3 | [1.33e+21, 1.34e+21] | 5.78e+01 | [1.33e-02, 1.34e-02] | [7.07e-02, 7.08e-02] | [9.842e-01, 9.843e-01] | [3.1e+02, 3.2e+02] | [6.4e-01, 6.5e-01]
+     -5 | [3.71e+21, 3.72e+21] | 2.67e+02 | [6.17e-02, 6.18e-02] | [1.52e-01, 1.53e-01] | [9.741e-01, 9.742e-01] | [2.4e+03, 2.5e+03] | [6.4e-01, 6.5e-01]
+  [PASS] Theorem 1 hypotheses (E_D<8E_r/3, s0(1+r)<s_PW), beta-curvature condition, and Gsc(optimal geometry) < 3-body estimate hold for da in {-1,-2,-3,-5} a0
+  at da = -3 a0: contrast s* in [2.787e-01, 2.788e-01] .. [3.212e-01, 3.213e-01] ; binding >= E_D(1-3s0^2/8) = 5.580e+01 Hz
+  Raman photon-scattering time 1/Gsc (optimal geometry) in [1.547e+00, 1.548e+00] s
+  G2/h = [5.544e+03, 5.545e+03] Hz ; MF part of compensating detuning delta_c/2pi = [2.633e+03, 2.634e+03] Hz
+  |G1|/h = [1.732e+02, 1.733e+02] Hz ; lower bound on beta-curvature E''(0)/h = [1.007e+04, 1.008e+04] Hz
+  estimate: detuning error tolerance for |beta|<0.1 ~ [2.11e+03, 2.12e+03] Hz -> field stability ~ [2.99e-03, 3.00e-03] G
+  LHY/MF ratio of the compensating detuning at da=-3 a0, s0: [5.269e-02, 5.270e-02]
+  [PASS] LHY part of delta_c is a < 7 percent correction at the design point
+  39K at 56.000 G: Petrov da = [-8.4191e+00, -8.4190e+00] a0 ; balanced da_b = -7.0000e+00 a0 ; cost (sqrt a11 - sqrt a22)^2/2 = [1.4190e+00, 1.4191e+00] a0
+  minimal Petrov-line departure on balanced branch (r-1)^2/(4r), r=a22/a11: 6.3948e-02
+  [PASS] da_b - da_P == (sqrt a11 - sqrt a22)^2/2 (interval identity check)
+  estimate: N=5e4 flat-top droplet radius [2.07e-06, 2.08e-06] m ; stripes across diameter [7.62e+00, 7.63e+00]
+
+S8. Negative controls (each mutated claim must FAIL)
+  [PASS] NC1 G1 stripe factor (1+u s^2) instead of (1+u s^2/2) -> mutation detected
+  [PASS] NC2 kinetic cross term sign flipped -> mutation detected
+  [PASS] NC3 c_2 = +15/1024 -> mutation detected
+  [PASS] NC4 A(1) <= 61/32 (bounds swapped) -> mutation detected
+  [PASS] NC5 R(s) >= 1 - s^2/4 (too strong) -> mutation detected
+  [PASS] NC6 g(x) >= 3 for all x (tune-out optimal) -> mutation detected
+  [PASS] NC7 low-field kappa^2 = 1/4 -> mutation detected
+  [PASS] NC8 E_D prefactor 25 pi^2/768 for the symmetric mixture -> mutation detected
+  [PASS] NC9 scalar tune-out at x = -1/2 -> mutation detected
+  [PASS] NC10 plane-wave branch self-bound at s0 (alpha_P<0), da=-3 -> mutation detected
+  [PASS] NC11 delta g != 0 stripe has no 3k1 residual -> mutation detected
+  [PASS] NC12 balanced stripe needs less attraction than Petrov (da_b < da_P) -> mutation detected
+
+SUMMARY: 58 checks passed, 0 failed, 12 negative controls
+ALL CHECKS PASSED
