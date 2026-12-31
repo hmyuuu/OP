@@ -34,11 +34,11 @@ I(3) [1.81811028, 1.81811029] I(10) [40.25000076, 40.25000077] ratio [0.045170, 
 Tip integral [0,3] [0.298532, 0.299550] [3,10] [0.059778, 0.060153] tail <= [0.00003917, 0.00003918]
 Tip fraction for every T>=10 [0.832205, 0.833638]
 Conditional paired KS responses, positive bulk flux budget
-  example 1 cap [16.11, 16.15] P(10) [34.269, 34.322] P(cap) <= [97.64, 97.65]
-  example 2 cap [18.39, 18.43] P(10) [29.780, 29.833] P(cap) <= [112.40, 112.41]
-  example 3 cap [18.74, 18.79] P(10) [29.168, 29.235] P(cap) <= [114.75, 114.76]
-  example 4 cap [10.90, 10.93] P(10) [32.910, 32.993] P(cap) <= [40.20, 40.21]
-  example 5 cap [14.41, 14.45] P(10) [24.299, 24.352] P(cap) <= [54.57, 54.58]
+  example 1 cap [31.23, 31.29] P(10) [17.134, 17.161] P(cap) <= [195.48, 195.49]
+  example 2 cap [35.78, 35.85] P(10) [14.890, 14.917] P(cap) <= [224.95, 224.96]
+  example 3 cap [36.49, 36.58] P(10) [14.584, 14.618] P(cap) <= [229.77, 229.78]
+  example 4 cap [20.80, 20.86] P(10) [16.455, 16.497] P(cap) <= [80.72, 80.73]
+  example 5 cap [27.83, 27.89] P(10) [12.149, 12.176] P(cap) <= [109.29, 109.30]
 Negative controls
   rejected read O3 rows as one-based (O3 input)
   rejected omit O7 stack 12 (O7 input)

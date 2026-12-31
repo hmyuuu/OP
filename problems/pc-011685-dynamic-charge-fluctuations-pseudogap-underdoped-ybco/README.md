@@ -31,16 +31,26 @@ charge mode, with a fixed internal electronic spectrum and coupling.
   including one pixel of reading uncertainty, gives conditional fixed-$Z$
   damping ratios below 0.980 at 175 K and 0.841 at 140 K relative to
   200 K. **However, reconciling Eq. (8) with the central BP heights in
-  Fig. S6A,B rules out fixed $Z$ in K for every hot mass $m_h>0$ and in H
-  for low hot masses ($m_h \lesssim 50$ meV at 175 K; $m_h \lesssim 20$–$33$
-  meV at 140 K).** Calibrating $Z_c/Z_h$ to match the Fig. S6A,B heights
-  breaks both fixed-$Z$ bounds (`0.980` and `0.841`): at **175 K** it no
-  longer excludes $\Gamma_c/\Gamma_h > 1$ even at the central readings (K
-  exceeds `1.08` for all $m_h>0$, and H reaches `1.0236` in the low-mass
-  limit), and at **140 K** K exceeds `1` for low hot masses ($m_h \lesssim
-  10$ meV, low-mass limit `> 1.058`) while central H rises to `< 0.948`.
-  The height-and-width-consistent UD81 bound therefore rests on Theorem 1's
-  $Z$-independent scan-gain ceiling (`1.093`), not fixed-$Z$ Theorem 2.
+  Fig. S6A,B exposes a tension with fixed $Z$:** by exact monotonicity
+  (Eq. 17), fixed $Z, L$ can never match the rising 140 K central K
+  height ($116/113>1$) for any $m_h>0, L>0$, and at the sampled low-mass
+  points ($m_h \le 15$ meV) fixed $Z, L$ predicts a stronger intensity
+  drop than the central Fig. S6A,B heights in both sectors. Calibrating
+  $Z_c/Z_h$ to the central Fig. S6A,B heights breaks both fixed-$Z$
+  bounds (`0.980` and `0.841`) in the low-mass limit and at the
+  certified sampled points: at **175 K**, the height-calibrated central
+  bound exceeds `1` in the low-mass limit for both H (`1.0236`) and K
+  (`> 1.290`) as well as at the certified finite-mass K point
+  ($m_h=15$ meV, $L=150$ meV, `> 1.10`); at **140 K**, the calibrated
+  central bound rises above `0.841` at low $m_h$ (classical limit
+  `0.9479 < 1` in H and `> 1.058 > 1` in K, certified `> 1` at
+  $m_h=5$ meV, $L=15$ meV, while dropping below `1` in K at larger
+  $m_h$ or $L$, e.g. `< 0.98` at $m_h=10$ meV, $L=1000$ meV). Section 5
+  separates what is proved universally (Eqs. 15–17) from what is
+  certified at sampled $(m_h, L)$ points; separately, the Lorentzian
+  scan-gain ceiling `1.093` bounds only the intensity ratio $M_c/M_h$
+  for 200 to 140 K (not $\Gamma_c/\Gamma_h$ without the unmeasured
+  redistribution factor $1+H/U_h$, and with no corresponding 175 K value).
 
 **In addition, the sign can reverse within the plotted fit bars.** The film's 180 K
 crossover comes from resistance. The calculations do not establish the

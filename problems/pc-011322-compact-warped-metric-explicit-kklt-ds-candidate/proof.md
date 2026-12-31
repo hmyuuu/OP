@@ -256,13 +256,18 @@ For the basic integral character defining $x$, $U=0$. Its **change** is finite e
 
 Use the standard KS radial profile as a **source input**. In the normalization of [hep-th/0108101, (49)–(50), (54)–(58), (63)–(66)](https://arxiv.org/pdf/hep-th/0108101) and [hep-th/0007191, (88)](https://arxiv.org/pdf/hep-th/0007191), take
 $$
- Q(t)=\alpha F(t)F'(t),\qquad \alpha=g_s M^2/\pi.                    \tag{10}
+ Q(t)=\alpha F(t)F'(t),\qquad \alpha=g_s M^2/(2\pi).                 \tag{10}
 $$
 To see the normalization, $B_2\wedge F_3$ on the orbit has coefficient $g_s M^2(\alpha')^2\ell(t)/4$ in the product of the five standard $g^i$ forms, with
 $$
  \ell=F(t)(\sinh 2t-2t)/(4\sinh^2t)=F F'/2.
 $$
-The angular integral of the product is $64\pi^3$ (two sphere integrals of $4\pi$ and fiber period $4\pi$, with orientation chosen positive). Division by $(4\pi^2\alpha')^2$ gives (10). This counts flux in one patch with zero additive tip charge. We have $F'=\coth t-t\operatorname{csch}^2t>0$ from $\sinh 2t>2t$, and $F''=2F\operatorname{csch}^2t>0$. Hence $Q$ increases strictly from zero.
+The angular integral of the product is $64\pi^3$ (two sphere integrals of $4\pi$ and fiber period $4\pi$, with orientation chosen positive). Division by $(4\pi^2\alpha')^2$ gives
+$$
+ \frac{g_s M^2(\alpha')^2 (F F'/2)}{4} \cdot \frac{64\pi^3}{16\pi^4(\alpha')^2}
+ = \frac{g_s M^2 F F'}{2\pi},
+$$
+matching (10) and [hep-th/0108101, (38) and (71)](https://arxiv.org/pdf/hep-th/0108101). This counts flux in one patch with zero additive tip charge. We have $F'=\coth t-t\operatorname{csch}^2t>0$ from $\sinh 2t>2t$, and $F''=2F\operatorname{csch}^2t>0$. Hence $Q$ increases strictly from zero.
 
 With $h=\coth T,\ s=h^2-1$, the result is
 $$
@@ -281,11 +286,11 @@ Assume the doubled flux tadpole is $Q_O+2$ with $Q_O=\chi_{\rm fixed}/2$ as in t
 
 |Example|$M$|$g_s$ center|$T_{\max}$|$\delta\mathcal P(10)$|Upper bound|
 |---|---:|---:|---|---|---:|
-|1|16|0.0657|[16.11,16.15]|[34.269,34.322]|97.65|
-|2|16|0.0571|[18.39,18.43]|[29.780,29.833]|112.41|
-|3|18|0.0442|[18.74,18.79]|[29.168,29.235]|114.76|
-|4|20|0.0404|[10.90,10.93]|[32.910,32.993]|40.21|
-|5|16|0.0466|[14.41,14.45]|[24.299,24.352]|54.58|
+|1|16|0.0657|[31.23,31.29]|[17.134,17.161]|195.49|
+|2|16|0.0571|[35.78,35.85]|[14.890,14.917]|224.96|
+|3|18|0.0442|[36.49,36.58]|[14.584,14.618]|229.78|
+|4|20|0.0404|[20.80,20.86]|[16.455,16.497]|80.73|
+|5|16|0.0466|[27.83,27.89]|[12.149,12.176]|109.30|
 
 The test evaluates $Q$ at both rational endpoints using the full coupling box, requiring strict inequalities on opposite sides of the budget. It applies monotonicity to (11) with the upper endpoint and largest allowed $\alpha$. These are caps from the available charge, not estimates of the gluing radii. In particular we have not identified $T$ with a logarithm of the quoted conifold period.
 

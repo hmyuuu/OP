@@ -823,15 +823,15 @@ def separation():
 
 # M, gs center in units 1e-4, hundredths bracketing the flux cap radius,
 # and hundredths bracketing the two-patch period at T=10.
-SAMPLES = ((16,657,1611,1615,3426,3433), (16,571,1839,1843,2978,2984),
-           (18,442,1874,1879,2916,2924), (20,404,1090,1093,3291,3300),
-           (16,466,1441,1445,2429,2436))
+SAMPLES = ((16,657,3123,3129,1713,1717), (16,571,3578,3585,1489,1492),
+           (18,442,3649,3658,1458,1462), (20,404,2080,2086,1645,1650),
+           (16,466,2783,2789,1214,1218))
 
 
 def budget(i,params,i10):
     M,gs,l,h,a,b = params
     B = 81 if i<3 else 51
-    alpha = I(Rat(2*gs-1,20000),Rat(2*gs+1,20000))*M*M/PI
+    alpha = I(Rat(2*gs-1,20000),Rat(2*gs+1,20000))*M*M/(2*PI)
     low,high = Rat(l,100),Rat(h,100)
     check(low>10 and (alpha*ks(low)[0]).h<B<(alpha*ks(high)[0]).l,
           "flux cap bracket")

@@ -444,10 +444,12 @@ masses, and require that the bounds cover every coupled term.
 | 140 K | $[171/179,46/45]$ | 1.201 | 0.841 | 1.020 |
 
 (As shown immediately below in the height–width reconciliation subsection,
-holding $Z$ fixed is **incompatible** with the central Fig. S6A,B BP
-heights in K for every $m_h>0$ and in H for low hot masses; calibrating
+holding $Z$ fixed is **incompatible** with the rising 140 K central K
+height ($116/113>1$) for every $m_h>0, L>0$ by exact monotonicity
+(Eq. 17), and predicts stronger intensity drops than the central
+Fig. S6A,B BP heights across the sampled low-mass regime; calibrating
 $Z_c/Z_h$ to those heights breaks both fixed-$Z$ bounds `0.980` and
-`0.841` and removes the `< 1` exclusion at 175 K even at the central
+`0.841` and removes the `< 1` exclusion at 175 K at the central
 readings.)
 
 The first two bounds after the widths use (9)–(10) with $\rho$
@@ -568,57 +570,81 @@ at 175 K and $\rho_H=(173/179)^2\approx 0.9341$,
 $\rho_K=(184/182)^2\approx 1.0221$ at 140 K) gives:
 
 * **Where fixed $Z$ disagrees with the central heights.**
-  * *K sector (both temperatures):* At 140 K the central K height *rises*
-    ($116/113>1$) while the width broadens ($\rho_K>1$), which is
-    **impossible** at fixed $Z,L$ for any $m_h>0,L>0$ by (17). At 175 K
-    ($\rho_K\approx 1.1955$), fixed $Z,L$ predicts $I_c/I_h<0.88$ across
-    all $m_h>0,L\ge 2m_h$ (and $\le 0.805$ for $m_h\le 15\,\mathrm{meV}$),
-    far below the central $112/113\approx 0.9912$. Thus **fixed $Z$ is
-    ruled out by the central K heights for every $m_h>0$**.
-  * *H sector:* For low hot masses $m_h\in(0,15]\,\mathrm{meV}$, fixed
-    $Z,L$ predicts $I_c/I_h\in[0.905,0.951]$ at 175 K (vs. central
-    $95/96\approx 0.9896$) and $[0.749,0.868]$ at 140 K (vs. central
-    $85/96\approx 0.8854$). Fixed $Z,L$ only reaches the central H height
-    at higher hot masses: $m_h\gtrsim 50\,\mathrm{meV}$ at 175 K
-    ($\gtrsim 65\,\mathrm{meV}$ at $L=2m_h$) and
-    $m_h\gtrsim 20\,\mathrm{meV}$ at 140 K ($\gtrsim 33\,\mathrm{meV}$ at
-    $L=2m_h$).
+  * *K sector, 140 K (proved universally for all $m_h>0, L>0$):* The
+    central K height *rises* ($116/113>1$) while the width broadens
+    ($\rho_K=(184/182)^2>1$), which is **impossible** at fixed $Z,L$
+    for any $m_h>0, L>0$ on any window $(0,\Omega_{\max}]$ by (17).
+  * *K sector, 175 K (sampled grid & certified point):* At
+    $\rho_K=(199/182)^2\approx 1.1955$, the certified $[0,200]\,\mathrm{meV}$
+    enclosure at $(m_h,L)=(15,150)\,\mathrm{meV}$ gives
+    $I_c^{\text{fixed-}Z}/I_h^{\text{fixed-}Z}<0.85$ vs. central
+    $112/113\approx 0.9912$, and across the sampled grid
+    $m_h\in\{1,2,5,10,15,20,25,30,40,50,70,100,150,250,500\}\,\mathrm{meV}$
+    with $L/m_h\in\{2,3,5,10,50,1000\}$ the ratio stays below $0.88$.
+    (Unlike the 140 K K inequality (17), this $<0.88$ ceiling at 175 K
+    is observed on the sampled grid and rigorously certified by
+    `verify_all.py` at the sampled point $(15,150)\,\mathrm{meV}$, rather
+    than proved analytically over all $(m_h,L)$.)
+  * *H sector (sampled points):* For the sampled low-mass regime
+    $m_h\in\{2,5,10,15\}\,\mathrm{meV}$ ($L/m_h\in\{2,3,10,1000\}$ on
+    $[0,200]\,\mathrm{meV}$), fixed $Z,L$ predicts $I_c/I_h\le 0.951$ at
+    175 K (vs. central $95/96\approx 0.9896$) and $I_c/I_h\le 0.868$ at
+    140 K (vs. central $85/96\approx 0.8854$); on the sampled grid,
+    fixed $Z,L$ approaches the central H height only at larger hot
+    masses ($m_h\gtrsim 50\,\mathrm{meV}$ at 175 K and
+    $m_h\gtrsim 20\text{--}33\,\mathrm{meV}$ at 140 K depending on $L$).
 * **Height-calibrated bounds with variable $Z_c/Z_h$.** Allowing $Z$ to
-  vary by $g_Z=Z_c/Z_h$ multiplies (9)–(10) by $g_Z$. In the low-mass
-  limit (15), $g_Z\to(H_c/H_h)(T_h/T_c')\rho$, which cancels the factor
+  vary by $g_Z=Z_c/Z_h$ multiplies (9)–(10) by $g_Z$. In the exact
+  low-mass limit (15), $g_Z\to(H_c/H_h)(T_h/T_c')\rho$, which cancels
   $T_c'/T_h$ in (10) and gives the exact classical height-calibrated
-  bounds:
-  * **175 K, H:** $(95/96)(179/176)^2 = 3043895/2973696 \approx 1.0236 > 1$
-    (breaking both `0.980` and `1`; certified finite-mass lower bound
-    $>0.981$ at $m_h=5\,\mathrm{meV}, L=3m_h$).
-  * **175 K, K:** $(112/113)\rho_K C(\rho_K) > 1.290 > 1$ (and for every
-    $m_h>0, L\ge 2m_h$, $g_Z>1.13$ gives height-calibrated
-    $\Gamma_c/\Gamma_h$ bound $>1.06>1$; certified $>1.23$ at
-    $m_h=5\,\mathrm{meV}, L=3m_h$ and $>1.11$ at
-    $m_h=15\,\mathrm{meV}, L=10m_h$).
-  * **140 K, H:** $(85/96)(179/173)^2 = 2723485/2873184 \approx 0.9479 < 1$
-    (breaks the fixed-$Z$ bound `0.841` for $m_h\lesssim 15\,\mathrm{meV}$—
-    certified $>0.868$ at $m_h=10\,\mathrm{meV}, L=3m_h$ and $>0.898$ at
-    $m_h=5\,\mathrm{meV}, L=3m_h$—while remaining below `1` at the central
-    H reading across $m_h>0$).
-  * **140 K, K:** $(116/113)\rho_K C(\rho_K) > 1.058 > 1$ (breaks `0.841`
-    across the tested range—certified $>0.856$ at $m_h=15\,\mathrm{meV},
-    L=10m_h$—and breaks `1` at low hot masses, certified $>1.001$ at
-    $m_h=5\,\mathrm{meV}, L=3m_h$; falls below `1` only for
-    $m_h\gtrsim 15\,\mathrm{meV}$).
+  bounds below, alongside the specific finite-mass points certified by
+  `verify_all.py` on $[0,200]\,\mathrm{meV}$:
+  * **175 K, H:** exact classical limit
+    $(95/96)(179/176)^2 = 3043895/2973696 \approx 1.0236 > 1$ (breaking
+    both `0.980` and `1`); certified finite-mass lower bound $>0.980$ at
+    $(m_h,L)=(5,15)\,\mathrm{meV}$.
+  * **175 K, K:** exact classical limit
+    $(112/113)\rho_K C(\rho_K) > 1.290 > 1$; certified finite-mass lower
+    bound $>1.10>1$ at $(m_h,L)=(15,150)\,\mathrm{meV}$ (and $>1.06$ at
+    all sampled grid points above, without claiming an analytic all-$(m_h,L)$
+    proof of the `1.06` floor).
+  * **140 K, H:** exact classical limit
+    $(85/96)(179/173)^2 = 2723485/2873184 \approx 0.9479 < 1$ (breaks
+    the fixed-$Z$ bound `0.841` at low $m_h$—certified $>0.841$ at
+    $(m_h,L)=(10,30)\,\mathrm{meV}$—while remaining below `1` in the
+    classical limit and at all sampled H points).
+  * **140 K, K:** exact classical limit
+    $(116/113)\rho_K C(\rho_K) > 1.058 > 1$, and certified $>1$ at the
+    sampled point $(m_h,L)=(5,15)\,\mathrm{meV}$ (breaking both `0.841`
+    and `1`). However, whether the height-calibrated 140 K K bound
+    exceeds `1` depends strongly on both $m_h$ and $L$: at larger $L$ it
+    already falls below `1` well below $m_h=10\,\mathrm{meV}$ (for
+    example, at $m_h=10\,\mathrm{meV}, L=1000\,\mathrm{meV}$ on
+    $[0,200]\,\mathrm{meV}$, `I_box` gives an upper bound of
+    $\approx 0.975 < 1$ and direct quadrature gives $\approx 0.93$; at
+    $m_h=5\,\mathrm{meV}, L=1000\,\mathrm{meV}$, direct quadrature gives
+    $\approx 0.98 < 1$).
 
 **Restated UD81 conclusion.** The fixed-$Z$ bounds `0.980` (175 K) and
 `0.841` (140 K) do **not** survive reconciliation with the central
 Fig. S6A,B BP heights. Once $Z_c/Z_h$ is calibrated to those heights:
 (i) at **175 K**, the damped-mode test **no longer rules out
-$\Gamma_c/\Gamma_h>1$ even at the central digitized readings** (in K for
-all $m_h>0$, and in H for low $m_h$); (ii) at **140 K**, the bound
-exceeds `0.841` in both sectors (exceeding `1` in K for low hot masses
-$m_h\lesssim 10\,\mathrm{meV}$, while central H alone stays below
-`0.948`). Consequently, the model-independent scan-gain bound of
-Theorem 1 (`1.093`, which uses the Fig. S6A,B heights directly without
-fixing $Z$)—rather than fixed-$Z$ Theorem 2—carries the height-and-width
-consistent UD81 constraint.
+$\Gamma_c/\Gamma_h>1$ at the central digitized readings** (exceeding `1`
+in the exact low-mass limit in both H and K, and certified $>1.10$ in K
+at $(m_h,L)=(15,150)\,\mathrm{meV}$); (ii) at **140 K**, height
+calibration breaks `0.841` in both sectors at low hot masses (exceeding
+`1` in K in the exact low-mass limit and at $(5,15)\,\mathrm{meV}$,
+while falling below `1` in K at larger $L$ or $m_h$, e.g. at
+$(10,1000)\,\mathrm{meV}$, and staying $<0.948$ in the classical limit
+for central H). Separately, the Lorentzian scan-gain ceiling (`1.093`
+nominal/pixel) bounds **only** the integrated intensity ratio $M_c/M_h$
+for 200 to 140 K under the Lorentzian profile assumption; it does not by
+itself yield a damping bound without the unmeasured redistribution
+factor $1+H/U_h$ in Theorem 1, nor does it provide a value at 175 K.
+Thus the Fig. S6 central data alone do not establish a
+model-consistent exclusion of $\Gamma_c/\Gamma_h>1$ on UD81 without
+independent constraints on $Z_c/Z_h$, $(m_h,L)$, and the energy
+distribution $1+H/U_h$.
 
 ### An independent intensity test
 
