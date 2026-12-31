@@ -747,7 +747,7 @@ check("RMT probability of N_eff >= 0.4 (threshold formula) below 2% for x=1",
 LN = ln_I(1 / NEFF.lo)
 Er_max_nK = LN * T0 * 10 ** 9
 print("  single state must lie at E_r <= kT ln(1/N_eff,min) [nK] =", Er_max_nK)
-check("single-state scenario needs 0 < E_r < 450 nK", Er_max_nK.hi < 450)
+check("M = 1 only (one dominant narrow state): needs 0 < E_r < 450 nK", Er_max_nK.hi < 450)
 # tracking requirement over 30 -> 300 G: |dmu| <= E_window/dB  (window = 4 kT)
 dB = F(270, 10 ** 4)                       # T
 dmu_max = 4 * kB * T0 / dB / muB
@@ -767,7 +767,8 @@ check("Table S1: dark rate at 300 G is compatible with zero (weak constraint)",
       dark300.lo < 0)
 
 # Survival law calibrated to tau_c (initial-rate definition): tau* = sqrt(pi)/2 tau_c
-print("  dense single-channel survival: tau* = (sqrt(pi)/2) tau_c =", (isqrt_I(PI) / 2) * TAU_C)
+print("  ensemble-averaged single-channel survival: tau* = (sqrt(pi)/2) tau_c =",
+      (isqrt_I(PI) / 2) * TAU_C)
 
 # Model-independent prediction for the core part of the flux-weighted
 # elastic delay:  <Qcore>_B = (h/kT) N_eff = <T>_B tau_c
@@ -818,7 +819,7 @@ def S_of_a(a, nmax=400):
     return I(tot.lo - 2 * last, tot.hi + 2 * last)
 
 
-print("  survival after formation stops: dense single-channel S(t) vs exp(-t/tau_c)")
+print("  survival after formation stops: ENSEMBLE-AVERAGED S(t) vs exp(-t/tau_c)")
 print("  (tau_c defined by the initial decay rate; a = t/tau* = 2 (t/tau_c)/sqrt(pi))")
 surv_ok = True
 for x in (1, 2, 5, 10):
@@ -829,12 +830,160 @@ for x in (1, 2, 5, 10):
     print("    t/tau_c = %2d : S = [%s, %s] ; exp = %s" % (x, sci(S_lo), sci(S_hi), ex))
     if x >= 2:
         surv_ok &= S_lo > ex.hi
-check("S(t) exceeds exp(-t/tau_c) for t >= 2 tau_c (heavy t^-2 tail)", surv_ok)
+check("ensemble-averaged S(t) exceeds exp(-t/tau_c) for t >= 2 tau_c (t^-2 tail)", surv_ok)
 
 # =====================================================================
-# S7. Negative controls: each mutation MUST make its check fail
+# S7. Corollary 3.1' (M narrow states, review point 1).
+#     If L <= sum_{j=1..M} |phi_j><phi_j| and state j has entrance weight
+#     w_j <= 1 concentrated near E_j >= 0, then (energies in units of kT)
+#         N_eff <= Z := sum_j w_j exp(-E_j)  <=  W exp(-min_j E_j),
+#         min_j E_j <= ln(W/N_eff) <= ln(M/N_eff),     W = sum_j w_j <= M.
+#     The single-state bound (M = 1, 366 nK) is NOT a bound on clusters.
 # =====================================================================
-print("\n[S7] Negative controls (each must FAIL its check)")
+print("\n[S7] Corollary 3.1': M narrow states (the two-class dichotomy is withdrawn)")
+
+
+def rnd_I(a, den=10 ** 40):
+    """Outward rounding of an interval to denominator den (keeps numbers small)."""
+    a = I.c(a)
+    lo = F((a.lo.numerator * den) // a.lo.denominator, den)
+    hi = F(-((-a.hi.numerator * den) // a.hi.denominator), den)
+    return I(lo, hi)
+
+
+def exp_neg_I(x):
+    """Enclosure of exp(-x), rational x >= 0 (outward rounded)."""
+    return rnd_I(1 / exp_I(x))
+
+
+def lnI(a):
+    """Enclosure of ln over an interval a > 0 (ln is increasing)."""
+    a = rnd_I(a)
+    return I(ln_I(a.lo).lo, ln_I(a.hi).hi)
+
+
+# (a) the bound min_j E_j <= ln(W/Z) on random clusters with distinct energies
+ok_mb, ncl = True, 0
+for trial in range(60):
+    M = rng.randint(2, 6)
+    Es = sorted(set(rand_q(0, 6) for _ in range(M)))
+    if len(Es) < 2:
+        continue
+    ws = [rand_q(F(1, 97), 1) for _ in Es]
+    Z = I(0)
+    for E_, w_ in zip(Es, ws):
+        Z = Z + w_ * exp_neg_I(E_)
+    W = sum(ws)
+    ok_mb &= lnI(W / Z).lo >= Es[0]           # ln(W/Z) >= min E (rigorous)
+    ok_mb &= Z.hi <= len(Es)                  # Theorem 3: Z <= M
+    ncl += 1
+check("M-state bound min_j E_j <= kT ln(W/N) <= kT ln(M/N) on %d random clusters" % ncl, ok_mb)
+
+# (b) the reviewer's counterexample: two full-weight narrow states at E = kT
+Z2 = 2 * exp_neg_I(1)
+print("  reviewer's cluster: M = 2, w = 1, E_1 = E_2 = kT = 480 nK -> N_eff = 2/e =", Z2)
+check("2/e in [0.7357, 0.7359]", Z2.lo > F(7357, 10000) and Z2.hi < F(7359, 10000))
+check("2/e lies strictly inside the measured N_eff box", Z2.lo > NEFF.lo and Z2.hi < NEFF.hi)
+check("its states (480 nK) lie ABOVE the M = 1 bound (366 nK): M = 1 bound is not general",
+      Er_max_nK.hi < 480)
+LZ2 = lnI(2 / Z2)
+check("the M-state bound is attained by this cluster: ln(2/(2/e)) = 1 is enclosed (width < 1e-30)",
+      LZ2.lo <= 1 <= LZ2.hi and LZ2.hi - LZ2.lo < F(1, 10 ** 30))
+check("E = kT is allowed by the M = 2 bound kT ln(2/N_eff,min)", lnI(2 / I(NEFF.lo)).lo >= 1)
+
+# (c) the M-state bound for M = 1..5 at the lower edge of the N_eff box
+EM = []
+for M in range(1, 6):
+    EM.append(lnI(M / I(NEFF.lo)) * T0 * 10 ** 9)
+    print("  M = %d : min_j E_j <= kT ln(M/N_eff,min) [nK] = %s" % (M, EM[-1]))
+check("M-state bound grows with M (M = 2: 690-710 nK; M = 5: > 1.1 uK)",
+      all(EM[i].hi < EM[i + 1].lo for i in range(4)) and
+      EM[1].lo > 690 and EM[1].hi < 710 and EM[4].lo > 1100)
+# equal-energy pair allowed over the whole 1 sigma box: E in kT [ln(2/Nhi), ln(2/Nlo)]
+EW_lo = lnI(2 / I(NEFF.hi)) * T0 * 10 ** 9
+EW_hi = lnI(2 / I(NEFF.lo)) * T0 * 10 ** 9
+print("  equal-energy pair (w = 1) reproduces the box for E in [nK] = [%s, %s]"
+      % (sci(EW_lo.lo), sci(EW_hi.hi)))
+check("equal-energy pair window contains 480 nK", EW_lo.hi < 480 < EW_hi.lo)
+
+# (d) converse: if every state lies at E_j >= E_min, then W >= N_eff exp(E_min/kT)
+for xm in (1, 2, 5, 10):
+    print("  all states above %2d kT  ->  W = sum_j w_j >= %s" % (xm, NEFF.lo * exp_I(xm)))
+check("states all above 5 kT need W >= 70 full-weight states", (NEFF.lo * exp_I(5)).lo > 69)
+
+# (e) a mixed cluster: one state at kT/2, one at 5 kT; only min_j E_j is bounded
+Zmix = exp_neg_I(F(1, 2)) + exp_neg_I(5)
+print("  cluster {kT/2, 5 kT}: N_eff =", Zmix)
+check("cluster {kT/2, 5kT}: N_eff in box and min_j E_j <= ln(2/N_eff)",
+      Zmix.lo > NEFF.lo and Zmix.hi < NEFF.hi and lnI(2 / Zmix).lo >= F(1, 2))
+
+# =====================================================================
+# S8. Isolated resonances at the required density (review point 2).
+#     Gamma := hbar/tau_c (single-channel width), d_eff := kT/N_eff.
+#     Exact identity: Gamma/d_eff = <T>_B/(2 pi)  (Weisskopf, T = 2 pi Gamma/d).
+# =====================================================================
+print("\n[S8] Isolated resonances: Gamma/d << 1 at d_eff > k_B T")
+GAM_nK = HBAR / TAU_C / kB * 10 ** 9
+print("  Gamma = hbar/tau_c               [nK] =", GAM_nK)
+GOD = Tbar / (2 * PI)
+print("  Gamma/d_eff = <T>_B/(2 pi)            =", GOD)
+GAM2_uK = GOD * DEFF_uK
+print("  Gamma = <T>_B d_eff/(2 pi)       [uK] =", GAM2_uK)
+_p = PI.mid()
+_hb = h / (2 * _p)
+check("identity: (hbar/tau_c)/(kT/N_eff) == (k_f/K_unit)/(2 pi) (exact, point values)",
+      (_hb / _t) / (_kT / (_k * _t / _l3)) == (_k / _Ku) / (2 * _p))
+check("Gamma/d = <T>_B/(2 pi) in [0.022, 0.028], i.e. << 1 (isolated resonances)",
+      GOD.lo > F(22, 1000) and GOD.hi < F(28, 1000))
+check("d_eff > k_BT = 0.48 uK (d_eff/kT = 1/N_eff > 1)",
+      DEFF_uK.lo > F(48, 100) and NEFF.hi < 1)
+check("Gamma = hbar/tau_c in [16, 24] nK, Gamma/kT < 0.05",
+      GAM_nK.lo > 16 and GAM_nK.hi < 24 and (GAM_nK / (T0 * 10 ** 9)).hi < F(5, 100))
+check("the two routes to Gamma (hbar/tau_c and <T> d_eff/2pi) overlap",
+      max(GAM_nK.lo, (GAM2_uK * 1000).lo) <= min(GAM_nK.hi, (GAM2_uK * 1000).hi))
+# ensemble statements (Campbell): mean number of resonances in [0, kT] and [0, 3kT]
+print("  ensemble-mean number of resonances in [0, 3kT] = 3 rho kT =", 3 * NEFF)
+check("fewer than 2.4 resonances on average in [0, 3 kT] (not a quasi-continuum)",
+      (3 * NEFF).hi < F(24, 10))
+RELSD = isqrt_I(1 / (2 * NEFF))
+print("  Poisson relative s.d. of a single-realisation N_eff = 1/sqrt(2 N) =", RELSD)
+check("Poisson illustration: single-realisation N_eff fluctuates by >= 79% (not self-averaging)",
+      RELSD.lo > F(79, 100))
+# explicit broadening scales in the experiment
+HG_L = HBAR * BETA1 * I_ODT * 10 ** 6 / kB * 10 ** 6
+HG_S1 = HBAR * BETA1 * F(317, 10 ** 4) * 10 ** 6 / kB * 10 ** 6
+print("  hbar gamma_L at 11.3 kW/cm^2     [uK] =", HG_L)
+print("  hbar gamma   at 31.7 W/cm^2      [uK] =", HG_S1)
+check("light-saturated k_f is taken with hbar gamma_L > 39 d_eff (overlapping regime)",
+      (HG_L / DEFF_uK).lo > 39)
+check("at 31.7 W/cm^2 and in the dark, widths stay below d_eff (isolated)",
+      HG_S1.hi < DEFF_uK.lo and (GAM_nK / 1000).hi < DEFF_uK.lo)
+
+
+# Porter-Thomas (chi^2_1) width average: <exp(-s x)> = (1+2s)^(-1/2).
+# Compare Taylor coefficients exactly: (-1)^n E[x^n]/n! with E[x^n] = 2^n Gamma(n+1/2)/Gamma(1/2).
+def pt_coeffs(N, mut=None):
+    lhs, rhs = [], []
+    c = F(1)
+    fact = 1
+    for n in range(N):
+        if n > 0:
+            fact *= n
+            c = c * (F(-1, 2) - (n - 1)) / n * (2 if mut != "pt_no2" else 1)
+        mom = 2 ** n * gamma_half(2 * n + 1).q / gamma_half(1).q
+        lhs.append(F((-1) ** n) * mom / fact)
+        rhs.append(c)
+    return lhs, rhs
+
+
+_pl, _pr = pt_coeffs(30)
+check("Porter-Thomas Laplace transform <e^{-sx}> = (1+2s)^(-1/2) through order s^29 (exact)",
+      _pl == _pr)
+
+# =====================================================================
+# S9. Negative controls: each mutation MUST make its check fail
+# =====================================================================
+print("\n[S9] Negative controls (each must FAIL its check)")
 NEG = []
 
 
@@ -885,6 +1034,24 @@ neg("M11 abar/beta from AGM(2,1)", max(AB2.lo, AB_bad.lo) <= min(AB2.hi, AB_bad.
 NEFF_bad = Kunit * TAU_C / lam3
 neg("M12 sum rule with K_unit in place of measured k_f",
     NEFF_bad.lo > F(40, 100) and NEFF_bad.hi < F(85, 100))
+# M13 single-state (M = 1) bound applied to the reviewer's M = 2 cluster at E = kT
+neg("M13 M = 1 bound used for the two-state cluster (E = kT allowed?)",
+    lnI(1 / I(NEFF.lo)).lo >= 1)
+# M14 Boltzmann factor with the wrong sign: 2 e instead of 2/e
+Z2_bad = 2 * exp_I(1)
+neg("M14 cluster weight exp(+E/kT) instead of exp(-E/kT)",
+    Z2_bad.lo > NEFF.lo and Z2_bad.hi < NEFF.hi)
+# M15 bound applied to max_j E_j instead of min_j E_j (cluster {kT/2, 5 kT})
+neg("M15 M-state bound applied to max_j E_j", lnI(2 / Zmix).lo >= 5)
+# M16 Weisskopf width without 2 pi: Gamma = <T> d
+neg("M16 Gamma/d = <T>_B (2 pi dropped)",
+    Tbar.lo > F(22, 1000) and Tbar.hi < F(28, 1000))
+# M17 spacing inverted: d_eff = kT * N_eff
+DEFF_bad = kT * NEFF / kB * 10 ** 6
+neg("M17 d_eff = kT N_eff instead of kT/N_eff", DEFF_bad.lo > F(48, 100))
+# M18 Porter-Thomas transform (1+s)^(-1/2) instead of (1+2s)^(-1/2)
+_ml, _mr = pt_coeffs(30, mut="pt_no2")
+neg("M18 Porter-Thomas transform without the factor 2", _ml == _mr)
 
 neg_ok = all(o for _, o in NEG)
 check("all %d negative-control mutations detected" % len(NEG), neg_ok)

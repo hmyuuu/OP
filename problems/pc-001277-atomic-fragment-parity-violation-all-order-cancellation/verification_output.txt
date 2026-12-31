@@ -1,0 +1,93 @@
+==============================================================================
+Section 1: Lemma P -- Kramers Pfaffian of M(x)1 + a*Y+ + b*Y- on {s,p}(x)spin
+==============================================================================
+PASS  P1  det(M(x)1 + aY+ + bY-) has 1705 monomials, all coefficients real
+PASS  P2  det symmetric under a<->b for complex-symmetric M (exact symbolic identity)
+PASS  P3  C*A is antisymmetric (C = 1 (x) sigma_y)
+PASS  P4  det A = Pf(C A)^2 (exact symbolic identity)
+PASS  P5  explicit closed form (P) of the Pfaffian matches exactly (72 monomials)
+PASS  P6  Pf is even in the s-p vector v=(m01,m02,m03)  [no pseudoscalar of degree<=4]
+PASS  P7  Pf symmetric under a<->b
+PASS  NEG-CONTROL caught: M1  generic NON-symmetric M breaks a<->b symmetry of det
+PASS  NEG-CONTROL caught: M2  closed form with a^2b^2 coefficient 5 instead of 6 is rejected
+==============================================================================
+Section 2: Theorem K -- spin trace of <i|H_PV|a><a|V_SO|i> = triple products
+==============================================================================
+PASS  K1  spin-summed product is real
+PASS  K2  spin sum = 2*( s_i[P_a,Q_a,Q_i] - s_a[P_i,Q_a,Q_i] )  (exact identity)
+PASS  K3  same channel (Q = P): every (i,a) term vanishes identically
+PASS  NEG-CONTROL caught: M3  kernel with '+' instead of '-' between the two triple products is rejected
+PASS  NEG-CONTROL caught: M4  distinct channel (Q != P) gives a NON-zero (i,a) term
+==============================================================================
+Section 3: Theorem S -- spec H(lam) = spec H(-lam) for single-channel models
+==============================================================================
+PASS  S0  model Hamiltonians are Hermitian
+PASS  S1  single channel, generic real h (seed 101): q(z,+3/5) == q(z,-3/5) exactly
+PASS  S1  single channel, generic real h (seed 202): q(z,+3/5) == q(z,-3/5) exactly
+PASS  S1  single channel, generic real h (seed 303): q(z,+3/5) == q(z,-3/5) exactly
+PASS  S2  single channel (seed 404): first-order coefficient q_lam(z) == 0 exactly
+PASS  S2  single channel (seed 505): first-order coefficient q_lam(z) == 0 exactly
+PASS  S3  two p-channels with rank-1 SO Z = zeta*w w^T and PV vector w (aligned)
+PASS  S4  radial p1/2-p3/2 defect (delta=1/5) with spherical on-site A block -> symmetric
+PASS  S5  pure radial defect (zeta = 0), spherical on-site A block -> symmetric
+PASS  NEG-CONTROL caught: M5  two channels, SO NOT rank-1 (Z = diag(1/2,1/8)) -> spectrum NOT symmetric
+PASS  NEG-CONTROL caught: M6  rank-1 SO but PV vector w NOT parallel (w=(1,-2)) -> NOT symmetric
+PASS  NEG-CONTROL caught: M7  SO added on a second centre -> NOT symmetric (two-centre term survives)
+PASS  NEG-CONTROL caught: M8  radial defect WITH non-spherical (crystal-field) A block -> NOT symmetric
+PASS  NEG-CONTROL caught: M9  T-odd 'PV' operator (real symmetric s-p (x) sigma) violates Kramers antisymmetry
+==============================================================================
+Section 4: Certified RAF model values for an H2X2-type toy (dimensionless units)
+==============================================================================
+PASS  R0  H2X2 toy Hamiltonian Hermitian (t=1/2)
+PASS  R1  cis (phi=0, C2v) : q_lam(z) == 0 exactly
+PASS  R2  trans (phi=180, C2h): q_lam(z) == 0 exactly
+PASS  R3  PV(X1) with SO(X1) only, phi=53.13 deg: q_lam(z) == 0 exactly (Theorem S)
+PASS  NEG-CONTROL caught: M10 PV(X1) with SO(X2) only gives q_lam != 0 (two-centre term)
+PASS  R4  mirror image: q00 equal and q_lam opposite (E_PV -> -E_PV) exactly
+PASS  R5  t -> -t (phi -> -phi) is the mirror image: q_lam opposite exactly
+PASS  NEG-CONTROL caught: M11 claiming E_PV(mirror) = +E_PV is rejected
+   torsion curve E_PV(phi)/W  [zeta = 1/5, full all-order model]:
+     t=1/4  phi= 28.07 deg  E_PV/W = +2.813673526295e-02  (enclosure width 4.2e-29)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=1/4
+     t=1/2  phi= 53.13 deg  E_PV/W = +2.658705425655e-02  (enclosure width 8.5e-29)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=1/2
+     t=3/4  phi= 73.74 deg  E_PV/W = +1.978840012203e-02  (enclosure width 2.0e-28)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=3/4
+     t=1    phi= 90.00 deg  E_PV/W = +1.379845266379e-02  (enclosure width 4.3e-28)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=1
+     t=3/2  phi=112.62 deg  E_PV/W = +6.031791472765e-03  (enclosure width 1.6e-27)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=3/2
+     t=2    phi=126.87 deg  E_PV/W = +1.985962437438e-03  (enclosure width 4.1e-27)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=2
+     t=4    phi=151.93 deg  E_PV/W = -2.424810135625e-03  (enclosure width 6.0e-27)
+PASS  R6  gap between Kramers pair 7 and 8 certified at t=4
+PASS  R7  E_PV(phi=53.13 deg) certified NON-zero (enclosure excludes 0)
+PASS  R8  every certified curve value has a definite sign
+     sign pattern: [1, 1, 1, 1, 1, 1, -1]
+PASS  NEG-CONTROL caught: M12 a shifted value (E+1e-6) lies outside the certified enclosure
+   two-centre kernel K_12(phi) = dE_PV(X1)/dzeta(X2) at zeta=0:
+     t=1/2  K_12 = +1.117992794938e-01  (enclosure width 4.6e-28)
+PASS  R9  K_12 certified non-zero at t=1/2
+     t=1    K_12 = +5.751821299270e-02  (enclosure width 5.3e-27)
+PASS  R9  K_12 certified non-zero at t=1
+     t=2    K_12 = +6.076771037721e-03  (enclosure width 1.0e-25)
+PASS  R9  K_12 certified non-zero at t=2
+   vibrational derivatives of E_PV at phi = 90 deg (t = 1):
+     dE_PV/dphi (torsion; dphi/dt = 1 at t=1) = -2.093803054405e-02  (enclosure width 3.2e-27)
+PASS  R10 torsional derivative certified non-zero
+     dE_PV/da    (X-X half-distance stretch)    = -1.040896926492e-03  (enclosure width 1.5e-26)
+PASS  R11 stretch derivative certified non-zero
+PASS  R12 the two derivative runs reproduce the same E_PV enclosure at t=1
+     central difference (h=1e-3) / analytic - 1 = 6.96e-08
+PASS  R13 analytic torsional derivative agrees with central difference to < 1e-4
+   one-centre relativistic channel (SO switched off, only p1/2 radial defect):
+PASS  R14 UNIFORM defect (H -> SHS) on X1 with full crystal field, zeta=0: q_lam == 0 (Cor. D)
+PASS  R15 UNIFORM defect on X1 + SO(X1) + full crystal field: q_lam == 0 (Cor. D + Thm S)
+PASS  R16 observation: hopping-only defect + s-p VECTOR on-site field only, zeta=0: q_lam == 0
+     PV(X1), hopping-only defect 1/10 on X1 + quadrupolar field 2/5, zeta=0: E_PV(X1)/W = +3.847176350251e-04  (enclosure width 2.0e-30)
+PASS  NEG-CONTROL caught: M13 NON-uniform defect + anisotropic on-site field: certified NON-zero one-centre E_PV
+     PV(X1), hopping-only defect 1/10 on X2 only, zeta=0: E_PV(X1)/W = -3.195899256910e-03  (enclosure width 3.7e-29)
+PASS  NEG-CONTROL caught: M14 a defect on the OTHER centre X2 acts like two-centre SO: certified NON-zero
+==============================================================================
+SUMMARY: 58/58 checks passed (14 negative-control mutations caught)
+ALL CHECKS PASSED

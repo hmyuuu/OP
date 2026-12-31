@@ -85,27 +85,70 @@ PASS  core fraction of the Xu-Bohn elastic delay < 1.4% (typical level)
   P_RMT(N_eff >= 0.4), x=1, d=90uK  <= [1.224e-02, 1.224e-02]
 PASS  RMT probability of N_eff >= 0.4 (threshold formula) below 2% for x=1
   single state must lie at E_r <= kT ln(1/N_eff,min) [nK] = [3.663e+02, 3.663e+02]
-PASS  single-state scenario needs 0 < E_r < 450 nK
+PASS  M = 1 only (one dominant narrow state): needs 0 < E_r < 450 nK
   |delta mu| allowed to stay within 4kT over 270 G [mu_B] = [1.059e-04, 1.059e-04]
 PASS  a field-robust single state needs |delta mu| < 1.1e-4 mu_B
   Table S1, B= 30 G: R=[1.600e-02, 2.000e-02] ; beta1*I=[1.490e-02, 1.680e-02] ; R-beta1*I=[-8.010e-04, 5.101e-03] us^-1
   Table S1, B=300 G: R=[1.500e-02, 1.900e-02] ; beta1*I=[1.490e-02, 1.680e-02] ; R-beta1*I=[-1.801e-03, 4.101e-03] us^-1
 PASS  Table S1: dark rate at 300 G is compatible with zero (weak constraint)
-  dense single-channel survival: tau* = (sqrt(pi)/2) tau_c = [2.925e-04, 3.988e-04]
+  ensemble-averaged single-channel survival: tau* = (sqrt(pi)/2) tau_c = [2.925e-04, 3.988e-04]
   <Qcore>_B = <T>_B tau_c   [s]          = [4.661e-05, 7.816e-05]
 PASS  <Qcore>_B (experiment-implied) in [45, 80] us
   |<Qlr>_B|  per |a_s|=100 a0 [s]        = [1.508e-06, 1.508e-06]
   |<Qlr>_MB| per |a_s|=100 a0 [s]        = [9.600e-07, 9.600e-07]
 PASS  long-range delay per 100 a0 is < 2 us (B) and its B/MB ratio is pi/2
-  survival after formation stops: dense single-channel S(t) vs exp(-t/tau_c)
+  survival after formation stops: ENSEMBLE-AVERAGED S(t) vs exp(-t/tau_c)
   (tau_c defined by the initial decay rate; a = t/tau* = 2 (t/tau_c)/sqrt(pi))
     t/tau_c =  1 : S = [4.158e-01, 4.158e-01] ; exp = [3.679e-01, 3.679e-01]
     t/tau_c =  2 : S = [2.102e-01, 2.102e-01] ; exp = [1.353e-01, 1.353e-01]
     t/tau_c =  5 : S = [5.364e-02, 5.364e-02] ; exp = [6.738e-03, 6.738e-03]
     t/tau_c = 10 : S = [1.502e-02, 1.502e-02] ; exp = [4.540e-05, 4.540e-05]
-PASS  S(t) exceeds exp(-t/tau_c) for t >= 2 tau_c (heavy t^-2 tail)
+PASS  ensemble-averaged S(t) exceeds exp(-t/tau_c) for t >= 2 tau_c (t^-2 tail)
 
-[S7] Negative controls (each must FAIL its check)
+[S7] Corollary 3.1': M narrow states (the two-class dichotomy is withdrawn)
+PASS  M-state bound min_j E_j <= kT ln(W/N) <= kT ln(M/N) on 60 random clusters
+  reviewer's cluster: M = 2, w = 1, E_1 = E_2 = kT = 480 nK -> N_eff = 2/e = [7.358e-01, 7.358e-01]
+PASS  2/e in [0.7357, 0.7359]
+PASS  2/e lies strictly inside the measured N_eff box
+PASS  its states (480 nK) lie ABOVE the M = 1 bound (366 nK): M = 1 bound is not general
+PASS  the M-state bound is attained by this cluster: ln(2/(2/e)) = 1 is enclosed (width < 1e-30)
+PASS  E = kT is allowed by the M = 2 bound kT ln(2/N_eff,min)
+  M = 1 : min_j E_j <= kT ln(M/N_eff,min) [nK] = [3.663e+02, 3.663e+02]
+  M = 2 : min_j E_j <= kT ln(M/N_eff,min) [nK] = [6.990e+02, 6.990e+02]
+  M = 3 : min_j E_j <= kT ln(M/N_eff,min) [nK] = [8.937e+02, 8.937e+02]
+  M = 4 : min_j E_j <= kT ln(M/N_eff,min) [nK] = [1.032e+03, 1.032e+03]
+  M = 5 : min_j E_j <= kT ln(M/N_eff,min) [nK] = [1.139e+03, 1.139e+03]
+PASS  M-state bound grows with M (M = 2: 690-710 nK; M = 5: > 1.1 uK)
+  equal-energy pair (w = 1) reproduces the box for E in [nK] = [4.509e+02, 6.990e+02]
+PASS  equal-energy pair window contains 480 nK
+  all states above  1 kT  ->  W = sum_j w_j >= [1.267e+00, 1.267e+00]
+  all states above  2 kT  ->  W = sum_j w_j >= [3.445e+00, 3.445e+00]
+  all states above  5 kT  ->  W = sum_j w_j >= [6.919e+01, 6.919e+01]
+  all states above 10 kT  ->  W = sum_j w_j >= [1.027e+04, 1.027e+04]
+PASS  states all above 5 kT need W >= 70 full-weight states
+  cluster {kT/2, 5 kT}: N_eff = [6.133e-01, 6.133e-01]
+PASS  cluster {kT/2, 5kT}: N_eff in box and min_j E_j <= ln(2/N_eff)
+
+[S8] Isolated resonances: Gamma/d << 1 at d_eff > k_B T
+  Gamma = hbar/tau_c               [nK] = [1.697e+01, 2.315e+01]
+  Gamma/d_eff = <T>_B/(2 pi)            = [2.248e-02, 2.765e-02]
+  Gamma = <T>_B d_eff/(2 pi)       [uK] = [1.380e-02, 2.846e-02]
+PASS  identity: (hbar/tau_c)/(kT/N_eff) == (k_f/K_unit)/(2 pi) (exact, point values)
+PASS  Gamma/d = <T>_B/(2 pi) in [0.022, 0.028], i.e. << 1 (isolated resonances)
+PASS  d_eff > k_BT = 0.48 uK (d_eff/kT = 1/N_eff > 1)
+PASS  Gamma = hbar/tau_c in [16, 24] nK, Gamma/kT < 0.05
+PASS  the two routes to Gamma (hbar/tau_c and <T> d_eff/2pi) overlap
+  ensemble-mean number of resonances in [0, 3kT] = 3 rho kT = [1.399e+00, 2.345e+00]
+PASS  fewer than 2.4 resonances on average in [0, 3 kT] (not a quasi-continuum)
+  Poisson relative s.d. of a single-realisation N_eff = 1/sqrt(2 N) = [7.997e-01, 1.036e+00]
+PASS  Poisson illustration: single-realisation N_eff fluctuates by >= 79% (not self-averaging)
+  hbar gamma_L at 11.3 kW/cm^2     [uK] = [4.057e+01, 4.575e+01]
+  hbar gamma   at 31.7 W/cm^2      [uK] = [1.138e-01, 1.283e-01]
+PASS  light-saturated k_f is taken with hbar gamma_L > 39 d_eff (overlapping regime)
+PASS  at 31.7 W/cm^2 and in the dark, widths stay below d_eff (isolated)
+PASS  Porter-Thomas Laplace transform <e^{-sx}> = (1+2s)^(-1/2) through order s^29 (exact)
+
+[S9] Negative controls (each must FAIL its check)
 OK    mutation detected: M1 sign of dG/dE flipped in Qlr
 OK    mutation detected: M2 factor A dropped from Qcore
 OK    mutation detected: M3 lattice energy-normalisation N^2 = 1/(2 pi s)
@@ -118,8 +161,14 @@ OK    mutation detected: M9 a_s = +abar Ksr(0) (wrong sign)
 OK    mutation detected: M10 Qcore = +2 d(delta)/d(eps)
 OK    mutation detected: M11 abar/beta from AGM(2,1)
 OK    mutation detected: M12 sum rule with K_unit in place of measured k_f
-PASS  all 12 negative-control mutations detected
+OK    mutation detected: M13 M = 1 bound used for the two-state cluster (E = kT allowed?)
+OK    mutation detected: M14 cluster weight exp(+E/kT) instead of exp(-E/kT)
+OK    mutation detected: M15 M-state bound applied to max_j E_j
+OK    mutation detected: M16 Gamma/d = <T>_B (2 pi dropped)
+OK    mutation detected: M17 d_eff = kT N_eff instead of kT/N_eff
+OK    mutation detected: M18 Porter-Thomas transform without the factor 2
+PASS  all 18 negative-control mutations detected
 
 ========================================================================
-checks run: 50 ; failures: 0 ; negative controls: 12
+checks run: 70 ; failures: 0 ; negative controls: 18
 RESULT: ALL CHECKS PASSED
