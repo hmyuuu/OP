@@ -32,12 +32,14 @@ def fsL(Om,Gd,Gs,h=2e-3):
     ep=gs(h,kk,Om,Gd,Gs,y0)[1]; em=gs(-h,kk,Om,Gd,Gs,y0)[1]
     return (ep+em-2*e0)/h**2, kk
 def theory(Om,Gd,Gs):
-    w2=Om**2/4
-    a=(Gd**2+2*Gd+Gs+2)/(2*(1+Gd)**2*(1+Gs)); b=Gd*(1+Gd+Gs)/(2*(1+Gd)**2*(1+Gs))
-    g2=Gd**2*(1-Gd*Gs)**2/(4*(1+Gd)**4*(1+Gs)**2)
-    return 1-a*w2, 1-a*w2-g2*w2**2/(Gs-b*w2)
+    """Eq. (5) of proof.md (corrected): f_pi, f_L, R, m*mu_c."""
+    w2=Om**2/4; D=2*(1+Gd)**2*(1+Gs)
+    a=(Gd**2+2*Gd+Gs+2)/D; b=Gd*(1+Gd+Gs)/D; g=Gd*(1-Gd*Gs)/D
+    Gam=g+a*Gs; bpi=b+2*g*Gs+a*Gs**2
+    R=Gam*w2; m=Gs-bpi*w2
+    return 1-a*w2, 1-a*w2-R*R/m, R, m
 if __name__=="__main__":
  for Om,Gd,Gs in [(0.1,0.6,0.004),(0.1,0.6,0.002),(0.06,0.5,0.0008),(0.06,0.5,0.0004)]:
   fL,kk=fsL(Om,Gd,Gs)
-  tp,tL=theory(Om,Gd,Gs)
+  tp,tL,_,_=theory(Om,Gd,Gs)
   print(Om,Gd,Gs,'num fL=%.6f'%fL,'theory fpi=%.6f fL=%.6f'%(tp,tL),'1-fnum=%.3e 1-fpi=%.3e 1-fL=%.3e'%(1-fL,1-tp,1-tL))

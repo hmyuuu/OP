@@ -9,6 +9,9 @@ PASS  A3 Raman block invariant under common twist
 PASS  B1 min_pi e(q,pi) = (A - B^2/C) q^2/2  (f_L = f_pi - R^2/(m mu_c))
 PASS  B2 drift velocity at pi=0 is V = B*q (R = e_{q pi})
 PASS  B3 f_L <= f_pi with equality iff R = 0 (exact samples)
+PASS  B4 f_L = 1 - chi + 2 lam - eta  (three static responses)
+PASS  B5 fixed crystal momentum: R = 1 - lam/eta, m mu_c = 1/eta
+PASS  B6 Theorem 2 recovered: eta f_L = eta f_pi - (eta - lam)^2
 [C] Theorem 3 (exact second-order stripe energy; 8x8 rational grid,
     per-variable degree argument in proof.md Sec. 5.3 => identity in Gd,Gs)
 PASS  C1 Q0/Om^2  = -(Gd+2)/(16(Gd+1))
@@ -18,30 +21,65 @@ PASS  C4 Qqs/Om^2 = (Gd+Gs+1)/(8(Gd+1)(Gs+1))
 PASS  C5 dQ/dk /Om^2 = (Gd^2+Gd+1)/(8(Gd+1)^2)
 PASS  C6 no linear q or s terms (parity x spin-flip symmetry)
 PASS  C7 contrast: |u^T H^-1 b| = 1/(4(1+Gd))  => C = w/(1+Gd)
+PASS  C8 R/w^2 = Gamma = (Gd+2GdGs+2Gs+Gs^2)/(2(1+Gd)^2(1+Gs)), full pi constraint
+PASS  C9 (Gs - m mu_c)/w^2 = b_pi, full pi constraint
+PASS  C10 Theorem 2' route: Gamma = gamma + a Gs , b_pi = b + 2 gamma Gs + a Gs^2
+PASS  C11 Gamma/gamma = 237/113 = 2.097... at (Gd,Gs) = (0.6,0.16)
 [D] Cross-checks with Martone-Stringari second-order results (exact identities)
 PASS  D1 1-f_pi = a w^2 equals MS Eq.60 second order (c_dx^2/c_dperp^2)
 PASS  D2 spin susceptibility chi = 1/(Gs - b w^2) reproduces MS Eq.54
 PASS  D3 stripe wavevector k1 reproduces MS Eq.21
 PASS  D4 stripe contrast reproduces MS Eq.18
-PASS  D5 R/w^2 = gamma = 4(Qqs - D) = Gd(1-Gd Gs)/(2(1+Gd)^2(1+Gs))
-[E] Predicted signals (exact rationals; leading order in w^2 with Gs = O(w^2))
-  set: MS-Fig1-like (Gdd=1.2E_R, Gss=0.32E_R) ; w_c^2=0.3478  spinodal w^2=0.8999
-     w^2     f_pi     f_L    R=V/v_kick  m*mu_c   Leggett-bound [lo,hi]
-    0.050  0.9687  0.9685   0.00457     0.15111   [0.9902,0.9902]
-    0.100  0.9374  0.9368   0.00913     0.14222   [0.9803,0.9803]
-    0.200  0.8747  0.8720   0.01827     0.12444   [0.9601,0.9601]
-    0.300  0.8121  0.8051   0.02740     0.10666   [0.9396,0.9396]
-  set: small-g_ss (Gdd=0.4E_R, Gss=0.02E_R) ; w_c^2=0.0909  spinodal w^2=0.1202
-     w^2     f_pi     f_L    R=V/v_kick  m*mu_c   Leggett-bound [lo,hi]
-    0.020  0.9832  0.9829   0.00137     0.00834   [0.9930,0.9930]
-    0.040  0.9663  0.9652   0.00274     0.00667   [0.9860,0.9860]
-    0.060  0.9495  0.9461   0.00412     0.00501   [0.9789,0.9789]
-    0.080  0.9326  0.9236   0.00549     0.00334   [0.9718,0.9718]
-PASS  E1 all listed points: stable (m*mu_c>0), 0<f_L<f_pi<1, f_pi below Leggett bound
-PASS  E2 crystal/plane-wave-channel ratio at transition = 1/((1+Gd)(Gd^2+2Gd+2))
+PASS  D5 e_qs/w^2 = gamma = 4(Qqs - D) = Gd(1-Gd Gs)/(2(1+Gd)^2(1+Gs))
+[E] Corrected signals. GP = certified enclosure for the |p|<=9 truncated GP functional
+    (interval Newton; all printed digits certified). LO = leading order, Eq. (5).
+  set: MS-Fig1-like (Gdd=1.2E_R, Gss=0.32E_R) ; w_c^2=0.3478
+     w^2    | GP: f_pi    f_L     f_pi-f_L     R      m*mu_c  R/(gam w^2) | LO: f_pi   f_L     R      m*mu_c
+    0.0001  |  0.99994  0.99994  0.000000  0.000019  0.15998   2.0972    |  0.9999  0.9999  0.00002  0.15998
+    0.0100  |  0.99374  0.99371  0.000023  0.001906  0.15776   2.0871    |  0.9937  0.9937  0.00192  0.15777
+    0.1000  |  0.93717  0.93476  0.002410  0.018173  0.13704   1.9899    |  0.9374  0.9347  0.01915  0.13769
+    0.2000  |  0.87280  0.86245  0.010349  0.034097  0.11234   1.8668    |  0.8747  0.8620  0.03831  0.11539
+    0.2500  |  0.83922  0.82226  0.016961  0.040992  0.09907   1.7954    |  0.8434  0.8214  0.04789  0.10423
+    0.3000  |  0.80396  0.77801  0.025945  0.046944  0.08494   1.7134    |  0.8121  0.7766  0.05746  0.09308
+  set: small-g_ss (Gdd=0.4E_R, Gss=0.02E_R) ; w_c^2=0.0909
+     w^2    | GP: f_pi    f_L     f_pi-f_L     R      m*mu_c  R/(gam w^2) | LO: f_pi   f_L     R      m*mu_c
+    0.0001  |  0.99992  0.99992  0.000000  0.000008  0.00999   1.1227    |  0.9999  0.9999  0.00001  0.00999
+    0.0200  |  0.98316  0.98288  0.000283  0.001531  0.00828   1.1156    |  0.9832  0.9829  0.00154  0.00831
+    0.0400  |  0.96635  0.96493  0.001420  0.003042  0.00652   1.1083    |  0.9663  0.9649  0.00308  0.00661
+    0.0600  |  0.94954  0.94517  0.004370  0.004532  0.00470   1.1007    |  0.9495  0.9451  0.00462  0.00492
+    0.0800  |  0.93274  0.92001  0.012734  0.005999  0.00283   1.0928    |  0.9326  0.9208  0.00616  0.00323
+PASS  E1 interval Newton: every GP state exists, is isolated and is a local minimum (real amplitudes)
+PASS  E2 0 < f_L < f_pi < 1 and m*mu_c > 0 (certified GP)
+PASS  E3 Theorems 2 and 2' hold for the certified GP states (independent linear solves)
+PASS  E4 w->0: R_GP = Gamma w^2 to 1e-3 at w^2=1e-4 (both sets)
+PASS  E5 reviewer point 2: at w^2=0.3, 0.0469 < R_GP < 0.0470 (gamma w^2 = 0.0274)
+PASS  E6 split f_pi-f_L = Gamma^2 w^4/(Gs - b_pi w^2) to 1% at w^2=0.01 (Gss=0.32E_R)
+PASS  E7 f_L: the submitted and the corrected formula both match GP to 6e-5 at w^2=0.01
+PASS  E8 Gs->0: Gamma=gamma, b_pi=b, channel ratio at transition = 1/((1+Gd)(Gd^2+2Gd+2))
+PASS  E9 harmonic cutoff: |p|<=7 and |p|<=9 agree to 1e-6 (f_L, f_pi, R, m*mu_c at w^2=0.3)
 [F] Lemma 4 (plateau extraction error bound), exact arithmetic
 PASS  F1 plateau error bound < 0.035 for the example design
     example bound = 0.0275
+[P] Pinned crystal, V(x) = -|V0| cos(2k1 x), set small-g_ss, w^2 = 0.08 (certified GP)
+    |V0|   | pin on density MAXIMUM: n_2k    f_L(V0)   | on MINIMUM (old scripts): n_2k   'f_L(V0)'   E(min)-E(max)
+    0.003  |                 0.11830   0.92095   |                   -0.11576   0.91861   0.000702
+    0.010  |                 0.12125   0.92207   |                   -0.11279   0.91174   0.002341
+    0.020  |                 0.12547   0.92224   |                   -0.10855   0.82783   0.004681
+PASS  P1 interval Newton certifies all six pinned stationary states
+PASS  P2 reviewer point 1: pin on the maximum gives f_L(V0) = 0.9221, 0.9222
+PASS  P3 the maximum state is stable against sliding (n_2k>0) and lower in E than the minimum state
+PASS  P4 f_L(V0) - f_L(0) lies in (0, 0.0023) for all three pins
+[H] Dictionary to arXiv:2604.01751 (Eqs. 8-11): rho_s/rho0=f_L, rho_fr/rho0=R/(m mu_c),
+    gamma_PMSR=1/R, nu=(rho_s+rho_fr/gamma)/rho0=f_pi
+PASS  H1 their current, spin relation and nu are Theorem 2 in other variables (exact)
+PASS  H2 End Matter responses: rho_fr=eta-lam, rho_laser=chi-lam, rho_n=1-f_L
+    Fig. 3 point (hbar Om_R=2E_R, Gdd=1.2E_R, Gss=0.32E_R); published: 0.82, 0.42, 24.2 (nu = 0.837)
+      |p|<=9: rho_s/rho0=0.8223  rho_fr/rho0=0.4138  gamma=24.40  nu=0.8392  rho_laser/rho0=-0.2360
+      |p|<=3: rho_s/rho0=0.8224  rho_fr/rho0=0.4183  gamma=24.19  nu=0.8397  rho_laser/rho0=-0.2407
+      |p|<=1: rho_s/rho0=0.8276  rho_fr/rho0=0.7349  gamma=16.87  nu=0.8711  rho_laser/rho0=-0.5625
+PASS  H3 Fig. 3 (0.82, 0.42, 24.2) reproduced to every printed digit with harmonics |p|<=3
+PASS  H4 cutoff-converged values (|p|<=9) agree with Fig. 3 within 2%
+PASS  H5 exact susceptibility relation, new Eq. (2'), at every GP point
 [G] Negative controls (each mutation MUST be detected)
 OK    mutation detected: N1 twist identity with wrong detuning shift (+2kRq)
 OK    mutation detected: N2 twist identity without boost term q*p
@@ -55,6 +93,17 @@ OK    mutation detected: N9 susceptibility coefficient off by factor 2
 OK    mutation detected: N10 gamma = 4(Qqs + D)
 OK    mutation detected: N11 wrong kinetic gap for the +3k harmonic
 OK    mutation detected: N12 Schur result dropped (f_L = f_pi): crystal channel must matter
-PASS  G0 at least 8 negative controls detected (12/12)
+OK    mutation detected: N13 submitted drift law R = gamma w^2 against GP at w->0
+OK    mutation detected: N14 submitted gamma in place of Gamma, full pi constraint
+OK    mutation detected: N15 O(Om^2) momentum of the small components dropped (pi = k1 s)
+OK    mutation detected: N16 submitted b in place of b_pi
+OK    mutation detected: N17 split computed with gamma instead of Gamma
+OK    mutation detected: N18 pin on the density minimum (submitted pinstatic/pinschur) gives 0.9221, 0.9222
+OK    mutation detected: N19 pin on the density minimum is stable against sliding and lower in E
+OK    mutation detected: N20 dictionary with rho_fr = R^2/(m mu_c)
+OK    mutation detected: N21 two-harmonic ansatz |p|<=1 reproduces Fig. 3 of arXiv:2604.01751
+OK    mutation detected: N22 submitted Eq. (2') 1/(m mu_c) = k1^2 chi as an exact relation
+OK    mutation detected: N23 Theorem 2' with the wrong sign of the detuning shift
+PASS  G0 at least 8 negative controls detected (23/23)
 ========================================================================
-RESULT: ALL 22 CHECKS PASSED; 12/12 negative controls detected.
+RESULT: ALL 45 CHECKS PASSED; 23/23 negative controls detected.

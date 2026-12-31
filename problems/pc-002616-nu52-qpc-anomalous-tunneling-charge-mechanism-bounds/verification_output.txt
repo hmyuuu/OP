@@ -1,0 +1,65 @@
+PC-2616 verification
+
+A. Exact scaling-dimension statements (rational arithmetic)
+[PASS] A1 dims() at gc=gn=1 equals (|C|+1)/16 and 1/4 for all 16 orders
+[PASS] A2 smallest dimension always at charge e/4 or e/2 (16 orders, 27x27 (gc,gn) grid)
+[PASS] A3 e/2 leading AND mound-like: impossible for C=-1,0,1; else gn > (6-psi)/(2N) | grid minimum gn: C=-7:1, C=-5:3/2, C=-3:3, C=-2:7/2, C=2:7/2, C=3:3, C=5:3/2, C=8:1
+[PASS] A4 largest T-drop of a fixed-amplitude channel, 46->76 mK, is (76/46)^2 | 2.7297
+
+B. Inequalities
+[PASS] B1 f(q) increasing and convex, t f(Q/t) >= f(Q), so fitted e* <= Q/t
+[PASS] B2 thermal limit f(q) -> q^2 V/(6T): fitted e*^2 is the mean of q^2 | ratio 0.999976
+[PASS] B3 T^2 G_q(T) non-decreasing for 15 exponent pairs, with cutoffs | smallest step ratio 1.0648
+
+C. Published data against charge ceilings
+   Fig.2a: T=10 mK, n=100, t(1-t)=0.0339 from printed curves (rel. rms 0.030), e*=0.850 (offset free), 0.900 (no offset), scatter 0.37
+   Fig.5a: T=46 mK, n=50, t(1-t)=0.0534 from printed curves (rel. rms 0.028), e*=0.505 (offset free), 0.510 (no offset), scatter 0.42
+   Fig.5b: T=76 mK, n=48, t(1-t)=0.0814 from printed curves (rel. rms 0.009), e*=0.205 (offset free), 0.245 (no offset), scatter 0.45
+[PASS] C1 digitised points give back the published e* = 0.8, 0.5, 0.25 within 0.1
+[PASS] C2 all six points with t>0.85 (T~10 mK) lie above the {e/4,e/2} ceiling 0.5/t | z = 2.7 4.4 2.0 1.4 1.3 1.3, Stouffer 5.4
+[PASS] C3 Fig.2a: best {e/4,e/2} mixture is pure e/2 and is rejected | chi2(100 pts) for q=1/4,1/2,3/4,1: 571 254 110 126
+[PASS] C4 current fraction carried by charge > e/2 at t=0.95, 10 mK | >= 0.44 if max charge e (0.34 at e*-1 sigma), >= 0.87 if max charge 3e/4
+   Q=0.50: conductance fraction at 46 mK 1.000 [0.924,1.000]; at 76 mK 0.000 [0.000,0.046]; G_Q drop >= 13.2
+   Q=0.75: conductance fraction at 46 mK 0.490 [0.446,0.534]; at 76 mK 0.000 [0.000,0.020]; G_Q drop >= 14.6
+   Q=1.00: conductance fraction at 46 mK 0.324 [0.296,0.354]; at 76 mK 0.000 [0.000,0.012]; G_Q drop >= 16.2
+[PASS] C5 G_Q falls 46->76 mK by more than any fixed-amplitude channel can (2.73) | min drop 13.2, so |t_Q|^2 itself falls >= 4.8 x
+   Fig.1c V= 12.3 uV n= 8 1-t=0.028 S=1.66+-0.19  e*(integrated I)=0.964  e*(local t)=0.964  excess over e/4=1.43  I_{e/2}=1.05 uV G
+   Fig.1c V= 20.1 uV n= 7 1-t=0.030 S=2.31+-0.08  e*(integrated I)=0.789  e*(local t)=0.728  excess over e/4=1.82  I_{e/2}=1.23 uV G
+   Fig.1c V= 29.8 uV n=12 1-t=0.038 S=2.83+-0.10  e*(integrated I)=0.605  e*(local t)=0.488  excess over e/4=1.94  I_{e/2}=1.30 uV G
+   Fig.1c V= 42.8 uV n=13 1-t=0.047 S=3.94+-0.13  e*(integrated I)=0.526  e*(local t)=0.382  excess over e/4=2.37  I_{e/2}=1.60 uV G
+   Fig.1c V= 57.6 uV n=16 1-t=0.062 S=5.07+-0.13  e*(integrated I)=0.444  e*(local t)=0.281  excess over e/4=2.54  I_{e/2}=1.74 uV G
+   Fig.1c V= 73.1 uV n=14 1-t=0.078 S=6.32+-0.16  e*(integrated I)=0.379  e*(local t)=0.221  excess over e/4=2.46  I_{e/2}=1.72 uV G
+   Fig.1c V= 91.6 uV n=22 1-t=0.090 S=7.51+-0.16  e*(integrated I)=0.308  e*(local t)=0.184  excess over e/4=1.62  I_{e/2}=1.15 uV G
+[PASS] C6 Fig.1c: e* with integrated current falls monotonically and stays >= e/4 | 0.96 -> 0.31; local-t analysis ends at 0.18
+[PASS] C7 multi-charge current saturates in V; V^(gc-1) with gc=2.8 would grow | observed ratio 0.72, power law 3.94
+
+D. e/2-agglomerate model of arXiv:1102.5666
+[PASS] D1 published parameters reproduce the published effective charges within 0.04 | 0.470 0.416 0.304 0.268 0.264 vs 0.502 0.443 0.329 0.288 0.283
+[PASS] D2 amplitudes frozen at 27 mK values: e* stays > 0.38 up to 86 mK (measured 0.26) | 0.470 0.446 0.428 0.412 0.406
+[PASS] D3 same parameters at 12 mK stay below e/2 (measured 0.73-0.85) | 0.492; fitted |t_2|^2 changes 286 x over 27-86 mK
+
+E. Edge heating: charge e/4 plus 4kG(T_h-T), T_h^2 = T^2 + kappa V^2
+   Fig.2a: kappa=0.0244 [0.0222,0.0264] mK^2/uV^2, chi2=81 for n=100
+   Fig.5a: kappa=0.0274 [0.0248,0.0298] mK^2/uV^2, chi2=56 for n=50
+   Fig.5b: kappa=0.0000 [0.0000,0.0012] mK^2/uV^2, chi2=55 for n=48
+[PASS] E1 one kappa describes 10 and 46 mK (150 points) | kappa=0.0256 chi2=140; heating 0.50 mK at 10 mK/20 uV, 0.69 mK at 46 mK/50 uV
+[PASS] E2 energy budget allows it | needs 1.8 % of the partition heat per unit central charge
+[PASS] E3 the same kappa fails at 76 mK | chi2 250 vs 55 without heating (n=48)
+[PASS] E4 the same kappa fails at high bias in Fig.1c | predicted 37.1, available excess 1.62
+
+F. Negative controls (each mutated check must fail)
+[PASS] N1 charge-independent dimension (m^0 instead of m^2) in A2 -> check fails
+[PASS] N2 give C=-1,0,1 orders a neutral boson in A3 -> check fails
+[PASS] N3 ceiling charge e instead of e/2 in C2 -> check fails
+[PASS] N4 points lowered by 0.3e in C2 -> check fails
+[PASS] N5 tanh in place of coth in B2 -> check fails
+[PASS] N6 steeper law T^-6 allowed for a channel in C5 -> check fails
+[PASS] N7 46 and 76 mK data swapped in C1 -> check fails
+[PASS] N8 local t instead of integrated current in C6 -> check fails
+[PASS] N9 unrenormalised gc=gn=1 in D1 -> check fails
+[PASS] N10 published T-dependent amplitudes kept in D2 -> check fails
+[PASS] N11 kappa = 0 in E1 -> check fails
+[PASS] N12 amplitude t(1-t) doubled in C3 -> check fails
+
+33 checks, 0 failed, 12 negative controls
+RESULT: ALL CHECKS PASSED

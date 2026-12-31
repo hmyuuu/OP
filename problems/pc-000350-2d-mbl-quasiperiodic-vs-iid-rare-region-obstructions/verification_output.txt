@@ -1,0 +1,54 @@
+PC-350 verifier: first-order resonance geometry of 2D potentials
+precision = 220 bits; pi in [3.141592653589793238462643383279, 3.141592653589793238462643383279]
+
+[PASS] C1     Machin pi enclosure; sin(pi)~0, cos(pi)~-1, sin(pi/6)~1/2
+[PASS] C2a    cos2pi(t+b)-cos2pi t = -2 sin(pi b) sin(pi(2t+b)) at 32 points
+[PASS] C2b    cos A + cos B = 2 cos((A+B)/2) cos((A-B)/2) at 32 points
+[PASS] C3     Lemma 2 certified for golden b=(sqrt5-1)/2: kappa in [0.67549029, 0.67549030]
+[PASS] C3     Lemma 2 certified for beta=721/1000: kappa in [0.98344520, 0.98344521]
+[PASS] C3     Lemma 2 certified for beta=693/1000: kappa in [0.93654988, 0.93654989]
+[PASS] C4     hop i->j on Z^2: interaction change in U*{-3..3}, all attained (64 configs)
+[PASS] C5     Lemma 3: all 55x55 (X*,Y*) on 9x9 grid -> every cluster in a 2x2 box
+
+Thresholds W_0 = eta/kappa (eta = eps + 3|U|):
+  S-model (b golden, hop J/2, V=J, eps=J/2): eta=3.500J, W_0 <= 5.181422 J
+  card model, frequencies (0.721,0.693), eps=J, U=J: eta=4.000J, amplitude A_0 <= 4.270996 J (W_q=4A_0 <= 17.083981 J)
+[PASS] C6a    S-model at W=W_0(1+2^-20), phases (13/97,71/113): no consecutive resonant bonds (400+400), clusters in 2x2
+[PASS] C6b    S-model at W=W_0(1+2^-20), phases (0,1/2): same
+[PASS] C6c    frequencies (0.721,0.693) at A=A_0(1+2^-20): no consecutive resonant bonds, clusters in 2x2
+[PASS] C6d    sharpness (eta-graph): S-model at W=0.9 eta/kappa has consecutive bonds |dV|<eta at x=0,1
+[PASS] C6e    sharpness (actual, m=0 hops): S-model at W=0.9 eps/kappa has consecutive bonds |dV|<eps at x=0,1
+
+[PASS] C7a    exact Q(sqrt5): orbit {k b}, k<N, has <=3 distinct gap lengths for 2<=N<90
+[PASS] C7b    max gap non-increasing along N=1,2,3,5,...,89
+Product (NS) model rows: c_y = cos(2pi(b y+psi)); row is a resonant line if 4W|sin pi b||c_y| < eps
+  W=10.0J eps=J/2: s=0.01341153, arc>=0.00426915, every 377 consecutive rows contain a resonant infinite row
+  W=30.0J eps=J/2: s=0.00447051, arc>=0.00142301, every 987 consecutive rows contain a resonant infinite row
+  W=100.0J eps=J/2: s=0.00134115, arc>=0.00042690, every 4181 consecutive rows contain a resonant infinite row
+[PASS] C8a    bounded-gap theorem for resonant rows (exact gap computation, minimal N)
+[PASS] C8b    NS row with |c_y|~6.3e-5 at W=30J: all 300 bonds certified |dV|<J/2
+
+[PASS] C9a    SAW counts c_1..c_11 = [4, 12, 36, 100, 284, 780, 2172, 5916, 16268, 44100, 120292] match OEIS A001411 and c_n <= 4*3^(n-1)
+[PASS] C9b    iid uniform width W=30J, eta=3.5J: P(cluster>=6)<=0.196427, P(cluster>=11)<=0.021096
+[PASS] C9c    iid: P(straight 10-site path, all bonds |dV|<eps=J/2) >= (eps/W)^9 = 0.992e-16 > 0 (Borel-Cantelli II)
+
+[PASS] C10    S-model beta_x=beta_y=b, phi_x-phi_y=-(1/2+1e-5), A=30J: 300 diagonal steps certified |dV|<J/100
+
+Negative controls (each mutated claim must FAIL):
+[PASS] N1     mutation rejected: kappa := 2 sin^2(pi b) only (drop |sin 2 pi b| branch), golden b
+[PASS] N2     mutation rejected: beta = 1/2 (kappa must vanish)
+[PASS] N3     mutation rejected: coordination 3 instead of 4 in interaction count
+[PASS] N4     mutation rejected: allow consecutive bond positions in Lemma 3
+[PASS] N5     mutation rejected: SAW bound 4*2^(n-1)
+[PASS] N6     mutation rejected: S-model window claim at W = 0.9 eta/kappa (below threshold)
+[PASS] N7     mutation rejected: Machin coefficient 4 -> 5
+[PASS] N8     mutation rejected: wrong sign in difference identity
+[PASS] N9     mutation rejected: drop factor 2 in product identity
+[PASS] N10    mutation rejected: arc length 2*arcsin(s)/pi at W=30J gives N=610; true arc not covered
+[PASS] N11    mutation rejected: replace product potential by separable sum: row is not a resonant line
+[PASS] N12    mutation rejected: beta = 1/2, phase 1/4 (period 2, V=0 on every site): kappa=0, adjacent resonant ladders
+[PASS] N13    mutation rejected: unequal frequencies beta_y = b + 1/50: diagonal is not flat
+
+positive checks passed: 21/21
+negative controls rejected: 13/13
+OVERALL: PASS

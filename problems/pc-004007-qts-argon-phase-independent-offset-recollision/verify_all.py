@@ -3,12 +3,16 @@
 """
 verify_all.py -- PC-4007 (PC-004007) verifier.
 
-Claim under test (Partial Result):
-  Sequential ionization through XUV-created excited Ar+ states (and through
-  ground-state Ar+) cannot account for the phase-independent Ar2+ offset in the
-  argon quantum-trajectory-selector (QTS) experiments at the measured
-  conditions; the 2.4 um offset is dominantly polarization-sensitive
-  (recollision-correlated).
+Claims under test (Partial Result, revised after review of Issue #15889):
+  * 2.4 um: >= 73 % of the phase-independent Ar2+ offset vanishes for near-CP
+    light (recollision-type).
+  * 1.77 um: the two-color background does NOT depend on polarization, so it is
+    NOT mainly recollision (recollision share <= 15 %, or <= 27 % if the other channels
+    are up to 1.13x stronger in CP).  The earlier recollision claim is withdrawn.
+  * NIR tunnelling of XUV-made ground-state Ar+ is excluded; IR-assisted XUV
+    production of bright Ar+* is NOT excluded at 1.77 um; XUV-XUV ionization of
+    Ar+ is open and is bounded by intensity and delay scaling.
+  * No tested launch-profile limit reproduces the measured offset fractions.
 
 Design rules:
   * Python standard library only (fractions). No network. Single thread.
@@ -16,8 +20,8 @@ Design rules:
     rational interval arithmetic (precision 2^-200). Floats are used only to
     PRINT numbers, never to decide a check.
   * Digitized experimental inputs are entered as rational intervals whose
-    widths are the stated digitization uncertainties (see proof.md, Sec. 2).
-  * At the end, >= 5 negative controls (deliberate mutations of inputs or of
+    widths are the stated digitization uncertainties (see proof.md, Sec. 1.1).
+  * At the end, 19 negative controls (deliberate mutations of inputs or of
     physics) are run; each one MUST make its target check fail.
 
 Run:  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
@@ -386,7 +390,7 @@ AR2_TERMS = [
 E_BRIGHT_MIN = AR2_TERMS[1][1]  # lowest Ar II level above 3s3p6 2S
 
 # ---------------------------------------------------------------------------
-# 3. Experimental conditions and digitized data (see proof.md Sec. 2)
+# 3. Experimental conditions and digitized data (see proof.md Sec. 1.1)
 # ---------------------------------------------------------------------------
 LAM_177 = 1770
 LAM_24 = 2400
@@ -444,7 +448,12 @@ NPLUS_RATIO_24_VS_13p5 = F("1.6")
 
 # thesis Fig. 4.11 (1.77 um, ~25 TW): LP min, LP max, CP level
 FIG411_LPMIN = Iv(F("0.94"), F("1.06"))
-FIG411_CP = Iv(F("1.01"), F("1.13"))
+FIG411_CP = Iv(F("1.01"), F("1.13"))      # mean CP level
+FIG411_CPMIN = Iv(F("0.94"), F("1.06"))   # minimum of the CP trace (sinusoidal fit)
+# suppression of the 2w modulation LP -> CP: thesis text "factor of 7", BNL slide
+# "factor of 8"; the interval is wider than both
+FIG411_MOD_SUPPR = Iv(F("5"), F("10"))
+K_CP_MAX = F("1.13")   # largest CP/LP enhancement of a non-recollision channel (see C16)
 
 # PRL Fig. 3 / thesis Fig. 5.26 (2.4 um, 13 TW): offset relative to model peak
 PRL3_OFFSET_FRAC = Iv(F("0.14"), F("0.20"))
@@ -456,7 +465,10 @@ PRL5_CP = Iv(F("0.01"), F("0.035"))
 # literature cross-section envelopes (Mb), deliberately generous
 SIG_AR_MIN = F("25")      # Ar total, 15.8-17.6 eV (Samson & Stolte: ~29-36 Mb)
 SIG_3S_MAX = F("10")      # Ar 3s (+3s3p6np resonances), 27-32 eV, harmonic-averaged (true <~2)
+SIG_3S_DATA = F("2")      # about 2x the largest measured Ar 3s value (1.04 Mb, 29-38 eV)
 SIG_SAT_MAX = F("4")      # bright Ar+* production, 32-43 eV
+SIG_ARP_PEAK = F("200")   # Ar+ photoionization: above every measured 10 meV peak (~165 Mb)
+SIG_ARP_AVG = F("40")     # Ar+ photoionization averaged over a harmonic (21.4 Mb at 29.5 eV)
 SIG_DPI_MAX = F("2")      # Ar2+ direct double photoionization, 43-60 eV
 
 # digitized harmonic field amplitudes and spectral phases (rad)
@@ -613,7 +625,7 @@ def claim_C2(lam177=LAM_177_RANGE, lam24=LAM_24_RANGE, e3s=None):
         ok = ok and det177 * photon_eV(lam) < Eb and 43 * photon_eV(lam) >= E3s
         ok = ok and 41 * photon_eV(lam) < E3s
     return report("C2", ok,
-                  "first harmonic reaching (3s-hole, bright Ar+*, Ar2+): %s; highest "
+                  "no IR photons: first harmonic reaching (3s-hole, bright Ar+*, Ar2+): %s; highest "
                   "detected: H45 (1.77um, %s eV), H56 (2.4um, %s eV)" %
                   ("; ".join("%s q=%s" % r for r in rows),
                    fmt(45 * photon_eV(LAM_177), 5), fmt(56 * photon_eV(LAM_24), 5)))
@@ -739,8 +751,33 @@ def r_off_min_24():
     return Iv(phi_lo) * num / FIG44_ARP, phi
 
 
+def barrier_drop(Fv):
+    """Lowering 2 sqrt(Z F) (eV) of the escape barrier of the first electron, Z = 1."""
+    return isqrt_iv(Iv.c(Fv)) * 2 * E_H
+
+
+def open_orders(tab, lam, E, Fv, qmin):
+    """Detected orders q >= qmin whose deficit E - q hw is below the barrier drop."""
+    drop = barrier_drop(Fv)
+    out = []
+    for q in sorted(tab):
+        deficit = E - q * photon_eV(lam)
+        if q >= qmin and le(Iv(deficit), drop):
+            out.append(q)
+        elif q >= qmin and not lt(drop, Iv(deficit)):
+            raise ValueError("undecided barrier comparison")
+    return out
+
+
+def flux_ratio(tab, qs, qref):
+    tot = Iv(0)
+    for q in qs:
+        tot = tot + S_iv(tab, q)
+    return tot / S_iv(tab, qref)
+
+
 def claim_C6(p2s_24):
-    """3s-hole doorway budget at 1.77 um, 24 TW."""
+    """3s-hole doorway budget at 1.77 um, 24 TW, without and with IR assistance."""
     roff, phi = r_off_min_24()
     num = Iv(0)
     for q in (39, 41, 43, 45):
@@ -749,16 +786,24 @@ def claim_C6(p2s_24):
     n3s = frac * SIG_3S_MAX / SIG_AR_MIN
     r3s = n3s * Iv(p2s_24.hi)
     share = r3s / roff
-    ok = share.hi < F("0.15")
+    # IR-assisted creation: every harmonic within the barrier drop of 29.24 eV
+    qs = open_orders(S177, LAM_177, IP_AR + AR2_2S, field_LP(24), 25)
+    fr = flux_ratio(S177, qs, 23)
+    sh_ir = fr * SIG_3S_MAX / SIG_AR_MIN * Iv(p2s_24.hi) / roff
+    sh_ir2 = fr * SIG_3S_DATA / SIG_AR_MIN * Iv(p2s_24.hi) / roff
+    ok = share.hi < F("0.15") and qs[0] == 31 and sh_ir.hi < F("0.40") and \
+        sh_ir2.hi < F("0.08")
     return report("C6", ok,
                   "R_off(1.77um,24TW) >= %s per Ar+ (offset fraction %s); 3s-hole "
-                  "population <= %s per Ar+; R_3s <= %s => share <= %s" %
+                  "population <= %s per Ar+; R_3s <= %s => share <= %s (H39-H45, 10 Mb); with "
+                  "IR-assisted creation from all H>=%d: share <= %s (10 Mb), <= %s (2 Mb)" %
                   (fmt(roff.lo, 3), ivfmt(phi, 3), fmt(n3s.hi, 3), fmt(r3s.hi, 3),
-                   fmt(share.hi, 3)))
+                   fmt(share.hi, 3), qs[0], fmt(sh_ir.hi, 3), fmt(sh_ir2.hi, 3)))
 
 
 def claim_C7():
-    """Hidden-flux requirement for bright doorways and for XUV-only DPI (1.77 um)."""
+    """Hidden-flux requirement WITHOUT IR assistance (1.77 um). See C15 for the
+    IR-assisted case, which removes this exclusion for bright doorways."""
     roff, _ = r_off_min_24()
     f_sat = roff.lo * SIG_AR_MIN / SIG_SAT_MAX
     f_dpi = roff.lo * SIG_AR_MIN / SIG_DPI_MAX
@@ -772,7 +817,7 @@ def claim_C7():
     ok = rr < 1 and f_sat > 4 * f_ext.hi / F("1.4") and f_ext.hi < f_sat
     ratio = Fr(f_sat) / f_ext.hi
     return report("C7", ok,
-                  "bright-doorway route needs >= %s of the H23 photon number above 32.17 eV "
+                  "no IR assistance: bright-doorway route needs >= %s of the H23 photon number above 32.17 eV "
                   "(DPI route: >= %s above 43.39 eV); geometric extrapolation of the "
                   "measured cutoff (decay ratio <= %s per order) gives <= %s, i.e. "
                   "required/extrapolated >= %s; measured content 29.2-31.5 eV: %s" %
@@ -792,16 +837,16 @@ def claim_C8(cp=PRL5_CP, lpmin=PRL5_LPMIN):
     return report("C8", ok,
                   "PRL Fig.5 (2.4um,14TW): CP/LP-offset <= %s; saturated sequential "
                   "doorways and XUV-only channels give equal LP and CP yields => they "
-                  "carry <= %s of the 2.4um offset; a CP-sensitive sequential channel "
-                  "needs the 2S doorway (q>=%d) or a bright doorway (q>=%d); highest "
-                  "detected harmonic q=%d" %
+                  "carry <= %s of the 2.4um offset; without IR assistance a CP-sensitive "
+                  "sequential channel needs the 2S doorway (q>=%d) or a bright doorway "
+                  "(q>=%d); highest detected harmonic q=%d (IR-assisted case: C15, C16)" %
                   (fmt(share.hi, 3), fmt(share.hi, 3),
                    q_min_reaching(IP_AR + AR2_2S, LAM_24_RANGE[0], "even"),
                    q_min_reaching(IP_AR + E_BRIGHT_MIN, LAM_24_RANGE[0], "even"), max(S24)))
 
 
 def claim_C9(ratio_34=NPLUS_RATIO_34_VS_13p5, ratio_24=NPLUS_RATIO_24_VS_13p5):
-    """1.77 um intensity scaling and the Fig. 4.11 tension."""
+    """1.77 um intensity scaling of channels with a fixed yield per ion."""
     I0, n0, mn0, mx0 = FIG46[0]
     I6, n6, mn6, mx6 = FIG46[6]
     I3, n3, mn3, mx3 = FIG46[3]
@@ -817,13 +862,25 @@ def claim_C9(ratio_34=NPLUS_RATIO_34_VS_13p5, ratio_24=NPLUS_RATIO_24_VS_13p5):
     ok = share34.hi < F("0.5") and lt(pred_cp24, meas_cp) and order
     return report("C9", ok,
                   "offset growth O(34)/O(13.5) >= %s while N+ grows <= %s: N+-proportional "
-                  "(saturated or XUV-only) channels carry <= %s of the 34 TW offset; same "
-                  "logic predicts CP/LP-offset(25TW) <= %s vs Fig.4.11 value %s => tension" %
+                  "(saturated or XUV-only) channels carry <= %s of the 34 TW offset and <= %s "
+                  "of the 24 TW offset; measured CP/LP background at 25TW is %s => such "
+                  "channels alone do not account for the polarization-independent background" %
                   (fmt((O34 / O135).lo if O135.hi > 0 else 0, 3), fmt(ratio_34, 3),
                    fmt(share34.hi, 3), fmt(pred_cp24.hi, 3), ivfmt(meas_cp, 3)))
 
 
+_FLOOR_CACHE = {}
+
+
 def floor_ratio(amps, qs, step, K=360):
+    """Memoized floor_ratio_eval (pure function of its arguments)."""
+    key = (tuple((q, amps[q]) for q in qs), step, K)
+    if key not in _FLOOR_CACHE:
+        _FLOOR_CACHE[key] = floor_ratio_eval(amps, qs, step, K)
+    return _FLOOR_CACHE[key]
+
+
+def floor_ratio_eval(amps, qs, step, K=360):
     """Certified bounds on min/max of r(th)=|sum a_q e^{i(m th+phi_q)}|^2 over a period.
     Returns (lower bound of min/max, upper bound of min/max)."""
     q0 = min(qs)
@@ -885,7 +942,7 @@ def claim_C10(ar177=None, ar24=None):
                   (fmt(f_up, 3), fmt(a_lo, 3), fmt(g_up, 3), fmt(b_lo, 3), fmt(h_up, 3)))
 
 
-def claim_C11():
+def claim_C11(rec177=None):
     """Wavelength contrast of the high-energy APT content vs offset contrast."""
     c41 = (S_iv(S177, 41) / S_iv(S177, 23)).lo
     c56 = (S_iv(S24, 56) / S_iv(S24, 32)).hi
@@ -901,13 +958,20 @@ def claim_C11():
         frac177_lo = min(frac177_lo, ph.lo)
     off_ratio_hi = frac177_hi / PRL3_OFFSET_FRAC.lo
     needed = contrast / off_ratio_hi
-    ok = contrast > 30 and needed > 5 and frac177_lo > PRL3_OFFSET_FRAC.hi
+    # polarization-independent part of the offset fraction at each wavelength
+    rec = recollision_share_177()[1].hi if rec177 is None else rec177
+    pi177 = (1 - rec) * frac177_lo
+    pi24 = (PRL5_CP / (PRL5_LPMIN - PRL5_NIR_LP)).hi * PRL3_OFFSET_FRAC.hi
+    ok = contrast > 30 and needed > 5 and frac177_lo > PRL3_OFFSET_FRAC.hi and \
+        pi177 > 3 * pi24
     return report("C11", ok,
                   "high-energy APT content 1.77um/2.4um >= %s; offset fraction 1.77um in "
-                  "[%s, %s] vs 2.4um %s (ratio <= %s); a leakage-driven offset at both "
+                  "[%s, %s] vs 2.4um %s (ratio <= %s); ONE leakage origin at both "
                   "wavelengths would need the recollision peak per Ar+ to be >= %s x larger "
-                  "at 1.77um" % (fmt(contrast, 3), fmt(frac177_lo, 3), fmt(frac177_hi, 3),
-                                 ivfmt(PRL3_OFFSET_FRAC, 3), fmt(off_ratio_hi, 3), fmt(needed, 3)))
+                  "at 1.77um; polarization-independent offset fraction: >= %s (1.77um) vs "
+                  "<= %s (2.4um)" % (fmt(contrast, 3), fmt(frac177_lo, 3), fmt(frac177_hi, 3),
+                                 ivfmt(PRL3_OFFSET_FRAC, 3), fmt(off_ratio_hi, 3), fmt(needed, 3),
+                                 fmt(pi177, 3), fmt(pi24, 3)))
 
 
 # thesis Fig. 4.10 (1.77 um, 31 TW, coarse large-delay scan, units 1e4 counts)
@@ -956,9 +1020,240 @@ def claim_C13(fig46=None):
     ok = growth > 6 and spread < 3 and lo > F("0.25")
     return report("C13", ok,
                   "1.77um, 13.5-34 TW: offset grows >= %s x, but offset/modulation stays in "
-                  "[%s, %s] (spread <= %s x); central values %s" %
+                  "[%s, %s] (spread <= %s x); central values %s (a scaling fact only: it does "
+                  "not identify recollision, see C14)" %
                   (fmt(growth, 3), fmt(lo, 3), fmt(hi, 3), fmt(spread, 3),
                    ", ".join(fmt((r[2] - r[1]) / (r[3] - r[1]), 2) for r in rows)))
+
+
+def recollision_share_177(cpmin=FIG411_CPMIN, k=K_CP_MAX):
+    """(CP background)/(LP minimum) and the resulting recollision share x of the LP
+    offset.  With O_CP <= (1-x) O k + x O / s, k = largest CP/LP ratio of the other
+    channels and s = suppression of recollision in CP:
+    x <= (k - O_CP/O_LP) / (k - 1/s)."""
+    ratio = cpmin / FIG411_LPMIN          # not subtracting NIR-only LP is conservative
+    x_hi = (k - ratio.lo) / (k - 1 / FIG411_MOD_SUPPR.lo)
+    x_hi = min(Fr(1), max(Fr(0), x_hi))
+    return ratio, Iv(0, x_hi)
+
+
+def claim_C14(cpmin=FIG411_CPMIN):
+    """Reviewer point 1: polarization test of the two-color background at 1.77 um."""
+    ratio, x1 = recollision_share_177(cpmin, Fr(1))
+    x = recollision_share_177(cpmin)[1]
+    ok = ratio.lo > F("0.85") and x1.hi < F("0.15") and x.hi < F("0.27")
+    return report("C14", ok,
+                  "Fig.4.11 / BNL slide (1.77um, 25TW): CP background / LP minimum in %s "
+                  "while the 2w modulation drops 7-8 x => recollision share of the 1.77um "
+                  "offset <= %s (other channels not stronger in CP), <= %s (up to %s x stronger); "
+                  "the recollision-type claim for 1.77um is withdrawn" %
+                  (ivfmt(ratio, 3), fmt(x1.hi, 3), fmt(x.hi, 3), fmt(K_CP_MAX, 3)))
+
+
+def n_ir_min(E, q, lam):
+    """Smallest n >= 0 with (q + n) hw >= E (weak-field photon count)."""
+    n = 0
+    while (q + n) * photon_eV(lam) < E:
+        n += 1
+    return n
+
+
+def claim_C15(n_allowed=99, e_bright=None):
+    """Reviewer point 2a: IR-assisted XUV production of excited Ar+ (energy, budget)."""
+    Eb = (IP_AR + E_BRIGHT_MIN) if e_bright is None else e_bright
+    E3s = IP_AR + AR2_2S
+    n = dict((q, n_ir_min(Eb, q, LAM_177)) for q in (41, 43, 45))
+    ok = n == {41: 5, 43: 3, 45: 1} and n[45] <= n_allowed
+    ok = ok and n_ir_min(Eb, 45, 1760) == 1 and n_ir_min(Eb, 45, 1780) == 2
+    ok = ok and n_ir_min(E3s, 41, LAM_177) == 1 and n_ir_min(E3s, 56, LAM_24) == 1
+    ok = ok and n_ir_min(Eb, 56, LAM_24) == 7
+    e46 = 46 * photon_eV(LAM_177)
+    roff, _ = r_off_min_24()
+    need = roff.lo * SIG_AR_MIN / SIG_SAT_MAX      # flux ratio needed at 4 Mb
+    f45 = flux_ratio(S177, [45], 23)
+    f4345 = flux_ratio(S177, [43, 45], 23)
+    share45 = f45.hi / need
+    ok = ok and share45 < F("0.45") and f4345.lo > need     # H43+H45: NOT excluded
+    qs = open_orders(S177, LAM_177, Eb, field_LP(24), 25)
+    fb = flux_ratio(S177, qs, 23)
+    sig_need = roff.lo * SIG_AR_MIN / fb.hi
+    # central values: phi=1.32/2.67, Ar2+ = 0.1675, Ar+ = 575, sigma_Ar = 33 Mb
+    roff_c = F("1.32") / F("2.67") * F("0.1675") / 575
+    sig_c = roff_c * 33 * S177[23] / sum(S177[q] for q in qs)
+    q24 = open_orders(S24, LAM_24, Eb, field_LP(14), 34)
+    fb24 = flux_ratio(S24, q24, 32)
+    ok = ok and qs[0] == 35 and q24[0] == 48 and fb.lo / need > 1 and \
+        (fb / fb24).lo > 50 and sig_need < F("0.2")
+    return report("C15", ok,
+                  "H45+1 IR photon = %s eV > %s eV (IR photons to bright Ar+*: H45 %d, H43 %d, "
+                  "H41 %d; H56 at 2.4um %d; to the 3s hole: H41 1, H56 1); H45 alone at 4 Mb "
+                  "<= %s of the 24TW offset, but H43+H45 flux %s >= required %s => NOT "
+                  "excluded; over-the-barrier set H>=%d (drop %s eV): needs effective cross "
+                  "section >= %s Mb (central %s Mb); same content at 2.4um (H>=%d) is >= %s x "
+                  "smaller, <= %s of H32" %
+                  (fmt(e46, 7), fmt(Eb, 7), n[45], n[43], n[41], n_ir_min(Eb, 56, LAM_24),
+                   fmt(share45, 3), ivfmt(f4345, 3), fmt(need, 3), qs[0],
+                   ivfmt(barrier_drop(field_LP(24)), 4), fmt(sig_need, 3), fmt(sig_c, 3),
+                   q24[0], fmt((fb / fb24).lo, 3), fmt(fb24.hi, 3)))
+
+
+def acos_iv(rho):
+    """Enclosure of acos(rho) for an interval rho inside [0, 1) (bisection on cos)."""
+    def one(x, want_low):
+        a, b = Fr(0), Fr(8, 5)            # cos(0)=1 > x >= 0 > cos(1.6)
+        for _ in range(24):
+            m = (a + b) / 2
+            c = cos_sin_iv(m)[0]
+            if c.lo > x:
+                a = m
+            elif c.hi < x:
+                b = m
+            else:
+                break
+        return a if want_low else b
+    rho = Iv.c(rho)
+    return Iv(one(rho.hi, True), one(rho.lo, False))
+
+
+def open_fraction(deficit, Fpk, cp):
+    """Fraction of the NIR cycle in which 2 sqrt(|F(t)|) >= deficit (over-the-barrier
+    escape in the instantaneous field).  CP: |F| = Fpk/sqrt2 at all times."""
+    if deficit <= 0:
+        return Iv(1)
+    fc = (Iv(deficit) / E_H / 2).sq()
+    if cp:
+        f = Fpk / isqrt_iv(Iv(2))
+        if le(fc, f):
+            return Iv(1)
+        if lt(f, fc):
+            return Iv(0)
+        raise ValueError("undecided")
+    if lt(Fpk, fc):
+        return Iv(0)
+    return acos_iv(fc / Fpk) * 2 / PI
+
+
+def assisted_ratio(tab, lam, qs, F1, cp1, F2, cp2):
+    """Range of sum S_q w1_q / sum S_q w2_q when every S_q varies independently within
+    x/: SPEC_ERR.  A linear-fractional function has its extrema at box vertices."""
+    Eb = IP_AR + E_BRIGHT_MIN
+    w1 = [open_fraction(Eb - q * photon_eV(lam), F1, cp1) for q in qs]
+    w2 = [open_fraction(Eb - q * photon_eV(lam), F2, cp2) for q in qs]
+    lo = hi = None
+    for bits in range(1 << len(qs)):
+        a_lo = a_hi = b_lo = b_hi = Fr(0)
+        for i, q in enumerate(qs):
+            sv = tab[q] * SPEC_ERR if (bits >> i) & 1 else tab[q] / SPEC_ERR
+            a_lo += sv * w1[i].lo
+            a_hi += sv * w1[i].hi
+            b_lo += sv * w2[i].lo
+            b_hi += sv * w2[i].hi
+        if b_lo == 0:
+            raise ZeroDivisionError("no open harmonic")
+        lo = a_lo / b_hi if lo is None else min(lo, a_lo / b_hi)
+        hi = a_hi / b_lo if hi is None else max(hi, a_hi / b_lo)
+    return Iv(lo, hi)
+
+
+def claim_C16(ratio_34=NPLUS_RATIO_34_VS_13p5, ratio_24=NPLUS_RATIO_24_VS_13p5,
+              cp_field=True):
+    """Polarization and intensity dependence of the IR-assisted channel (models)."""
+    qs = [33, 35, 37, 39, 41, 43, 45]
+    f25 = field_LP(25) if cp_field else field_LP(5)
+    cplp = assisted_ratio(S177, LAM_177, qs, f25, True, field_LP(25), False)
+    g34 = assisted_ratio(S177, LAM_177, qs, field_LP(34), False, field_LP(F("13.5")), False)
+    g24 = assisted_ratio(S177, LAM_177, qs, field_LP(24), False, field_LP(F("13.5")), False)
+    cp24 = assisted_ratio(S24, LAM_24, [48, 52, 54, 56], field_LP(14), True,
+                          field_LP(14), False)
+    meas = FIG411_CPMIN / FIG411_LPMIN
+    I0, n0, mn0, mx0 = FIG46[0]
+    O0 = fig46_iv(mn0) - fig46_iv(n0)
+    O3 = fig46_iv(FIG46[3][2]) - fig46_iv(FIG46[3][1])
+    O6 = fig46_iv(FIG46[6][2]) - fig46_iv(FIG46[6][1])
+    sh34 = g34.hi * ratio_34 * O0.hi / O6.lo
+    sh24 = g24.hi * ratio_24 * O0.hi / O3.lo
+    # scalar n-photon model: LP average <cos^2n> = C(2n,n)/4^n, CP = 2^-n
+    pert = []
+    c = Fr(1)
+    for n in range(1, 8):
+        c = c * Fr(2 * n - 1, 2 * n)
+        pert.append(Fr(1, 2 ** n) / c)
+    ok = cplp.lo <= meas.hi and cplp.hi >= meas.lo and cplp.lo > F("0.9") and \
+        cplp.hi <= K_CP_MAX and \
+        cp24.lo > PRL5_CP.hi / PRL5_LPMIN.lo and sh34 < F("0.85") and sh24 < F("0.75") and \
+        pert[0] == 1 and pert[1] == Fr(2, 3) and pert[2] == Fr(2, 5) and \
+        pert[1] < meas.lo and pert[6] < F("0.04")
+    return report("C16", ok,
+                  "IR-assisted channel, over-the-barrier model: CP/LP yield %s at 1.77um,25TW "
+                  "(measured background %s) and %s at 2.4um,14TW (measured <= %s); share of the "
+                  "1.77um offset <= %s at 24TW and <= %s at 34TW; scalar n-photon model: CP/LP = "
+                  "1, 2/3, 2/5 for n=1,2,3 and %s for n=7" %
+                  (ivfmt(cplp, 3), ivfmt(meas, 3), ivfmt(cp24, 3),
+                   fmt((PRL5_CP / (PRL5_LPMIN - PRL5_NIR_LP)).hi, 3), fmt(sh24, 3),
+                   fmt(sh34, 3), fmt(pert[6], 3)))
+
+
+def claim_C17(ip_arp=IP_ARP, nir_fraction=None):
+    """Reviewer point 2b: sequential XUV-XUV ionization Ar -> Ar+ -> Ar2+."""
+    ok = True
+    q177 = [q for q in sorted(S177) if q * photon_eV(LAM_177) >= ip_arp]
+    q24 = [q for q in sorted(S24) if q * photon_eV(LAM_24) >= ip_arp]
+    ok = ok and q177 == [41, 43, 45] and q24 == [54, 56]
+    for lam in LAM_177_RANGE:
+        ok = ok and 41 * photon_eV(lam) >= ip_arp > 39 * photon_eV(lam)
+    for lam in LAM_24_RANGE:
+        ok = ok and 54 * photon_eV(lam) >= ip_arp > 52 * photon_eV(lam)
+    if not q177:
+        return report("C17", False, "channel closed")
+    # required fraction P1 of argon atoms ionized by the XUV pulse.  H39 is included
+    # (it reaches the threshold from 2P1/2 at 1760 nm, or with one IR photon).
+    roff, _ = r_off_min_24()
+    fr = flux_ratio(S177, [39] + q177, 23)
+    p1_hard = roff.lo * SIG_AR_MIN / (fr.hi * SIG_ARP_PEAK)
+    p1_avg = roff.lo * SIG_AR_MIN / (fr.hi * SIG_ARP_AVG)
+    # (i) NIR-independent yield cannot exceed the 13.5 TW offset
+    O = [fig46_iv(r[2]) - fig46_iv(r[1]) for r in FIG46]
+    sh24 = O[0].hi / O[3].lo
+    sh34 = O[0].hi / O[6].lo
+    # (ii) an XUV-only yield is present at every delay, also at -18..-9 cycles (31 TW)
+    I, n, mn, mx = FIG46[5]
+    phi = (fig46_iv(mn) - fig46_iv(n)) / (fig46_iv(mx) - fig46_iv(n))
+    rho = (fig46_iv(n) / fig46_iv(mx)).lo if nir_fraction is None else nir_fraction
+    M = FIG410_PEAK_MIN
+    delay = (FIG410_NEG.hi - rho * M) / (phi.lo * (1 - rho) * M)
+    delay0 = FIG410_NEG.hi / (phi.lo * M)
+    ok = ok and sh24 < F("0.35") and sh34 < F("0.20") and delay < F("0.20") and \
+        delay0 < 1 and p1_hard > F("5e-4")
+    return report("C17", ok,
+                  "XUV-XUV: open for %s at 1.77um and %s at 2.4um; polarization-independent, "
+                  "so <= the C8 limit at 2.4um; at 1.77um a NIR-independent yield is <= %s of the "
+                  "offset at 24TW, <= %s at 34TW, and <= %s at 31TW from the negative-delay yield "
+                  "(<= %s with no NIR subtraction); full 24TW offset needs an XUV-ionized argon "
+                  "fraction >= %s (200 Mb peak) or >= %s (40 Mb average) per pulse" %
+                  ("+".join("H%d" % q for q in q177), "+".join("H%d" % q for q in q24),
+                   fmt(sh24, 3), fmt(sh34, 3), fmt(delay, 3), fmt(delay0, 3),
+                   fmt(p1_hard, 3), fmt(p1_avg, 3)))
+
+
+def claim_C18(meas24=PRL3_OFFSET_FRAC, floors=None):
+    """Reviewer point 3: the launch-profile limits do NOT match the measured offsets."""
+    ar177 = [23, 25, 27, 29, 31, 33, 35, 37, 39, 41]
+    if floors is None:
+        a_lo = floor_ratio(AMP177, ar177, 2)
+        b_lo = floor_ratio(AMP24, [32, 34, 36, 38], 2)
+        full24 = floor_ratio(AMP24, sorted(AMP24), 2)[1]
+        floors = (a_lo[0], a_lo[1], b_lo[0], full24)
+    a, a_up, b, g = floors
+    cen = [(r[2] - r[1]) / (r[3] - r[1]) for r in FIG46]
+    over = b > meas24.hi                       # 2.4 um: lower bound above the data
+    under = 2 * a_up < min(cen)                # 1.77 um: floor below half of the data
+    ok = over and under and g < meas24.lo
+    return report("C18", ok,
+                  "launch-profile limits vs data: 2.4um H>=32 floor >= %s EXCEEDS measured %s "
+                  "(ratio >= %s), so this limit is ruled out; 1.77um H>=23 floor in [%s, %s] is "
+                  "less than half of the central offsets [%s, %s]; no match at either wavelength" %
+                  (fmt(b, 3), ivfmt(meas24, 3), fmt(b / meas24.hi, 3), fmt(a, 3), fmt(a_up, 3),
+                   fmt(min(cen), 2), fmt(max(cen), 2)))
 
 
 def info_floor_sensitivity(n_samples=200, grid=360):
@@ -1020,6 +1315,11 @@ def main():
     claim_C11()
     claim_C12()
     claim_C13()
+    claim_C14()
+    claim_C15()
+    claim_C16()
+    claim_C17()
+    claim_C18()
     print("-" * 78)
     info_floor_sensitivity()
     print("-" * 78)
@@ -1065,6 +1365,22 @@ def main():
             lambda: claim_C12(y_end=Iv(F("2.20"), F("2.30"))))
     control("N11 replace the 34 TW offset by a NIR-independent (13.5 TW-sized) offset",
             lambda: claim_C13(fig46=FIG46[:6] + [(F("34"), F("2.10"), F("2.40"), F("9.10"))]))
+    control("N12 [point 1] use the MIR-alone CP signal (zero) as the two-color background",
+            lambda: claim_C14(cpmin=Iv(F("0"), F("0.05"))))
+    control("N13 [point 1] assume 80 % of the 1.77 um offset is recollision",
+            lambda: claim_C11(rec177=F("0.8")))
+    control("N14 [point 2] forbid IR photons (H45 alone cannot reach 32.17 eV)",
+            lambda: claim_C15(n_allowed=0))
+    control("N15 [point 2] bright threshold misplaced at 33.0 eV",
+            lambda: claim_C15(e_bright=F("33.0")))
+    control("N16 [point 2] CP intensity of 5 instead of 25 TW/cm^2 for the IR-assisted channel",
+            lambda: claim_C16(cp_field=False))
+    control("N17 [point 2] claim that no detected harmonic ionizes Ar+ (threshold 31.6 eV)",
+            lambda: claim_C17(ip_arp=F("31.6")))
+    control("N18 [point 2] drop the NIR-only yield from the negative-delay test",
+            lambda: claim_C17(nir_fraction=Fr(0)))
+    control("N19 [point 3] pretend the measured 2.4 um offset fraction reaches 0.40",
+            lambda: claim_C18(meas24=Iv(F("0.14"), F("0.40"))))
     RESULTS[:] = saved
     n_fail = sum(1 for x in controls if x)
     print("NEGATIVE CONTROLS: %d/%d failed as expected" % (n_fail, len(controls)))
