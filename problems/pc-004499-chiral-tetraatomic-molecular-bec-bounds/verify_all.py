@@ -29,8 +29,9 @@ def fmt(x, d=6):
 
 # ---------------------------------------------------------------------------
 # Part A. Nuclear data (exact integers; spins and neutron numbers).
-# Abundances: IUPAC/CIAAW representative isotopic compositions
-# (Meija et al., Pure Appl. Chem. 88, 293 (2016)), stored as exact decimals.
+# Abundances: IUPAC/CIAAW representative isotopic compositions, table TICE-2009
+# (Berglund & Wieser, Pure Appl. Chem. 83, 397 (2011)), stored as exact decimals.
+# Spins: NUBASE2020 (Kondev et al., Chin. Phys. C 45, 030001 (2021)).
 # Long-lived 82Se, 128Te, 130Te are treated as stable (half-lives > 1e19 yr).
 # ---------------------------------------------------------------------------
 # element -> list of (mass number A, neutron number N, 2*I, abundance)
@@ -72,20 +73,53 @@ def is_boson(isos, use_protons=False):
     return tot % 2 == 0
 
 
-def census(mol, use_protons=False):
-    atoms = MOLS[mol]
-    n_all = n_bos = 0
-    p_bos = F(0)
-    for combo in product(*[ISO[a] for a in atoms]):
-        isos = list(zip(atoms, combo))
-        n_all += 1
+def is_end_to_end_symmetric(mol):
+    """True iff the element skeleton reads the same from both ends (H-X-X-H).
+    H-S-O-H is not symmetric: reversal gives H-O-S-H, a different site order."""
+    return MOLS[mol] == MOLS[mol][::-1]
+
+
+def isotopologues(mol, mode="reversal"):
+    """Distinct isotopologues as {representative tuple: natural abundance}.
+    A tuple of isotopes and its end-to-end reversal are the same molecule when
+    the skeleton is symmetric.  Their abundances are then added.
+    Planted bugs: mode="ordered" keeps both reading directions as two molecules;
+    mode="swapH" merges the two H sites of every species, including HSOH."""
+    out = {}
+    for combo in product(*[ISO[a] for a in MOLS[mol]]):
         w = F(1)
         for c in combo:
             w *= c[3]
-        if is_boson(isos, use_protons):
+        key = combo
+        if mode == "reversal" and is_end_to_end_symmetric(mol):
+            key = min(combo, combo[::-1])
+        elif mode == "swapH":
+            key = min(combo, (combo[3], combo[1], combo[2], combo[0]))
+        out[key] = out.get(key, F(0)) + w
+    return out
+
+
+def census(mol, mode="reversal"):
+    n_all = n_bos = 0
+    p_bos = F(0)
+    for combo, w in isotopologues(mol, mode).items():
+        n_all += 1
+        if is_boson(list(zip(MOLS[mol], combo))):
             n_bos += 1
             p_bos += w
     return n_all, n_bos, p_bos
+
+
+def orbit_count(mol):
+    """Independent count by Burnside: (ordered + reversal-fixed)/2.
+    Ordered bosonic tuples are half of all tuples (1H <-> 2H at site 1 flips the
+    parity).  Reversal-fixed tuples are the homo-isotopic ones, all bosonic."""
+    n = [len(ISO[a]) for a in MOLS[mol]]
+    ordered = n[0] * n[1] * n[2] * n[3]
+    if not is_end_to_end_symmetric(mol):
+        return ordered, ordered // 2
+    fixed = n[0] * n[1]
+    return (ordered + fixed) // 2, (ordered // 2 + fixed) // 2
 
 
 def odd_fraction(el):
@@ -121,20 +155,28 @@ check("A1 nuclear data consistent (A=Z+N, 2I odd iff A odd, sum ab = 1)", ok)
 
 print()
 print("[A2] Theorem 1 (quantum statistics census, exact)")
-EXPECT = {  # (number of stable isotopologues, number bosonic)
-    "HSOH": (2 * 4 * 3 * 2, None), "H2S2": (2 * 4 * 4 * 2, None),
-    "H2Se2": (2 * 6 * 6 * 2, None), "H2Te2": (2 * 8 * 8 * 2, None),
+print("  H-X-X-H read from either end is one molecule; HSOH has no such symmetry")
+EXPECT = {  # (number of distinct stable isotopologues, number bosonic)
+    "HSOH": (48, 24), "H2S2": (36, 20), "H2Se2": (78, 42), "H2Te2": (136, 72),
 }
-ok_all = True
-CENSUS = {}
+
+
+def a2(mode="reversal", mols=tuple(MOLS)):
+    ok = True
+    for mol in mols:
+        n_all, n_bos, p_bos = census(mol, mode)
+        ok &= (n_all, n_bos) == EXPECT[mol] == orbit_count(mol)
+        ok &= p_bos == closed_form_boson_fraction(mol)
+        ok &= sum(isotopologues(mol, mode).values()) == 1
+    return ok
+
+
 for mol in MOLS:
     n_all, n_bos, p_bos = census(mol)
-    cf = closed_form_boson_fraction(mol)
-    CENSUS[mol] = (n_all, n_bos, p_bos)
-    ok_all &= (n_all == EXPECT[mol][0]) and (p_bos == cf)
-    print("  %-6s isotopologues=%3d bosonic=%3d  natural-abundance boson"
+    print("  %-6s distinct isotopologues=%3d bosonic=%3d  natural-abundance boson"
           " fraction=%s" % (mol, n_all, n_bos, fmt(p_bos, 10)))
-check("A2 enumeration count and closed form (1+prod(1-2p_odd))/2 agree", ok_all)
+check("A2 bosonic/total = 24/48, 20/36, 42/78, 72/136 (enumeration = orbit count);"
+      " closed form (1+prod(1-2p_odd))/2 agrees", a2())
 
 # Every homo-isotopic H2X2 (same H isotope twice, same X isotope twice) is bosonic.
 ok = True
@@ -170,27 +212,75 @@ for mol, ms, exp in named:
                           "boson" if b else "fermion"))
 check("A4 named isotopologues classified as stated in proof.md", ok)
 
-# Most abundant bosonic isotopologue of each species
-print("  most abundant bosonic isotopologue (natural abundance):")
-MOSTAB = {}
-for mol in MOLS:
-    best = None
-    for combo in product(*[ISO[a] for a in MOLS[mol]]):
-        isos = list(zip(MOLS[mol], combo))
-        if not is_boson(isos):
-            continue
-        w = F(1)
-        for c in combo:
-            w *= c[3]
-        if best is None or w > best[0]:
-            best = (w, label(mol, combo))
-    MOSTAB[mol] = best
-    print("    %-6s %-22s fraction %s" % (mol, best[1], fmt(best[0], 6)))
-check("A5 most abundant bosonic isotopologues are 1H-32S-16O-1H, 1H-32S-32S-1H,"
-      " 1H-80Se-80Se-1H, 1H-130Te-130Te-1H",
-      MOSTAB["HSOH"][1] == "1H-32S-16O-1H" and MOSTAB["H2S2"][1] == "1H-32S-32S-1H"
-      and MOSTAB["H2Se2"][1] == "1H-80Se-80Se-1H"
-      and MOSTAB["H2Te2"][1] == "1H-130Te-130Te-1H")
+# Most abundant bosonic isotopologue of each species, two separate questions:
+# overall, and among the homo-isotopic (C2-symmetric) H2X2 only.
+def is_homo_isotopic(mol, combo):
+    return is_end_to_end_symmetric(mol) and combo == combo[::-1]
+
+
+def ranked_bosons(mol, mode="reversal", homo_only=False):
+    """Bosonic isotopologues as (abundance, label), most abundant first."""
+    rows = [(w, label(mol, c)) for c, w in isotopologues(mol, mode).items()
+            if is_boson(list(zip(MOLS[mol], c)))
+            and (not homo_only or is_homo_isotopic(mol, c))]
+    return sorted(rows, reverse=True)
+
+
+TOP_OVERALL = {
+    "HSOH": ("1H-32S-16O-1H", F("0.9474")), "H2S2": ("1H-32S-32S-1H", F("0.9021")),
+    "H2Se2": ("1H-80Se-80Se-1H", F("0.2461")),
+    "H2Te2": ("1H-128Te-130Te-1H", F("0.2163")),
+}
+TOP_HOMO = {
+    "H2S2": ("1H-32S-32S-1H", F("0.9021")),
+    "H2Se2": ("1H-80Se-80Se-1H", F("0.2461")),
+    "H2Te2": ("1H-130Te-130Te-1H", F("0.1161")),
+}
+
+
+def top_matches(expect, mode="reversal", homo_only=False):
+    """Label is exact; abundance agrees with the 4-decimal value in proof.md."""
+    ok = True
+    for mol, (lab, val) in expect.items():
+        w, got = ranked_bosons(mol, mode, homo_only)[0]
+        ok &= got == lab and abs(w - val) <= F(1, 20000)
+    return ok
+
+
+print("  leading bosonic isotopologues (natural abundance, both reading"
+      " directions combined):")
+for mol, k in (("HSOH", 1), ("H2S2", 2), ("H2Se2", 3), ("H2Te2", 5)):
+    for w, lab in ranked_bosons(mol)[:k]:
+        print("    %-6s %-22s fraction %s" % (mol, lab, fmt(w, 6)))
+print("  most abundant homo-isotopic boson:")
+for mol in TOP_HOMO:
+    w, lab = ranked_bosons(mol, homo_only=True)[0]
+    print("    %-6s %-22s fraction %s" % (mol, lab, fmt(w, 6)))
+check("A5a most abundant boson overall: 1H-32S-16O-1H, 1H-32S-32S-1H,"
+      " 1H-80Se-80Se-1H, 1H-128Te-130Te-1H", top_matches(TOP_OVERALL))
+check("A5b most abundant homo-isotopic boson: 1H-32S-32S-1H, 1H-80Se-80Se-1H,"
+      " 1H-130Te-130Te-1H", top_matches(TOP_HOMO, homo_only=True))
+
+# Is the overall ranking stable against the abundance uncertainties?
+# Mixed pair (i,j) has weight 2 p_i p_j, homo pair (i,i) has p_i^2.  With p1 >= p2
+# the two largest abundances: homo (1,1) leads iff p1 > 2 p2, else mixed (1,2) leads.
+# Quoted uncertainties of the two largest abundances (value, uncertainty):
+TOP2 = {
+    "S (TICE-2009)": ((F("0.9499"), F("0.0026")), (F("0.0425"), F("0.0024"))),
+    "Se (TICE-2009)": ((F("0.4961"), F("0.0041")), (F("0.2377"), F("0.0028"))),
+    "Se (TICE-2013)": ((F("0.4980"), F("0.0036")), (F("0.2369"), F("0.0022"))),
+    "Te (TICE-2009 = TICE-2013)":
+        ((F("0.3408"), F("0.0062")), (F("0.3174"), F("0.0008"))),
+}
+ok = True
+for name, ((p1, u1), (p2, u2)) in TOP2.items():
+    lo, hi = 2 * (p2 - u2) / (p1 + u1), 2 * (p2 + u2) / (p1 - u1)
+    homo_leads = name[:2] != "Te"
+    ok &= hi < 1 if homo_leads else lo > 1
+    print("  %-27s mixed/homo abundance ratio 2 p2/p1 = %s, range [%s, %s]"
+          % (name, fmt(2 * p2 / p1, 4), fmt(lo, 4), fmt(hi, 4)))
+check("A5c ranking stable within quoted uncertainties: homo pair leads for S and Se,"
+      " mixed 128Te-130Te leads for Te", ok)
 
 print()
 print("[A6] Lemma 2 (nuclear-spin weight of the J=0 tunnelling doublet of"
@@ -231,6 +321,44 @@ check("A6 every homo-isotopic H2X2 has g>=1 for both J=0 tunnelling components",
 check("A7 specific weights: 1H2-80Se2 g=1, 2H2-80Se2 g=6, 1H2-77Se2 g=10,"
       " 1H2-125Te2 g=10",
       j0_weight(1, 0) == 1 and j0_weight(2, 0) == 6 and j0_weight(1, 1) == 10)
+
+
+def spin_weight(mol, masses, identical=None):
+    """J=0 weight of one tunnelling component from the explicit spin basis.
+    Homo-isotopic: P = (H1H2)(X1X2) acts; g = (dim + sigma_P tr P)/2, where tr P is
+    the number of basis states fixed by P.  Otherwise no permutation of identical
+    nuclei is feasible and g = dim.  identical=True is a planted bug that applies P
+    to a molecule with two different X isotopes."""
+    combo = tuple([c for c in ISO[a] if c[0] == A][0]
+                  for a, A in zip(MOLS[mol], masses))
+    basis = list(product(*[range(c[2] + 1) for c in combo]))
+    if identical is None:
+        identical = is_homo_isotopic(mol, combo)
+    if not identical:
+        return len(basis)
+    trace = sum(1 for b in basis if b == b[::-1])
+    sigma = (-1) ** (combo[0][2] + combo[1][2])
+    return (len(basis) + sigma * trace) // 2
+
+
+def a8(identical=None):
+    ok = True
+    for mol, X in (("H2S2", "S"), ("H2Se2", "Se"), ("H2Te2", "Te")):
+        for h in ISO["H"]:
+            for x in ISO[X]:
+                ok &= (spin_weight(mol, (h[0], x[0], x[0], h[0]))
+                       == j0_weight(h[2], x[2]))
+    ok &= spin_weight("H2Te2", (1, 130, 130, 1)) == 1
+    ok &= spin_weight("H2Te2", (1, 128, 130, 1), identical) == 4
+    ok &= spin_weight("H2Se2", (1, 78, 80, 1), identical) == 4
+    return ok
+
+
+print("  1H-130Te-130Te-1H: g=%d ; 1H-128Te-130Te-1H: g=%d ; 1H-78Se-80Se-1H: g=%d"
+      % (spin_weight("H2Te2", (1, 130, 130, 1)), spin_weight("H2Te2", (1, 128, 130, 1)),
+         spin_weight("H2Se2", (1, 78, 80, 1))))
+check("A8 explicit spin basis reproduces all 36 homo-isotopic weights; mixed"
+      " 1H-128Te-130Te-1H and 1H-78Se-80Se-1H have g=4, not 1", a8())
 
 # ---------------------------------------------------------------------------
 # Part B. Two-mode (L/R) mean-field model and the dilute-gas bound.
@@ -566,6 +694,14 @@ NC = [
      lambda: b7(F(6 * 10 ** 5))),
     ("NC10 classical L/R Boltzmann occupation (rate-equation picture, T=1 nK)"
      " replaces the quantum stationary state", lambda: b8c(model_classical=True)),
+    ("NC11 H-X-X-H reading directions counted as two molecules (32/64, 72/144,"
+     " 128/256)", lambda: a2("ordered", ("H2S2", "H2Se2", "H2Te2"))),
+    ("NC12 mixed-isotope abundances not combined (puts 1H-130Te-130Te-1H first)",
+     lambda: top_matches(TOP_OVERALL, "ordered")),
+    ("NC13 the two inequivalent H sites of HSOH merged",
+     lambda: a2("swapH", ("HSOH",))),
+    ("NC14 128Te and 130Te treated as identical nuclei (g=1 for the mixed molecule)",
+     lambda: a8(identical=True)),
 ]
 nc_ok = True
 for name, fn in NC:

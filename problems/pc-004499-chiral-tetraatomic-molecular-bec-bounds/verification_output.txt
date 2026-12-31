@@ -6,11 +6,12 @@ PC-4499 verifier: chiral tetraatomic BEC -- partial result checks
 PASS A1 nuclear data consistent (A=Z+N, 2I odd iff A odd, sum ab = 1)
 
 [A2] Theorem 1 (quantum statistics census, exact)
-  HSOH   isotopologues= 48 bosonic= 24  natural-abundance boson fraction=0.9918993482
-  H2S2   isotopologues= 64 bosonic= 32  natural-abundance boson fraction=0.9848893739
-  H2Se2  isotopologues=144 bosonic= 72  natural-abundance boson fraction=0.858878239
-  H2Te2  isotopologues=256 bosonic=128  natural-abundance boson fraction=0.8533097414
-PASS A2 enumeration count and closed form (1+prod(1-2p_odd))/2 agree
+  H-X-X-H read from either end is one molecule; HSOH has no such symmetry
+  HSOH   distinct isotopologues= 48 bosonic= 24  natural-abundance boson fraction=0.9918993482
+  H2S2   distinct isotopologues= 36 bosonic= 20  natural-abundance boson fraction=0.9848893739
+  H2Se2  distinct isotopologues= 78 bosonic= 42  natural-abundance boson fraction=0.858878239
+  H2Te2  distinct isotopologues=136 bosonic= 72  natural-abundance boson fraction=0.8533097414
+PASS A2 bosonic/total = 24/48, 20/36, 42/78, 72/136 (enumeration = orbit count); closed form (1+prod(1-2p_odd))/2 agrees
 PASS A3 all 36 homo-isotopic H2X2 (X=S,Se,Te) isotopologues are bosons
   1H-32S-16O-1H          boson
   2H-32S-16O-1H          fermion
@@ -24,17 +25,36 @@ PASS A3 all 36 homo-isotopic H2X2 (X=S,Se,Te) isotopologues are bosons
   1H-130Te-125Te-1H      fermion
   2H-128Te-130Te-1H      fermion
 PASS A4 named isotopologues classified as stated in proof.md
-  most abundant bosonic isotopologue (natural abundance):
+  leading bosonic isotopologues (natural abundance, both reading directions combined):
     HSOH   1H-32S-16O-1H          fraction 0.947374
+    H2S2   1H-32S-32S-1H          fraction 0.902102
+    H2S2   1H-32S-34S-1H          fraction 0.0807229
+    H2Se2  1H-80Se-80Se-1H        fraction 0.246059
+    H2Se2  1H-78Se-80Se-1H        fraction 0.235792
+    H2Se2  1H-76Se-80Se-1H        fraction 0.0929478
+    H2Te2  1H-128Te-130Te-1H      fraction 0.21629
+    H2Te2  1H-126Te-130Te-1H      fraction 0.128384
+    H2Te2  1H-126Te-128Te-1H      fraction 0.119569
+    H2Te2  1H-130Te-130Te-1H      fraction 0.116118
+    H2Te2  1H-128Te-128Te-1H      fraction 0.10072
+  most abundant homo-isotopic boson:
     H2S2   1H-32S-32S-1H          fraction 0.902102
     H2Se2  1H-80Se-80Se-1H        fraction 0.246059
     H2Te2  1H-130Te-130Te-1H      fraction 0.116118
-PASS A5 most abundant bosonic isotopologues are 1H-32S-16O-1H, 1H-32S-32S-1H, 1H-80Se-80Se-1H, 1H-130Te-130Te-1H
+PASS A5a most abundant boson overall: 1H-32S-16O-1H, 1H-32S-32S-1H, 1H-80Se-80Se-1H, 1H-128Te-130Te-1H
+PASS A5b most abundant homo-isotopic boson: 1H-32S-32S-1H, 1H-80Se-80Se-1H, 1H-130Te-130Te-1H
+  S (TICE-2009)               mixed/homo abundance ratio 2 p2/p1 = 0.08948, range [0.0842, 0.0948]
+  Se (TICE-2009)              mixed/homo abundance ratio 2 p2/p1 = 0.9583, range [0.9392, 0.9776]
+  Se (TICE-2013)              mixed/homo abundance ratio 2 p2/p1 = 0.9514, range [0.9358, 0.9672]
+  Te (TICE-2009 = TICE-2013)  mixed/homo abundance ratio 2 p2/p1 = 1.863, range [1.825, 1.902]
+PASS A5c ranking stable within quoted uncertainties: homo pair leads for S and Se, mixed 128Te-130Te leads for Te
 
 [A6] Lemma 2 (nuclear-spin weight of the J=0 tunnelling doublet of homo-isotopic H2X2)
   1H2-32S2:g=1, 2H2-32S2:g=6, 1H2-77Se2:g=10, 1H2-80Se2:g=1, 2H2-77Se2:g=15, 2H2-80Se2:g=6, 1H2-125Te2:g=10, 1H2-130Te2:g=1, 2H2-125Te2:g=15, 2H2-130Te2:g=6
 PASS A6 every homo-isotopic H2X2 has g>=1 for both J=0 tunnelling components
 PASS A7 specific weights: 1H2-80Se2 g=1, 2H2-80Se2 g=6, 1H2-77Se2 g=10, 1H2-125Te2 g=10
+  1H-130Te-130Te-1H: g=1 ; 1H-128Te-130Te-1H: g=4 ; 1H-78Se-80Se-1H: g=4
+PASS A8 explicit spin basis reproduces all 36 homo-isotopic weights; mixed 1H-128Te-130Te-1H and 1H-78Se-80Se-1H have g=4, not 1
 
 [B1] Interaction energy identity (polynomial identity, grid proof)
 PASS B1 g nL^2/2 + g nR^2/2 + gLR nL nR = (n^2/4)[(g+gLR) + (g-gLR) z^2]
@@ -99,7 +119,11 @@ DETECTED NC8 eta^(1/3) for eta=1/100 rounded down to 0.215
   Lambda_max(HSOH; eta<=1/10, Tc<=10 uK) <= 1.223 ; amplification 1/(1-Lambda) <= -4.4842968
 DETECTED NC9 HSOH splitting taken 100x smaller (0.6 MHz): Lambda<1/80 must fail
 DETECTED NC10 classical L/R Boltzmann occupation (rate-equation picture, T=1 nK) replaces the quantum stationary state
-PASS NC all 10 negative-control mutations detected
+DETECTED NC11 H-X-X-H reading directions counted as two molecules (32/64, 72/144, 128/256)
+DETECTED NC12 mixed-isotope abundances not combined (puts 1H-130Te-130Te-1H first)
+DETECTED NC13 the two inequivalent H sites of HSOH merged
+DETECTED NC14 128Te and 130Te treated as identical nuclei (g=1 for the mixed molecule)
+PASS NC all 14 negative-control mutations detected
 
-SUMMARY: 21/21 checks passed
+SUMMARY: 24/24 checks passed
 ALL CHECKS PASSED

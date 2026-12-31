@@ -10,14 +10,14 @@
 
 | # | Claim | Type | Checked in `verify_all.py` |
 |---|---|---|---|
-| T1 | Quantum-statistics census of all stable isotopologues of HSOH, H₂S₂, H₂Se₂, H₂Te₂. Every homo-isotopic H₂X₂ is a boson. | exact enumeration | A1–A5 |
-| L2 | For every homo-isotopic H₂X₂, both components of the J = 0 ground tunnelling doublet are allowed by nuclear-spin statistics, with weight g ≥ 1 (table). | exact counting | A6–A7 |
+| T1 | Quantum-statistics census of all distinct stable isotopologues of HSOH, H₂S₂, H₂Se₂, H₂Te₂ (bosonic/total 24/48, 20/36, 42/78, 72/136). Every homo-isotopic H₂X₂ is a boson. | exact enumeration | A1–A5 |
+| L2 | For every homo-isotopic H₂X₂, both components of the J = 0 ground tunnelling doublet are allowed by nuclear-spin statistics, with weight g ≥ 1 (table). | exact counting | A6–A8 |
 | P3 | Two-mode (L/R) mean-field theory of a chiral condensate: exact minimiser structure, bifurcation at Λ = 1, and the rigorous response bound \|z\| ≤ \|ε\| / (Δ(1−Λ)). | analytic + exact checks | B1–B3 |
 | **T4** | **Dilute-gas bound (main new result):** in any dilute condensate (n a_max³ ≤ η), Λ ≤ 4 η^{1/3} ζ(3/2)^{2/3} k_B T_c(n) / Δ. | analytic + interval arithmetic | B4–B5 |
 | C5 | Feasibility map: interaction-driven chiral localisation or amplification needs Δ/h below ≈ 0.73 MHz even at the generous corner η = 0.1, T_c = 10 µK. For HSOH, Λ ≤ 0.0123 and the amplification factor is ≤ 1.0124. At a realistic corner (η = 10⁻², T_c = 100 nK), only H₂Te₂ among the four named species passes. | rigorous corollary of T4 + literature splittings | B6–B7, B9 |
 | L6 | Stationary-chirality bound, valid at every temperature in self-consistent mean field: \|z\| ≤ \|ε\| / (\|δ\| − \|Λ\|/2) (posing-paper convention). With the posing paper's own parameters at Λ = 200 Hz, this gives \|z\| ≤ 2.0×10⁻¹⁰ (HSOH), 2.0×10⁻⁴ (H₂Se₂), 0.1125 (H₂Te₂). This contradicts the paper's "complete enantiomeric excess for all three molecules" for any stationary state. | analytic + exact | B8, NC10 |
 
-Ten planted mutations (NC1–NC10) make the matching checks fail. This shows that the checks are not vacuous.
+Fourteen planted mutations (NC1–NC14) make the matching checks fail. This shows that the checks are not vacuous.
 
 ---
 
@@ -42,20 +42,39 @@ Ten planted mutations (NC1–NC10) make the matching checks fail. This shows tha
 
 **Corollary 1a.** Every homo-isotopic H₂X₂ (same H isotope twice, same X isotope twice) is a boson, because Σ N_i = 2N_H + 2N_X is even. The verifier checks all 36 such isotopologues (A3).
 
-**Census (A2, A5).** Stable isotopes and IUPAC/CIAAW representative abundances are used (Meija et al., Pure Appl. Chem. 88, 293 (2016)). Long-lived ⁸²Se, ¹²⁸Te, ¹³⁰Te are counted as stable.
+**Counting rule.** Write an isotopologue as an ordered list of isotopes along the skeleton.
+- H–X–X–H read from either end is the same molecule. So (h₁, x₁, x₂, h₂) and (h₂, x₂, x₁, h₁) are one isotopologue. The end-to-end reversal is a proper C₂ rotation of the skeleton. It does not exchange L and R. The L and R forms of one isotopologue are not counted separately.
+- H–S–O–H has no such symmetry. Its two H sites are different (H on S, H on O). So HSOD and DSOH stay separate.
+- Only reversal is divided out. For example, ¹H⁷⁸Se⁸⁰Se²H and ¹H⁸⁰Se⁷⁸Se²H are not related by reversal. They count as two.
 
-| species | stable isotopologues | bosonic | boson fraction in natural abundance | most abundant boson (fraction) |
-|---|---|---|---|---|
-| HSOH | 48 | 24 | 0.99190 | ¹H³²S¹⁶O¹H (0.9474) |
-| H₂S₂ | 64 | 32 | 0.98489 | ¹H³²S³²S¹H (0.9021) |
-| H₂Se₂ | 144 | 72 | 0.85888 | ¹H⁸⁰Se⁸⁰Se¹H (0.2461) |
-| H₂Te₂ | 256 | 128 | 0.85331 | ¹H¹³⁰Te¹³⁰Te¹H (0.1161) |
+**Corollary 1b (count).** Let h and x be the numbers of stable isotopes of H and X. The number of distinct H₂X₂ isotopologues is (h²x² + hx)/2. The number of bosonic ones is (h²x²/2 + hx)/2.
 
-The natural boson fraction equals (1 + Π_i (1 − 2p_i)) / 2, where p_i is the odd-N abundance of the element at site i. The verifier checks this closed form against brute-force enumeration (A2).
+**Proof.** There are h²x² ordered lists. Reversal acts on them as a group of order 2. Its fixed lists have h₁ = h₂ and x₁ = x₂. These are the hx homo-isotopic lists. Burnside's lemma gives the first count. Here h = 2, and ¹H ↔ ²H at site 1 flips the parity of Σ N_i. So exactly half of the ordered lists are bosonic. Reversal does not change Σ N_i, and all hx fixed lists are bosonic (Corollary 1a). Burnside's lemma on the bosonic lists gives the second count. ∎
+
+With h = 2 and x = 4, 6, 8: totals (64 + 8)/2 = 36, (144 + 12)/2 = 78, (256 + 16)/2 = 136. Bosonic: (32 + 8)/2 = 20, (72 + 12)/2 = 42, (128 + 16)/2 = 72. For HSOH the counts are 2·4·3·2 = 48 and 24.
+
+**Census (A2, A5).** We use the stable isotopes and the IUPAC/CIAAW representative abundances of table TICE-2009 (Berglund and Wieser, Pure Appl. Chem. 83, 397 (2011)). Long-lived ⁸²Se, ¹²⁸Te, ¹³⁰Te are counted as stable. The abundance of an isotopologue is the sum over its equivalent ordered lists. So a mixed pair X ≠ X′ with two equal H isotopes has a factor 2: 2 p_H² p_X p_X′.
+
+| species | distinct stable isotopologues | bosonic | boson fraction in natural abundance | most abundant boson overall (fraction) | most abundant homo-isotopic boson (fraction) |
+|---|---|---|---|---|---|
+| HSOH | 48 | 24 | 0.99190 | ¹H³²S¹⁶O¹H (0.9474) | not applicable |
+| H₂S₂ | 36 | 20 | 0.98489 | ¹H³²S³²S¹H (0.9021) | same |
+| H₂Se₂ | 78 | 42 | 0.85888 | ¹H⁸⁰Se⁸⁰Se¹H (0.2461) | same |
+| H₂Te₂ | 136 | 72 | 0.85331 | **¹H¹²⁸Te¹³⁰Te¹H (0.2163)** | ¹H¹³⁰Te¹³⁰Te¹H (0.1161) |
+
+**Two different questions.** "Most abundant boson overall" and "most abundant homo-isotopic boson" have different answers for H₂Te₂.
+- *H₂Te₂.* The mixed molecule ¹H¹²⁸Te¹³⁰Te¹H has 2 × 0.3174 × 0.3408 × 0.999885² = 0.2163. This is 1.86 times the 0.1161 of ¹H¹³⁰Te¹³⁰Te¹H. The mixed bosons ¹H¹²⁶Te¹³⁰Te¹H (0.1284) and ¹H¹²⁶Te¹²⁸Te¹H (0.1196) are also above 0.1161. So the homo-isotopic ¹³⁰Te molecule is only fourth.
+- *H₂Se₂.* The same factor 2 gives ¹H⁷⁸Se⁸⁰Se¹H 0.2358. This is just below the 0.2461 of ¹H⁸⁰Se⁸⁰Se¹H. The order does not change, but the two are close.
+- *H₂S₂.* ¹H³²S³⁴S¹H has 0.0807. This is far below 0.9021.
+- *HSOH.* No entries combine.
+
+**Stability of this order (A5c).** Let p₁ ≥ p₂ be the two largest abundances of X. The homo pair leads iff p₁ > 2p₂. Otherwise the mixed pair (1, 2) leads. Within the quoted abundance uncertainties, 2p₂/p₁ lies in [0.084, 0.095] for S, [0.939, 0.978] for Se and [1.825, 1.902] for Te. The newer table TICE-2013 (Meija et al., Pure Appl. Chem. 88, 293 (2016)) has the same Te values. It revises Se to 0.4980(36) for ⁸⁰Se and 0.2369(22) for ⁷⁸Se. The Se range is then [0.936, 0.967]. So the order is the same with both tables.
+
+The natural boson fraction does not depend on the counting rule, because it is a sum over all ordered lists. It equals (1 + Π_i (1 − 2p_i)) / 2, where p_i is the odd-N abundance of the element at site i. The verifier checks this closed form against brute-force enumeration (A2).
 
 Named cases (A4): ¹H³²S¹⁶O¹H boson; HSOD fermion; DSOD boson; H³³SOH fermion; H³²S¹⁸OH boson; H₂⁸⁰Se⁸⁰Se boson; H₂⁸⁰Se⁷⁷Se fermion; H₂⁷⁸Se⁸⁰Se boson; H₂¹³⁰Te₂ boson; H₂¹³⁰Te¹²⁵Te fermion; HD¹²⁸Te¹³⁰Te fermion.
 
-**Consequence for the experiment.** For HSOH and H₂S₂, natural samples are already > 98 % bosonic. The main isotopologue needs no enrichment. For H₂Se₂ and H₂Te₂, a natural sample spreads over many isotopologues. The most abundant boson is only 24.6 % (Se) or 11.6 % (Te) of molecules. A single-species condensate needs isotope-enriched Se or Te, or isotopologue-selective state preparation. Different isotopologues are distinguishable particles, so they do not join one condensate.
+**Consequence for the experiment.** For HSOH and H₂S₂, natural samples are already > 98 % bosonic. The main isotopologue needs no enrichment. For H₂Se₂ and H₂Te₂, a natural sample spreads over many isotopologues. The most abundant boson is only 24.6 % (¹H₂⁸⁰Se₂) or 21.6 % (¹H¹²⁸Te¹³⁰Te¹H) of molecules. The most abundant homo-isotopic Te boson, ¹H₂¹³⁰Te₂, is only 11.6 %. A single-species condensate needs isotope-enriched Se or Te, or isotopologue-selective state preparation. The choice of Te target depends on the aim. Natural abundance favours ¹H¹²⁸Te¹³⁰Te¹H. A single nuclear-spin state favours ¹H₂¹³⁰Te₂ (§3). Different isotopologues are distinguishable particles, so they do not join one condensate.
 
 ---
 
@@ -78,7 +97,9 @@ Values (A6–A7): ¹H₂⁸⁰Se₂ g = 1 (para-H₂ only); ²H₂⁸⁰Se₂ g 
 
 For HSOH, no permutation of identical nuclei is feasible (the two H sites differ). The MS group is {E, E*}. Every rovibronic level exists with full weight Π(2I_i + 1).
 
-**Consequence.** No spin-statistics rule removes the ground tunnelling doublet. A condensate in the absolute ground level of ¹H₂⁸⁰Se₂ or ¹H₂¹³⁰Te₂ is in a single nuclear-spin state (para, g = 1). That is the cleanest target for "macroscopic occupation of one quantum state". Ortho and para H₂X₂ do not interconvert on experimental time scales; so ortho/para separation, not cooling, sets the spin purity.
+**Mixed-isotope H₂X₂ (A8).** Lemma 2 does not apply to ¹H¹²⁸Te¹³⁰Te¹H or ¹H⁷⁸Se⁸⁰Se¹H. The two X nuclei are different particles. So P = (H₁H₂)(X₁X₂) is not a permutation of identical nuclei. Exchange of the two H nuclei alone is not feasible, because it needs bond breaking. The MS group is {E, E*}, as for HSOH. Both J = 0 tunnelling components exist with the full weight g = 2 × 2 × 1 × 1 = 4. These are the four spin states of two inequivalent protons. So the mixed molecule is a boson with a tunnelling doublet, but its J = 0 level is not a single nuclear-spin state.
+
+**Consequence.** No spin-statistics rule removes the ground tunnelling doublet. A condensate in the absolute ground level of ¹H₂⁸⁰Se₂ or ¹H₂¹³⁰Te₂ is in a single nuclear-spin state (para, g = 1). That is the cleanest target for "macroscopic occupation of one quantum state". ¹H₂⁸⁰Se₂ is also the most abundant H₂Se₂ boson overall. ¹H₂¹³⁰Te₂ is only the most abundant *homo-isotopic* H₂Te₂ boson (11.6 %). The most abundant H₂Te₂ boson overall, ¹H¹²⁸Te¹³⁰Te¹H (21.6 %), has g = 4. A condensate of it in one quantum state also needs preparation of one nuclear-spin state. Ortho and para H₂X₂ do not interconvert on experimental time scales; so ortho/para separation, not cooling, sets the spin purity.
 
 ---
 
@@ -194,7 +215,7 @@ The paper states that Λ = 200 Hz gives complete enantiomeric excess for all thr
 1. **No experiment.** The card is a construction problem. Nothing here realises a condensate. This is a Partial Result only.
 2. **Model.** P3–T4 are mean-field, two-mode, contact-interaction statements. Dipolar and anisotropic interactions, inelastic and reactive losses, three-body loss, rotational and hyperfine structure beyond the ground doublet, and trap effects other than local density are not included. T4 bounds only the contact mean-field part of Λ. If the dipolar mean field distinguishes L from R, a separate bound is needed. That is open.
 3. **Scattering lengths.** a and a_LR for these molecules are unknown. T4 is useful exactly because it does not need them, only η.
-4. **Literature data.** The HSOH splitting, the computed H₂X₂ splittings, and PV energies are external inputs. B7 uses the measured HSOH splitting as a conservative lower bound (60 MHz). If that datum were 100 times smaller, B7 would fail (NC9). B8 uses the posing paper's own table. B9 uses computed H₂X₂ splittings, which may be off by large factors. We did not check the original computational papers.
+4. **Literature data.** The HSOH splitting, the computed H₂X₂ splittings, and PV energies are external inputs. B7 uses the measured HSOH splitting as a conservative lower bound (60 MHz). If that datum were 100 times smaller, B7 would fail (NC9). Isotopic abundances are representative values for normal terrestrial material. A given sample can differ. A5c covers only the quoted uncertainties. B8 uses the posing paper's own table. B9 uses computed H₂X₂ splittings, which may be off by large factors. We did not check the original computational papers.
 5. **Lemma 2** assumes a closed-shell ¹A electronic ground state and a totally symmetric vibrational ground state. Both are standard for H₂X₂.
 6. **Novelty.** T1, L2, P3 and Lemma 6 use textbook methods; we give them as exact, machine-checked statements for these species. T4, C5 and the quantitative check of the posing paper (§6b) are, to our knowledge, new as stated. The PC-4499 page lists no submissions (checked 2026-12-31). We did not find this bound in the posing paper, but a full literature search was not possible.
 7. **Conventions in the posing paper.** The paper does not state whether δ and ε are full or half splittings, or how amplitudes are normalised. A factor-2 change in either does not change the conclusion of §6b. In the worst combination (δ halved and ε doubled) the bounds become ≤ 8×10⁻¹⁰ (HSOH), ≤ 8.1×10⁻⁴ (H₂Se₂) and ≤ 0.52 (H₂Te₂). All stay below complete enantiomeric excess.
