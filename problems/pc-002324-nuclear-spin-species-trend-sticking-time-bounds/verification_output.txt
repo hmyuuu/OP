@@ -1,0 +1,111 @@
+PC-2324 verifier: exact/interval arithmetic, stdlib only
+pi enclosure width < 1e-50: True
+
+[1] RRKM unit consistency  tau0 = h rho (N_out = 1)
+  NaK  rho=0.124/uK -> tau0 = [5.95106, 5.95107] us (quoted 5.96)
+  RbCs rho=5.3/uK   -> tau0 = [2.54359e+2, 2.54360e+2] us (quoted 253)
+  [PASS] NaK tau0 from rho matches 5.96 us to 0.2%
+  [PASS] RbCs tau0 from rho matches 253 us to 1%
+
+[2] Theorem 1: chopped-trap functional, exponential case
+  L(tau=1ns)  = [2.5000099e-1, 2.5000101e-1]   L(tau=10s) = [9.9997187e-1, 9.9997188e-1]
+  [PASS] L_exp -> D for tau->0
+  [PASS] L_exp -> 1 for tau->inf
+  [PASS] h(x)>=0 and h'(x)>=0 on grid x=0.05..20 (analytic proof in proof.md)
+
+[3] Theorems 2-3: bracket the exact M2 survival
+  [PASS] exp(-g t) <= S_M2(t) <= k/(g+k)+g/(g+k)e^{-(g+k)t}, S_M2 >= A e^{-g t/K}
+
+[4] Light bosonic species: required spin-flip rate kappa = k*tau0
+  NaK39              f= 5000 Hz D=5.0e-1: L_RRKM=[5.2979e-1, 5.2980e-1]  L_obs>=[9.3491e-1, 9.3492e-1]  kappa in (6.62216, ...), U(6.62217)>target
+  [PASS] NaK39 f=5000 D=5.0e-1: certified kappa_min > 1
+  NaK39              f= 5000 Hz D=2.5e-1: L_RRKM=[2.7979e-1, 2.7980e-1]  L_obs>=[8.5998e-1, 8.5999e-1]  kappa in (4.31640, ...), U(4.31641)>target
+  [PASS] NaK39 f=5000 D=2.5e-1: certified kappa_min > 1
+  NaRb(tau0=12.9us)  f= 1000 Hz D=3.3e-1: L_RRKM=[3.4289e-1, 3.4290e-1]  L_obs>=[8.1829e-1, 8.1830e-1]  kappa in (2.66786, ...), U(2.66787)>target
+  [PASS] NaRb(tau0=12.9us) f=1000 D=3.3e-1: certified kappa_min > 1
+  NaRb(tau0=12.9us)  f= 2000 Hz D=3.3e-1: L_RRKM=[3.5579e-1, 3.5580e-1]  L_obs>=[8.9932e-1, 8.9933e-1]  kappa in (5.61626, ...), U(5.61627)>target
+  [PASS] NaRb(tau0=12.9us) f=2000 D=3.3e-1: certified kappa_min > 1
+  NaRb(tau0=19us)    f= 1000 Hz D=3.3e-1: L_RRKM=[3.4899e-1, 3.4900e-1]  L_obs>=[8.1829e-1, 8.1830e-1]  kappa in (2.65864, ...), U(2.65865)>target
+  [PASS] NaRb(tau0=19us) f=1000 D=3.3e-1: certified kappa_min > 1
+  NaRb(tau0=19us)    f= 2000 Hz D=3.3e-1: L_RRKM=[3.6799e-1, 3.6800e-1]  L_obs>=[8.9932e-1, 8.9933e-1]  kappa in (5.59779, ...), U(5.59780)>target
+  [PASS] NaRb(tau0=19us) f=2000 D=3.3e-1: certified kappa_min > 1
+  weakest certified bounds: kappa_NaK39 > 4.3164   kappa_NaRb > 2.6586
+  absolute spin-flip rate needed: k_NaK39 > 7.242e+5 s^-1   k_NaRb > 1.399e+5 s^-1
+  [PASS] NaK39 needs k > 7.2e5 s^-1 and NaRb needs k > 1.3e5 s^-1
+  [PASS] NaK39 kappa_min > 4.3
+  [PASS] NaRb kappa_min > 2.6
+
+[5] RbCs: data cap the spin-flip rate (model M2, detailed balance)
+  Gregory2020 0.53+3*0.06+0.11=0.82ms    K=   100: kappa_RbCs <= [3.1097, 3.1098]
+  Gregory2020 0.53+3*0.06+0.11=0.82ms    K=  1000: kappa_RbCs <= [2.9918, 2.9919]
+  Gregory2020 0.53+3*0.06+0.11=0.82ms    K= 21504: kappa_RbCs <= [2.9796, 2.9797]
+  Gregory2021 0.8+3*0.3=1.7ms            K=   100: kappa_RbCs <= [7.0058, 7.0059]
+  Gregory2021 0.8+3*0.3=1.7ms            K=  1000: kappa_RbCs <= [6.5319, 6.5320]
+  Gregory2021 0.8+3*0.3=1.7ms            K= 21504: kappa_RbCs <= [6.4849, 6.4850]
+  [PASS] RbCs kappa* exists (K=21504, 0.82 ms) and < 3
+  [PASS] RbCs kappa* exists (K=21504, 1.7 ms) and < 10
+  [PASS] RbCs kappa* exists for K=100 (0.82 ms)
+
+[6] Theorem 4: K_F = (2F+1) prod(2i+1)
+  RbCs stretched   F=10   K_F=21504  (2F+1)*dim=21504
+  NaRb stretched   F=6    K_F=3328  (2F+1)*dim=3328
+  NaK39 F=4        F=4    K_F=2304  (2F+1)*dim=2304
+  NaK39 F=5        F=5    K_F=2816  (2F+1)*dim=2816
+  NaK39 F=6        F=6    K_F=3328  (2F+1)*dim=3328
+  [PASS] K_F identity exact for all F of all four species
+  needed lifetime ratios tau_lb/tau0: NaK39 5.872e+1, NaRb 7.752e+1  (<< K)
+  [PASS] counting is not the bottleneck: K_F >= 2304 > 30*needed ratio
+
+[7] Quadrupole mean-square strength w^2 = sum_i c(I_i)(eQq_i)^2
+  [PASS] c(I) = (I+1)(2I+3)/(80 I(2I-1)) from exact spin trace
+  RbCs   w^2 = [4.0910e-2, 4.1152e-2] MHz^2   ratio to RbCs = [9.941e-1, 1.006]
+  NaRb   w^2 = [5.7631e-1, 5.8762e-1] MHz^2   ratio to RbCs = [1.400e+1, 1.437e+1]
+  NaK39  w^2 = [1.5738e-2, 3.5412e-2] MHz^2   ratio to RbCs = [3.824e-1, 8.656e-1]
+  NaK40  w^2 = [2.0415e-2, 2.3818e-2] MHz^2   ratio to RbCs = [4.960e-1, 5.822e-1]
+  [PASS] NaRb quadrupole strength exceeds RbCs by >12x (premise fails for NaRb)
+  [PASS] NaK39 quadrupole strength below RbCs (premise holds for NaK39)
+  |eQq(87Rb) in NaRb| / |eQq(87Rb) in RbCs| = [3.7449, 3.7877]
+  [PASS] 87Rb quadrupole constant in NaRb > 3.7x that in RbCs
+
+[8] Required vs expected flip-rate ratios (Man-Groenenboom-Karman scaling)
+  S_Y(NaK)/S_Y(RbCs) in [3.851e-1, 3.933e-1] (Man et al. Table VI); S_Y(NaRb)/S_Y(RbCs) <= 1 (assumption A5)
+  NaK39: required kappa ratio >= 1.448, expected <= 8.019e-3, gap >= 1.806e+2
+  NaRb : required kappa ratio >= 8.922e-1, expected <= 1.079, gap >= 8.271e-1
+  [PASS] NaK39 species-selective amplification needed > 100
+  [PASS] NaRb gap is O(1): between 0.5 and 5
+  NaK39 gap with 1.7 ms RbCs envelope >= 8.300e+1
+  [PASS] NaK39 gap > 25 even with 1.7 ms RbCs envelope
+
+[9] Absolute calibration from Man et al. Omega values
+  kappa_RbCs(Man) in [6.634e-2, 9.267e-2]  kappa_NaK(Man, 40K i=4) in [7.128e-5, 1.591e-4]
+  [PASS] Man-calibrated RbCs kappa is consistent with RbCs cap
+  shortfall factors >= NaK39(scaled) 5.809e+3, NaK(Man direct) 2.714e+4, NaRb(scaled) 2.659e+1
+  [PASS] absolute shortfall NaK39 > 1000
+  [PASS] absolute shortfall NaRb > 20
+
+[10] Resonance density per kB T and T/E_vdW
+  RbCs   E_vdW/kB = [2.926, 2.927] uK  T/E_vdW = [7.51e-1, 7.52e-1]  rho kB T = [1.15e+1, 1.16e+1]
+  NaRb   E_vdW/kB = [2.868, 2.869] uK  T/E_vdW = [1.74e-1, 1.75e-1]  rho kB T = [1.97e-1, 1.98e-1]
+  NaK40  E_vdW/kB = [1.130e+1, 1.131e+1] uK  T/E_vdW = [4.42e-2, 4.43e-2]  rho kB T = [1.87e-1, 1.88e-1]
+  NaK39  E_vdW/kB = [1.157e+1, 1.158e+1] uK  T/E_vdW = [2.59e-2, 2.60e-2]  rho kB T = [3.72e-2, 3.73e-2]
+  [PASS] E_vdW(NaK39) = 11.6 uK within 1% (J-K quote)
+  [PASS] E_vdW(NaRb) = 2.8 uK within 5% (J-K quote)
+  [PASS] RbCs dense (rho kB T > 10); all anomalous species sparse (< 0.25)
+  [PASS] T/E_vdW: RbCs > 0.5, anomalous species < 0.2
+
+[NC] Negative-control mutations (each must FAIL)
+  [FAILS-as-required] NC1 no-mixing L can reach NaK39 data
+  [FAILS-as-required] NC2 f_mod=5 Hz (unit slip) keeps kappa_min>4.3
+  [FAILS-as-required] NC3 U without (1-D) still excludes kappa=4.3
+  [FAILS-as-required] NC4 K_F = (F+1)*dim
+  [FAILS-as-required] NC5 rho_J independent of J gives same K
+  [FAILS-as-required] NC6 c(I)=1/(80I) matches spin trace
+  [FAILS-as-required] NC7 NaRb eQq(Rb)=-0.3 MHz keeps NaRb>12x RbCs
+  [FAILS-as-required] NC8 E_vdW with beta6/2 matches 11.6 uK
+  [FAILS-as-required] NC9 RbCs cap survives K=2
+  [FAILS-as-required] NC10 tau_lb=6us still forces kappa>1
+  [FAILS-as-required] NC11 S_M2 <= exp(-g t)
+  [FAILS-as-required] NC12 rho=tau0/hbar keeps NaRb sparse
+
+SUMMARY: 34/34 claim checks passed; 12/12 negative controls failed as required
+OVERALL: PASS
