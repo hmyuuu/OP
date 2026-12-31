@@ -63,6 +63,22 @@ PASS  G2 Ar 3s/3p, 200 as FWHM: C_inf > 0.9 (buildup completes within the pulse)
 PASS  G3 Kr spin-orbit, 200 as FWHM: C_inf < 0.008, so S_L dyn <= (4/9) C_inf < 0.0036
 PASS  G4 Ar 3s/3p beat period 2pi/Delta in (306.8, 306.9) as
 PASS  G5 Kr p_0-hole sector: kappa = 2 p0 p1 = 4/9 and spin-sector average gives 2/9
+[H] Theorem 2(e): temporal-phase independence at fixed I(s); spectral chirp is not
+PASS  H1 temporal phase at fixed I_j=|f_j|^2: rho_ion(t)/Tr and S_L(t) identical, all t (exact)
+PASS  H2 that temporal phase changes the XUV spectrum |Uf|^2 and the photoelectron spectrum
+PASS  H3 spectral phase at fixed spectrum (|Uf'|^2 == |Uf|^2 exactly) changes I_j and S_L(t)
+PASS  H4 Gaussian: chirp b^2=3a^2 keeps |f~| and doubles FWHM (sigma^2 = 4 sigma0^2 exactly)
+PASS  H5 Ar 3s/3p: C_inf(100 as TL) in (0.5306,0.5307); same spectrum chirped to 200 as: (0.9514,0.9515)
+      C_inf: TL 100 as in [0.530618607779, 0.530618607779] ; chirped to 200 as (same spectrum) in [0.951459586108, 0.951459586108]
+[S] Lemma S: Ar (J=0) spin singlet; full S_L vs spin-summed energy RDM
+PASS  S1 angle-resolved, spin unresolved: rank Dhat = 2 (singlet), rank Dhat_orb = 1; Schmidt purity ok
+PASS  S2 full ion-photoelectron S_L(t) == 1/2 + p_3s p_3p C(t) exactly, all t; S_L^0 = 1/2
+PASS  S3 spin-summed energy (orbital) RDM: S_L^orb(t) == 2 p_3s p_3p C(t) exactly, all t
+PASS  S4 spin-resolved detection: ion-photoelectron S_L(t) == 2 p_3s p_3p C(t) exactly, all t
+PASS  S5 angle-integrated (rank-2 orbital Dhat): S_L(t) == 1/2 + S_L^orb(t)/2 exactly; S_L^0 > 1/2
+PASS  S6 Ar 200 as: 1/2 + p_3s p_3p C_inf < 0.7379 and 2 p_3s p_3p C_inf < 0.4758 for all p
+      p_3s = 85456/197481, p_3p = 112025/197481 (model amplitudes); S_L(t) = 0.500000, 0.531421, 0.553080, 0.592072, 0.628875, 0.635235
+      S_L^orb(t) = 0.000000, 0.062842, 0.106161, 0.184143, 0.257751, 0.270470
 [N] Negative controls (each mutated claim must FAIL)
 DETECTED  N1 rho_e(t) == P_t rho_inf (one-sided)
 DETECTED  N2 rho_e(t) == Theta_t rho_inf Theta_t in energy basis
@@ -75,7 +91,13 @@ DETECTED  N8 separable => Tr rho_A^2 <= Tr rho_AB^2 (reversed)
 DETECTED  N9 S_L(t) == S_L(inf) for every t (no transient dynamics)
 DETECTED  N10 Delta = c*nu (missing 2pi) still gives C_inf>0.9 at 200 as
 DETECTED  N11 purity == sum p_k p_l |G_kl|^2 (ignore angular overlap |D_kl|^2<p_k p_l)
-PASS  N* all 11 negative-control mutations detected (need >= 8)
+DETECTED  N12 spectral chirp at fixed spectrum leaves S_L(t) unchanged (discrete, all t)
+DETECTED  N13 spectral chirp keeps C_inf: C(100 as TL) == C(chirped to 200 as)
+DETECTED  N14 G from amplitude f (not I=|f|^2) reproduces S_L(t) of the temporally phased pulse
+DETECTED  N15 spin unresolved: rank Dhat = 1, or full S_L(t) == 2 p_3s p_3p C(t) (all t)
+DETECTED  N16 spin-summed energy RDM: S_L^orb(t) == 1/2 + p_3s p_3p C(t) (all t)
+DETECTED  N17 spin-resolved detection: S_L(t) == 1/2 + p_3s p_3p C(t) (all t)
+PASS  N* all 17 negative-control mutations detected (need >= 8)
 ------------------------------------------------------------------------
-positive checks passed: 29   failed: 0   negative controls detected: 11/11
+positive checks passed: 40   failed: 0   negative controls detected: 17/17
 RESULT: ALL CHECKS PASSED

@@ -846,6 +846,217 @@ check("G5 Kr p_0-hole sector: kappa = 2 p0 p1 = 4/9 and spin-sector average give
       kappa == Q(4, 9) and kappa / 2 == Q(2, 9))
 
 # ----------------------------------------------------------------------------
+# Section H: Theorem 2(e) (corrected).  S_L(t) is independent of the TEMPORAL
+# phase phi(s) of f(s) = sqrt(I(s)) e^{i phi(s)} at a fixed temporal intensity
+# I(s) = |f(s)|^2.  It is NOT independent of the SPECTRAL phase: a spectral
+# phase keeps the spectrum |f~| but changes I(s), and so changes S_L(t).
+# ----------------------------------------------------------------------------
+print("[H] Theorem 2(e): temporal-phase independence at fixed I(s); spectral chirp is not")
+
+
+def joint_time_amp(amp, tcut):
+    """As joint_time, but with a complex pulse amplitude amp[j] = f_j."""
+    return {(k, nu): [DIP[k][nu] * amp[j] * (Z[k] ** j) if j <= tcut else C(0)
+                      for j in range(NT)]
+            for k in range(NK) for nu in range(NA)}
+
+
+def normalized(R):
+    t = tr(R)
+    assert t.im == 0
+    return scale(R, 1 / t.re)
+
+
+def diag_re(R):
+    return [R[i][i].re for i in range(len(R))]
+
+
+AMP0 = [C(f) for f in F_AMP]                       # real (unchirped) pulse
+UZ = C(Q(3, 5), Q(4, 5))                           # unit-modulus Gaussian rational
+# temporal phase: quadratic temporal chirp phi_j ~ j^2, plus a CEP-like offset
+AMP_TP = [C(F_AMP[j]) * (UZ ** (j * j)) * C(Q(5, 13), Q(12, 13)) for j in range(NT)]
+okH1 = okH1b = True
+for tcut in range(NT):
+    ra = normalized(ion_rdm(joint_time_amp(AMP0, tcut)))
+    rb = normalized(ion_rdm(joint_time_amp(AMP_TP, tcut)))
+    okH1 &= meq(ra, rb)
+    okH1b &= (purity_norm(electron_rdm(joint_time_amp(AMP0, tcut))) ==
+              purity_norm(electron_rdm(joint_time_amp(AMP_TP, tcut))))
+check("H1 temporal phase at fixed I_j=|f_j|^2: rho_ion(t)/Tr and S_L(t) identical, all t (exact)",
+      okH1 and okH1b and all((AMP_TP[j].abs2() == F_AMP[j] ** 2) for j in range(NT)))
+# the same temporal phase DOES change the pulse spectrum |U f|^2 and the
+# photoelectron spectrum diag rho_e(inf): H1 is not a statement about spectra
+spec0 = [x.abs2() for x in to_energy(AMP0)]
+specT = [x.abs2() for x in to_energy(AMP_TP)]
+pes0 = diag_re(electron_rdm(joint_time_amp(AMP0, NT)))
+pesT = diag_re(electron_rdm(joint_time_amp(AMP_TP, NT)))
+check("H2 that temporal phase changes the XUV spectrum |Uf|^2 and the photoelectron spectrum",
+      spec0 != specT and pes0 != pesT)
+# spectral phase at fixed spectrum (exact discrete surrogate of a chirp):
+# f' = U^dag Phi U f with Phi diagonal unit-modulus => |U f'|^2 == |U f|^2
+PHI = [UZ ** (e * e) for e in range(NT)]
+AMP_SP = [sum((UD[j][e] * PHI[e] * to_energy(AMP0)[e] for e in range(NT)), C(0)) for j in range(NT)]
+specS = [x.abs2() for x in to_energy(AMP_SP)]
+I_SP = [x.abs2() for x in AMP_SP]
+SL0 = [1 - purity_norm(electron_rdm(joint_time_amp(AMP0, tc_))) for tc_ in range(NT)]
+SLS = [1 - purity_norm(electron_rdm(joint_time_amp(AMP_SP, tc_))) for tc_ in range(NT)]
+check("H3 spectral phase at fixed spectrum (|Uf'|^2 == |Uf|^2 exactly) changes I_j and S_L(t)",
+      specS == spec0 and I_SP != [f * f for f in F_AMP] and SL0 != SLS and SL0[-1] != SLS[-1])
+# Continuous Gaussian.  Spectral amplitude f~(w) = exp(-q w^2), q = a + i b,
+# a = sigma0^2 (transform-limited), b = spectral chirp.  |f~| = exp(-a w^2)
+# does not depend on b.  f(s) ~ exp(-s^2/(4q)), so I(s) ~ exp(-s^2 Re(1/q)/2):
+# sigma^2 = 1/Re(1/q) = (a^2 + b^2)/a.  b^2 = 3 a^2 gives sigma = 2 sigma0,
+# i.e. a 100 as transform-limited pulse chirped to 200 as (same spectrum).
+# (i) Re(1/q) = a/(a^2+b^2): exact on Gaussian-rational samples.
+okq = all(C(a_, b_).inv().re == a_ / (a_ * a_ + b_ * b_)
+          for a_ in (Q(1), Q(2, 7), Q(9, 4)) for b_ in (Q(0), Q(7, 4), Q(-3, 5)))
+# (ii) the stretch: Re(1/q) depends on b only through b^2; b^2 = 3 a^2 gives
+# sigma^2 = (a^2 + 3a^2)/a = 4a = (2 sigma0)^2 for every a > 0 (checked on samples)
+okst = all((a_ * a_ + 3 * a_ * a_) / a_ == 4 * a_ for a_ in (Q(1), Q(2, 7), Q(9, 4)))
+c_tl_100 = ar[3][0][1]                             # Ar 3s/3p, FWHM 100 as (TL)
+c_ch_200 = ar[3][1][1]                             # same spectrum, chirped to 200 as
+check("H4 Gaussian: chirp b^2=3a^2 keeps |f~| and doubles FWHM (sigma^2 = 4 sigma0^2 exactly)",
+      okq and okst)
+check("H5 Ar 3s/3p: C_inf(100 as TL) in (0.5306,0.5307); same spectrum chirped to 200 as: (0.9514,0.9515)",
+      lt(Q("0.5306"), c_tl_100) and lt(c_tl_100, Q("0.5307")) and
+      lt(Q("0.9514"), c_ch_200) and lt(c_ch_200, Q("0.9515")))
+print("      C_inf: TL 100 as in %r ; chirped to 200 as (same spectrum) in %r" % (c_tl_100, c_ch_200))
+
+# ----------------------------------------------------------------------------
+# Section S: Lemma S (spin singlet).  Closed-shell J=0 target, spin-independent
+# dipoles, one-hole doublet ion levels without spin-orbit splitting.  The joint
+# state is Phi_orb (x) |singlet>_{ion spin, electron spin}.  Model: ion orbital
+# states 3s (m=0) and 3p (m=-1,0,1); level phases z_s = Z[0], z_p = Z[1].
+# ----------------------------------------------------------------------------
+print("[S] Lemma S: Ar (J=0) spin singlet; full S_L vs spin-summed energy RDM")
+ORB = [(0, 0), (1, -1), (1, 0), (1, 1)]           # (level L: 0=3s, 1=3p ; m)
+SING = {(0, 1): Q(1), (1, 0): Q(-1), (0, 0): Q(0), (1, 1): Q(0)}   # s_{sigma tau}
+# orbital dipole amplitudes c[orb][nu]; angle-resolved = one direction nu=0
+Y_AR = [[C(Q(2, 3), Q(1, 5))], [C(Q(1, 4), Q(-1, 2))], [C(Q(3, 7))], [C(Q(-1, 3), Q(1, 6))]]
+Y_AI = [[C(Q(2, 3), Q(1, 5)), C(Q(1, 2))], [C(Q(1, 4), Q(-1, 2)), C(Q(0), Q(1, 3))],
+        [C(Q(3, 7)), C(Q(-2, 5), Q(1, 7))], [C(Q(-1, 3), Q(1, 6)), C(Q(1, 9))]]
+
+
+def spin_joint(Y, tcut, spin_filter=None):
+    """amp[(orb, sigma)][(nu, tau, e)], energy basis via U; tau filter = spin-resolved."""
+    nnu = len(Y[0])
+    out = {}
+    for o, (L, _m) in enumerate(ORB):
+        for sg in range(2):
+            vec = []
+            for nu in range(nnu):
+                for tau in range(2):
+                    col = [Y[o][nu] * SING[(sg, tau)] * F_AMP[j] * (Z[L] ** j) if j <= tcut else C(0)
+                           for j in range(NT)]
+                    if spin_filter is not None and tau != spin_filter:
+                        col = [C(0)] * NT
+                    vec.extend(to_energy(col))
+            out[(o, sg)] = vec
+    return out
+
+
+def rdm_from_rows(rows):
+    """ion RDM (rows = ion states) and electron RDM from joint amplitude rows."""
+    keys = list(rows)
+    n = len(rows[keys[0]])
+    Ri = [[sum((rows[a][x] * rows[b][x].conj() for x in range(n)), C(0)) for b in keys] for a in keys]
+    Re = zeros(n, n)
+    for a in keys:
+        v = rows[a]
+        for x in range(n):
+            if v[x] == C(0):
+                continue
+            for y in range(n):
+                Re[x][y] = Re[x][y] + v[x] * v[y].conj()
+    return Ri, Re
+
+
+def spin_sum(Re, nnu):
+    """Tr over electron spin tau of rho_e indexed (nu, tau, e)."""
+    m = nnu * NT
+    out = zeros(m, m)
+    for nu in range(nnu):
+        for nu2 in range(nnu):
+            for e in range(NT):
+                for e2 in range(NT):
+                    s = C(0)
+                    for tau in range(2):
+                        s = s + Re[(nu * 2 + tau) * NT + e][(nu2 * 2 + tau) * NT + e2]
+                    out[nu * NT + e][nu2 * NT + e2] = s
+    return out
+
+
+def mrank(A):
+    M = [row[:] for row in A]
+    r = 0
+    ncol = len(M[0])
+    for col in range(ncol):
+        piv = next((i for i in range(r, len(M)) if not M[i][col] == C(0)), None)
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        p = M[r][col].inv()
+        M[r] = [x * p for x in M[r]]
+        for i in range(len(M)):
+            if i != r and not M[i][col] == C(0):
+                f = M[i][col]
+                M[i] = [x - f * y for x, y in zip(M[i], M[r])]
+        r += 1
+    return r
+
+
+def dipole_gram(Y, spin):
+    """D over ion states; spin=True: (orb, sigma) with electron (nu, tau) summed."""
+    nnu = len(Y[0])
+    if not spin:
+        return [[sum((Y[a][nu] * Y[b][nu].conj() for nu in range(nnu)), C(0))
+                 for b in range(len(ORB))] for a in range(len(ORB))]
+    idx = [(o, sg) for o in range(len(ORB)) for sg in range(2)]
+    return [[sum((Y[a][nu] * Y[b][nu].conj() * SING[(sa, tau)] * SING[(sb, tau)]
+                  for nu in range(nnu) for tau in range(2)), C(0))
+             for (b, sb) in idx] for (a, sa) in idx]
+
+
+tot_y = sum((Y_AR[o][0].abs2() for o in range(len(ORB))), Q(0))
+P_S = Y_AR[0][0].abs2() / tot_y
+P_P = 1 - P_S
+G_SP = []
+for tcut in range(NT):
+    Ft = sum(W[:tcut + 1])
+    G_SP.append(sum(((Z[0] * Z[1].conj()) ** j * W[j] for j in range(tcut + 1)), C(0)) / Ft)
+C_T = [1 - g.abs2() for g in G_SP]                  # dynamical coherence loss C(t)
+SL_FULL, SL_ORB, SL_RES, SL_AI, SL_AI_ORB = [], [], [], [], []
+okS_schmidt = True
+for tcut in range(NT):
+    Ri, Re = rdm_from_rows(spin_joint(Y_AR, tcut))
+    okS_schmidt &= purity_norm(Ri) == purity_norm(Re)
+    SL_FULL.append(1 - purity_norm(Ri))
+    SL_ORB.append(1 - purity_norm(spin_sum(Re, 1)))
+    Ri_r, _ = rdm_from_rows(spin_joint(Y_AR, tcut, spin_filter=0))
+    SL_RES.append(1 - purity_norm(Ri_r))
+    Ri_a, Re_a = rdm_from_rows(spin_joint(Y_AI, tcut))
+    SL_AI.append(1 - purity_norm(Ri_a))
+    SL_AI_ORB.append(1 - purity_norm(spin_sum(Re_a, 2)))
+D_full = dipole_gram(Y_AR, True)
+D_orb = dipole_gram(Y_AR, False)
+check("S1 angle-resolved, spin unresolved: rank Dhat = 2 (singlet), rank Dhat_orb = 1; Schmidt purity ok",
+      mrank(D_full) == 2 and mrank(D_orb) == 1 and okS_schmidt)
+check("S2 full ion-photoelectron S_L(t) == 1/2 + p_3s p_3p C(t) exactly, all t; S_L^0 = 1/2",
+      all(SL_FULL[t] == Q(1, 2) + P_S * P_P * C_T[t] for t in range(NT)) and SL_FULL[0] == Q(1, 2))
+check("S3 spin-summed energy (orbital) RDM: S_L^orb(t) == 2 p_3s p_3p C(t) exactly, all t",
+      all(SL_ORB[t] == 2 * P_S * P_P * C_T[t] for t in range(NT)) and SL_ORB[0] == 0)
+check("S4 spin-resolved detection: ion-photoelectron S_L(t) == 2 p_3s p_3p C(t) exactly, all t",
+      all(SL_RES[t] == 2 * P_S * P_P * C_T[t] for t in range(NT)))
+check("S5 angle-integrated (rank-2 orbital Dhat): S_L(t) == 1/2 + S_L^orb(t)/2 exactly; S_L^0 > 1/2",
+      all(SL_AI[t] == Q(1, 2) + SL_AI_ORB[t] / 2 for t in range(NT)) and SL_AI[0] > Q(1, 2)
+      and mrank(dipole_gram(Y_AI, True)) == 4)
+check("S6 Ar 200 as: 1/2 + p_3s p_3p C_inf < 0.7379 and 2 p_3s p_3p C_inf < 0.4758 for all p",
+      lt(Q(1, 2) + c_ch_200 / 4, Q("0.7379")) and lt(c_ch_200 / 2, Q("0.4758")))
+print("      p_3s = %s, p_3p = %s (model amplitudes); S_L(t) = %s" %
+      (P_S, P_P, ", ".join("%.6f" % float(x) for x in SL_FULL)))
+print("      S_L^orb(t) = %s" % ", ".join("%.6f" % float(x) for x in SL_ORB))
+
+# ----------------------------------------------------------------------------
 # Section N: negative controls -- each mutation MUST be detected
 # ----------------------------------------------------------------------------
 print("[N] Negative controls (each mutated claim must FAIL)")
@@ -914,6 +1125,31 @@ Gm = G_matrix(tc)
 p_noD = sum((Gm[k][l].abs2() * (Dm[k][k].re * Dm[l][l].re) for k in range(NK) for l in range(NK)), Q(0)) / TRD ** 2
 neg("N11 purity == sum p_k p_l |G_kl|^2 (ignore angular overlap |D_kl|^2<p_k p_l)",
     p_noD == purity_norm(electron_rdm(joint_time(tc))))
+# N12 old Theorem 2(e): spectral phase at fixed spectrum leaves S_L(t) unchanged
+neg("N12 spectral chirp at fixed spectrum leaves S_L(t) unchanged (discrete, all t)", SL0 == SLS)
+# N13 old Theorem 2(e), Gaussian: 100 as TL and its 200 as chirped copy (same
+# spectrum) give the same C_inf  (mutated claim holds iff intervals overlap)
+neg("N13 spectral chirp keeps C_inf: C(100 as TL) == C(chirped to 200 as)",
+    not (lt(c_tl_100, c_ch_200) or lt(c_ch_200, c_tl_100)))
+# N14 G built from the amplitude f (phase-sensitive) instead of I = |f|^2
+okN14 = True
+for tcut in range(1, NT):
+    Ft = sum((AMP_TP[j] for j in range(tcut + 1)), C(0))
+    Gb = [[sum(((Z[k] * Z[l].conj()) ** j * AMP_TP[j] for j in range(tcut + 1)), C(0)) / Ft
+           for l in range(NK)] for k in range(NK)]
+    pb = sum((Dm[k][l].abs2() * Gb[k][l].abs2() for k in range(NK) for l in range(NK)), Q(0)) / TRD ** 2
+    okN14 &= pb == purity_norm(electron_rdm(joint_time_amp(AMP_TP, tcut)))
+neg("N14 G from amplitude f (not I=|f|^2) reproduces S_L(t) of the temporally phased pulse", okN14)
+# N15 old Sec.3 remark / Sec.9 claim: spin unresolved, angle-resolved => rank 1,
+# S_L^0 = 0 and full ion-photoelectron S_L(t) = 2 p_3s p_3p C(t)
+neg("N15 spin unresolved: rank Dhat = 1, or full S_L(t) == 2 p_3s p_3p C(t) (all t)",
+    mrank(D_full) == 1 or all(SL_FULL[t] == 2 * P_S * P_P * C_T[t] for t in range(NT)))
+# N16 spin-summed energy RDM carries the full value 1/2 + p_3s p_3p C(t)
+neg("N16 spin-summed energy RDM: S_L^orb(t) == 1/2 + p_3s p_3p C(t) (all t)",
+    all(SL_ORB[t] == Q(1, 2) + P_S * P_P * C_T[t] for t in range(NT)))
+# N17 spin-resolved detection still has the singlet offset S_L^0 = 1/2
+neg("N17 spin-resolved detection: S_L(t) == 1/2 + p_3s p_3p C(t) (all t)",
+    all(SL_RES[t] == Q(1, 2) + P_S * P_P * C_T[t] for t in range(NT)))
 
 ndet = sum(1 for _, d in NEG if d)
 check("N* all %d negative-control mutations detected (need >= 8)" % len(NEG),

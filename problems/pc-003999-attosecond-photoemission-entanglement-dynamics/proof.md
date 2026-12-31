@@ -13,13 +13,14 @@ The card asks this question. Can measurements give the build-up of ion–photoel
 This document makes that route rigorous for single-photon ionization in a stated model. It gives these results:
 
 1. **Theorem 1 (causal truncation, exact).** The transient electron reduced density matrix (RDM) at time *t* is ρ_e(t) = P_t ρ_e(∞) P_t. Here P_t is the projector onto emission times s ≤ t. The identity is exact in the model. It holds for mixed ensembles too (Lemma M), so it does not need the purity assumption.
-2. **Theorem 2 (closed form).** The normalized ion RDM is a Hadamard product, ρ_ion(t) = D̂ ∘ G(t). D̂ is a static dipole-overlap matrix. G_kl(t) is the characteristic function of the truncated emission-time distribution at the ion level spacing Δ_kl. Only the XUV *intensity* envelope enters. The spectral phase (chirp) of the XUV pulse does not enter.
+2. **Theorem 2 (closed form).** The normalized ion RDM is a Hadamard product, ρ_ion(t) = D̂ ∘ G(t). D̂ is a static dipole-overlap matrix. G_kl(t) is the characteristic function of the truncated emission-time distribution at the ion level spacing Δ_kl. Only the temporal intensity envelope I(s) = |f(s)|² enters. Write f(s) = √I(s) e^{iφ(s)}. Then the trace is independent of the *temporal* phase φ(s) at fixed I(s). It is **not** independent of the *spectral* phase. A spectral chirp keeps the spectrum but stretches I(s). Example: a 100 as transform-limited Gaussian, chirped to 200 as with the same spectrum, raises C(∞) for Ar 3s⁻¹/3p⁻¹ from 0.5306 to 0.9515.
+   * **Lemma S (spin singlet, Ar J = 0; §3).** The target is a closed-shell spin singlet and the dipole operator does not act on spin. So ion spin and photoelectron spin form a singlet, and D̂ = D̂^orb ⊗ ½1₂. With angle-resolved detection and unresolved electron spin, D̂ has rank 2, S_L⁰ = 1/2, and the full ion–photoelectron linear entropy is S_L(t) = 1/2 + p_{3s} p_{3p} C(t). The curve 2 p_{3s} p_{3p} C(t) is the linear entropy of the **spin-summed energy (orbital) density matrix** ρ_e^orb = Tr_spin ρ_e. It equals the full ion–photoelectron linear entropy only under spin-resolved detection.
 3. **Theorem 3 (time–energy entanglement bound).** The dynamical linear entropy obeys S_L(t) − S_L⁰ ≤ σ_t² Σ_{k≠l} |D̂_kl|² Δ_kl²/ħ² ≤ 2 σ_t² Var_p(ε)/ħ². Here σ_t is the spread of emission times up to t. There is also a matching lower bound. So entanglement grows like the emission-time variance in units of the ion beat period.
 4. **Proposition 4 (non-monotone build-up).** For a flat-top pulse the entanglement reaches its maximum inside the pulse and then *decreases*. This is certified with interval arithmetic.
 5. **Proposition 5 (identifiability).** Photoelectron spectra and asymptotic purity do **not** determine the transient trace (an exact time-reversal counterexample). The phase-resolved RDM (KRAKEN / mixed-FROG) does determine it, up to a time origin.
 6. **Theorem 6 (witness without a perfect purity assumption).** For a separable state, Tr ρ_AB² ≤ Tr ρ_e². So S_L(ρ_e(t)) > 1 − Tr ρ_AB(t)² certifies entanglement.
 7. **Theorem 7 (robustness).** If the dipoles are flat only to a relative error η, the reconstruction error is at most 8η(1 + √(F(∞)/F(t))). A common Wigner delay gives only a time shift.
-8. **Design numbers (certified intervals).** For a 200 as (FWHM) Gaussian pulse, the Ar⁺ 3s⁻¹/3p⁻¹ pair reaches 1 − |G(∞)|² ∈ 0.95146… Its beat period is 306.8 as. So this preparation has a true attosecond build-up. The Kr⁺ spin–orbit pair reaches only 1 − |G(∞)|² < 0.008. So spin–orbit pairs are not useful for an attosecond trace.
+8. **Design numbers (certified intervals).** For a Gaussian pulse with 200 as FWHM of the temporal intensity I(s), the Ar⁺ 3s⁻¹/3p⁻¹ pair reaches 1 − |G(∞)|² ∈ 0.95146… Its beat period is 306.8 as. So this preparation has a true attosecond build-up. The Kr⁺ spin–orbit pair reaches only 1 − |G(∞)|² < 0.008. So spin–orbit pairs are not useful for an attosecond trace.
 
 All finite checks are in `verify_all.py`. It uses exact rational arithmetic and interval arithmetic only.
 
@@ -95,17 +96,52 @@ Define:
 
 (d) 1 − |G_kl(t)|² = 2 E[ sin²(Δ_kl (X − X')/2) ].
 
-(e) ρ̂_ion(t), and so S_L(t), depend on the pulse only through I(s). They do not depend on the spectral phase or chirp of f.
+(e) ρ̂_ion(t), and so S_L(t), depend on the pulse only through the temporal intensity envelope I(s) = |f(s)|². Write f(s) = √I(s) e^{iφ(s)}. Then ρ̂_ion(t) and S_L(t) are independent of the temporal phase φ(s) at a fixed temporal intensity envelope I(s). This covers the carrier–envelope phase and any temporal chirp φ(s). They are **not** independent of the spectral phase of f (see the remark after the proof).
 
-*Proof.* (a) (ρ_ion)_kl = Σ_ν ⟨a_{lν}(t), a_{kν}(t)⟩ = 2π D_kl ⟨Θ_t φ_l, Θ_t φ_k⟩ by Parseval. Now conj(φ_l) φ_k = I(s) e^{i(Ω_l − Ω_k)s} = I(s) e^{iΔ_kl s}. So (ρ_ion)_kl = 2π D_kl F(t) G_kl(t). The trace is 2π F(t) Tr D. (b) For a pure bipartite state the two reduced density matrices have the same nonzero spectrum (Schmidt). Then use |(D̂∘G)_kl|² = |D̂_kl|²|G_kl|². (c) Use G_kk = 1. (d) |E e^{iΔX}|² = E E' e^{iΔ(X−X')} = E cos(Δ(X−X')), by symmetry in X ↔ X'. Then use 1 − cos x = 2 sin²(x/2). (e) Only I = |f|² appears in G. ∎
+*Proof.* (a) (ρ_ion)_kl = Σ_ν ⟨a_{lν}(t), a_{kν}(t)⟩ = 2π D_kl ⟨Θ_t φ_l, Θ_t φ_k⟩ by Parseval. Now conj(φ_l) φ_k = I(s) e^{i(Ω_l − Ω_k)s} = I(s) e^{iΔ_kl s}. So (ρ_ion)_kl = 2π D_kl F(t) G_kl(t). The trace is 2π F(t) Tr D. (b) For a pure bipartite state the two reduced density matrices have the same nonzero spectrum (Schmidt). Then use |(D̂∘G)_kl|² = |D̂_kl|²|G_kl|². (c) Use G_kk = 1. (d) |E e^{iΔX}|² = E E' e^{iΔ(X−X')} = E cos(Δ(X−X')), by symmetry in X ↔ X'. Then use 1 − cos x = 2 sin²(x/2). (e) In (a), the pulse enters only through conj(φ_l) φ_k = |f(s)|² e^{iΔ_kl s}. The factor e^{iφ(s)} cancels against its conjugate. So only I = |f|² appears in G, and D̂ does not depend on the pulse. ∎
+
+*Remark on Theorem 2(e): temporal phase versus spectral phase.* The invariance in (e) holds at a **fixed temporal intensity envelope** I(s). A spectral phase does not keep I(s) fixed. Take a spectral amplitude f̃(ω) = exp(−qω²) with q = a + ib, a > 0. The spectrum |f̃(ω)|² = exp(−2aω²) does not depend on the spectral chirp b. But f(s) ∝ exp(−s²/(4q)), so I(s) ∝ exp(−s² Re(1/q)/2). The intensity variance is σ² = 1/Re(1/q) = (a² + b²)/a = σ₀² + b²/σ₀², with σ₀² = a. So b² = 3a² doubles σ and the FWHM at the same spectrum. For Ar⁺ 3s⁻¹/3p⁻¹ (§9), a 100 as transform-limited Gaussian gives C(∞) ∈ (0.5306, 0.5307). The same spectrum chirped to 200 as gives C(∞) ∈ (0.9514, 0.9515). So spectral chirp changes S_L(t). The converse also holds: a temporal phase φ(s) at fixed I(s) changes the spectrum, and so the photoelectron spectrum, but does not change S_L(t). This agrees with Proposition 5: the trace is set by the emission-time distribution, not by the spectrum. A temporal phase that broadens the spectrum makes A3/A4 (flat dipoles over the band) harder to meet. The invariance is a statement inside the model A1–A5. *Verifier: H1–H5; negative controls N12–N14.*
 
 *Remarks.*
-* With angle-resolved detection at a fixed direction Ω̂, D becomes rank one: D_kl = Y_k(Ω̂) conj(Y_l(Ω̂)). Then |D̂_kl|² = p_k p_l and S_L⁰ = 0. Angle-integrated detection keeps |D̂_kl|² ≤ p_k p_l (Cauchy–Schwarz on the Gram matrix). Then S_L⁰ > 0 comes from angular/spin entanglement. That part is present from the first instant.
+* With angle-resolved detection at a fixed direction Ω̂ **and** a resolved (post-selected) electron spin, the electron index ν takes one value. Then D is rank one: D_kl = d_k conj(d_l), |D̂_kl|² = p_k p_l and S_L⁰ = 0. With angle-resolved detection and **unresolved** electron spin, D is not rank one. For a J = 0 target the ion and photoelectron spins form a singlet, D̂ has rank 2 and S_L⁰ = 1/2 (Lemma S below). Angle-integrated detection keeps |D̂_kl|² ≤ p_k p_l (Cauchy–Schwarz on the Gram matrix). Then S_L⁰ > 0 comes from angular and spin entanglement. That part is present from the first instant.
 * For two energy levels (any degeneracies): S_L(t) = S_L⁰ + κ (1 − |G(t)|²), with κ = 2 Σ |D̂_kl|² over cross-level pairs. Below, C(t) := 1 − |G(t)|² is called the *dynamical coherence loss*.
 * Gaussian intensity I ∝ exp(−s²/(2σ²)): |G(∞)| = exp(−Δ²σ²/2), so C(∞) = 1 − exp(−Δ²σ²). The FWHM of I is T = 2σ√(2 ln 2).
 * Kr⁺ example (single p₀ hole, flat radial dipoles, spin–orbit ion levels): |1,0⟩|↑⟩ = √(2/3)|3/2,1/2⟩ − √(1/3)|1/2,1/2⟩. In each spin sector κ_sector = 2·(2/3)(1/3) = 4/9. With the two spin sectors averaged, S_L(t) = 1/2 + (2/9)C(t). The static 1/2 is hole–electron spin entanglement. A real Kr experiment also makes p_{±1} holes, with other weights. The formula above is only the p₀ sector.
 
 *Verifier: A2, A3, A5 (exact equality on the discrete model), B1 (identity (d), exact), G5.*
+
+### 3.1 Lemma S — spin singlet structure for a J = 0 target
+
+**Lemma S.** Assume A1–A5 and in addition:
+* the target ground state is a closed-shell spin singlet (¹S₀, J = 0, as Ar);
+* the dipole operator does not act on spin;
+* the ion levels are one-hole doublets, and their energies do not depend on spin (LS picture, no spin–orbit splitting; for Ar this treats 3p⁻¹ as one level, see the note below).
+
+Write each ion state as (orbital state a, spin σ) and each photoelectron label as ν = (orbital/angular label μ, spin τ). Then:
+
+(a) Ψ(t) = Φ_orb(t) ⊗ |S = 0⟩. Here Φ_orb(t) is the ion-orbital ⊗ electron-orbital state of Theorem 1 with spinless dipoles d_{aμ}. |S = 0⟩ = (|↑⟩_ion|↓⟩_e − |↓⟩_ion|↑⟩_e)/√2.
+
+(b) D̂ = D̂^orb ⊗ ½1₂, where D̂^orb is the normalized Gram matrix of the d_{aμ}. So rank D̂ = 2 rank D̂^orb.
+
+(c) ρ_e(t) = ρ_e^orb(t) ⊗ ½1₂, where ρ_e^orb = Tr_spin ρ_e is the **spin-summed energy (orbital) density matrix**. A detector that does not resolve electron spin measures ρ_e^orb(E, E').
+
+(d) The full ion–photoelectron linear entropy is S_L(t) = 1/2 + ½ S_L^orb(t). Here S_L^orb(t) = 1 − Tr ρ̂_e^orb(t)² obeys Theorem 2(c) with D̂^orb in place of D̂.
+
+(e) Angle-resolved detection at a fixed direction Ω̂, two ion levels 3s⁻¹ and 3p⁻¹ (any orbital sublevels m). Then D̂^orb has rank one, D̂ has rank 2, and
+  S_L⁰ = 1/2,  S_L(t) = 1/2 + p_{3s} p_{3p} C(t),  S_L^orb(t) = 2 p_{3s} p_{3p} C(t).
+S_L(t) runs from 1/2 at the start of the pulse to 1/2 + p_{3s} p_{3p} C(∞) ≤ 1/2 + p_{3s} p_{3p}.
+
+(f) Spin-resolved detection. Post-select the photoelectron spin on a state |τ⟩. Then the ion spin is the orthogonal state |τ̄⟩, the conditional joint state is Φ_orb(t) ⊗ |τ̄⟩|τ⟩, and the ion–photoelectron linear entropy is S_L^orb(t). In case (e) it is 2 p_{3s} p_{3p} C(t), with S_L⁰ = 0.
+
+*Proof.* (a) The ground state has total spin S = 0. The dipole operator does not act on spin, so the ionized part also has S = 0. An ion doublet and an electron spin-1/2 couple to S = 0 only in the singlet. The orbital amplitudes d_{aμ} do not depend on spin, and the energy wave functions a_k(E, t) depend only on the level k. So the spin factor is the same for every term and factors out. (b) D_{(aσ),(bσ')} = Σ_{μ,τ} d_{aμ} conj(d_{bμ}) s_{στ} s_{σ'τ} with s_{↑↓} = −s_{↓↑} = 1/√2, s_{↑↑} = s_{↓↓} = 0. The spin sum is ½δ_{σσ'}. (c) The partial trace of |S = 0⟩⟨S = 0| over the ion spin is ½1₂. The orbital and spin factors are in a product, so ρ_e = ρ_e^orb ⊗ ½1₂. (d) Purity is multiplicative over tensor products: Tr ρ̂_e² = Tr (ρ̂_e^orb)² · Tr(½1₂)² = ½ Tr (ρ̂_e^orb)². So S_L = 1 − ½(1 − S_L^orb) = ½ + ½ S_L^orb. Φ_orb is a pure state of the Theorem-2 type, so Theorem 2(c) applies to it. (e) At a fixed direction the orbital electron label μ takes one value. Then D^orb_{ab} = y_a conj(y_b) has rank one. Put p_{3s} = Σ_{a ∈ 3s}|y_a|²/Σ_a|y_a|² and p_{3p} = 1 − p_{3s}. By Theorem 2(b) and G = 1 inside a level, Tr (ρ̂_e^orb)² = p_{3s}² + p_{3p}² + 2 p_{3s} p_{3p} |G(t)|² = 1 − 2 p_{3s} p_{3p} C(t). Then use (d). The bound uses C ≤ 1. (f) The singlet gives ⟨τ|_e |S = 0⟩ = ±|τ̄⟩_ion/√2. The conditional state is a product in spin, so only the orbital factor contributes. ∎
+
+*Notes.*
+* Theorem 2 itself is unchanged. It holds with k running over all ion states including spin, and ν including the electron spin. Lemma S only makes D̂ explicit. With unresolved spin, S_L⁰ ≥ 1/2 always, because Σ|D̂|² = ½ Σ|D̂^orb|² ≤ ½.
+* What a spin-unresolved KRAKEN / mixed-FROG measurement reconstructs, via Theorem 1, is ρ_e^orb(t). Its linear entropy is S_L^orb(t), the **linear entropy of the spin-summed energy (orbital) density matrix**. It is not the full ion–photoelectron linear entropy. The full value follows from Lemma S(d), S_L(t) = 1/2 + ½ S_L^orb(t), under the assumptions of Lemma S. S_L^orb(t) equals the full ion–photoelectron linear entropy only under spin-resolved detection (f).
+* Entanglement witness. If the orbital parts are entangled, then ion and photoelectron are entangled. (Tracing out a local subsystem on each side keeps a separable state separable.) So Corollary 6a may be applied to ρ_e^orb(t), with ε(t) the impurity budget of the orbital joint state.
+* Ar 3p⁻¹ fine structure. The ²P_{3/2}–²P_{1/2} splitting (1431.58 cm⁻¹, beat period 23.3 fs) is neglected in Lemma S. Spin–orbit coupling mixes spin and orbit in the ion, so the singlet product (a) is then not exact. On the attosecond scale the effect is small: the fine-structure pair alone reaches only C(∞) ≈ 5.24 × 10⁻⁴ at 200 as (§9 table, row 1). This size estimate is not a certified error bound.
+
+*Verifier: S1–S6 (exact model with ion orbital states 3s, 3p_{m=−1,0,1}, ion and electron spin, six emission-time bins, energy basis via the exact Cayley unitary); negative controls N15–N17.*
 
 ---
 
@@ -205,7 +241,7 @@ Channel-dependent Wigner delays τ_k ≠ τ_l are **not** covered by an exact re
 **Recommended preparation: argon, 3s⁻¹ and 3p⁻¹ channels, one isolated attosecond pulse.**
 Splitting: Ar⁺ 3s3p⁶ ²S_{1/2} − 3s²3p⁵ ²P_{3/2} = 108721.537 cm⁻¹ (uncertainty 0.012 cm⁻¹; NIST ASD ver. 5.12, see §9.1). Then Δ = 2πc ν̃ = 20.47935 rad/fs and the beat period 2π/Δ = 1/(c ν̃) ∈ (306.8, 306.9) as. These are certified intervals from the exact SI value of c.
 
-Certified C(∞) = 1 − exp(−Δ²T²/(8 ln 2)) for Gaussian intensity FWHM T (verifier section G):
+Certified C(∞) = 1 − exp(−Δ²T²/(8 ln 2)) for Gaussian intensity FWHM T (verifier section G). T is the FWHM of the temporal intensity I(s), whatever the spectral phase. A chirped pulse enters at its actual, stretched T, not at its transform limit (Theorem 2(e) and the remark after it). For example, the 100 as and 200 as columns of the Ar 3p⁻¹–3s⁻¹ row can have the same spectrum.
 
 | ion pair | 2π/Δ | T = 100 as | T = 200 as | T = 500 as | T = 2 fs |
 |---|---|---|---|---|---|
@@ -242,20 +278,25 @@ The only other physical constant is the speed of light, c = 299 792 458 m/s. Thi
 
 **Protocol.**
 1. Ionize Ar with a single attosecond pulse whose band is far from the 3s Cooper minimum (about 42 eV). This keeps A3 reasonable. Measure the angle-resolved branching p_{3s}, p_{3p} at the detection direction.
-2. Measure the phase-resolved photoelectron RDM ρ_e(∞)(E, E') with KRAKEN (or mixed-FROG). Cover both photolines and use one common IR reference. Then the emission-time axes of both lines are on the same clock.
+2. Measure the phase-resolved photoelectron RDM ρ_e(∞)(E, E') with KRAKEN (or mixed-FROG). Cover both photolines and use one common IR reference. Then the emission-time axes of both lines are on the same clock. Without spin resolution this is the spin-summed energy (orbital) RDM ρ_e^orb(∞)(E, E') (Lemma S(c)). Optional variant: add spin-resolved detection (for example a Mott or VLEED spin polarimeter after the energy analyser). Then the measured conditional RDM carries the full ion–photoelectron entanglement (Lemma S(f)), at a large cost in count rate.
 3. Model test: under A1–A4 the time-domain diagonal ρ̌_e(∞)(s, s) must be proportional to the XUV intensity I(s). Compare with an independent streaking / FROG-CRAB measurement of I(s). Use the agreement to set a dipole-flatness budget η.
-4. Compute ρ_e(t) = P_t ρ_e(∞) P_t (Theorem 1) and its purity. This gives the trace S_L(t). Check it against the closed form S_L⁰ + κC(t) (Theorem 2) and the bounds of Theorem 3.
-5. Report the trace with the error band 8η(1 + √(F(∞)/F(t))) (Theorem 7). Claim entanglement at time t only where S_L(t) exceeds the joint-impurity budget ε(t) (Corollary 6a).
+4. Compute ρ_e^orb(t) = P_t ρ_e^orb(∞) P_t (Theorem 1; P_t acts on the energy variable only, so it commutes with the spin sum) and its purity. This gives S_L^orb(t), the linear entropy of the spin-summed energy (orbital) density matrix. Report it under that name. Check it against the closed form 2 p_{3s} p_{3p} C(t) (Lemma S(e)) and the bounds of Theorem 3 applied to D̂^orb. The full ion–photoelectron value is S_L(t) = 1/2 + ½ S_L^orb(t) (Lemma S(d)). This last step uses the singlet assumptions of Lemma S; it is not a separate measurement.
+5. Report the trace with the error band 8η(1 + √(F(∞)/F(t))) (Theorem 7). Claim entanglement at time t only where S_L^orb(t) exceeds the impurity budget ε(t) of the orbital joint state (Corollary 6a with the witness note after Lemma S).
 
-Expected result for T = 200 as, angle-resolved: S_L(t) rises from 0 to κ·0.9515, with κ = 2 p_{3s} p_{3p}. Most of the rise happens within about ±σ = ±85 as of the pulse centre.
+Expected result for T = 200 as (FWHM of I(s)), angle-resolved, unresolved electron spin (Lemma S(e)):
+* Measured quantity: the linear entropy of the spin-summed energy (orbital) density matrix, S_L^orb(t) = 2 p_{3s} p_{3p} C(t). It rises from 0 to 2 p_{3s} p_{3p} · 0.9515 < 0.4758.
+* Full ion–photoelectron linear entropy: D̂ has rank 2 (spin singlet) and S_L⁰ = 1/2. S_L(t) = 1/2 + p_{3s} p_{3p} C(t) rises from 1/2 to 1/2 + p_{3s} p_{3p} · 0.9515 < 0.7379.
+* With spin-resolved detection, the ion–photoelectron linear entropy is 2 p_{3s} p_{3p} C(t), from 0 (Lemma S(f)).
+
+Most of the rise happens within about ±σ = ±85 as of the pulse centre. The bounds 0.4758 and 0.7379 use p_{3s} p_{3p} ≤ 1/4 (verifier S6).
 
 ---
 
 ## 10. What is exact, what is approximate, open gaps
 
-**Exact (mathematical theorems, given the stated assumptions):** Theorem 1, Lemma M, Theorem 2, Theorem 3, Proposition 4 (with certified numbers), Proposition 5, Theorem 6, Theorem 7, Proposition 7b.
+**Exact (mathematical theorems, given the stated assumptions):** Theorem 1, Lemma M, Theorem 2 (with 2(e) in the corrected form: temporal-phase independence at fixed I(s), not spectral-phase independence), Lemma S, Theorem 3, Proposition 4 (with certified numbers), Proposition 5, Theorem 6, Theorem 7, Proposition 7b.
 
-**Physical approximations (the model, not proven to hold for real atoms):** A1 (first order, RWA, no depletion); A2 (no interchannel coupling after the pulse, no exchange, a fixed ion ⊗ electron bipartition during the pulse); A3 (flat dipoles); A4 (wide-band continuum); A5 (post-selection). For Ar 3s⁻¹, strong configuration interaction (3s⁻¹ ↔ 3p⁻²nl satellites) and the Cooper minimum challenge A2 and A3. The level energies in §9 are NIST ASD ver. 5.12 values, checked against the live database on 2026-12-31 (§9.1). Their stated uncertainties (≤ 0.012 cm⁻¹ where given) do not affect any certified digit.
+**Physical approximations (the model, not proven to hold for real atoms):** A1 (first order, RWA, no depletion); A2 (no interchannel coupling after the pulse, no exchange, a fixed ion ⊗ electron bipartition during the pulse); A3 (flat dipoles); A4 (wide-band continuum); A5 (post-selection). Lemma S adds: spin-independent dipoles and no ion spin–orbit splitting (for Ar, 3p⁻¹ fine structure neglected). For Ar 3s⁻¹, strong configuration interaction (3s⁻¹ ↔ 3p⁻²nl satellites) and the Cooper minimum challenge A2 and A3. The level energies in §9 are NIST ASD ver. 5.12 values, checked against the live database on 2026-12-31 (§9.1). Their stated uncertainties (≤ 0.012 cm⁻¹ where given) do not affect any certified digit.
 
 **Open gaps.**
 1. **No experimental time trace.** The card's main request is not met. This is a Partial Result.
@@ -263,4 +304,5 @@ Expected result for T = 200 as, angle-resolved: S_L(t) rises from 0 to κ·0.951
 3. A rigorous treatment beyond A2. Postionization interchannel coupling makes the "transient bipartition" itself ambiguous during the pulse.
 4. The joint-purity budget ε(t) for a real apparatus (jitter, finite resolution, KRAKEN retrieval error) is not derived here.
 5. Smooth-pulse overshoot (§5) is a numerical observation only.
-6. Novelty: I did not find Theorems 2(e), 3, Propositions 4, 5 or Theorem 7 in the sources I checked. These were the card's sources and the closely related literature known to me. The search was not exhaustive. The asymptotic Gaussian ion-coherence factor exp(−Δ²σ²/2) is known in substance from earlier attosecond decoherence work (for example Pabst et al., PRL 106, 053003 (2011)). Theorem 1 restates in exact form the construction of Berkane et al. (arXiv:2407.14139).
+6. Spin. Without spin-resolved detection, the reconstructed curve is the linear entropy of the spin-summed energy (orbital) density matrix. The full ion–photoelectron value then rests on the singlet assumptions of Lemma S. The fine-structure correction for Ar 3p⁻¹ is only estimated, not bounded.
+7. Novelty: I did not find Theorems 2(e), 3, Propositions 4, 5 or Theorem 7 in the sources I checked. These were the card's sources and the closely related literature known to me. The search was not exhaustive. The asymptotic Gaussian ion-coherence factor exp(−Δ²σ²/2) is known in substance from earlier attosecond decoherence work (for example Pabst et al., PRL 106, 053003 (2011)). Theorem 1 restates in exact form the construction of Berkane et al. (arXiv:2407.14139).
