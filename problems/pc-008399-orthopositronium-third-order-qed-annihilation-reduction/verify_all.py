@@ -113,6 +113,9 @@ def geometry(bad):
     same(3*(1+w)**2 + (w*w-1), 2*(1+w)*(2*w+1), "Dirac spinor")
     same(3*(1+w)**2 - (w*w-1), 2*(1+w)*(2+w), "Pauli spinor")
     f, g, b1, b2 = variables("f g b1 b2")
+    # Sachs form: S-wave average of G_M(sigma - p(p.sigma)) + G_E p(p.sigma)/w,
+    # with G_M = F1+F2 and G_E = F1+w^2 F2, times 3w, gives 3w(j1 F1 + j2 F2).
+    same(2*w*(f+g)+(f+w*w*g), (2*w+1)*f+w*(2+w)*g, "Sachs projection")
     s = (1-u/6)*(1 if bad == "photon" else 1-u)
     z2 = (-1 if bad == "z" else -4)*u
     amp = s*((1-u/6)*(f+z2*b1) +
@@ -315,32 +318,69 @@ def constants():
     # geometric majorant of the atanh tail
     l = 2*sum(F(1, (2*n+1)*3**(2*n+1)) for n in range(45))
     ln2 = I(l, l+F(9, 4*91*3**91))
-    # Euler transform of eta(3), difference k = integral of
-    # (1-x)^k log(x)^2/2 from 0 to 1, in [0,1].
-    row = [F(1, n**3) for n in range(1, 132)]
-    eta = F(0)
-    for k in range(131):
-        check(0 <= row[0] <= 1, "Euler difference")
-        eta += row[0]/2**(k+1)
-        row = [a-b for a, b in zip(row, row[1:])]
-    zeta = I(eta, eta+F(1, 2**131))*4/3
+
+    # Euler transform of eta(s), difference k = integral of
+    # (1-x)^k (-log x)^(s-1)/(s-1)! from 0 to 1, in [0,1].
+    def eta(power, terms):
+        row = [F(1, n**power) for n in range(1, terms+1)]
+        total = F(0)
+        for k in range(terms):
+            check(0 <= row[0] <= 1, "Euler difference")
+            total += row[0]/2**(k+1)
+            row = [a-b for a, b in zip(row, row[1:])]
+        return I(total, total+F(1, 2**terms))
+
+    zeta = eta(3, 131)*4/3
+    zeta5 = eta(5, 131)*16/15
+    # a4 = Li4(1/2); the tail after 120 terms is below 2^-120/121^4.
+    s4 = sum(F(1, 2**n*n**4) for n in range(1, 121))
+    a4 = I(s4, s4+F(1, 2**120*121**4))
     pi.inside("3.14159265358979323846", "3.14159265358979323847", "pi")
     ln2.inside("0.69314718055994530941", "0.69314718055994530942", "log")
     zeta.inside("1.20205690315959428539", "1.20205690315959428540", "zeta")
-    return pi, ln2, zeta
+    zeta5.inside("1.03692775514336992633", "1.03692775514336992634", "zeta5")
+    a4.inside("0.51747906167389938633", "0.51747906167389938634", "Li4")
+    # Electron-loop light-by-light term of the electron anomaly in units
+    # (alpha/pi)^3, Laporta and Remiddi, Phys. Lett. B 265 (1991) 182.
+    P = pi*pi
+    lbl = (5*zeta5/6-5*P*zeta/18-41*P*P/540-2*P*ln2*ln2/3+2*ln2*ln2*ln2*ln2/3
+           + 16*a4-4*zeta/3-24*P*ln2+931*P/54+F(5, 9))
+    return pi, ln2, zeta, lbl
+
+
+# Pinned transcriptions from gitlab.com/formfactors3l/formfactors3l at commit
+# 1138368d886ef337d576586dd97e05d9926a6905, files
+# expansions/series-nhsing-ren-<point>-<name>.m.gz, inside d33[pR1,pR2]/nc.
+# Point 4: imaginary parts at powers 0, 1, 2 of sqrt4ms.
+# Point 0: real constant term (the veF1 file has none).
+# FormFactors3l.m: "The symbol veF1 is used to identify the form factor F1".
+THRESHOLD = {"veF1": ("1.5875324006618226", "-3.6346892507559607",
+                      "5.114055757585343"),
+             "veF2": ("-1.0933196899611506", "2.6810613147339377",
+                      "-4.077719270394479")}
+LOW_ENERGY = {"veF1": "0", "veF2": "0.37100529210723376"}
+
+
+def labels(lbl, bad=None):
+    f1, f2 = ("veF2", "veF1") if bad == "label" else ("veF1", "veF2")
+    # Charge conservation gives F1(0) = 0 for the singlet current. F2(0) is
+    # the electron-loop light-by-light term of the electron anomaly.
+    check(F(LOW_ENERGY[f1]) == 0, "F1 charge at s=0")
+    (lbl-F(LOW_ENERGY[f2])).inside("-1e-12", "1e-12", "F2 anomaly at s=0")
+    rows = (THRESHOLD[f1], THRESHOLD[f2])
+    return rows[::-1] if bad == "rows" else rows
 
 
 def evaluate(const, bands, bad=None):
-    pi, ln2, Z = const
+    pi, ln2, Z, lbl = const
     P = pi*pi
-    # Pinned form-factor table, imaginary parts of 1, z, z^2.
+    # Form-factor table by file label, imaginary parts of 1, z, z^2.
     def ff(value):
         return box(value, "0.00000002" if bands else "0")
 
-    f10, f11, f12 = map(ff, ("-1.0933196899611506", "2.6810613147339377",
-                             "-4.077719270394479"))
-    f20, f21, f22 = map(ff, ("1.5875324006618226", "-3.6346892507559607",
-                             "5.114055757585343"))
+    row1, row2 = labels(lbl, bad)
+    f10, f11, f12 = map(ff, row1)
+    f20, f21, f22 = map(ff, row2)
     if bad == "data":
         f22 = -f22
     norm = (-9 if bad != "cut" else 9)/(2*pi*(P-9))
@@ -351,8 +391,8 @@ def evaluate(const, bands, bad=None):
     a.inside("-0.814058", "-0.814056", "legacy one-loop cut")
     tol = "0.000001" if bands else "0.00000000000001"
     (free-P/2).inside(-F(tol), tol, "free Green function")
-    g.inside("7.041887", "7.041889", "singlet velocity coefficient")
-    slope.inside("-17.375163", "-17.375160", "singlet contribution")
+    g.inside("8.513835", "8.513837", "singlet velocity coefficient")
+    slope.inside("-21.007050", "-21.007046", "singlet contribution")
     A = box("-10.286614808628262240150169210991", "1e-30")
     U = box("18.8646", "0.0017" if bands else "0")
     Gqcd = box("68.913", "0.007" if bands else "0")
@@ -366,7 +406,7 @@ def evaluate(const, bands, bad=None):
     mix = A*w2
     deriv = -P*G/4
     shift = w3+mix+deriv
-    shift.inside("38.26", "38.33", "hard remainder offset")
+    shift.inside("34.63", "34.70", "hard remainder offset")
     # Class h (prior to subtracting the binding term), square and box norm.
     raw = box("9.00739", "0.00088" if bands else "0")
     j = box("28.860", "0.002" if bands else "0")
@@ -416,10 +456,13 @@ def main():
     geometry(None)
     residue(None)
     dressing(None)
+    labels(const[3])
     print("PC-008399 | Partial Result | rational polynomial and interval checks")
-    print("PASS  threshold denominator, subtractions, Pauli and derivative projections")
+    print("PASS  threshold denominator, subtractions, Pauli, Sachs and derivative projections")
     print("PASS  residue through cubic order, Coulomb finite part, both logs and scale")
     print("PASS  hard dressing, pole products, Gram determinant, elementary constants")
+    print("PASS  file labels: veF1(0) = 0 and veF2(0) = light-by-light g-2 term")
+    print(f"{'light-by-light g-2 term':31s} {const[3].show(13)}")
     for bands in (False, True):
         rows = evaluate(const, bands)
         print()
@@ -431,7 +474,8 @@ def main():
     cases = [(geometry, ["box", "cusp", "photon", "z", "Pauli"]),
              (residue, ["mixed", "massive", "dv", "pole", "Dyson", "Glog"]),
              (dressing, ["square"]),
-             (lambda mut: evaluate(const, True, mut), ["cut", "color", "data", "h"])]
+             (lambda mut: evaluate(const, True, mut), ["cut", "color", "data", "h",
+                                                       "label", "rows"])]
     rejected = 0
     for run, names in cases:
         for name in names:
@@ -442,7 +486,7 @@ def main():
                 print(f"REJECT {name:9s} {error}")
             else:
                 raise Mismatch("undetected mutation "+name)
-    check(rejected == 16, "control count")
+    check(rejected == 18, "control count")
     print(f"PASS  {rejected} negative controls rejected")
     print("H3 and D5 remain open. No interval here bounds the full D_o.")
 

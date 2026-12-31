@@ -1,21 +1,23 @@
 PC-008399 | Partial Result | rational polynomial and interval checks
-PASS  threshold denominator, subtractions, Pauli and derivative projections
+PASS  threshold denominator, subtractions, Pauli, Sachs and derivative projections
 PASS  residue through cubic order, Coulomb finite part, both logs and scale
 PASS  hard dressing, pole products, Gram determinant, elementary constants
+PASS  file labels: veF1(0) = 0 and veF2(0) = light-by-light g-2 term
+light-by-light g-2 term         [0.3710052921072, 0.3710052921073]
 
 Central inputs (Gram uncertainty retained)
 A_ann                           [-0.8140570145861, -0.8140570145860]
 free-Green check                [4.9348022005446, 4.9348022005447]
-G_ann                           [7.0418877169716, 7.0418877169717]
-D_ann,derivative                [-17.3751615008502, -17.3751615008501]
-G_total                         [58.7266377169716, 58.7266377169717]
+G_ann                           [8.5138358627712, 8.5138358627713]
+D_ann,derivative                [-21.0070479753400, -21.0070479753399]
+G_total                         [60.1985858627712, 60.1985858627713]
 C (L positive)                  [5.5170274917298, 5.5170274917299]
 W2 constant                     [-2.6044789391764, -2.6044789391763]
 B minus H2 minus B5             [10.5237355496903, 10.5237355496904]
 W3 constant                     [156.4061285578756, 156.4061285578757]
 A times W2 constant             [26.7912716244919, 26.7912716244920]
-D_derivative                    [-144.9021705181510, -144.9021705181509]
-D minus H3 minus D5             [38.2952296642165, 38.2952296642166]
+D_derivative                    [-148.5340569926408, -148.5340569926407]
+D minus H3 minus D5             [34.6633431897267, 34.6633431897268]
 p2 constant                     [4.2118072266609, 4.2118072266610]
 p2 hard                         [-3.1903960741561, -3.1903960741560]
 H_box                           [13.9421922005446, 13.9421922005447]
@@ -27,21 +29,21 @@ triple Dyson (overlap)          [-0.9458010979446, -0.9458010979445]
 16/9 ||M-S||^2                  [43.7942574444233, 44.5373497710277]
 K_VP (inside K)                 [-20.9881444389558, -20.6165982756536]
 K                               [-47.6579882262860, -46.4504631955540]
-D minus H3_stripped minus D5    [-9.3627585620694, -8.1552335313374]
+D minus H3_stripped minus D5    [-12.9946450365592, -11.7871200058272]
 
 Conditional input bands (not certified data)
 A_ann                           [-0.814057081, -0.814056948]
 free-Green check                [4.934801993, 4.934802408]
-G_ann                           [7.041887376, 7.041888058]
-D_ann,derivative                [-17.375162341, -17.375160660]
-G_total                         [58.721387376, 58.731888058]
+G_ann                           [8.513835522, 8.513836204]
+D_ann,derivative                [-21.007048816, -21.007047135]
+G_total                         [60.193335522, 60.203836204]
 C (L positive)                  [5.517027491, 5.517027492]
 W2 constant                     [-2.604478940, -2.604478939]
 B minus H2 minus B5             [10.523735549, 10.523735550]
 W3 constant                     [156.389350230, 156.422906886]
 A times W2 constant             [26.791271624, 26.791271625]
-D_derivative                    [-144.915125214, -144.889215822]
-D minus H3 minus D5             [38.265496641, 38.324962688]
+D_derivative                    [-148.547011689, -148.521102296]
+D minus H3 minus D5             [34.633610166, 34.693076213]
 p2 constant                     [4.211807226, 4.211807227]
 p2 hard                         [-3.190396075, -3.190396074]
 H_box                           [13.941312200, 13.943072201]
@@ -53,7 +55,7 @@ triple Dyson (overlap)          [-0.945978928, -0.945623268]
 16/9 ||M-S||^2                  [43.786294764, 44.545312451]
 K_VP (inside K)                 [-20.991041714, -20.613701000]
 K                               [-47.667403567, -46.441047855]
-D minus H3_stripped minus D5    [-9.401906926, -8.116085167]
+D minus H3_stripped minus D5    [-13.033793400, -11.747971642]
 
 REJECT box       box denominator
 REJECT cusp      half-power primitive
@@ -71,5 +73,7 @@ REJECT cut       legacy one-loop cut
 REJECT color     hard remainder offset
 REJECT data      singlet velocity coefficient
 REJECT h         VP dressing bound
-PASS  16 negative controls rejected
+REJECT label     F1 charge at s=0
+REJECT rows      singlet velocity coefficient
+PASS  18 negative controls rejected
 H3 and D5 remain open. No interval here bounds the full D_o.

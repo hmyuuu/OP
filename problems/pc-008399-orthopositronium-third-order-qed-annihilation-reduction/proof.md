@@ -1,6 +1,6 @@
 # The absorptive vector form factor and the third-order orthopositronium width
 
-**PC-8399 (PC-008399) · Partial Result · 2026-12-30**
+**PC-8399 (PC-008399) · Partial Result · 2026-12-30, revised 2026-12-31**
 
 Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
 
@@ -12,20 +12,22 @@ Use one-flavor electron QED with the pole mass, Thomson coupling, $x=\alpha/\pi$
 
 $$
 \begin{aligned}
-G_{\rm ann}&\simeq 7.04188772, &
-D_{\rm ann,derivative}&=-\frac P4G_{\rm ann}\simeq-17.3751615,\\
-G&=\tfrac34 G_{\rm QCD}+G_{\rm ann}\simeq58.72664,\\
+G_{\rm ann}&\simeq 8.51383586, &
+D_{\rm ann,derivative}&=-\frac P4G_{\rm ann}\simeq-21.0070480,\\
+G&=\tfrac34 G_{\rm QCD}+G_{\rm ann}\simeq60.19859,\\
 D_o &= H_3(m)+D_5+
  P\left[U-\frac{319}{180}-\frac{109P}{864}
             -\frac{19 A}{72}-\frac G4\right].
 \end{aligned} \tag{1}
 $$
 
-Here $G$ multiplies $x\,\mathbf p^2/m^2$ in the **rate** for an on-shell S wave, before dividing out any leading radiative factor. $U$ is the QED ultrasoft constant in [the vector pole calculation, Eq. (14)](https://arxiv.org/pdf/1402.0876). $H_3$ is the leading-velocity hard three-photon **rate** coefficient, including hard one-loop times two-loop interference. $D_5$ multiplies $x^3$ in $\Gamma_{5\gamma}/\Gamma_0$. The bracket times $P$ in (1) gives **+38.29523** at central inputs. It has a conditional range $[38.26549,38.32497]$ under §8. The three terms before summing are approximately $156.40613$, $26.79127$, and $-144.90217$.
+Here $G$ multiplies $x\,\mathbf p^2/m^2$ in the **rate** for an on-shell S wave, before dividing out any leading radiative factor. $U$ is the QED ultrasoft constant in [the vector pole calculation, Eq. (14)](https://arxiv.org/pdf/1402.0876). $H_3$ is the leading-velocity hard three-photon **rate** coefficient, including hard one-loop times two-loop interference. $D_5$ multiplies $x^3$ in $\Gamma_{5\gamma}/\Gamma_0$. The bracket times $P$ in (1) gives **+34.66334** at central inputs. It has a conditional range $[34.63361,34.69308]$ under §8. The three terms before summing are approximately $156.40613$, $26.79127$, and $-148.53406$.
 
 I further isolate the production-current and propagator factors of the virtual annihilation photon inside $H_3$. In the convention of §6 their net contribution $K$ lies in $[-47.668,-46.441]$ under the stated input bands. The part from dressing the propagator, keeping the production vertex in place, lies in $[-20.992,-20.613]$. A separate pole-product result in §7 is independent of this hard/soft split. These results **overlap**. Only the formulas for the respective decompositions should be summed.
 
 Neither $H_3$ nor $D_5$ is determined here. No bound on their sum follows from these results. The numerical statements depend on published computations. The identities, subtraction, and inequalities are analytic within perturbative QED and the cited effective-theory framework.
+
+**Revision of 2026-12-31.** The first version swapped the two rows of the table in §3.3. The row printed for $F_1$ came from the file `veF2`. The row printed for $F_2$ came from the file `veF1`. Section 3.3 now lists each row with its file and shows that `veF1` is $F_1$. The sums $f_{10}+f_{20}$, $f_{11}+f_{21}$ and $f_{12}+f_{22}$ do not change. Thus $A_{\rm ann}$, the free-Green check, $Y$, $X$, $K_{\rm VP}$, $K$ and (19) do not change. Only the term $-\frac43f_{10}-f_{20}$ in (5) changes. It raises $G_{\rm ann}$ by $N(f_{20}-f_{10})/3=1.47194815\ldots$, from $7.04188772$ to $8.51383586$. The derivative term moves by $-P/4$ times this, that is by $-3.63188647\ldots$. The offset in (1) goes from $38.29523$ to $34.66334$, and the last line of (18) moves by the same amount.
 
 ## 2. Rate convention and power counting
 
@@ -94,7 +96,7 @@ $$
 j_1=\frac{2w+1}{3w},\qquad j_2=\frac{2+w}{3}.
 $$
 
-Indeed, averaging $(\boldsymbol\sigma\cdot\mathbf p)\sigma_i(\boldsymbol\sigma\cdot\mathbf p)$ gives $-\mathbf p^2\sigma_i/3$. The Dirac coefficient is $(1+w)[1+u/(3(1+w)^2)]/(2w)$. The Pauli term reverses the sign in the brackets and brings a factor $w$. This gives the magnetic sum $F_1+F_2$ at threshold. At the other end there is one tree factor $j_1$. The timelike propagator relative to its threshold value supplies $1/(1+u)$. The result for the interference is the analytic part of
+Indeed, averaging $(\boldsymbol\sigma\cdot\mathbf p)\sigma_i(\boldsymbol\sigma\cdot\mathbf p)$ gives $-\mathbf p^2\sigma_i/3$. The Dirac coefficient is $(1+w)[1+u/(3(1+w)^2)]/(2w)$. The Pauli term reverses the sign in the brackets and brings a factor $w$. This gives the magnetic sum $F_1+F_2$ at threshold. The Sachs form gives the same coefficients: the angular average of $G_M[\boldsymbol\sigma-\hat{\mathbf p}(\hat{\mathbf p}\cdot\boldsymbol\sigma)]+G_E\hat{\mathbf p}(\hat{\mathbf p}\cdot\boldsymbol\sigma)/w$ with $G_M=F_1+F_2$, $G_E=F_1+w^2F_2$ is $(j_1F_1+j_2F_2)\boldsymbol\sigma$. Thus $j_1$ multiplies $F_1$ and $j_2$ multiplies $F_2$. At the other end there is one tree factor $j_1$. The timelike propagator relative to its threshold value supplies $1/(1+u)$. The result for the interference is the analytic part of
 
 $$
 N\frac{j_1}{1+u}\operatorname{Im}\big(j_1 F_1+j_2 F_2\big).
@@ -111,12 +113,19 @@ As a projection check, the dimensionless singlet derivative current has imaginar
 
 ### 3.3 Numerical inputs and checks
 
-The following data are coefficients of the three powers, **not** form factors evaluated at nearby points. They can be read without running Mathematica by decompressing the two text files [veF1](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-4-veF1.m.gz) and [veF2](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-4-veF2.m.gz). Take the imaginary part of the nonlogarithmic entries inside the common color factor at powers 0, 1 and 2 of the variable spelled **sqrt4ms**. The [driver](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/FormFactors3l.m) fixes its branch. The package is described in [§6 and Appendix E](https://arxiv.org/pdf/2302.00693).
+The following data are coefficients of the three powers, **not** form factors evaluated at nearby points. They can be read without running Mathematica by decompressing the two text files [veF1](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-4-veF1.m.gz) and [veF2](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-4-veF2.m.gz). Take the imaginary part of the nonlogarithmic entries inside the common color factor `d33[pR1, pR2]/nc` at powers 0, 1 and 2 of the variable spelled **sqrt4ms**. The [driver](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/FormFactors3l.m) fixes its branch, `sqrt4ms -> Sign[4-s] Sqrt[4-s]`. The package is described in [§6 and Appendix E](https://arxiv.org/pdf/2302.00693).
 
-| $i$ | $f_{i0}$ | $f_{i1}$ | $f_{i2}$ |
-|---|---:|---:|---:|
-| 1 | −1.0933196899611506 | 2.6810613147339377 | −4.077719270394479 |
-| 2 | 1.5875324006618226 | −3.6346892507559607 | 5.114055757585343 |
+| $i$ | file | $f_{i0}$ | $f_{i1}$ | $f_{i2}$ |
+|---|---|---:|---:|---:|
+| 1 | `veF1` | 1.5875324006618226 | −3.6346892507559607 | 5.114055757585343 |
+| 2 | `veF2` | −1.0933196899611506 | 2.6810613147339377 | −4.077719270394479 |
+
+**Which file is $F_1$.** The first version of this table had the two rows swapped. Two independent facts fix the assignment above.
+
+* The driver says: “The symbol veF1 is used to identify the form factor F1 of the vector current.” It builds every file name from that symbol. The form factors are those of $\Gamma_\mu=F_1\gamma_\mu-\frac{i}{2m}F_2\sigma_{\mu\nu}q^\nu$ in [Eq. (2)](https://arxiv.org/pdf/2207.00027).
+* The same commit has the low-energy series [veF1 at $s=0$](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-0-veF1.m.gz) and [veF2 at $s=0$](https://gitlab.com/formfactors3l/formfactors3l/-/blob/1138368d886ef337d576586dd97e05d9926a6905/expansions/series-nhsing-ren-0-veF2.m.gz), with the same color factor. The `veF1` series has no constant term. This is $F_1(0)=0$, which charge conservation requires when the current attaches to a closed loop. The `veF2` series starts with $0.37100529210723376$. This is the electron-loop light-by-light term of the three-loop electron anomaly. Its closed form by Laporta and Remiddi, Phys. Lett. B 265 (1991) 182, reprinted in the subsection “Electron” on the anomalous magnetic moment of [the review hep-ph/9309327](https://arxiv.org/pdf/hep-ph/9309327), evaluates to $0.37100529210722084\ldots$. The difference is $1.3\cdot10^{-14}$. With the old labels, $F_1(0)$ would be $0.371$, which is not allowed.
+
+The second fact is independent of the driver text and of the sign convention for $\sigma_{\mu\nu}$. It also agrees with the normalization of §3.1: the coefficient of the color factor reproduces the QED number with unit weight. The verifier evaluates the closed form with rigorous bounds and rejects the swapped assignment.
 
 The finite-precision series also contains tiny spurious coefficients, including inverse powers. Evaluating that file arbitrarily close to zero would magnify them. The extraction uses the analytic expansion of the projected cut.
 
@@ -345,13 +354,13 @@ $$
 \begin{aligned}
  3.97557 &< Y <4.39832,\qquad 3.63495 < X <4.05810,\\
  -20.992 &< K_{\rm VP} <-20.613,\qquad -47.668 < K <-46.441,\\
- -9.402 &< D_o-H_3^{\rm stripped}-D_5 <-8.116 .
+ -13.034 &< D_o-H_3^{\rm stripped}-D_5 <-11.747 .
 \end{aligned} \tag{18}
 $$
 
 For a check insensitive to the precision assigned to the two squares, positivity alone gives the same sign for $K$ whenever $2\sqrt{(j-A^2/4)(B_s-a^2/4)} < H+Aa/2+k_2a/k_1$ with $k_1<0$. The inequality (17) can be used with future revised inputs without changing the subtraction.
 
-**Consistency diagnostic.** With identical finite one-loop amplitude conventions, the pure open-line QCD square would give $(16/9)\|M-S\|^2=(16/9)(j+B_s-Y)$. Equation (17) puts this in $[43.786,44.546]$ with our bands. The coefficient 45.28 in the NLO amplitude square of [Eq. (9) of the 2026 quarkonium calculation](https://arxiv.org/pdf/2603.26199) is outside this range. I do not use that coefficient to fix $Y$. A common finite amplitude convention, including any Born-proportional imaginary phase, and the numerical integrations would have to be checked before identifying the two squares. This conditional test leaves the source of the discrepancy open. The $38.29523$ offset in (1) uses neither one-loop square nor $h_0$.
+**Consistency diagnostic.** With identical finite one-loop amplitude conventions, the pure open-line QCD square would give $(16/9)\|M-S\|^2=(16/9)(j+B_s-Y)$. Equation (17) puts this in $[43.786,44.546]$ with our bands. The coefficient 45.28 in the NLO amplitude square of [Eq. (9) of the 2026 quarkonium calculation](https://arxiv.org/pdf/2603.26199) is outside this range. I do not use that coefficient to fix $Y$. A common finite amplitude convention, including any Born-proportional imaginary phase, and the numerical integrations would have to be checked before identifying the two squares. This conditional test leaves the source of the discrepancy open. The $34.66334$ offset in (1) uses neither one-loop square nor $h_0$.
 
 ## 7. A separate check from the complex pole
 
@@ -392,9 +401,9 @@ For comparison, the highest power of the joining-photon marker at relative order
 
 For a further check, the combination $r_2+4p+p^2-p_{20}-PL/2$ reduces to $1477/81+P(L/6-1183/288+9b/4)+13Z/8$, the two-loop hyperfine result in [Eq. (13)](https://arxiv.org/pdf/1402.0876). It tests the signs of both terms used to extract $p_{2h}$.
 
-The standalone verifier carries out the polynomial equalities over the rationals, including both routes to the residue, the scale constraints and the Gram determinant. It checks the denominator parametrization, spin and derivative projections, radial powers and normalization in (7). The analytic estimates, the unitarity and matching arguments and the external field-theory results are human proof steps. It does not solve multiloop integrals, verify numerical master integrals, or compute the ultrasoft constant from first principles.
+The standalone verifier carries out the polynomial equalities over the rationals, including both routes to the residue, the scale constraints and the Gram determinant. It checks the denominator parametrization, spin and derivative projections, the Sachs form of the spin projection, radial powers and normalization in (7). It also checks the file labels of §3.3 at $s=0$: the pinned `veF1` constant must vanish, and the pinned `veF2` constant must lie within $10^{-12}$ of the Laporta–Remiddi closed form. The analytic estimates, the unitarity and matching arguments and the external field-theory results are human proof steps. It does not solve multiloop integrals, verify numerical master integrals, or compute the ultrasoft constant from first principles.
 
-Numerical bounds use rational outward rounding, Machin's formula with alternating remainders for $\pi$, a geometric tail for $2\operatorname{atanh}(1/3)$, and the Euler transform of $\eta(3)=3\zeta(3)/4$. The $k$th alternating forward difference of $1/(n+1)^3$ at zero is $\int_0^1(1-z)^k\ln^2 z\,dz/2$ in $[0,1]$, so the omitted transformed tail after $N$ differences is at most $2^{-N}$. The square root uses integer bounds. No floating-point quadrature enters the enclosures.
+Numerical bounds use rational outward rounding, Machin's formula with alternating remainders for $\pi$, a geometric tail for $2\operatorname{atanh}(1/3)$, and the Euler transforms of $\eta(3)=3\zeta(3)/4$ and $\eta(5)=15\zeta(5)/16$. The $k$th alternating forward difference of $1/(n+1)^s$ at zero is $\int_0^1(1-z)^k(-\ln z)^{s-1}\,dz/(s-1)!$ in $[0,1]$, so the omitted transformed tail after $N$ differences is at most $2^{-N}$. For $\operatorname{Li}_4(1/2)=\sum_n 2^{-n}n^{-4}$ the tail after $N$ terms is below $2^{-N}(N+1)^{-4}$. The square root uses integer bounds. No floating-point quadrature enters the enclosures.
 
 The first numerical pass uses the displayed central values and retains the unknown angle in (17). The second propagates the following independent input boxes, without probabilistic claims.
 
@@ -408,6 +417,6 @@ The first numerical pass uses the displayed central values and retains the unkno
 | $j$ | 28.860 | 0.002, quoted uncertainty |
 | $B_s$ | 0.17021 | 0.00010, quoted uncertainty |
 
-The form-factor allowance is an explicit hypothesis about individual coefficients. Published precision diagnostics for values of form factors, including pole cancellations described in [§6.1](https://arxiv.org/pdf/2207.00027), do not certify their series coefficients. Nor are the other quoted uncertainties rigorous error bounds. The small interval widths for arithmetic at central inputs should not be read as physical accuracy. Sixteen mutations alter the denominator, the half-power subtraction, the spin or momentum factors, a scale or massive-loop coefficient, pole subtraction, Dyson sign, interference multiplicity, or numerical inputs. Each is run through the affected checks and must fail.
+The form-factor allowance is an explicit hypothesis about individual coefficients. Published precision diagnostics for values of form factors, including pole cancellations described in [§6.1](https://arxiv.org/pdf/2207.00027), do not certify their series coefficients. Nor are the other quoted uncertainties rigorous error bounds. The small interval widths for arithmetic at central inputs should not be read as physical accuracy. Eighteen mutations alter the denominator, the half-power subtraction, the spin or momentum factors, a scale or massive-loop coefficient, pole subtraction, Dyson sign, interference multiplicity, or numerical inputs. Two of them restore the error of the first version: one swaps the file labels, and one swaps only the threshold rows. Each mutation is run through the affected checks and must fail.
 
 The remaining $H_3^{\rm stripped}$ requires the uncomputed hard three-photon matching, including direct three-loop diagrams, the higher corrected decay block, and the remaining one-loop by two-loop interferences. The first radiative correction to $5\gamma$ must still be calculated. The older [cutoff binding analysis](https://arxiv.org/pdf/hep-ph/0003277) and the known [logarithms](https://arxiv.org/pdf/hep-ph/0004267) do not supply these constants. No extrapolation from the size of the known terms is used here.
