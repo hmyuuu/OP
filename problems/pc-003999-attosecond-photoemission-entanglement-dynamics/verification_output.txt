@@ -1,0 +1,81 @@
+========================================================================
+PC-3999 verifier: transient ion-photoelectron entanglement from
+asymptotic photoelectron RDMs (flat-dipole, first-order model)
+========================================================================
+[A] Theorem 1 (rho_e(t) = P_t rho_inf P_t) and Theorem 2 (Hadamard form)
+PASS  A0 Cayley matrix U is exactly unitary
+PASS  A1 rho_e(t) == P_t rho_inf P_t exactly for all 6 truncation times
+PASS  A2 Tr rho_e(t)^2 == Tr rho_ion(t)^2 (Schmidt) exactly
+PASS  A3 purity == sum |Dhat_kl|^2 |G_kl(t)|^2 (Hadamard form) exactly
+PASS  A4 time-domain RDM at t == truncation of asymptotic time-domain RDM
+PASS  A5 at first bin purity equals static value sum|Dhat|^2 (|G|=1)
+PASS  A6 Lemma M: truncation identity holds for a timing-jitter mixture
+[B] Theorem 2 identity and Theorem 3 (time-energy entanglement bound)
+PASS  B1 1-|G_kl(t)|^2 == E[1-cos(Delta_kl (X-X'))] exactly (all k,l,t)
+PASS  B2 certified angles reproduce z_k = exp(i theta_k) to 1e-25
+PASS  B3 S_L(t)-S_L^0 <= sigma_t^2 sum_{k!=l}|Dhat_kl|^2 Delta_kl^2 (all t)
+PASS  B4 S_L(t)-S_L^0 >= same * (1 - Delta^2 L_t^2/12) (all t)
+PASS  B5 coarse bound S_L(t)-S_L^0 <= 2 Var_p(eps) sigma_t^2 (all t)
+[C] Proposition 4: flat-top pulse, closed form and non-monotone buildup
+PASS  C1 at Delta t = 2 pi: 1-|G|^2 = 1 up to 1e-30 (sin(pi)=0)
+PASS  C2 at Delta t = 9: 1-|G|^2 < 0.96 (certified drop after the maximum)
+      1-|G|^2 at Delta t=9 in [0.952811598472, 0.952811598472]
+PASS  C3 rectangle: 1-sinc^2(x) <= x^2/3 on grid x=0.1..6 (Thm 3 upper)
+PASS  C4 rectangle: 1-sinc^2(x) >= (x^2/3)(1-x^2/3) on grid (Thm 3 lower)
+[D] Proposition 5: asymptotic purity does not fix the buildup
+PASS  D1 asymptotic |G|^2 identical (pi^2|G|^2 = 4/9 both)
+PASS  D2 at t=3/2: pi^2|G|^2 = 1 (forward) vs 8/5 (reversed): traces differ
+PASS  D3 the time-domain diagonal of rho_inf distinguishes them (I_f != I_r)
+[E] Theorem 6: separable => Tr rho_AB^2 <= min(Tr rho_A^2, Tr rho_B^2)
+PASS  E1 12 exact separable 2x3 mixtures obey the purity criterion
+PASS  E2 Werner p=3/5 entangled and witnessed: Tr rho_A^2 < Tr rho_AB^2
+PASS  E3 Werner p=1/2 (entangled, p>1/3) not witnessed: criterion is sufficient only
+[F] Theorem 7 ingredient: purity is 4-Lipschitz in the joint state
+PASS  F1 (Delta purity)^2 <= 16 ||psi-phi||^2 on exact unit-vector pairs
+[G] Certified design numbers (Gaussian intensity, flat dipoles)
+  Ar+ 3p^-1 2P3/2-2P1/2          Delta=0.269660 rad/fs  beat period=23300.37 as
+      FWHM   100 as: C_inf=1-|G_inf|^2 in [0.000131, 0.000131]  (bound Delta^2 sigma^2=0.000131)
+      FWHM   200 as: C_inf=1-|G_inf|^2 in [0.000524, 0.000524]  (bound Delta^2 sigma^2=0.000525)
+      FWHM   500 as: C_inf=1-|G_inf|^2 in [0.003273, 0.003273]  (bound Delta^2 sigma^2=0.003278)
+      FWHM  2000 as: C_inf=1-|G_inf|^2 in [0.051102, 0.051102]  (bound Delta^2 sigma^2=0.052454)
+  Kr+ 4p^-1 2P3/2-2P1/2          Delta=1.011540 rad/fs  beat period=6211.51 as
+      FWHM   100 as: C_inf=1-|G_inf|^2 in [0.001844, 0.001844]  (bound Delta^2 sigma^2=0.001845)
+      FWHM   200 as: C_inf=1-|G_inf|^2 in [0.007354, 0.007354]  (bound Delta^2 sigma^2=0.007381)
+      FWHM   500 as: C_inf=1-|G_inf|^2 in [0.045083, 0.045083]  (bound Delta^2 sigma^2=0.046131)
+      FWHM  2000 as: C_inf=1-|G_inf|^2 in [0.521975, 0.521975]  (bound Delta^2 sigma^2=0.738092)
+  Xe+ 5p^-1 2P3/2-2P1/2          Delta=1.984806 rad/fs  beat period=3165.64 as
+      FWHM   100 as: C_inf=1-|G_inf|^2 in [0.007079, 0.007079]  (bound Delta^2 sigma^2=0.007104)
+      FWHM   200 as: C_inf=1-|G_inf|^2 in [0.028017, 0.028017]  (bound Delta^2 sigma^2=0.028417)
+      FWHM   500 as: C_inf=1-|G_inf|^2 in [0.162729, 0.162729]  (bound Delta^2 sigma^2=0.177607)
+      FWHM  2000 as: C_inf=1-|G_inf|^2 in [0.941674, 0.941674]  (bound Delta^2 sigma^2=2.841715)
+  Ar+ 3p^-1(2P3/2)-3s^-1(2S1/2)  Delta=20.479349 rad/fs  beat period=306.81 as
+      FWHM   100 as: C_inf=1-|G_inf|^2 in [0.530619, 0.530619]  (bound Delta^2 sigma^2=0.756340)
+      FWHM   200 as: C_inf=1-|G_inf|^2 in [0.951460, 0.951460]  (bound Delta^2 sigma^2=3.025359)
+      FWHM   500 as: C_inf=1-|G_inf|^2 in [1.000000, 1.000000]  (bound Delta^2 sigma^2=18.908491)
+      FWHM  2000 as: C_inf=1-|G_inf|^2 in [1.000000, 1.000000]  (bound Delta^2 sigma^2=302.535855)
+  He+ 1s-2s (shake-up n=2)       Delta=62.005998 rad/fs  beat period=101.33 as
+      FWHM   100 as: C_inf=1-|G_inf|^2 in [0.999025, 0.999025]  (bound Delta^2 sigma^2=6.933491)
+      FWHM   200 as: C_inf=1-|G_inf|^2 in [1.000000, 1.000000]  (bound Delta^2 sigma^2=27.733964)
+      FWHM   500 as: C_inf=1-|G_inf|^2 in [1.000000, 1.000000]  (bound Delta^2 sigma^2=173.337272)
+      FWHM  2000 as: C_inf=1-|G_inf|^2 in [1.000000, 1.000000]  (bound Delta^2 sigma^2=2773.396355)
+PASS  G1 Gaussian C_inf = 1-exp(-Delta^2 sigma^2) <= Delta^2 sigma^2 for all rows
+PASS  G2 Ar 3s/3p, 200 as FWHM: C_inf > 0.9 (buildup completes within the pulse)
+PASS  G3 Kr spin-orbit, 200 as FWHM: C_inf < 0.008, so S_L dyn <= (4/9) C_inf < 0.0036
+PASS  G4 Ar 3s/3p beat period 2pi/Delta in (306.8, 306.9) as
+PASS  G5 Kr p_0-hole sector: kappa = 2 p0 p1 = 4/9 and spin-sector average gives 2/9
+[N] Negative controls (each mutated claim must FAIL)
+DETECTED  N1 rho_e(t) == P_t rho_inf (one-sided)
+DETECTED  N2 rho_e(t) == Theta_t rho_inf Theta_t in energy basis
+DETECTED  N3 purity == |D G|^2 (matrix product)
+DETECTED  N4 purity ignores G (static, no buildup)
+DETECTED  N5 1-|G|^2 <= Delta^2 sigma^2/4 (rectangle)
+DETECTED  N6 rectangle buildup monotone: value at Delta t=9 >= 1
+DETECTED  N7 equal asymptotic purity => equal transient |G|
+DETECTED  N8 separable => Tr rho_A^2 <= Tr rho_AB^2 (reversed)
+DETECTED  N9 S_L(t) == S_L(inf) for every t (no transient dynamics)
+DETECTED  N10 Delta = c*nu (missing 2pi) still gives C_inf>0.9 at 200 as
+DETECTED  N11 purity == sum p_k p_l |G_kl|^2 (ignore angular overlap |D_kl|^2<p_k p_l)
+PASS  N* all 11 negative-control mutations detected (need >= 8)
+------------------------------------------------------------------------
+positive checks passed: 29   failed: 0   negative controls detected: 11/11
+RESULT: ALL CHECKS PASSED
