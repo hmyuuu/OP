@@ -1,0 +1,70 @@
+[PASS] S0 rational pi bracket: 3.14159 < pi < 3.1416 (since 333/106 < pi < 355/113, classical convergents)
+[PASS] S0 sqrt(3)/2 > 0.8660254 (exact: 4*(0.8660254)^2 < 3)
+
+== S1: exact lattice facts ==
+[PASS] S1a e(q) >= 1/2 for all q in a box around B_F (6 Fermi radii)
+[PASS] S1b sup_B |q|^2 <= inf_{B^c}|p|^2 - 1, so mu0 = inf_{B^c}|p|^2 - 1/2 separates B and B^c
+[PASS] S1c lambda_{l,p} >= 1/2 on every lune L_l (all l in box incl. |l| > 2 kF)
+[PASS] S1d e(p) + e(p-l) = 2 lambda_{l,p} for all p in L_l (particle+hole split)
+[PASS] S1e f-sum rule: sum_{p in L_l} lambda_{l,p} = |l|^2 N / 2 exactly, all l
+[PASS] S1f |B_F \ (B_F + l)| = |L_l| (particle-hole symmetry of lunes)
+[PASS] S1g lambda_{l,p} <= |l| kF + |l|^2/2 on L_l (squared exact form)
+[PASS] S1h <T> - T_FS = sum_q e(q)|n(q) - 1_B(q)| for 40 random exact N-particle profiles
+
+== S2: counting lemmas ==
+[PASS] S2a N(kF) >= (4pi/3)(kF - sqrt3/2)^3 on every step of N, kF^2 <= 620
+[PASS] S2b N(kF) >= (pi/6) kF^3 for all sqrt3 <= kF <= sqrt(620)
+[PASS] S2c #{j != 0 : |j|^2 <= m} >= (m+1)^{3/2}/8 for 1 <= m <= 2000  (=> >= r^3/8, 1 <= r < sqrt 2001)
+
+== S3: exact algebraic identities (polynomial identities checked at > degree points) ==
+[PASS] S3a G'(x) = x/(1+x)^2   [d/dx(log(1+x) - x/(1+x))]
+[PASS] S3b F(x) - x F'(x) = G(x)  with F = log(1+x)-x, G = log(1+x) - x/(1+x)
+[PASS] S3c F'(x) = -x/(1+x) and F''(x) = -1/(1+x)^2
+[PASS] S3d d/dt[t*lam/(t^2+lam^2)] = lam(lam^2-t^2)/(t^2+lam^2)^2 (symbolic quotient rule)
+[PASS] S3e antiderivative of phi_lam(t)=(t^2-lam^2)/(t^2+lam^2)^2 is -t/(t^2+lam^2); int_lam^inf phi = 1/(2lam)
+[PASS] S3f int_0^inf dt/((t^2+a^2)(t^2+b^2)) = pi/(2ab(a+b)) (partial fractions, pi/2 per atom)
+[PASS] S3g G(x(t)) = -(t x)'/(1+x) + d/dt[t log(1+x(t))]  (exact pointwise identity)
+[PASS] S3h x^2/(2(1+x)^2) <= G(x) <= x^2/2 and |F(x)| <= x^2/2 on x >= 0 (derivative identities)
+
+== S4: end-to-end interval check of  sum_q e(q) n_RPA(q) = E_bos - E_bos'  ==
+[PASS] S4 instance: kF^2 = 2 gives N = |B_F| = 19 and mu0 = 5/2
+    pi*sum_q e(q) n_RPA(q) in [30.852022501, 30.876659600]
+    pi*(E_bos - E_bos')    in [30.847195074, 30.881634439]
+[PASS] S4a enclosures of pi*sum_q e(q)n_RPA(q) and pi*(E_bos - dE_bos/dmu) intersect
+[PASS] S4b both enclosures are sharp (relative width < 2e-3)
+[PASS] S4c 0 < Phi_l(lam) (strict positivity of each RPA term, Lemma 3.3)
+[PASS] S4d Phi_l(lam) <= 1/(2 lam)  (=> n_RPA(q) <= ||V||_1 /(16 pi^4 kF e(q)))
+[PASS] S4e n_RPA(q) > 0 on its support (both sides of the Fermi surface)
+[PASS] S4f x_l(t) >= 2 g_l |l|^2 N /(10 T^2) on [T,2T], T = max lambda (f-sum lower bound)
+
+== S5: exact Hellmann-Feynman sandwich on a truncated fermionic many-body Hamiltonian ==
+[PASS] S5a toy model: dim of P=0 sector = 32, T and W exactly symmetric
+[PASS] S5b certified enclosures of E0(mu) (width 2e-9) for mu = 3/4, 1, 5/4 via exact inertia counts
+[PASS] S5c nondegenerate ground state at mu=1: exactly one eigenvalue below E1_lo = 5.641648
+[PASS] S5d Davis-Kahan: sin(angle(v, ground state)) <= 6.86e-16 (rho < E1_lo)
+[PASS] S5e for the exact rational state v: sum_q n(q) = N exactly
+[PASS] S5f for v: <T> - T_FS == sum_q e(q)|n(q) - 1_B(q)| exactly (Lemma 2.1)
+    K in [0.350538207, 0.350538207];  sandwich: [0.270868 , 0.425786]
+[PASS] S5g Hellmann-Feynman sandwich  Ec(1)-D_-(h) <= K(psi) <= Ec(1)-D_+(h)  (Prop. 2.3), certified
+[PASS] S5h supergradient: Ec(1+-h) <= Ec(1) +- h w(psi) (certified), w = <W>-W_FS
+[PASS] S5i energy split E0(1) - E_FS(1) = K + w: certified enclosures intersect
+[PASS] S5j concavity of Ec: Ec(1) >= (Ec(1-h)+Ec(1+h))/2 (certified)
+
+== S6: negative controls (each mutated claim must FAIL) ==
+[MUTANT KILLED]   M1 E_bos built with x_l = g_l S_l (missing factor 2) still matches sum e n_RPA
+[MUTANT KILLED]   M2 correlation sum over Z^3_+ instead of Z^3_* still matches
+[MUTANT KILLED]   M3 particle side alone (holes dropped) still matches
+[MUTANT KILLED]   M4 sum_q e(q) n_RPA(q) = E_bos (instead of E_bos - E_bos') still matches
+[MUTANT KILLED]   M5 weight ||q|^2 - (kF^2+2)| (reference outside the gap [sup_B, inf_Bc]) still matches
+[MUTANT KILLED]   M6 f-sum rule sum lambda = |l|^2 N (no 1/2)
+[MUTANT KILLED]   M7 lattice count N >= (4pi/3) kF^3 for all kF
+[MUTANT KILLED]   M8 #{0<|j|<=r} >= 5 r^3 for all r >= 1 (constant above 4pi/3)
+[MUTANT KILLED]   M9 reversed Hellmann-Feynman inequality K >= Ec(1) - D_+(h)
+[MUTANT KILLED]   M10 reversed lower inequality K <= Ec(1) - D_-(h)
+[MUTANT KILLED]   M11 <T>-T_FS = sum |q|^2 |n - 1_B| (unshifted weight)
+[MUTANT KILLED]   M12 int dt/((t^2+a^2)(t^2+b^2)) = pi/(ab(a+b))
+[MUTANT KILLED]   M13 Phi_l(lam) <= 1/(4 lam)
+[MUTANT KILLED]   M14 E0(1) = E_FS(1) in the interacting toy model
+
+SUMMARY: 38/38 checks passed; 14/14 negative-control mutants killed
+OVERALL: ALL VERIFIED
