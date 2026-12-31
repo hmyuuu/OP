@@ -1,0 +1,66 @@
+PC-5718 (PC-005718) verifier -- exact rational / interval arithmetic, stdlib only
+Contributor: Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu
+------------------------------------------------------------------------------
+[PASS] A0 pi enclosure from Machin series
+       pi in [3.1415926535897932, 3.1415926535897933]
+[PASS] A1 r0 = 3 a_dd in nm
+       r0 = [20.510908, 20.510909] nm
+[PASS] A2 axial density N/L_x reproduces the stated 365 um^-1
+       n_1D = N/(L_x) = [365.6590, 365.6591] um^-1 (card/paper: 365)
+[PASS] A3 energy unit eps0 = hbar^2/(m r0^2) and temperatures in eps0
+       eps0/k_B = [7.120842, 7.120843] uK; k_B(572 nK)/eps0 = [0.080327, 0.080328]; k_B(1.1 uK)/eps0 = [0.154476, 0.154477]
+[PASS] A4 transverse oscillator length and hbar w_perp in reduced units
+       l_perp/r0 = [5.420428, 5.420429]; (l_perp/r0)^2 = [29.38104, 29.38105]; hbar w_perp/eps0 = [0.034035, 0.034036]
+[PASS] A5 paper C6 = 0.02978 is consistent (4 s.f.) with Li et al. range 2271..2277 a.u.
+       C6(2271 a.u.) = [0.0297003, 0.0297004], C6(2277 a.u.) = [0.0297787, 0.0297788] eps0 r0^6; 0.02978 <-> C6 = [2277.093, 2277.094] a.u. (upper edge of the range, within 4-s.f. rounding)
+[PASS] A6 0.02978 is the 4-s.f. value of C6 = 2277 a.u. (not of 2.27e3)
+       C6=2277 a.u. -> [0.029778, 0.029779] ; C6=2270 a.u. -> [0.029687, 0.029688]
+[PASS] A7 reported boundary differences (a in a0)
+       PIMC(0.5Tc)-eGPE(L_opt) = 5.19 +- 0.95 ; PIMC(0.5Tc)-eGPE(L_x=40 r0) = 7.00 +- 0.95 ; eGPE(L_opt)-eGPE(L_x=40 r0) = 1.81
+[PASS] B1 y coth y <= 1 + y^2/3 (coefficientwise, n<=400) and >= 1
+       coefficient inequalities and identity hold
+[PASS] B2 interval sanity: 1 <= (x/2)coth(x/2) <= 1 + x^2/12 on x = j/8, j=1..160
+       h(1/8) in [1.001301744375, 1.001301744376]
+[PASS] B3 Hoelder: (E|X|)^2 E|X|^4 >= (E|X|^2)^3 and E|X| <= sqrt(E|X|^2) (300 exact samples)
+       all samples satisfy both inequalities exactly
+[PASS] B4 spectral sum-rule sandwich kT chi <= S <= kT chi + beta*m1/12 (40 random spectra)
+       termwise factors h(beta*omega) - 1 in [0, (beta*omega)^2/12]
+[PASS] B5 T=0 Cauchy-Schwarz S(k)^2 <= E_k chi(k)/2 (300 exact spectra)
+       holds exactly
+[PASS] B6 f-sum rule sum a(p_m - p_l)(E_l - E_m) = 2E_k = hbar^2 k^2/m (free ring, exact)
+       200 random (also non-symmetric) momentum distributions
+[PASS] B7 single-mode (Bogoliubov/Feynman) model saturates T=0 bound and obeys sandwich
+       S0^2 = E chi/2 exactly; kT chi <= S <= kT chi + E/(6kT)
+[PASS] C1 susceptibility thresholds for C_1 = 0.4 in the N=300 cell (n*=2, T=572 nK)
+       E_k/eps0 = [0.049348, 0.049349]; chi_nec(T=0) = [5836.1, 5836.2]; chi_suff(T, kappa=2) = [298.77, 298.78]; chi_nec(T, centroid) = [149.38, 149.39]; chi_nec(T, single) = [148.11, 148.12] [units 1/eps0]; ratio kappa=2: [0.05119, 0.05120], kappa=3: [0.07679, 0.07680]
+[PASS] C2 mean-field Gaussian width u = sigma^2/l_perp^2 near the boundary
+       a=42.37: gamma=[2.0698, 2.0699], u=[2.2670, 2.2671]; a=44.18: gamma=[2.1048, 2.1049], u=[2.2824, 2.2825]; a=49.37: gamma=[2.2053, 2.2054], u=[2.3260, 2.3261]
+[PASS] C3 finite-cell estimator shift Delta_fs (a0), T=572 nK vs T=0, N=300, kappa=2
+       u_eff=1: centroid [2.410, 5.083], single-slice [2.410, 5.126] | u_eff=3/2: centroid [3.616, 7.624], single-slice [3.616, 7.689] | u_eff=2: centroid [4.821, 10.165], single-slice [4.821, 10.252] | u_eff=u_MF(44.18): centroid [5.502, 11.600], single-slice [5.502, 11.700]
+[PASS] C4 Delta_fs bracket overlaps the reported shifts (7.00+-0.95 same cell; 5.19+-0.95)
+       u_eff=1 bracket [2.410, 5.083] overlaps [4.24,6.14]; u_eff=u_MF bracket [5.502, 11.600] contains 7.00
+[PASS] C5 finite-size scaling: Delta_fs upper bound = B/L_x at fixed n1D and k*
+       u_eff=1 centroid upper bound at L_x=40,80,160 r0: [5.082, 5.083], [2.541, 2.542], [1.270, 1.271] a0
+[PASS] C6 Delta_fs bracket at T = 100 nK (u_eff=1, N=300): shift persists at low T
+       T = 100 nK: centroid bracket [0.3141, 0.8885] a0
+[PASS] C7 implied window for the bulk shift a_*(T)-a_*(0) = 7.00+-0.95 - Delta_fs (same cell)
+       u_eff=1: Delta_fs in [2.541, 5.083] -> bulk shift in [0.967, 5.409] a0 (before eGPE-vs-exact correction) | u_eff=u_MF(44.18): Delta_fs in [5.799, 11.600] -> bulk shift in [-5.550, 2.151] a0 (before eGPE-vs-exact correction)
+------------------------------------------------------------------------------
+[KILLED ] N1 L_x = 30 r0 instead of 40 r0 must break the 365 um^-1 density
+[KILLED ] N2 a_dd = 130 a0 must push 0.02978 outside the C6 window
+[KILLED ] N3 claim C6 = 2271 a.u. rounds to 0.02978
+[KILLED ] N4 coth upper bound 1 + y^2/3 replaced by 1 + y^2/6 (i.e. x^2/24 in h)
+[KILLED ] N5 reversed Hoelder (E|X|)^2 E|X|^4 <= (E|X|^2)^3
+[KILLED ] N6 wrong temperature factor: S >= 2 kT chi
+[KILLED ] N7 wrong f-sum factor: S <= kT chi + beta m1/120
+[KILLED ] N8 reversed T=0 Cauchy-Schwarz S^2 >= E_k chi/2
+[KILLED ] N9 f-sum with 2E_k replaced by E_k
+[KILLED ] N10 paper difference 49.37 - 42.37 = 7.10
+[KILLED ] N11 finite-size bound scaling as 1/L^2 instead of 1/L
+[KILLED ] N12 pi replaced by 22/7 must fail the pi enclosure
+[KILLED ] N13 h-bound with 1 + x^2/24 must fail on the grid
+[KILLED ] N14 ratio claim kappa=2 threshold ratio < 0.04 must fail
+------------------------------------------------------------------------------
+positive checks passed: 22/22
+negative controls killed: 14/14
+RESULT: ALL VERIFIED
