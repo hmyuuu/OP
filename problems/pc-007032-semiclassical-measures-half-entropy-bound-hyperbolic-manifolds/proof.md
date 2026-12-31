@@ -6,7 +6,9 @@ Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | sol
 
 ## Abstract
 
-On a class of closed arithmetic hyperbolic surfaces, take arbitrary high-frequency Laplace eigenfunctions. Use their squared coefficients in a simultaneous eigenbasis to form the joint spectral law of the even Hecke operators. If a weak limit of these laws has singular mass $s$ relative to product tree Plancherel measure, the associated semiclassical measure has a Liouville component of mass at least $s$ and entropy at least $(1+s)/2$. The result covers any fixed finite set of good primes and also the countable product. In particular, half entropy requires absolute continuity of the entire limiting law and forces convergence of its tail marginals in total variation to the corresponding product marginals.
+On a class of closed arithmetic hyperbolic surfaces, take arbitrary high-frequency Laplace eigenfunctions. Use their squared coefficients in a simultaneous eigenbasis to form the joint spectral law of the even Hecke operators. If a weak limit of these laws has singular mass $s$ relative to product tree Plancherel measure, the associated semiclassical measure decomposes exactly as $\mu=sL+(1-s)\mu_a$ and has entropy at least $(1+s)/2$. The result covers any fixed finite set of good primes and also the countable product.
+
+The strict inequality $h_{\mathrm{KS}}(\mu)>1/2$ is not new here. Cohen and Dyatlov announced a bound $1/2+c$ with a universal $c>0$ on compact hyperbolic surfaces [CD]. Peng and Wu posted a preprint that claims a strict gap on all closed Anosov surfaces [PW1]. A second preprint by them claims an explicit gap on closed real hyperbolic manifolds of every dimension $d\ge3$ [PW2]. The public records of these claims show no peer review, and we have not checked their proofs. Our increment is quantitative and arithmetic. The excess $s/2$ in our bound is explicit and linear in the singular Hecke mass $s$. It reaches $1/2$ at $s=1$, where $\mu=L$. It is not a uniform gap, and it gives nothing beyond $1/2$ when $s=0$.
 
 The key estimate is square summability over the integer indexing the even Hecke spheres. A phase-space restriction to a uniformly low-complexity set has absolutely continuous Hecke law. Spectral orthogonality then rules out zero-entropy components for a singular law. An analogous argument gives Hecke recurrence. We combine these facts with measure rigidity and separate the singular part by spectral filtering. We also give a realization theorem for shrinking-window quasimodes.
 
@@ -52,9 +54,11 @@ $$
 
 The pure singular assertion $s=1\Rightarrow\mu=L$ for finite $P$ uses the published finite-place rigidity theorem directly. Section 6 supplies a separate argument for infinite $P$. No lower bound of $1/2$ is assumed for general shrinking windows.
 
-**Consequences for exact eigenfunctions.**
+**Relation to public gap claims.** The strict inequality $h(\mu)>1/2$ for exact eigenfunctions on these surfaces is claimed unconditionally in [CD] and [PW1], whatever the value of $s$. We therefore do not present strictness for $s>0$ as new. The increment of Theorem 1 is the exact decomposition (1) and the explicit excess $s/2$ in (2). Section 8 compares the statements in detail and gives a conditional combined bound.
 
-* Half entropy implies $\nu\ll\Pi$ for **every** joint-law limit along the phase-space subsequence. A positive amount of limiting weight on a $\Pi$-null Borel set gives strictness. A single atom, an uncountable null set at one prime, or a relation between primes can all contribute.
+**Consequences for exact eigenfunctions.** The next three items are contrapositive forms of (2). Their proofs do not use [CD], [PW1] or [PW2]. If the surface claim of [CD] or [PW1] is correct, no sequence of exact eigenfunctions on these surfaces has entropy $1/2$, and the statements about equality are vacuous.
+
+* Half entropy implies $\nu\ll\Pi$ for **every** joint-law limit along the phase-space subsequence. A positive amount $s$ of limiting weight on a $\Pi$-null Borel set gives the explicit excess $s/2$. A single atom, an uncountable null set at one prime, or a relation between primes can all contribute.
 * Enumerate all split primes. At equality the marginal law on primes after the first $k$ approaches the corresponding infinite product marginal in total variation as $k\to\infty$. Indeed approximate $d\nu/d\Pi$ in $L^1(\Pi)$ by its conditional expectations on the first $k$ coordinates. These have product tails, and projection contracts total variation.
 * If the joint spectra of a sequence of entire Laplace eigenspaces converge in Hausdorff distance in $\Omega$ to a $\Pi$-null compact set, **every** choice of unit vectors in them equidistributes. Every simultaneous subsequential law is supported on that set. Thus along a half-entropy sequence, each such Hausdorff limit must have positive product measure. Compactness here uses any compatible metric on the countable product.
 
@@ -309,9 +313,11 @@ $$
  \left|\lim_j \langle g(B_p)u_j,u_j\rangle\right| \qquad (P\text{ infinite}).
 $$
 
-The limits are ordered as in (12). A persistent bias in these bounded observables suffices for strictness, without an assumption on multiplicities.
+The limits are ordered as in (12). A persistent bias in these bounded observables gives an explicit excess over $1/2$, without an assumption on multiplicities.
 
 ### Stability of equality under Hecke filters
+
+This corollary concerns a hypothetical equality case. If the surface claim of [CD] or [PW1] is correct, its hypothesis never holds on these surfaces. Its proof does not use those claims.
 
 **Corollary.** Suppose the $u_j$ are exact eigenfunctions and their phase limit has entropy $1/2$. Let $f$ be any fixed continuous function on $\Omega$ for which $\liminf_j\|f(B)u_j\|>0$. Then **every** phase limit of the normalized $f(B)u_j$ also has entropy $1/2$.
 
@@ -334,7 +340,33 @@ For the middle equality, $a^*v$ is phase-supported over $a^{-1}X_0$ and $b^*w$ o
 
 Now $A-\tfrac12 I$ is positive on $\mathcal C$ and its quadratic form vanishes at $u$, so it kills $u$. Commutation and cyclicity make it zero on all of $\mathcal C$. In particular it kills the normalized $f(B)u$, whose phase law is the chosen limit by uniform approximation. $\square$
 
-## 8. Scope and a realization result
+## 8. Scope, public gap claims and a realization result
+
+### Comparison with public gap claims
+
+Three public records claim strict gaps above the half-entropy bound. We read the Yale event page, the two Zenodo records, and the theorem statements in the two `main.tex` source files attached to those records. We did not check the proofs. None of the three records shows peer review or a journal.
+
+* [CD] is a colloquium abstract. The talk was at Yale on Monday, 7 December 2026. The speaker is Alex Cohen (New York University), joint with Semyon Dyatlov. The abstract states an improvement of the Anantharaman–Nonnenmacher bound $1/2$ to $1/2+c$ for some universal $c>0$, for semiclassical measures on compact hyperbolic surfaces. The stated method is projection theory, in particular Shmerkin's nonlinear version of Bourgain's projection theorem. The page links no paper.
+* [PW1] is a Zenodo preprint by Qian Peng and Peiwei Wu, version 1.2.0, dated 27 December 2026. It claims $h_{\mathrm{KS}}(\mu,G^1)\ge(\tfrac12+e_g)D_\mu\ge\tfrac12D_\mu+\varepsilon_g$ on every smooth closed surface with Anosov geodesic flow. It covers eigenfunctions and $o(h/\log(1/h))$ quasimodes. The constants $e_g,\varepsilon_g>0$ depend only on the metric, and no numerical value is given. There $D_\mu$ is the mean positive Lyapunov exponent. In curvature $-1$ with our time normalization $D_\mu=1$, so the claim reads $h(\mu)\ge\tfrac12+\varepsilon_g$ on our surfaces.
+* [PW2] is a Zenodo preprint by the same authors, version 2.0.0, dated 27 December 2026. It claims $h_{\mathrm{KS}}(\mu)\ge(d-1)/2+\epsilon_d$ with an explicit positive rational $\epsilon_d$ on every closed real hyperbolic $d$-manifold with $d\ge3$. It covers eigenfunctions and $o(h/|\log h|)$ quasimodes. It does not treat surfaces.
+
+The claims of [CD] and [PW1] each cover all surfaces of Theorem 1. If either is correct, $h(\mu)>1/2$ for every sequence of exact eigenfunctions there, whatever the value of $s$. Strictness for $s>0$ is then a special case, and we do not claim it as new.
+
+Theorem 1 adds the following.
+
+1. The decomposition (1) gives a Liouville component of mass at least $s$. It holds for all windows with $\epsilon_j\to0$ and uses no entropy input.
+2. The excess $s/2$ in (2) is explicit. It is linear in $s$ and reaches $1/2$ at $s=1$, where $\mu=L$. The constants $c$ in [CD] and $\varepsilon_g$ in [PW1] have no stated value. So (2) is stronger than these claims exactly when $s/2$ exceeds the relevant constant. It is weaker for small $s$, and it gives nothing beyond $1/2$ at $s=0$.
+3. The input is arithmetic. The parameter $s$ is read from Hecke spectral data, for example through the observable formula (12).
+
+The two kinds of bound combine. Let $s<1$. By Theorem 1, $\mu_a$ is a semiclassical measure of exact eigenfunctions in the same eigenspaces. If the claim of [CD] is correct, apply it to $\mu_a$. Affinity of entropy then gives
+
+$$
+ h(\mu)\ \ge\ s+(1-s)\big(\tfrac12+c\big)\ =\ \tfrac{1+s}{2}+(1-s)c .
+$$
+
+The same holds with $\varepsilon_g$ in place of $c$ under the claim of [PW1]. This combined bound is conditional on those claims. It is not part of Theorem 1.
+
+### Scope
 
 The single-prime quasimode theorem [BL, Corollary 1.4] covers concentration near one Hecke eigenvalue. Finite combinations can also be treated by orthogonality and ergodicity. The criterion here allows continuous singular laws with no atoms, dependence across places with absolutely continuous marginals, and singularity undetectable by any finite projection.
 
@@ -364,15 +396,20 @@ In these coordinates $-\Delta=-\partial_t^2-\partial_t-e^{-2t}\partial_y^2$. Aft
 
 Finally probabilities of the form $|f|^2\Pi/\int |f|^2\,d\Pi$ for cylinder polynomials $f$ are weakly dense in probabilities on $\operatorname{supp}\Pi$. Approximate finite atomic probabilities by mixtures of normalized restrictions to small positive-measure neighborhoods, then approximate the square roots of their densities in $L^2(\Pi)$. For each fixed polynomial applying the normalized filter to the preceding window sequence gives that limiting law by continuous functional calculus. Diagonal selection over the filters realizes $\zeta$, preserving the shrinking windows. $\square$
 
-This construction allows windows much wider than a single eigenspace. It does not give singular continuous limiting laws in exact eigenspaces. It also shows why the spectral test alone cannot close the question. The unfiltered construction has law $\Pi$, and the argument does not bound the singular mass away from zero for arbitrary exact eigenfunctions.
+This construction allows windows much wider than a single eigenspace. It does not give singular continuous limiting laws in exact eigenspaces. It also shows that the spectral test alone gives no uniform gap. The unfiltered construction has law $\Pi$, and the argument does not bound the singular mass away from zero for arbitrary exact eigenfunctions. The uniform gaps claimed in [CD] and [PW1] come from other methods.
 
 ## 9. References and verification boundary
 
 * [AN] [Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold](https://arxiv.org/abs/math-ph/0610019), Theorem 1.2.
+* [CD] A. Cohen (New York University), joint with S. Dyatlov, [An improved entropy bound for compact hyperbolic surfaces](https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces), Yale Mathematics Colloquium, Monday 7 December 2026, KT 101. Talk abstract only.
+* [PW1] Q. Peng and P. Wu, [A strict half-Ruelle entropy gap on closed Anosov surfaces](https://doi.org/10.5281/zenodo.25700789), Zenodo preprint, version 1.2.0, 27 December 2026, DOI 10.5281/zenodo.25700789.
+* [PW2] Q. Peng and P. Wu, [A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds](https://zenodo.org/records/25679080), Zenodo preprint, version 2.0.0, 27 December 2026, DOI 10.5281/zenodo.25679080.
 * [BL] [Joint quasimodes, positive entropy, and quantum unique ergodicity](https://arxiv.org/abs/1112.5311), especially §§1, 3–4.
 * [Li] [Invariant measures and arithmetic quantum unique ergodicity](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p03.pdf), Annals of Mathematics 163 (2006), 165–219, especially §§3–7 and the Appendix.
 * [V] [Quaternion Algebras](https://jvoight.github.io/quat-book.pdf), Chapter 28 on strong approximation.
 * [Z] [Semiclassical Analysis](https://math.jhu.edu/~lindblad/633/Zworski_final.pdf), Chapters 4 and 14.
 * For context see [Macroscopic limits of chaotic eigenfunctions](https://arxiv.org/abs/2109.09053) and [Quantum ergodicity and semiclassical measures](https://arxiv.org/abs/2606.12098).
 
-The accompanying exact checks exercise the finite algebra, bounds and examples in this argument. The infinite-dimensional steps, measure rigidity, ergodic theorems and cited analytic inputs require mathematical review. The general strict inequality, and the possibility of equality even on these surfaces when all joint limits are absolutely continuous, remain open here.
+The accompanying exact checks exercise the finite algebra, bounds and examples in this argument. The infinite-dimensional steps, measure rigidity, ergodic theorems and cited analytic inputs require mathematical review. The checks do not test [CD], [PW1] or [PW2].
+
+Status relative to PC-7032. The card lists the problem as open, last checked 2026-12-02. That date is before the talk date of [CD] and the posting dates of [PW1] and [PW2]. [CD] and [PW1] claim the strict inequality on every closed hyperbolic surface. [PW2] claims it on every closed real hyperbolic manifold of dimension $d\ge3$. If correct, these claims together show that equality $h_{\mathrm{KS}}(\mu)=(n-1)/2$ cannot occur for any $n\ge2$. For surfaces, the gap constants are not explicit. The public records show no peer review, and we have not checked the proofs. Theorem 1 does not depend on these claims and does not settle the question by itself. With our method alone, the case $s=0$ stays open. This is the case in which every limiting joint law is absolutely continuous. Our method also says nothing about non-arithmetic surfaces.
