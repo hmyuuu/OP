@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""PC-11347. Offline, deterministic certificate for the stated finite models.
+"""PC-11347, revision 2. Offline, deterministic certificate for the stated finite models.
 Integers have implicit denominator S unless explicitly noted. No float calls.
+Revision 2 adds the harmonic baseline's long-range dipole term L - J(L) to the
+thermal stiffness, keeps the uncorrected fit as a labelled sensitivity row, and
+certifies the diagnostics that separate the consistent and inconsistent variants.
 """
 from math import isqrt
 from bisect import bisect_right
 from itertools import product, permutations, combinations_with_replacement
 from functools import lru_cache
+from fractions import Fraction
 import base64
 import zlib
 import struct
@@ -27,6 +31,7 @@ def unpack_data(data, sha):
 # MODES: three fields, eight corners, fifteen signed frequencies + eigenvectors.
 # COV: two time halves, thirty-four q-stars, triangular entries of C.
 # REF: rounded 300 K reference samples, used only in the archive control.
+# The three arrays and their SHA-256 digests are unchanged from revision 1.
 MODES = unpack_data("""
 c-q}v2V4_Puunqoy$T`-VgVFIEFfS-MX({w-WxVlup=sVR1~b(#R8&&T@*w>1W{12prRm3ktV(8-tOh{awK=;0>RJs?)UpXyllCh
 +1=Us&(6*w2z;93!GF<aaat#6|NH2!UG$(bnEi$zdEREP5e?3JbI+80hg3NE4PRJfcS+@>XX|8F9~8mmf8piv&Xtp2C%JcO;3iIb
@@ -829,36 +834,68 @@ def interpolate(q,corner):
     return M
 
 
+def exact_inverse(N,num):
+    # round(S*num*N^-1) entrywise; the rational inverse is checked exactly.
+    n=len(N)
+    a=[[Fraction(x) for x in row]+[Fraction(int(i==j)) for j in range(n)]
+       for i,row in enumerate(N)]
+    for c in range(n):
+        p=next(r for r in range(c,n) if a[r][c])
+        a[c],a[p]=a[p],a[c]
+        piv=a[c][c]
+        a[c]=[x/piv for x in a[c]]
+        for r in range(n):
+            if r!=c and a[r][c]:
+                f=a[r][c]
+                a[r]=[x-f*y for x,y in zip(a[r],a[c])]
+    X=[row[n:] for row in a]
+    check(all(sum(N[i][k]*X[k][j] for k in range(n))==(i==j)
+              for i in range(n) for j in range(n)),'exact inverse')
+    return [[rounddiv(x.numerator*num*S,x.denominator) for x in row] for row in X]
+
+
 def inputs():
     raw=mode_data()
-    H={}
+    H,LC={},{}
     B=[{} for _ in A]
     for q in CORNERS:
         h=project(raw,q,-1)
-        L=long_range(q)
-        H[q]=[[h[i][j]-L[i][j] for j in K] for i in K]
+        LC[q]=long_range(q)
+        H[q]=[[h[i][j]-LC[q][i][j] for j in K] for i in K]
         for d in A:
             B[d][q]=project(raw,q,d)
+    # J reproduces corner values exactly, so L-J(L) vanishes on the 2^3 corners.
+    check(all(interpolate(g,LC)==LC[g] for g in CORNERS),'corner identity')
     gamma=project(raw,(0,0,0),-1)
     out=[]
     for n,q in enumerate(Q):
         h=interpolate(q,H)
         L=long_range(q)
+        JL=interpolate(q,LC)
         h=[[h[i][j]+L[i][j] for j in K] for i in K]
+        dL=[[L[i][j]-JL[i][j] for j in K] for i in K]
         b=[interpolate(q,c) for c in B]
         check(all(t[i][j]==-t[j][i] for t in b for i in K for j in K),'skew')
-        C=[]
+        C,N=[],[]
         for k in (0,1):
-            v=mat()
+            v,w=mat(),mat()
             ix=(k*len(Q)+n)*120
             for i in K:
                 for j in range(i+1):
+                    w[i][j]=w[j][i]=COV[ix]
                     v[i][j]=v[j][i]=COV[ix]*10**24
                     ix+=1
             C.append(v)
+            N.append(w)
+        # scales used in the projected-stiffness error estimate (proof.md section 6)
+        check(sum(merged(C)[i][i] for i in K)<200*S,'covariance trace')
+        check(sum(x*x for row in dL for x in row)<10**4*S*S,'dipole scale')
+        # inverse covariances in THz^2: halves, then the merged average
+        inv=[exact_inverse(N[0],10**12),exact_inverse(N[1],10**12),
+             exact_inverse([[x+y for x,y in zip(r,t)] for r,t in zip(*N)],2*10**12)]
         size=len({tuple(s[d]*q[p[d]]%8 for d in A) for p in P
                   for s in product((-1,1),repeat=3)})
-        out.append((q,size,h,b,C))
+        out.append((q,size,h,b,C,{'L':L,'dL':dL,'inv':inv}))
     check(sum(row[1] for row in out)==511,'orbit')
     return gamma,out
 
@@ -939,9 +976,26 @@ def merged(C):
     return [[(x+y)//2 for x,y in zip(a,b)] for a,b in zip(*C)]
 
 
-def groups(h,C,label):
+# Scale lam=(numerator,denominator) of the dipole term L-J(L) in each thermal fit.
+DIPOLE={'insert':(1,1),'diag':(1,1),'full':(1,1),'0':(1,1),'1':(1,1),'half':(1,2)}
+
+
+def stiffness(x,label,lam=None):
+    # Thermal stiffness in THz^2: inverse covariance plus lam*(L-J(L)).
+    # 'plusL' is the diagnostic that adds L itself without corner subtraction.
+    q,size,h,b,C,X=x
+    inv=X['inv'][{'0':0,'1':1}.get(label,2)]
+    if label=='plusL':
+        return [[a+c for a,c in zip(r,t)] for r,t in zip(inv,X['L'])]
+    num,den=lam or DIPOLE[label]
+    return [[a+rounddiv(num*c,den) for a,c in zip(r,t)] for r,t in zip(inv,X['dL'])]
+
+
+def groups(x,label,C=None):
     # Rows of V span one cluster. Locations closer than 1e-10 in the
     # diagonalized variable are coalesced, with separation checked in eig.
+    q,size,h,b,C0,X=x
+    C=C0 if C is None else C
     if label in ('cut','insert','diag','c05','c20'):
         gs=eig(h)
         out=[]
@@ -950,18 +1004,28 @@ def groups(h,C,label):
             check(abs(e-threshold)>10**27,'cutoff ambiguity')
             if e<threshold or label=='diag':
                 if label in ('insert','diag'):
+                    # projected thermal stiffness 1/c_a + tr(P_a(L-JL))/rank
                     c=mean_cov(V,merged(C))
-                    check(c>S//100,'projection')
-                    out.append((isqrt(S**3//c),V,True))
+                    check(c>S//20,'projection')
+                    k=S*S//c+mean_cov(V,X['dL'])
+                    check(k>S//1000,'projected stiffness')
+                    out.append((isqrt(S*k),V,True))
             else:
                 out.append((isqrt(S*e),V,False))
         return out
-    c=merged(C) if label=='full' else C[int(label)]
-    return [(isqrt(S**3//e),V,False) for e,V in eig(c) if positive(e)]
+    if label=='nodip':
+        # revision 1 prescription: projectors and inverse square roots of C
+        return [(isqrt(S**3//e),V,False) for e,V in eig(merged(C)) if positive(e)]
+    return [(isqrt(S*e),V,False) for e,V in eig(stiffness(x,label)) if stable(e)]
 
 
 def positive(e):
     check(e>S//1000,'positive covariance')
+    return True
+
+
+def stable(e):
+    check(e>S//1000,'positive stiffness')
     return True
 
 
@@ -974,8 +1038,9 @@ def pairs(data,label):
     # Keep both newly inserted and surviving blocks, without band matching.
     pairs_out=[]
     count=0
-    for q,size,h,b,C in data:
-        gs=groups(h,C,label)
+    for x in data:
+        q,size,h,b,C,X=x
+        gs=groups(x,label)
         if label not in ('cut','c05','c20'):
             check_basis(gs,15)
         count+=size*sum(len(V) for f,V,soft in gs if soft)
@@ -1220,18 +1285,79 @@ def archived():
             for i,p in enumerate(REF) if i]
 
 
+
+# Eigenvalue enclosure in THz^2: certificate bound 4e-26 plus the floor of the mean.
+EERR=S//10**25
+
+
+def onsite(L0):
+    # Sum-rule completion of L: subtract sum_k' L0[k a][k' b] sqrt(M_k'/M_k) on site.
+    T=mat()
+    for i in K:
+        for j in K:
+            if i//3==j//3:
+                T[i][j]=-sum(L0[i][3*k+j%3]*isqrt(MASS[k]*S*S//MASS[i//3])
+                             for k in range(5))//S
+    return T
+
+
+def frequency(e):
+    f=isqrt(S*e)
+    return show((f-FERR,f+FERR))
+
+
+def squared(e):
+    return show((e-EERR,e+EERR))
+
+
+def dipole_checks(data):
+    x=next(t for t in data if t[0]==(0,0,1))
+    q,size,h,b,C,X=x
+    print('q=(0,0,1)/8   lowest THz   top THz')
+    ends={}
+    for name,M in (('harmonic H',h),('inverse covariance',X['inv'][2]),
+                   ('covariance + (L-JL)',stiffness(x,'full')),
+                   ('covariance + L',stiffness(x,'plusL'))):
+        e=eig(M)
+        check(e[0][0]>S//1000,'positive at q1')
+        ends[name]=(e[0][0],e[-1][0])
+        print('  %-21s'%name,frequency(e[0][0]),frequency(e[-1][0]))
+    L0=long_range((0,0,0))
+    T=onsite(L0)
+    tr=[[isqrt(MASS[i//3]*S*S//10**6)*(i%3==d) for i in K] for d in A]
+    full=[[a+c for a,c in zip(r,t)] for r,t in zip(L0,T)]
+    check(all(abs(y)<S//10**30 for v in tr for y in mv(full,v)),'on-site sum rule')
+    rq=[dot(v,mv(L0,v))*S//dot(v,v) for v in tr]
+    check(rq[0]==rq[1]==rq[2],'cubic quotient')
+    print('Gamma translation quotient of L (THz^2)',show((rq[0]-S//10**20,rq[0]+S//10**20)))
+    plus=[[a+c for a,c in zip(r,t)] for r,t in zip(stiffness(x,'plusL'),T)]
+    e=eig(plus)[0][0]
+    check(e<-2*S,'on-site instability')
+    print('covariance + L + on-site at q=(0,0,1)/8, lowest squared THz^2',squared(e))
+    low={}
+    for lam in ((0,1),(1,1),(6,5),(5,4)):
+        low[lam]=min((eig(stiffness(t,'full',lam))[0][0],t[0]) for t in data)
+        print('lambda %d/%d lowest squared THz^2'%lam,squared(low[lam][0]),'at',low[lam][1])
+    check(min(low[l][0] for l in ((0,1),(1,1),(6,5)))>S//100,'stable on [0,6/5]')
+    check(low[5,4][0]<-EERR and low[5,4][1]==(1,1,2),'unstable at 5/4')
+    return ends
+
+
 def run_model():
     gamma,data=inputs()
     lo=oscillator(gamma)
-    print('PC-11347   8^3 grid   fixed harmonic vertex   static covariance')
+    print('PC-11347 rev 2   8^3 grid   fixed harmonic vertex   static covariance + dipole term L-JL')
     print('LO (THz, THz)', ' '.join('('+show((x-FERR,x+FERR))+','+show((z-WERR,z+WERR))+')' for x,z in lo))
-    for q,m,h,b,C in data:
+    print('L-JL vanishes at all 8 corners')
+    ends=dipole_checks(data)
+    for x in data:
+        q=x[0]
         if q in [(0,4,4),(4,4,4)]:
-            for f,V,soft in groups(h,C,'insert'):
+            for f,V,soft in groups(x,'insert'):
                 if soft:
                     print('tilt',q,'rank',len(V),'projected THz',show((f-FERR,f+FERR)))
     p={}
-    for label in ('cut','insert','full','0','1','c05','c20','diag'):
+    for label in ('cut','insert','full','0','1','c05','c20','diag','nodip','half','plusL'):
         p[label],n=pairs(data,label)
         if label=='insert':
             print('inserted mesh modes',n)
@@ -1244,7 +1370,8 @@ def run_model():
         for mesh in ([8,4] if T==600 else [8]):
             labels=['cut','full']
             if mesh==8:
-                labels=['cut','insert','full']+(['diag','0','1','c05','c20'] if T==600 else ['archive'])
+                labels=['cut','insert','full']+(['diag','0','1','c05','c20','nodip','half','plusL']
+                                                 if T==600 else ['archive'])
             for label in labels:
                 lines=archived() if label=='archive' else spectrum(p[label],T,mesh)
                 key=(T,32 if label=='archive' else mesh,label)
@@ -1255,7 +1382,7 @@ def run_model():
                     print('archive T(0)',show((REF[0]*10**21,)*2,12))
                 else:
                     report(str(T)+' '+str(mesh)+' '+label,v)
-                if label in ('full','0','1'):
+                if label in ('full','0','1','nodip','half','plusL'):
                     ref=(T,mesh,'cut')
                     r=envelope(B[key],B[ref])
                     print('  ratio to cut: all energies',show(r,4),'area',show(ratio(v[0],rows[ref][0]),5))
@@ -1264,10 +1391,10 @@ def run_model():
     for q in ((0,4,4),(4,4,4)):
         extra=[t for t in p['insert'] if t[0]==q and t[-1]]
         print('600 extra area at',q,'star',show(mass(spectrum(extra,600)),9))
-    return rows,p,data,lo,B
+    return rows,p,data,lo,B,ends
 
 
-def signature(rows,B):
+def signature(rows,B,ends):
     c=rows[600,8,'cut']
     i=rows[600,8,'insert']
     f=rows[600,8,'full']
@@ -1280,16 +1407,27 @@ def signature(rows,B):
         check(r[1]<S,'all-energy order')
     for label in ('c05','c20'):
         check(envelope(B[600,8,'full'],B[600,8,label])[1]<S,'cutoff order')
+    for label in ('nodip','half','plusL'):
+        check(envelope(B[600,8,label],B[600,8,'cut'])[1]<S,'sensitivity order')
     for key,row in rows.items():
         check(all(0<=a<=b for a,b in row),'ordered intervals')
         check(row[-1][1]<100*S,'loss range')
-    check(30*S<100*envelope(B[600,8,'full'],B[600,8,'cut'])[0]
-          and 100*envelope(B[600,8,'full'],B[600,8,'cut'])[1]<42*S,'size')
+    r=envelope(B[600,8,'full'],B[600,8,'cut'])
+    check(37*S<100*r[0] and 100*r[1]<52*S,'size')
+    r=envelope(B[600,8,'nodip'],B[600,8,'cut'])
+    check(30*S<100*r[0] and 100*r[1]<42*S,'revision 1 size')
+    r=envelope(B[600,8,'plusL'],B[600,8,'cut'])
+    check(100*r[1]<10*S,'diagnostic size')
+    check(ends['covariance + (L-JL)'][1]>12*S and ends['inverse covariance'][1]<5*S
+          and ends['harmonic H'][1]>15*S,'LO restored')
+    check(ends['covariance + L'][0]>S//2 and ends['covariance + (L-JL)'][0]<S//25
+          and ends['harmonic H'][0]<S//25,'acoustic branch')
     check(9*S<rows[300,32,'archive'][5][0]<rows[300,32,'archive'][5][1]<10*S,'archive loss')
 
 
 def controls(rows,p,data,lo,B):
     # Every invariant must first accept its unmutated input.
+    count=[0]
     def contrast(name,test,original,changed):
         check(test(original),'positive '+name)
         try:
@@ -1297,6 +1435,7 @@ def controls(rows,p,data,lo,B):
         except ArithmeticError as err:
             check(str(err)==name,'unexpected exception')
             print('REJECT',name)
+            count[0]+=1
         else:
             raise ArithmeticError('mutation survived '+name)
 
@@ -1314,20 +1453,31 @@ def controls(rows,p,data,lo,B):
     contrast('use 300 K occupations at 600 K',lambda t:56*S<100*mass(spectrum(cut,t))[0]<57*S,
              600,300)
     contrast('omit restored modes',lambda z:sum(t[-1] for t in z)>0,p['insert'],cut)
-    q,size,h,b,C=data[-1]
+    x=data[-1]
+    q,size,h,b,C,X=x
     def is_tilt(v):
-        r=[f for f,U,s in groups(h,v,'insert') if s]
+        r=[f for f,U,s in groups(x,'insert',v) if s]
         return q==(4,4,4) and len(r)==1 and 18*S<100*r[0]<20*S
-    contrast('quadruple R covariance',is_tilt,C,[[[4*x for x in r] for r in M] for M in C])
+    contrast('quadruple R covariance',is_tilt,C,[[[4*t for t in r] for r in M] for M in C])
     contrast('remove highest LO',lambda z:7*S<sum(a for f,a in z)<8*S,lo,lo[:-1])
     contrast('invert rate comparison',lambda z:envelope(*z)[1]<S,
              (B[600,8,'full'],B[600,8,'cut']),(B[600,8,'cut'],B[600,8,'full']))
     contrast('substitute frozen modes for archive',lambda z:9*S<z[5][0] and z[5][1]<10*S,
              rows[300,32,'archive'],rows[300,8,'full'])
+    x1=next(t for t in data if t[0]==(0,0,1))
+    contrast('omit dipole term in fit',lambda lab:max(f for f,V,s in groups(x1,lab))>3*S,
+             'full','nodip')
+    contrast('add L without corner subtraction',
+             lambda lab:min(f for f,V,s in groups(x1,lab))<S//5,'full','plusL')
+    x2=next(t for t in data if t[0]==(1,1,2))
+    contrast('overcount dipole term',lambda lam:eig(stiffness(x2,'full',lam))[0][0]>0,
+             (1,1),(5,4))
+    return count[0]
 
 
 if __name__=='__main__':
-    rows,p,data,lo,B=run_model()
-    signature(rows,B)
-    controls(rows,p,data,lo,B)
-    print('PASS finite-model checks and 9 rejected mutations')
+    rows,p,data,lo,B,ends=run_model()
+    signature(rows,B,ends)
+    n=controls(rows,p,data,lo,B)
+    check(n==12,'control count')
+    print('PASS finite-model checks and %d rejected mutations'%n)
