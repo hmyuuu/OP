@@ -1,0 +1,99 @@
+==============================================================================
+PC-1278 verifier: exact Morse-moment theory of vibrational PV shifts
+==============================================================================
+[A] Morse moments <u^k>_n, u = 1 - exp(-a q), m = n + 1/2, t = 1/lambda
+    <u^1> = (1) m^1 t^1
+    <u^2> = (1) m^1 t^1
+    <u^3> = (-1/8) m^0 t^2 + (3/2) m^2 t^2 + (1/8) m^1 t^3 + (-1/2) m^3 t^3
+    <u^4> = (3/8) m^0 t^2 + (3/2) m^2 t^2 + (-3/8) m^1 t^3 + (-1/2) m^3 t^3
+PASS  A1 hypervirial closed forms for <u^1..u^4> (polynomial identity in m,t)
+PASS  A2 hypervirial route == exact Laguerre-integral route, k<=8, n=0,1,2, 7 lambdas
+PASS  A3 Delta_k^{0->1} and Delta_k^{0->2} closed forms, k=1..4
+    example lambda=85: Delta^{01}_k (k=1..6) = ['1/85', '1/85', '507/1228250', '253/614125', '211/20880250', '159387/8874106250']
+[B] Second-order formula vs exact Morse result
+PASS  B1 printed formula (derivative reading) == exact 2(c1+c2)/lambda for all test data
+PASS  B2 strict MacLaurin-coefficient reading is NOT exact (differs)
+    lambda=511/6: exact extra terms h dnu = 2(c1+c2)/lam + c3*0.000822346 + c4*0.000820728
+PASS  B3 cubic/quartic u-terms enter only at O(1/lambda^2): 2*Delta_3 = 6/lam^2 - 3/lam^3
+PASS  B4 nu_PV(0->2) == 2 nu_PV(0->1) exactly for u-quadratic E_PV (Cor. 3)
+PASS  B5 ratio test detects u-cubic content (c3 != 0 breaks the ratio)
+    0->2 minus 2*(0->1) per unit c3 at lambda=85: 501/614125 ; per unit c4: 501/614125
+PASS  B6 h nu(0->2) - 2 h nu(0->1) == 2 (c3 + c4)(3/lam^2 - 9/(2 lam^3)) exactly (u-degree <= 4)
+[C] CC-ready quadrature weights (exact rational)
+PASS  C1 3-point weights reproduce exact functional for 1, u, u^2
+PASS  C2 3-point weights equal closed form w+-=(+-1/(2r)+1/(2r^2))/lam, w0=-1/(lam r^2)
+PASS  C3 sum|w| == 2/(lam r^2) for 0<r<1 (noise amplification)
+    lambda=511/6, r=1/9: w = ['0.422701', '-0.951076', '0.528376'] ; sum|w| = 1.902153
+PASS  C4 5-point weights exact for 1,u,...,u^4
+PASS  C5 3-point truncation coefficients: c3*(Delta3 - r^2 Delta1), c4*(Delta4 - r^2 Delta2)
+    3-point truncation per unit c3: 0.000266214, per unit c4: 0.000265405
+    5-point sum|w| = 1.031492
+PASS  C6 interval enclosures of displacements are tight (< 1e-12 wide)
+    nodes u=+-1/9 at lambda=511/6 -> Q_+ in [1.08697003, 1.08697003], Q_- in [-0.97232782, -0.97232782] (dimensionless normal coord.)
+[D] Published data integrity
+PASS  D1 Sunaga-Saue Table 1: all 40 printed err(%) inside the interval implied by printed E_PV
+PASS  D2 max |E_M/E_CCSD - 1| over all 40 entries == 497/2166 (BLYP, H2S2)
+    eps_bench(all methods) = 0.229455 ; eps(HF,B3LYP only) = 0.189289
+    rigorous upper bound on eps_bench allowing for 4-digit rounding: 0.229970
+PASS  D2b rounding-safe eps_bench upper bound < 0.2302
+PASS  D3 all E_PV ratios positive (no sign change vs CCSD in benchmark)
+[E] Scale-only impossibility for HF/DFT pairs (Darquie et al. 2010, Table II)
+    cmpd 5     884 cm-1 HF  -3.085 DFT  -1.152 : eps* = 0.456219 (EXCLUDED at eps_bench); min shape error S = 0.781483 Hz
+    cmpd 6    1019 cm-1 HF  -2.077 DFT  -2.386 : eps* = 0.069236 (consistent at eps_bench); min shape error S = 0.000000 Hz
+    cmpd 10   1012 cm-1 HF  -1.585 DFT  -0.102 : eps* = 0.879075 (EXCLUDED at eps_bench); min shape error S = 0.891378 Hz
+    cmpd 10b  1012 cm-1 HF  -1.021 DFT  -0.084 : eps* = 0.847964 (EXCLUDED at eps_bench); min shape error S = 0.555898 Hz
+    cmpd 12   1027 cm-1 HF  +0.157 DFT  +0.069 : eps* = 0.389381 (EXCLUDED at eps_bench); min shape error S = 0.029398 Hz
+PASS  E1 compound 10: eps* == 1483/1687 exactly
+PASS  E2 compound 10 excluded under H(eps_bench) and under H(1/2) and H(4/5)
+PASS  E3 compounds 5, 10, 10b, 12 excluded at eps_bench; compound 6 consistent
+PASS  E4 compound 10 min shape error S(eps_bench) == 1.585*(1-e)/(1+e) - 0.102 with e=eps_bench
+    compound 10: S(eps_bench) = 0.891378 Hz = 2373739/2663000
+[E'] Same-vibration pairs (Saleh et al. 2018, hFF = aFF = B3LYP): scale test
+    4-c1 asym: HF vs B3LYP eps* = none (sign flip) ; PBE vs B3LYP eps* = 0.360656
+    4-c1 sym : HF vs B3LYP eps* = 0.522293 ; PBE vs B3LYP eps* = 0.775148
+    4-c2 asym: HF vs B3LYP eps* = none (sign flip) ; PBE vs B3LYP eps* = 0.331461
+    4-c2 sym : HF vs B3LYP eps* = 0.612756 ; PBE vs B3LYP eps* = 0.552511
+PASS  E5 HF vs B3LYP at fixed vibration: scale-consistent in 0 of 4 modes at eps_bench
+PASS  E6 PBE vs B3LYP at fixed vibration: scale-consistent in 0 of 4 modes at eps_bench
+[F] Factorial decomposition of Saleh et al. 2018 Table 2 (Hz)
+    4-c1 asym: PV-method B3LYP->HF -0.906 | B3LYP->PBE 0.088 | aFF B3LYP->HF -0.005 | hFF B3LYP->HF 0.622 | total -0.289
+PASS  F0 telescoping identity 4-c1 asym: total == PV + aFF + hFF
+    4-c1 sym : PV-method B3LYP->HF 0.328 | B3LYP->PBE -0.131 | aFF B3LYP->HF -0.426 | hFF B3LYP->HF 0.292 | total 0.194
+PASS  F0 telescoping identity 4-c1 sym: total == PV + aFF + hFF
+    4-c2 asym: PV-method B3LYP->HF 0.955 | B3LYP->PBE -0.118 | aFF B3LYP->HF 0.003 | hFF B3LYP->HF -0.620 | total 0.338
+PASS  F0 telescoping identity 4-c2 asym: total == PV + aFF + hFF
+    4-c2 sym : PV-method B3LYP->HF -0.538 | B3LYP->PBE 0.121 | aFF B3LYP->HF 0.526 | hFF B3LYP->HF 0.126 | total 0.114
+PASS  F0 telescoping identity 4-c2 sym: total == PV + aFF + hFF
+PASS  F1 min |PV-method effect B3LYP->HF| == 0.328 Hz
+PASS  F2 max |PV-method effect B3LYP->PBE| == 0.131 Hz < 0.328 Hz
+PASS  F3 sign flip B3LYP vs HF PV-method at fixed vibration in 2 of 4 modes (4-c1 asym, 4-c2 asym)
+    Morse lambda = harm/(harm-fund) for B3LYP/B3LYP rows: {'4-c1 asym': '493/2', '4-c1 sym': '511/6', '4-c2 asym': '985/4', '4-c2 sym': '1021/11'}
+PASS  F4 lambda values (Morse model) for B3LYP rows: 493/2, 511/6, 985/4, 1021/11
+    4-c1 asym: 3/(2 sqrt(lambda)) in [0.095539, 0.095539]
+    4-c1 sym : 3/(2 sqrt(lambda)) in [0.162539, 0.162539]
+    4-c2 asym: 3/(2 sqrt(lambda)) in [0.095588, 0.095588]
+    4-c2 sym : 3/(2 sqrt(lambda)) in [0.155695, 0.155695]
+[G] Precision budget for CC single points
+    compound 10 half-gap HF/DFT = 0.741500 Hz -> per-point eps < 0.185375 Hz
+    smallest B3LYP/PBE PV-method gap/2 = 0.044000 Hz -> per-point eps < 0.011000 Hz
+PASS  G1 per-point tolerance for compound 10 == 1483/8000 Hz
+PASS  G2 per-point tolerance to separate B3LYP from PBE == 11/1000 Hz
+PASS  G3 amplification identity: lambda r^2 = 1 => sum|w| = 2 (exact at lambda=81, r=1/9)
+[H] Negative controls (each mutated input must be rejected)
+PASS  F1b min |PV-method effect| recomputed by helper == 0.328 Hz
+CAUGHT  M1 Hellmann-Feynman sign flipped: Y1 = 1 + m t
+CAUGHT  M2 hypervirial coefficient (2k+1) -> (2k+2)
+CAUGHT  M3 Laguerre normalization shifted by one Gamma step
+CAUGHT  M4 Delta_3 with t^3 term dropped
+CAUGHT  M5 Delta_4^{0->2} coefficient 17/2 -> 8
+CAUGHT  M6 MacLaurin reading of printed formula claimed exact
+CAUGHT  M7 3-point centre weight perturbed by 1%
+CAUGHT  M8 Sunaga-Saue B3LYP/H2Te2 digit transposition
+CAUGHT  M9 compound 10 DFT value 0.102 -> 1.020 makes pair scale-consistent at eps_bench
+CAUGHT  M10 Saleh 4-c1 sym HF PV-method value 0.478 -> 0.378 (F1 must fail)
+CAUGHT  M11 overtone ratio claimed with c3 != 0
+CAUGHT  M12 eps* formula with (R-1)/R instead of (R-1)/(R+1)
+PASS  H0 all 12 negative controls caught (>= 8 required)
+==============================================================================
+SUMMARY: 38 checks passed, 0 failed; 12/12 mutations caught
+VERDICT: ALL CHECKS PASSED
