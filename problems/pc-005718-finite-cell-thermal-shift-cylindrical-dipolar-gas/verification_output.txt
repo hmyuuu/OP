@@ -1,4 +1,4 @@
-PC-5718 (PC-005718) verifier -- exact rational / interval arithmetic, stdlib only
+PC-5718 (PC-005718) verifier, revision 1 -- exact rational / interval arithmetic, stdlib only
 Contributor: Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu
 ------------------------------------------------------------------------------
 [PASS] A0 pi enclosure from Machin series
@@ -31,36 +31,63 @@ Contributor: Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu
        200 random (also non-symmetric) momentum distributions
 [PASS] B7 single-mode (Bogoliubov/Feynman) model saturates T=0 bound and obeys sandwich
        S0^2 = E chi/2 exactly; kT chi <= S <= kT chi + E/(6kT)
+[PASS] B8 Duhamel product (A,A) with A = rho_-k/sqrt(N) equals k_B T chi(k) (pair integral, convexity bounds)
+       int_0^1 e^{-(1-s)bE_m - s bE_l} ds = (e^{-bE_l}-e^{-bE_m})/(b(E_m-E_l)) inside midpoint/trapezoid bounds
+[PASS] B9 Falk-Bruch inequality 4g/c <= Phi(4b/c) on 40 random spectra; equality for a single mode
+       multi-frequency spectra: smallest certified margin 0.00017366; 3 two-level spectra and the single-mode Bogoliubov case saturate it
+[PASS] B10 Thm 1 upper = FB + Phi(s) <= s + 1/3 ; Thm 2 = T->0 limit of FB Cor. 4.3 (exact algebra)
+       Phi(s) <= s+1/3 is B1 with y = 1/sqrt(s); g <= b + c/12 = kT chi + E_k/(6kT); g <= sqrt(bc)/2 + b = sqrt(E_k chi/2) + kT chi
 [PASS] C1 susceptibility thresholds for C_1 = 0.4 in the N=300 cell (n*=2, T=572 nK)
        E_k/eps0 = [0.049348, 0.049349]; chi_nec(T=0) = [5836.1, 5836.2]; chi_suff(T, kappa=2) = [298.77, 298.78]; chi_nec(T, centroid) = [149.38, 149.39]; chi_nec(T, single) = [148.11, 148.12] [units 1/eps0]; ratio kappa=2: [0.05119, 0.05120], kappa=3: [0.07679, 0.07680]
-[PASS] C2 mean-field Gaussian width u = sigma^2/l_perp^2 near the boundary
-       a=42.37: gamma=[2.0698, 2.0699], u=[2.2670, 2.2671]; a=44.18: gamma=[2.1048, 2.1049], u=[2.2824, 2.2825]; a=49.37: gamma=[2.2053, 2.2054], u=[2.3260, 2.3261]
-[PASS] C3 finite-cell estimator shift Delta_fs (a0), T=572 nK vs T=0, N=300, kappa=2
-       u_eff=1: centroid [2.410, 5.083], single-slice [2.410, 5.126] | u_eff=3/2: centroid [3.616, 7.624], single-slice [3.616, 7.689] | u_eff=2: centroid [4.821, 10.165], single-slice [4.821, 10.252] | u_eff=u_MF(44.18): centroid [5.502, 11.600], single-slice [5.502, 11.700]
-[PASS] C4 Delta_fs bracket overlaps the reported shifts (7.00+-0.95 same cell; 5.19+-0.95)
-       u_eff=1 bracket [2.410, 5.083] overlaps [4.24,6.14]; u_eff=u_MF bracket [5.502, 11.600] contains 7.00
-[PASS] C5 finite-size scaling: Delta_fs upper bound = B/L_x at fixed n1D and k*
-       u_eff=1 centroid upper bound at L_x=40,80,160 r0: [5.082, 5.083], [2.541, 2.542], [1.270, 1.271] a0
-[PASS] C6 Delta_fs bracket at T = 100 nK (u_eff=1, N=300): shift persists at low T
-       T = 100 nK: centroid bracket [0.3141, 0.8885] a0
-[PASS] C7 implied window for the bulk shift a_*(T)-a_*(0) = 7.00+-0.95 - Delta_fs (same cell)
-       u_eff=1: Delta_fs in [2.541, 5.083] -> bulk shift in [0.967, 5.409] a0 (before eGPE-vs-exact correction) | u_eff=u_MF(44.18): Delta_fs in [5.799, 11.600] -> bulk shift in [-5.550, 2.151] a0 (before eGPE-vs-exact correction)
+[PASS] C2 exact pin of chi^-1 where C_1 >= 0.4 (reciprocals of C1) and the N-law H1 would force
+       N=300: chi^-1 <= [0.0001713, 0.0001714] (T=0), <= [0.006693, 0.006694] (572 nK, centroid), <= [0.006751, 0.006752] (572 nK, single slice) eps0; fixed n1D and k*: T=0 bound scales N^-2 (ratios 4, 16), T>0 bound N^-1 (ratios 2, 4). Under H1 with N-independent (s, a_*) this forces 0 < a_N - a_* <= bound/s -> 0.
+[PASS] D1 exact chi(k) > 0 for every spectrum (Lemma 1): H1 with s > 0 forces a_cell > a_*
+       every term a_ml (p_m - p_l)/omega_ml >= 0; total > 0 on all 40 spectra
+[PASS] D2 Landau model of a continuous transition: C_1 = c at a_* - b c^2/(2s) < a_*, N-independent, chi_RPA^-1 < 0
+       stationary minimum at A = c/2 exactly; a_* - a_c = b c^2/(2s) contains no N
+[PASS] D3 rigorous enclosures of Q(q) = q e^q E1(q) at k* and 2k* (sigma^2 = 9/4 l_perp^2)
+       q(k*) in [3.262267, 3.262268], Q(k*) in [0.798184, 0.798195]; q(2k*) in [13.04906, 13.04907], Q(2k*) in [0.933015, 0.933024]
+[PASS] D4 two-mode model: RPA instability a_* in [24.90, 24.92] a0 (2 chi^-1 changes sign, increasing in a)
+       2chi^-1(24.90) in [-0.0000176, -0.0000152], 2chi^-1(24.92) in [0.0000177, 0.0000201] eps0
+[PASS] D5 two-mode model: every minimiser has C_1 > 0.4 for a <= 23.8 a0 and C_1 < 0.4 for a >= 24.0 a0
+       x_c in [0.02041684, 0.02041685]; e' < 0 on [0, x_c] at 23.8 a0, e' > 0 on [x_c, 1/3] at 24.0 a0; so the C_1 = 0.4 point of the model lies in (23.8, 24.0) a0, at least 0.90 a0 below a_*; chi_RPA^-1(24.0 a0) in [-0.0008042, -0.0008030] eps0 < 0
+[PASS] D6 mean-field crossing window is the same for N = 300, 600, 1200 at fixed n1D (no 1/L_x approach to a_*)
+       e'(x_c; 24.0 a0) = [0.000189550, 0.000191730] eps0 for all three cells
+[PASS] E1 no lower bound on C_1 from C_mm: f = 1 + C cos 2y has C_mm = C and C_1 = 0
+       C_mm = 0.4 with C_1 = 0 (and C_mm = 0.1, 0.9 likewise)
+[PASS] E2 no upper bound on C_mm from C_1: f = 1 + 2A cos y + (1-2A) cos 3y >= 0 has C_mm = 1, C_1 = 2A
+       C_1 = 0.1, 0.2, 0.4, 0.5 all with C_mm = 1
+[PASS] E3 Lemma 6 (one-sided): C_1 <= 4 C_mm/(pi (1 - C_mm)) on 120 random histograms
+       so C_mm = 0.4 only gives C_1 in [0, 0.8489]; the lower end 0 is attained (E1): no two-sided relation exists
+[PASS] E4 inside the two-mode ansatz only: C_mm = C_1/(1+x) (a model-restricted two-sided relation)
+       C_mm/C_1 = 1/(1+x) in [3/4, 1] for x <= 1/3; this does not transfer to the paper's histograms
 ------------------------------------------------------------------------------
 [KILLED ] N1 L_x = 30 r0 instead of 40 r0 must break the 365 um^-1 density
 [KILLED ] N2 a_dd = 130 a0 must push 0.02978 outside the C6 window
 [KILLED ] N3 claim C6 = 2271 a.u. rounds to 0.02978
-[KILLED ] N4 coth upper bound 1 + y^2/3 replaced by 1 + y^2/6 (i.e. x^2/24 in h)
+[KILLED ] N4 coth upper bound 1 + y^2/3 replaced by 1 + y^2/6 (Phi(s) <= s + 1/6)
 [KILLED ] N5 reversed Hoelder (E|X|)^2 E|X|^4 <= (E|X|^2)^3
 [KILLED ] N6 wrong temperature factor: S >= 2 kT chi
 [KILLED ] N7 wrong f-sum factor: S <= kT chi + beta m1/120
 [KILLED ] N8 reversed T=0 Cauchy-Schwarz S^2 >= E_k chi/2
 [KILLED ] N9 f-sum with 2E_k replaced by E_k
 [KILLED ] N10 paper difference 49.37 - 42.37 = 7.10
-[KILLED ] N11 finite-size bound scaling as 1/L^2 instead of 1/L
-[KILLED ] N12 pi replaced by 22/7 must fail the pi enclosure
-[KILLED ] N13 h-bound with 1 + x^2/24 must fail on the grid
-[KILLED ] N14 ratio claim kappa=2 threshold ratio < 0.04 must fail
+[KILLED ] N11 pi replaced by 22/7 must fail the pi enclosure
+[KILLED ] N12 h-bound with 1 + x^2/24 must fail on the grid
+[KILLED ] N13 ratio claim kappa=2 threshold ratio < 0.04 must fail
+[KILLED ] N14 [pt 3] T=0 Falk-Bruch form S <= sqrt(E_k chi/2) applied at T > 0 (Phi(s) -> sqrt(s))
+[KILLED ] N15 [pt 3] Duhamel product with a wrong factor 1/2: (A,A) = kT chi/2
+[KILLED ] N16 [pt 3] Thm 1 upper read as g <= b + c/6 (i.e. E_k/(3kT))
+[KILLED ] N17 [pt 1] some exact spectrum has chi(k) < 0 (needed for chi^-1 = s(a_s - a_*) below a_*)
+[KILLED ] N18 [pt 1] Landau crossing above a_*: a_c = a_* + b c^2/(2s) is a stationary minimum
+[KILLED ] N19 [pt 1] two-mode crossing at or above a_*: e' < 0 on [0, x_c] at a = 24.90 a0
+[KILLED ] N20 [pt 1] chi_RPA^-1 >= 0 at the two-mode crossing window edge a = 24.0 a0
+[KILLED ] N21 [pt 1] crossing window moves with L_x: e'(x_c; 24.0) at N=600, L=80 differs from N=300
+[KILLED ] N22 [pt 1] H1 T=0 window scales as N^-1 instead of N^-2
+[KILLED ] N23 [pt 2] two-sided relation C_1 >= C_mm/2 for all profiles
+[KILLED ] N24 [pt 2] upper bound C_mm <= 2 C_1 for all profiles
+[KILLED ] N25 [model] Q(k*) < 0.79
 ------------------------------------------------------------------------------
-positive checks passed: 22/22
-negative controls killed: 14/14
+positive checks passed: 30/30
+negative controls killed: 25/25
 RESULT: ALL VERIFIED

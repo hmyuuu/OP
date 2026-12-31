@@ -11,6 +11,15 @@ rational enclosures (Machin formula with explicit remainder bounds).
 
 The script checks the algebraic identities and inequalities used in proof.md
 on explicit rational instances, and it runs >= 8 negative-control mutations.
+
+Revision 1 adds: T9a-T9h (finite-M law of the width index Lambda: exact
+Dirichlet moments, exact mean/variance, CLT variance 24, certified thresholds,
+seeded Monte Carlo reproduction of the reviewer's P(Lambda>3) figures with a
+Hoeffding interval), T10a-T10c (Proposition 7(d) with general J-block
+densities), T11a (Theorem 3 equals the standard uniform-absorption result of
+Fyodorov-Savin-Sommers 2005 in their conventions), and mutations M14-M20.
+The Monte Carlo part uses random.Random with a fixed seed; it is statistical,
+not a proof, and it is deterministic for a given CPython build.
 Each mutation changes one claim; the script asserts that the mutated claim
 FAILS. Exit code 0 only if every check passes and every mutation fails.
 """
@@ -881,6 +890,289 @@ for a in [F(1, 100), F(1, 10), F(1, 2)]:
 check("T8 rigorous quadrature enclosure lies strictly inside [sqrt(pi a/2)-a, sqrt(pi a/2)]", ok)
 Ea = pt_quadrature(F(1, 100))
 mutation("M13 E_PT[a/(x+a)] ~ a (linear, equal-width law) at a=1/100", Ea.lo <= F(1, 100) * F(11, 10))
+
+# ===========================================================================
+# REVISION 1 (reviewer points 1-3)
+# ===========================================================================
+print("-" * 72)
+print("Revision 1, point 1: finite-M law of the width index Lambda = M sum_n y_n^2")
+print("-" * 72)
+# Under GOE (beta=1) eigenvectors, y_n = |<n|v>|^2/||v||^2 is Dirichlet(1/2,...,1/2);
+# under GUE (beta=2) it is Dirichlet(1,...,1). Lambda = M sum_n y_n^2 (first-order widths).
+from math import comb, factorial
+
+
+def partitions(n, maxp=None):
+    if maxp is None:
+        maxp = n
+    if n == 0:
+        yield []
+        return
+    for p in range(min(n, maxp), 0, -1):
+        for rest in partitions(n - p, p):
+            yield [p] + rest
+
+
+def rising(a, n):
+    r = F(1)
+    for j in range(n):
+        r *= a + j
+    return r
+
+
+def dir_Q_moment(M, k, alpha):
+    """E[(sum_i y_i^2)^k], y ~ Dirichlet(alpha,...,alpha) on M components (exact).
+    Sum over integer partitions lam of k (number of distinct indices = len(lam))."""
+    tot = F(0)
+    for lam in partitions(k):
+        l = len(lam)
+        if l > M:
+            continue
+        ways = 1
+        for j in range(l):
+            ways *= M - j
+        mult = {}
+        for p in lam:
+            mult[p] = mult.get(p, 0) + 1
+        for v_ in mult.values():
+            ways //= factorial(v_)
+        multin = factorial(k)
+        for p in lam:
+            multin //= factorial(p)
+        prod = F(1)
+        for p in lam:
+            prod *= rising(alpha, 2 * p)
+        tot += ways * multin * prod
+    return tot / rising(M * alpha, 2 * k)
+
+
+def lam_moment(M, k, alpha=F(1, 2)):
+    return dir_Q_moment(M, k, alpha) * F(M) ** k
+
+
+def dir_Q_moment_bruteforce(M, k, alpha):
+    """Independent check: expand (sum y_i^2)^k over all compositions (k_1..k_M)."""
+    def comps(n, parts):
+        if parts == 1:
+            yield (n,)
+            return
+        for i in range(n + 1):
+            for rest in comps(n - i, parts - 1):
+                yield (i,) + rest
+    tot = F(0)
+    for ks in comps(k, M):
+        multin = factorial(k)
+        num = F(1)
+        for kk in ks:
+            multin //= factorial(kk)
+            num *= rising(alpha, 2 * kk)
+        tot += multin * num
+    return tot / rising(M * alpha, 2 * k)
+
+
+ok = all(dir_Q_moment(M, k, al) == dir_Q_moment_bruteforce(M, k, al)
+         for M in (2, 3, 4, 5) for k in range(1, 6) for al in (F(1, 2), F(1)))
+check("T9a partition formula for E[(sum y^2)^k] = brute-force composition sum (M=2..5, k<=5, beta=1,2)", ok)
+
+ok = True
+for M in list(range(2, 61)) + [100, 1000]:
+    m1 = lam_moment(M, 1)
+    var = lam_moment(M, 2) - m1 * m1
+    ok = ok and m1 == F(3 * M, M + 2) and var == F(24 * M * M * (M - 1), (M + 2) ** 2 * (M + 4) * (M + 6))
+    ok = ok and var < F(24, M)
+    g1 = lam_moment(M, 1, F(1))
+    gvar = lam_moment(M, 2, F(1)) - g1 * g1
+    ok = ok and g1 == F(2 * M, M + 1) and gvar == F(4 * M * M * (M - 1), (M + 1) ** 2 * (M + 2) * (M + 3))
+    ok = ok and gvar < F(4, M)
+for Mbig in (10 ** 3, 10 ** 6, 10 ** 9):       # 0 < 24 - M Var Lambda < 360/M
+    vbig = F(24 * Mbig * Mbig * (Mbig - 1), (Mbig + 2) ** 2 * (Mbig + 4) * (Mbig + 6))
+    ok = ok and 0 < 24 - Mbig * vbig < F(360, Mbig)
+check("T9b GOE: E Lambda = 3M/(M+2), Var Lambda = 24M^2(M-1)/((M+2)^2(M+4)(M+6)) < 24/M; "
+      "GUE: 2M/(M+1), 4M^2(M-1)/((M+1)^2(M+2)(M+3)) < 4/M (exact, M=2..60,100,1000); 0 < 24 - M Var < 360/M", ok)
+# delta method: Lambda = g(mean x^2, mean x), g(a,b)=a/b^2, grad (1,-6) at (3,1) for chi^2_1
+Ex = [F(1), chi2_1_moment(1), chi2_1_moment(2), chi2_1_moment(3), chi2_1_moment(4)]
+s2_goe = (Ex[4] - Ex[2] ** 2) - 2 * 6 * (Ex[3] - Ex[2] * Ex[1]) + 36 * (Ex[2] - Ex[1] ** 2)
+Ee = [F(exp_moment(j)) for j in range(5)]
+s2_gue = (Ee[4] - Ee[2] ** 2) - 2 * 4 * (Ee[3] - Ee[2] * Ee[1]) + 16 * (Ee[2] - Ee[1] ** 2)
+check("T9c CLT variance of sqrt(M)(Lambda-3): 24 (GOE, from E x^4=105) and 4 (GUE)",
+      s2_goe == 24 and s2_gue == 4 and Ex[4] == 105, "sigma^2 = %s, %s" % (s2_goe, s2_gue))
+for M in (10, 20, 50, 100, 1000):
+    m1 = lam_moment(M, 1)
+    var = lam_moment(M, 2) - m1 * m1
+    print("   M=%4d  E Lambda = %.4f  sd Lambda in %s  sqrt(24/M) in %s" %
+          (M, float(m1), iv_sqrt(var), iv_sqrt(F(24, M))))
+mutation("M14 Var Lambda = 24/M exactly at finite M (M=20)",
+         lam_moment(20, 2) - lam_moment(20, 1) ** 2 == F(24, 20))
+mutation("M15 E Lambda = 3 exactly at finite M (M=1000)", lam_moment(1000, 1) == 3)
+
+# Certified thresholds: P(Lambda >= c) <= E[(Lambda-b)^{2k}]/(c-b)^{2k} (Markov), exact rationals.
+CERT = [  # (beta-label, alpha_Dirichlet, M, level, c, k, b)
+    ("GOE", F(1, 2), 10, F(1, 20), F(530, 100), 2, F(9, 4)),
+    ("GOE", F(1, 2), 10, F(1, 100), F(648, 100), 3, F(103, 40)),
+    ("GOE", F(1, 2), 20, F(1, 20), F(554, 100), 2, F(93, 40)),
+    ("GOE", F(1, 2), 20, F(1, 100), F(699, 100), 2, F(111, 40)),
+    ("GOE", F(1, 2), 50, F(1, 20), F(501, 100), 2, F(51, 20)),
+    ("GOE", F(1, 2), 50, F(1, 100), F(613, 100), 2, F(29, 10)),
+    ("GOE", F(1, 2), 100, F(1, 20), F(447, 100), 2, F(109, 40)),
+    ("GOE", F(1, 2), 100, F(1, 100), F(527, 100), 2, F(117, 40)),
+    ("GOE", F(1, 2), 1000, F(1, 20), F(342, 100), 3, F(23, 8)),
+    ("GOE", F(1, 2), 1000, F(1, 100), F(357, 100), 3, F(59, 20)),
+    ("GUE", F(1), 20, F(1, 20), F(321, 100), 2, F(69, 40)),
+    ("GUE", F(1), 20, F(1, 100), F(389, 100), 2, F(77, 40)),
+    ("GUE", F(1), 100, F(1, 20), F(258, 100), 2, F(19, 10)),
+    ("GUE", F(1), 100, F(1, 100), F(286, 100), 3, F(15, 8)),
+    ("GUE", F(1), 1000, F(1, 20), F(217, 100), 3, F(39, 20)),
+    ("GUE", F(1), 1000, F(1, 100), F(222, 100), 4, F(79, 40)),
+]
+RAW = {}
+
+
+def raw_moments(al, M, K):
+    key = (al, M)
+    if key not in RAW or len(RAW[key]) < 2 * K + 1:
+        RAW[key] = [F(1)] + [lam_moment(M, j, al) for j in range(1, 2 * K + 1)]
+    return RAW[key]
+
+
+def shifted_even_moment(al, M, b, k):
+    raw = raw_moments(al, M, k)
+    return sum(comb(2 * k, j) * raw[j] * (-b) ** (2 * k - j) for j in range(2 * k + 1))
+
+
+ok = True
+for lab, al, M, lev, c, k, b in CERT:
+    bound = shifted_even_moment(al, M, b, k) / (c - b) ** (2 * k)
+    ok = ok and b < c and bound <= lev
+    print("   %s M=%4d  P(Lambda >= %.2f) <= %.5f <= %s   (k=%d, b=%s)" % (lab, M, float(c), float(bound), lev, k, b))
+check("T9d certified finite-M thresholds c_alpha(M): exact moment (Markov) bound <= alpha for all %d table entries"
+      % len(CERT), ok)
+# a moment-certified threshold at the sharp value 3 is impossible: E[(L-b)^2k]/(3-b)^2k > 0.05 for the
+# best (k, b) grid that certifies the table above (consistent with P(L>3) ~ 0.46 at M=1000)
+# c = 3, b = 3 - j/40 (j = 1..40), so c - b = j/40
+noc = all(shifted_even_moment(F(1, 2), 1000, F(3) - F(j, 40), k) / F(j, 40) ** (2 * k) > F(1, 20)
+          for k in (1, 2, 3, 4) for j in range(1, 41))
+mutation("M16 the sharp value Lambda = 3 is a moment-certified 5% threshold at M=1000", not noc)
+
+# Seeded Monte Carlo reproduction of the reviewer's frequencies (statistical, Hoeffding 99.9% interval)
+import random
+
+
+def mc_lambda(M, n, seed, beta=1):
+    rng = random.Random(seed)
+    g = rng.gauss
+    out = []
+    for _ in range(n):
+        if beta == 1:
+            xs = [g(0.0, 1.0) ** 2 for _ in range(M)]
+        else:
+            xs = [g(0.0, 1.0) ** 2 + g(0.0, 1.0) ** 2 for _ in range(M)]
+        s = sum(xs)
+        out.append(M * sum(x * x for x in xs) / (s * s))
+    return out
+
+
+def hoeffding(count, n):
+    p = F(count, n)
+    t = iv_sqrt(F(761, 100) / (2 * n))      # ln(2000) < 7.61  => coverage >= 99.9%
+    return p, Iv(max(F(0), p - t.hi), min(F(1), p + t.hi))
+
+
+MC = {}
+ok = True
+for M, n, rev in ((20, 20000, F(27, 100)), (1000, 3000, F(46, 100))):
+    L = mc_lambda(M, n, 20261231 + M)
+    MC[M] = L
+    p, ci = hoeffding(sum(1 for x in L if x > 3), n)
+    ok = ok and ci.lo <= rev <= ci.hi and ci.lo > F(1, 20)
+    print("   M=%4d  n=%d  P_MC(Lambda > 3) = %.4f  99.9%% CI %s  (reviewer: %s)" % (M, n, float(p), ci, float(rev)))
+check("T9e seeded MC (GOE/Porter-Thomas): P(Lambda>3) CI contains reviewer's 0.27 (M=20), 0.46 (M=1000), and is > 0.05", ok)
+ok = True
+for M, c in ((20, F(554, 100)), (1000, F(342, 100))):
+    L = MC[M]
+    p, ci = hoeffding(sum(1 for x in L if x >= c), len(L))
+    ok = ok and ci.lo <= F(1, 20)
+    print("   M=%4d  P_MC(Lambda >= c_0.05 = %.2f) = %.4f  CI %s" % (M, float(c), float(p), ci))
+check("T9f MC exceedance of the certified c_0.05 is consistent with <= 0.05 (M=20, 1000)", ok)
+p20, ci20 = hoeffding(sum(1 for x in MC[20] if x > 3), len(MC[20]))
+mutation("M17 'Lambda > 3' is a 5%-level test of GOE ergodicity at M=20 (P(Lambda>3) <= 0.05)", ci20.lo <= F(1, 20))
+
+# Localised doorway: PT widths on M_loc states, M - M_loc states with negligible widths but coupled
+# E Lambda = (M/M_loc) * 3 M_loc/(M_loc+2) = 3M/(M_loc+2); detectable in mean if 3M/(M_loc+2) > c_alpha
+ok = all(F(M) / Ml * F(3 * Ml, Ml + 2) == F(3 * M, Ml + 2) for M in (20, 100, 1000) for Ml in (1, 2, 5, 10))
+check("T9g localized doorway: E Lambda = 3M/(M_loc+2) (exact)", ok)
+# large-M limit with margin: Cantelli P(L >= 3+eps) <= Var/(Var + (3+eps-EL)^2) < 24/(24 + M eps^2)
+ok = True
+for M in (10, 20, 100, 1000, 10 ** 4):
+    m1 = F(3 * M, M + 2)
+    var = F(24 * M * M * (M - 1), (M + 2) ** 2 * (M + 4) * (M + 6))
+    for eps in (F(1, 10), F(1, 2), F(1)):
+        t = 3 + eps - m1
+        ok = ok and t > eps and var / (var + t * t) < F(24) / (24 + M * eps * eps)
+check("T9h Cantelli: P_GOE(Lambda >= 3+eps) < 24/(24 + M eps^2) -> 0 (exact, M up to 10^4)", ok)
+
+print("-" * 72)
+print("Revision 1, point 2: Proposition 7(d) with general J-block densities")
+print("-" * 72)
+# leading-order level statistic: each GOE block contributes Var L = s^2, s = 1/(pi kT), whatever its density.
+# zero field: r0 = s/rho_0; independent blocks: r_ind = sqrt(m) s/rho_tot; one merged GOE: r_mix = s/rho_tot.
+# All checks are done on squared ratios to stay in exact rational arithmetic.
+s_ = F(7, 22)                      # any positive value; it cancels
+gen2 = lcg(7)
+ok_gen = True
+for trial in range(200):
+    m = 1 + next(gen2) % 8
+    rhos = [F(1 + next(gen2) % 97, 1 + next(gen2) % 13) for _ in range(m)]
+    rho0, rtot = rhos[0], sum(rhos)
+    var_ind = sum(s_ * s_ for _ in rhos)          # variances add over independent blocks
+    r0_2 = s_ * s_ / rho0 ** 2
+    rind_2 = var_ind / rtot ** 2
+    rmix_2 = s_ * s_ / rtot ** 2
+    ok_gen = ok_gen and rind_2 / r0_2 == m * rho0 ** 2 / rtot ** 2 and rmix_2 / r0_2 == rho0 ** 2 / rtot ** 2
+    n_ = rtot / rho0                               # measured dark-delay ratio tau(F)/tau(0)
+    ok_gen = ok_gen and n_ * n_ * rind_2 / r0_2 == m and n_ * n_ * rmix_2 / r0_2 == 1
+check("T10a general ratios (squared): (r_ind/r0)^2 = m rho0^2/rho_tot^2, (r_mix/r0)^2 = rho0^2/rho_tot^2; "
+      "density-free n*r_F/r0 = sqrt(m) or 1 (200 exact random instances)", ok_gen)
+ok = all((m * F(1) ** 2 / F(m) ** 2) == F(1, m) and (F(1) / F(m)) ** 2 == F(1, m * m) for m in range(1, 20))
+check("T10b equal densities rho_J = rho_0: ratios m^(-1/2), m^(-1) (squared: 1/m, 1/m^2)", ok)
+ok = True
+for m in range(1, 20):
+    rt = sum(F(2 * J + 1) for J in range(m))       # rho_J = (2J+1) rho_0, J = 0..m-1 [MGK22, Suppl. Sec. V]
+    ok = ok and rt == m * m and m * F(1) / rt ** 2 == F(1, m ** 3) and F(1) / rt ** 2 == F(1, m ** 4)
+check("T10c (2J+1) densities, J=0..m-1: rho_tot = m^2 rho_0; ratios m^(-3/2), m^(-2) (squared: m^-3, m^-4)", ok)
+mutation("M18 m^(-1/2) ratio for independent blocks with rho_J = (2J+1) rho_0 (m=2..8)",
+         all(m * F(1) / sum(F(2 * J + 1) for J in range(m)) ** 2 == F(1, m) for m in range(2, 9)))
+mutation("M19 independent blocks without variance addition (r_ind = s/rho_tot), m=3 unequal densities",
+         (s_ * s_ / F(9) ** 2) == (3 * s_ * s_) / F(9) ** 2)
+
+print("-" * 72)
+print("Revision 1, point 3: Theorem 3 coincides with the standard uniform-absorption result [FSS05]")
+print("-" * 72)
+# FSS05 Eqs. (1),(2),(6): S = 1 - i V'(E - H + (i/2) V V')^{-1} V; absorption E -> E + i Gamma/2;
+# 1 - |S_gamma|^2 = Gamma ||(E_gamma - H_eff)^{-1} V||^2.  Map V = sqrt(2c) v; take c = 2 (V = 2v), c = 1/2 (V = v).
+def fss(H, v, scale, E, Gam):
+    n = len(H)
+    V = [qq(x) * scale for x in v]
+    Eg = Q(E, Gam / 2)
+    A = [[(Eg if i == j else Q(0)) - qq(H[i][j]) + I * F(1, 2) * V[i] * V[j].conj()
+          for j in range(n)] for i in range(n)]
+    x = solve(A, V)
+    S_fss = 1 - I * sum((V[i].conj() * x[i] for i in range(n)), Q(0))
+    # FSS05 Eq. (6) literally: Q_gamma = ||(E_gamma - H_eff)^{-1} V||^2 = ||x||^2
+    # (T3 uses ||G^dagger v||^2; both agree because E_gamma - H is a normal matrix)
+    return S_fss, sum((xx.abs2() for xx in x), F(0))
+
+
+ok = True
+for (H, v) in [(H1, v1), (H2, v2)]:
+    for c, scale in ((F(2), F(2)), (F(1, 2), F(1))):
+        for E in E_vals[:3]:
+            for Gam in (F(2, 9), F(4)):
+                S_fss, q2 = fss(H, v, scale, E, Gam)
+                ok = ok and S_fss == S_det(Q(E, Gam / 2), H, v, c) and 1 - S_fss.abs2() == Gam * q2
+check("T11a FSS05 conventions (V = sqrt(2c) v, E -> E + i Gamma/2, R = 1 - Gamma Q_gamma) reproduce Theorem 3 exactly", ok)
+mutation("M20 FSS05 Eq.(6) with 2*Gamma instead of Gamma",
+         all(1 - fss(H1, v1, F(2), E, F(2, 9))[0].abs2() == 2 * F(2, 9) * fss(H1, v1, F(2), E, F(2, 9))[1]
+             for E in E_vals[:2]))
 
 # ---------------------------------------------------------------------------
 # Summary

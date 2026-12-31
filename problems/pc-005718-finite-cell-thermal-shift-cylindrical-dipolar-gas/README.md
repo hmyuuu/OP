@@ -1,4 +1,4 @@
-# PC-5718 — Partial Result: the finite-cell contrast threshold has a built-in thermal shift
+# PC-5718 — Partial Result (revision 1): exact sum-rule thresholds for the finite-cell contrast crossing; the conditional thermal-shift bracket is withdrawn
 
 **Card:** PC-5718 (`PC-005718`), *Ab-initio low-temperature shift of the modulation boundary in a cylindrical dipolar gas*. Atomic & molecular / ultracold gases.
 **Live card:** https://openrsi.foundation/openrsi-physics/commons/p/PC-005718/
@@ -11,46 +11,56 @@
 |---|---|---|---|---|
 | Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver |
 
-## What is new
+## What changed in revision 1
 
-The paper sets a phase boundary where the PIMC density contrast falls through $C=0.4$, in a 300-atom periodic cell. It compares this at $T\simeq0.5T_c$ with an eGPE $C\to0$ point at $T=0$. This work shows, from exact sum rules, that such a finite-cell threshold moves to larger $a_s$ when the gas is heated, **even if the bulk boundary does not move**.
+1. **Hypothesis H1 examined; Theorem 4 withdrawn.** H1 put the contrast-0.4 crossing on the fluid side, where $\chi^{-1}=s(a_s-a_*)>0$. In mean field with a continuous transition the crossing lies below $a_*$ and does not move with $N$. The paper itself calls its transition continuous. A certified two-mode quasi-1D eGPE model of the card's tube confirms this: $a_*\in(24.90,24.92)\,a_0$, and the $\hat C_1=0.4$ point lies in $(23.8,24.0)\,a_0$, where $\chi^{-1}_{\rm RPA}<-8.0\times10^{-4}\,\varepsilon_0$. The same window holds for $N=300,600,1200$. Therefore the shift bracket, the $1/L_x$ law, the zero-bulk-shift conclusion and the intercept reading are **withdrawn**.
+2. **No two-sided estimator relation.** The first-harmonic contrast $\hat C_1$ and the paper's max–min contrast $C_{\rm mm}$ satisfy only $\hat C_1\le4C_{\rm mm}/[\pi(1-C_{\rm mm})]$. Explicit profiles show that no other bound exists. The comparison with the paper's $7.00\,a_0$ shift is removed.
+3. **Prior work credited.** Theorems 1 and 2 are known. With $A=\rho_{-k}/\sqrt N$ they follow from the Falk–Bruch inequality (Phys. Rev. **180**, 442 (1969)), as stated in Lemma 4.2, Corollary 4.3 and Eq. (4.10) of Björnberg–Ueltschi, arXiv:2204.12896, Sec. 4.1.
 
-1. **Exact sandwich (Thm 1, 2).** For the full microscopic Hamiltonian in the cell: $k_BT\chi(k)\le S(k)\le k_BT\chi(k)+E_k/(6k_BT)$ at $T>0$, and $S(k)^2\le E_k\chi(k)/2$ at $T=0$.
-2. **Exact estimator identities (Lemma 4).** The single-slice intrinsic first-harmonic estimator has $\mathbb E|X|^2=NS(k)$. The bead-averaged (centroid) estimator has $\mathbb E|X|^2=Nk_BT\chi(k)$.
-3. **Threshold theorem (Thm 3).** A contrast of $0.4$ at $T=0$ needs $\chi(k^*)\ge N^2c^4/(8E_k)=5836\,\varepsilon_0^{-1}$. At $572$ nK, $\chi\ge298.8\,\varepsilon_0^{-1}$ is already enough ($\kappa=2$). The ratio is 0.0512. A crossing of a fixed contrast threshold in a fluid is always a finite-size crossover.
-4. **Conditional shift bracket (Thm 4).** Assume the RPA/Bogoliubov form $\chi^{-1}=s(a_s-a_*)$. Then the estimator-induced shift at $572$ nK is $\Delta_{\rm fs}\in[2.41,5.08]\,u_{\rm eff}\,a_0$, and it scales exactly as $1/L_x$. With the mean-field tube width ($u_{\rm MF}=2.28$) this is $[5.5,11.6]\,a_0$. The paper's same-cell shift is $7.00\pm0.95\,a_0$. **A zero bulk shift is therefore not excluded** by the published numbers.
-5. **Parameter audit.** The card is consistent: $n_{1D}=365.66\,\mu$m$^{-1}$, $\varepsilon_0/k_B=7.1208\,\mu$K, and $T=572$ nK $=0.0803\,\varepsilon_0$. The paper's $C_6=0.02978$ is the 4-s.f. value of $C_6=2277$ a.u. This is the upper edge of the Li et al. range $2271$–$2277$ a.u., and not the isotropic $2.27\times10^3$ a.u.
-6. **Protocol.** proof.md Sec. 7 gives a concrete PIGS/PIMC finite-size protocol that would close the card. It fits $a_{\rm cell}(T,L)-a_{\rm cell}(0,L)=\Delta a_{\rm bulk}+B/L$.
+## What this work gives
+
+1. **Known inequalities (Thms 1, 2; Falk–Bruch).** $k_BT\chi(k)\le S(k)\le\sqrt{E_k\chi/2}\,\coth(\beta\sqrt{E_k/2\chi})$. Weaker forms: $S\le k_BT\chi+E_k/(6k_BT)$, and $S^2\le E_k\chi/2$ at $T=0$. These are not new.
+2. **Exact threshold theorem (Thm 3; new application).** $\hat C_1\ge0.4$ in the 300-atom cell needs $S(k^*)\ge12$, and at $T=0$ it needs $\chi(k^*)\ge5836.1\,\varepsilon_0^{-1}$. At $572$ nK a centroid crossing needs $\chi\ge149.38\,\varepsilon_0^{-1}$, and with kurtosis $\le2$ it has $\chi\le298.77\,\varepsilon_0^{-1}$.
+3. **Exact pin of $\chi^{-1}$ (Cor. 3.1).** Where $\hat C_1\ge0.4$ at $T=0$, the exact $\chi^{-1}$ lies in $(0,1.714\times10^{-4}]\,\varepsilon_0$. That bound scales as $N^{-2}$, so H1 with fixed parameters would drive every crossing to $a_*$. Mean field does not.
+4. **H1 examination (Sec. 6).** Exact positivity of $\chi$, the Landau location $a_{\rm MF}(c)=a_*-bc^2/2s$, and the certified model result above.
+5. **Estimator relation (Sec. 7).** One-sided bound only. $C_{\rm mm}=0.4$ allows any $\hat C_1\in[0,0.8489]$.
+6. **Parameter audit.** $n_{1D}=365.66\,\mu$m$^{-1}$, $\varepsilon_0/k_B=7.1208\,\mu$K, $T=572$ nK $=0.0803\,\varepsilon_0$. The paper's $C_6=0.02978$ is the 4-s.f. value of $2277$ a.u., the upper edge of the Li et al. range.
 
 ## Exact versus approximate
 
-- **Exact theorems:** Lemmas 1–6 and Theorems 1–3. They hold for the card's Hamiltonian (dipolar plus $r^{-12}$/$r^{-6}$ core plus transverse trap, periodic in $x$).
-- **Exact conditional theorem:** Theorem 4, under H1 (linear $\chi^{-1}(a_s)$ with the same slope at both temperatures) and H2 (estimator kurtosis $\le\kappa$).
-- **Model inputs (not theorems):** the slope $s=2n_{1D}\hbar^2(1+\lambda)/(m\sigma^2)$, and the Gaussian width $u_{\rm MF}$. The LHY correction $\lambda$ is not computed.
-- **Heuristic only:** the remark that there is no crystalline long-range order in the infinite tube at $T>0$.
+- **Known exact:** Lemmas 1–5, Theorems 1–2, the Falk–Bruch form (FB).
+- **Exact (new, elementary):** Theorem 3, Corollaries 3.1–3.2, Propositions 5, 6, 9, 10. Theorem 3(d) assumes a kurtosis bound and monotone contrast.
+- **Exact within mean field:** Proposition 7 (continuous transition ⇒ crossing below $a_*$, independent of $N$).
+- **Rigorous within a model:** Theorem 8 (two-mode quasi-1D eGPE, fixed Gaussian width). The model's $a_*\approx24.9\,a_0$ is far from the 3D eGPE $42.37\,a_0$. It illustrates the structure only and gives no number for the card.
+- **Non-rigorous cross-check:** `scratch/variational_tube.py` (10-harmonic ansatz: $\hat C_1=0.4$ at $24.48\,a_0$, $0.43\,a_0$ below $a_*$).
+- **Withdrawn:** old Theorem 4 and everything derived from it.
 
 ## Open gaps
 
-The main task of the card is still open: a converged $T=0$ ab-initio crossing in the $40r_0$ cell, plus the finite-size series. This work does not produce new QMC data. Other open items: the true values of $u_{\rm eff}$, H1 and $\kappa$; the difference between eGPE and exact $T=0$ results; and the paper's own estimator, which is not $\hat C_1$. See proof.md Sec. 9 (G1–G6).
+The main task of the card is still open: a converged $T=0$ ab-initio crossing in the $40r_0$ cell, plus the finite-size series. This work produces no QMC data. After the withdrawal there is no valid estimate of the finite-size part of the published shift. See proof.md Sec. 10 (G1–G6).
 
 ## Files
 
-- `proof.md`: full statements, proofs, numbers, sources with exact quotes, open gaps.
-- `verify_all.py`: standalone verifier. Python stdlib only, no network, single thread, exact `Fraction` plus outward-rounded rational interval arithmetic, no floats. It runs 22 positive checks and 14 negative-control mutations, and every mutation must fail.
-- `verification_output.txt`: byte-for-byte stdout of the command below.
+- `proof.md`: statements, proofs, numbers, sources with quotes, withdrawals, open gaps.
+- `verify_all.py`: standalone verifier. Python stdlib only, no network, single thread, exact `Fraction` plus outward-rounded rational interval arithmetic, no floats. It runs 30 positive checks and 25 negative-control mutations; every mutation must fail. Mutations N14–N25 target the three reviewer points.
+- `verification_output.txt`: byte-for-byte stdout of the command below (identical across two runs).
+- `scratch/variational_tube.py`: non-rigorous floating-point cross-check of proof.md Sec. 6.4 (stdlib only, about 10 s).
 
 ## Reproduce
 
 ```
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
+python3 -I -B scratch/variational_tube.py
 ```
 
-Expected result: exit status 0, and the last line is `RESULT: ALL VERIFIED`. Run time is about 1 s.
+Expected: exit status 0 and last line `RESULT: ALL VERIFIED` for the verifier (about 11 s).
 
 ## Sources (all checked online on 2026-12-31)
 
-- arXiv:2610.23687v1, full HTML text: https://arxiv.org/abs/2610.23687
-- H. Li et al., J. Phys. B **50**, 014005 (2017), arXiv:1607.05628v1, Table 6 and Sec. 3.2 (Dy $C_6$).
-- NIST CODATA 2022: $h$, $\hbar$, $k_B$, $m_u$, $a_0$, $E_h$ (physics.nist.gov/cuu).
-- NIST Atomic Weights and Isotopic Compositions: $m(^{162}\mathrm{Dy})=161.9268056(20)$ u.
-- GitHub `OpenRSI-Foundation/physics-commons`: no issue exists for PC-5718, PC-05718 or PC-005718 (searched 2026-12-31).
+- arXiv:2610.23687v1, full HTML text: https://arxiv.org/html/2610.23687v1
+- H. Falk and L. W. Bruch, *Susceptibility and Fluctuation*, Phys. Rev. **180**, 442–444 (1969), DOI 10.1103/PhysRev.180.442 (APS abstract page and Crossref record).
+- J. E. Björnberg and D. Ueltschi, *Reflection positivity and infrared bounds for quantum spin systems*, arXiv:2204.12896v2, Sec. 4.1.
+- R. N. Bisset, R. M. Wilson, D. Baillie, P. B. Blakie, Phys. Rev. A **94**, 033619 (2016), arXiv:1605.04964, Eqs. (5), (8) (LHY term).
+- P. B. Blakie, D. Baillie, L. Chomaz, F. Ferlaino, Phys. Rev. Research **2**, 043318 (2020), arXiv:2004.12577, Eq. (2) (quasi-1D interaction).
+- H. Li et al., J. Phys. B **50**, 014005 (2017), arXiv:1607.05628v1 (Dy $C_6$).
+- NIST CODATA 2022 and NIST Atomic Weights and Isotopic Compositions ($^{162}$Dy).

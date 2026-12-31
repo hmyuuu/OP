@@ -73,33 +73,141 @@ PC-4814 verifier: one-T algorithm on the [[15,1,3]] quantum Reed-Muller code
     first-order loss coefficient u_2 = 8/15 + (8/15)*sqrt2
   [PASS] u_P = u_M = 2 cos^2(pi/8), u_2 = (8/15)(1+sqrt2), u_1 = sqrt2/3 (exact)
 
-[7] Break-even analysis at Helios component-level rates
+[7] Memory-free gate-fault model N0: break-even at Helios component-level rates
   p_1 = 3.7500e-05, p_2 = 9.8750e-04, p_P = 2.4000e-04, p_M = 2.4000e-04
   Helios component rates:
     encoded loss, exact 2nd-order term   sum E p p = 6.2975e-04
     encoded loss, bound  sum D p p (dev>=0) = 6.2975e-04 ; sum K p p = 1.2728e-03
     unencoded loss, exact 1st-order term sum u p = 2.1086e-03
-  [PASS] LEADING ORDER at Helios component rates: encoded loss < unencoded loss (exact ratio 0.299; bound ratio 0.299)
+  [PASS] N0 only (no memory faults), LEADING ORDER at Helios component rates: encoded loss < unencoded loss (exact ratio 0.299; bound ratio 0.299)
   first-order discard probability per joint preparation attempt: 9.343e-02
   [PASS] predicted discard rate per attempt is 9-10 %
   [PASS] per-shot variance of the success indicator ~ cos^2 sin^2 = 1/8
-  shots per arm for a 3-sigma separation of P_succ (leading order): 1.03e+06
-  shots per arm for a 5-sigma separation of P_succ (leading order): 2.86e+06
+  N0 only: shots per arm for a 3-sigma separation of P_succ (leading order): 1.03e+06
+  N0 only: shots per arm for a 5-sigma separation of P_succ (leading order): 2.86e+06
   Lambda (sum of all location rates) = 1.5209e-01, Lambda_prep = 1.1470e-01
   [PASS] linear term of the exact unencoded loss polynomial equals sum u_t p_t
-  [PASS] RIGOROUS (Theorem 2): for every s in (0, 27/20], P_succ(encoded) > P_succ(unencoded) with p_t = s * p_t(Helios)  [exact interval proof, 400 pieces]
+  [PASS] RIGOROUS (Corollary C1, memory-free model N0 only): for every s in (0, 27/20], P_succ(encoded) > P_succ(unencoded) with p_t = s * p_t(Helios)  [exact interval proof, 400 pieces]
   [PASS] the certificate method stops at s = 27/20 (next grid point 7/5 is not certified)
-  System-level scenario (p_2 = 5/4 * eps_eff,2Q = 2.5000e-03):
-    encoded loss, exact 2nd-order term   sum E p p = 3.1588e-03
-    encoded loss, bound  sum D p p (dev>=0) = 3.1588e-03 ; sum K p p = 6.4312e-03
-    unencoded loss, exact 1st-order term sum u p = 4.0560e-03
-  [PASS] system-level rates: exact leading order still predicts break-even (ratio 0.779), but this point (s = 2.532) lies outside the rigorous range
-  leading-order p_2 break-even threshold (other rates at Helios values):
+  P1 (N0 only): leading-order p_2 break-even threshold (other rates at Helios values, p_I = 0):
     by K: 1.6070e-03 ; by D: 3.1829e-03 ; exact 2nd-order coefficient: 3.1829e-03
     as average 2Q infidelity r_2 = (4/5) p_2: 1.286e-03 ; 2.546e-03 ; 2.546e-03
-  [PASS] Helios component p_2 < p_2*(K) <= p_2*(exact); system-level p_2 < p_2*(exact)
+  [PASS] N0 only: Helios component p_2 < p_2*(K) <= p_2*(exact)
 
-[8] Negative controls (each mutated construction must FAIL a check)
+[8] Explicit layer schedule and memory faults (model N_I)
+  schedule: ALAP (as late as possible) with the minimum depth of the fixed gate order
+  preparation depth D = 24 two-qubit-gate layers; total depth D + 2 = 26
+  memory locations: 396 per block in the preparation + final layers, 792 in total
+  (ASAP schedule of the same depth: 407 per block, 814 in total)
+  layer table of one preparation block (CNOT control->target; data 0-14, verification 15-19):
+    L01: 10>13
+    L02: 10>11
+    L03: 3>12 0>11
+    L04: 0>1 3>6
+    L05: 5>14 10>1 7>6 3>9
+    L06: 5>8 10>4 3>2 7>9
+    L07: 10>8 7>4 0>2
+    L08: 10>6 5>4 0>13
+    L09: 5>2 3>13 7>1 6>15
+    L10: 3>8 7>12 5>9 16>6
+    L11: 7>14 5>11 3>15 16>17
+    L12: 0>12 11>15 16>7
+    L13: 0>14 16>11
+    L14: 14>15 16>3
+    L15: 16>14
+    L16: 18>14
+    L17: 18>19
+    L18: 18>13
+    L19: 18>8
+    L20: 18>0
+    L21: 18>7
+    L22: 16>10 18>5
+    L23: 16>17 18>19
+    L24: 16>2 18>6
+    L25: transversal CNOT A_j -> B_j (j = 0..14)
+    L26: transversal T^dag on B_j, then transversal CNOT A_j -> B_j; then X readout of 30 data qubits
+  live windows: data qubits first layer [3, 4, 6, 3, 6, 5, 4, 5, 6, 5, 1, 2, 3, 1, 5] ; verification qubits (first,last) [(9, 14), (10, 24), (11, 23), (16, 24), (17, 23)]
+  [PASS] the layered circuit keeps the operation order on every qubit (it is a linear extension of the original circuit, so the unitary and all gate-fault propagations are unchanged)
+  [PASS] inside every layer the CNOTs act on disjoint qubits (1Q gates of a layer act before its CNOTs)
+  [PASS] no single-CNOT move in the ALAP schedule lowers the memory-location count; ALAP uses fewer memory locations than ASAP
+  [PASS] T-branch Z propagation is identical in the layered circuit
+  model N_I: 4511 fault events (2135 gate/SPAM + 2376 memory); 2528 rejected, 1983 accepted and harmless, 0 accepted and harmful
+  [PASS] THEOREM 1 WITH MEMORY: no single fault of model N_I (including every memory fault of the schedule) changes the decoded output
+  [PASS] exact coherent computation: every accepted single fault of N_I gives exactly the ideal output
+  layered prep gadget with 366 memory locations: 1903 single-fault events, 1264 rejected
+  [PASS] prep gadget with memory: every accepted single fault leaves an error on <= 1 data qubit
+  [PASS] independent cross-check: signature-class method on the layered circuit reproduces the brute-force gate-fault coefficients E_tt' and K_tt' of [5] exactly
+  THEOREM 2-M: exact second-order coefficients of model N_I (1545 signature classes)
+  new memory coefficients E_tI (all gate/SPAM coefficients E_tt' are unchanged):
+    E[P,I] = 4043/6 + (16421/24)*sqrt2  (~1641.4500) ; K[P,I] = 5212  (~5212.0000)
+    E[M,I] = 7951/3 + (10641/8)*sqrt2  (~4531.4141) ; K[M,I] = 27584/3  (~9194.6667)
+    E[1,I] = 812 + (7924/9)*sqrt2  (~2057.1365) ; K[1,I] = 31276/9  (~3475.1111)
+    E[2,I] = 19501/6 + (1657271/720)*sqrt2  (~6505.3543) ; K[2,I] = 74896/5  (~14979.2000)
+    E[I,I] = 935401/72 + (1298939/144)*sqrt2  (~25748.4663) ; K[I,I] = 602303/9  (~66922.5556)
+  [PASS] memory-inclusive coefficients equal the values recorded in proof.md
+  [PASS] no accepted pair of N_I has negative loss (so D = E also with memory)
+  locations per type: P: 40, M: 40, 1: 15, 2: 134, I: 792
+  first-order rejection weight per attempt: 26 p_P, 10 p_M, 1288/15 p_2, 1204/3 p_I
+  [PASS] memory: 792 locations; 1204 of the 2376 memory events are rejected
+
+[9] Break-even with memory faults at Helios rates (arXiv:2511.05465 Table II, Table A5)
+  p_I(Table II) = 3/2 * 5.0e-4 = 7.50e-04 ; p_I(Table A5) = 3/2 * 6.0e-4 = 9.00e-04
+  [PASS] unencoded run: density-matrix channel polynomial at p_I = 0 equals the 65536-configuration enumeration of [6] exactly
+    first-order loss coefficient u_I = 1 + (5/6)*sqrt2
+  [PASS] u_I = 2 cos^2(pi/8) + sqrt2/3 = 1 + (5/6) sqrt2 (exact; 4 memory locations)
+  Helios Table II memory (p_I = 7.500e-04):
+    encoded loss, exact 2nd-order term sum E p p = 2.1100e-02 ; sum K p p = 5.2702e-02
+    unencoded loss, 1st-order sum u p = 3.7425e-03 ; exact polynomial L_U = 3.7324e-03
+    leading-order ratio encoded/unencoded = 5.638
+  [PASS] REVERSAL at Table II memory rate: leading-order encoded loss > unencoded loss
+  Helios Table A5 memory (p_I = 9.000e-04):
+    encoded loss, exact 2nd-order term sum E p p = 2.8670e-02 ; sum K p p = 7.2022e-02
+    unencoded loss, 1st-order sum u p = 4.0692e-03 ; exact polynomial L_U = 4.0573e-03
+    leading-order ratio encoded/unencoded = 7.046
+  [PASS] REVERSAL at Table A5 memory rate: leading-order encoded loss > unencoded loss
+  at p_I = 7.5e-4: memory-memory term E_II p_I^2 = 1.448e-02 ; memory-gate cross terms = 5.987e-03
+  [PASS] the reviewer's simple estimate (encoded ~1.9e-2, unencoded ~3.7e-3) has the right size: exact encoded leading order in (1.8e-2, 2.2e-2), exact L_U in (3.7e-3, 3.8e-3)
+  [PASS] F(p_I) = a p_I^2 + b p_I + c with a = E_II > 0 and c = sum E p p - sum u p < 0 (one positive root)
+  exact threshold p_I* = (-b + sqrt(b^2 - 4ac)) / (2a), with
+    a = 935401/72 + (1298939/144)*sqrt2
+    b = 1458139/480000 + (112672313/57600000)*sqrt2
+    c = -317633687/460800000000 + (-1071882997/1920000000000)*sqrt2
+  p_I* in [1.5212477612e-04, 1.5212477612e-04]  (bracket width 8.7e-22; exact sign tests)
+  as average memory infidelity r_I* = (2/3) p_I* = 1.0142e-04 ; Helios Table II r = 5.0e-4 is 4.93 times larger
+  [PASS] leading-order memory threshold p_I* = 1.521e-4 (other rates at Helios component values)
+  conservative variant (every malignant pair a full loss, K): p_I*(K) = 4.3701e-05
+  pure-memory threshold (all gate/SPAM rates 0): p_I = u_I / E_II = -21174936/62707535881 + (18724512/62707535881)*sqrt2 (~8.4607e-05)
+  [PASS] pure-memory threshold u_I / E_II is exact in Q(sqrt2)
+  [PASS] at p_I = 7.5e-4 no two-qubit error rate p_2 >= 0 gives leading-order break-even (F(0) < 0 and F decreases in p_2)
+  [PASS] RIGOROUS (Corollary C2): with p_t = p_t(Helios) for t = P, M, 1, 2 and every p_I in [0, 43/1000000], P_succ(encoded) > P_succ(unencoded) in model N_I  [exact interval proof, 200 pieces]
+  [PASS] the C2 certificate method stops at p_I = 43/1000000 (next grid point is not certified)
+  [PASS] every E_tt' is positive, so sum E p p increases with p_I (monotone interval bounds valid)
+  [PASS] RIGOROUS (Theorem R): with p_t = p_t(Helios) for t = P, M, 1, 2 and every p_I in [3.0e-04, 9.0e-04], P_succ(encoded) < P_succ(unencoded) in model N_I  [exact interval proof, 60 pieces]
+  [PASS] Theorem R also holds at p_I = 9.45e-4 (Table A5 central value + 1 sigma)
+  at p_I = 7.5e-4: certified L_E >= 5.113e-03 > L_U = 3.732e-03 ; certified gap >= 1.38e-03
+  at p_I = 7.5e-4: Lambda = 7.461e-01 ; P(accept) in [6.056e-01, 8.130e-01] ; first-order discard rate 3.944e-01
+  [PASS] at the Table II memory rate the joint preparation is accepted with probability 0.61-0.81
+  shot budget per arm for a 3-sigma (5-sigma) separation (leading order, Bernoulli variance 1/8):
+    p_I = 0.00e+00 : gap 1.479e-03 ; shots 1.03e+06 (2.86e+06)
+    p_I = 2.50e-05 : gap 1.318e-03 ; shots 1.30e+06 (3.60e+06)
+    p_I = 5.00e-05 : gap 1.124e-03 ; shots 1.78e+06 (4.94e+06)
+    p_I = 1.00e-04 : gap 6.409e-04 ; shots 5.48e+06 (1.52e+07)
+    p_I = 7.50e-04 : gap -1.736e-02 < 0 ; break-even cannot be shown with any number of shots
+  [PASS] positive gap at p_I = 1e-4, negative gap at the Helios memory rate 7.5e-4
+  sensitivity, ASAP schedule (814 memory locations): p_I* = 1.3901e-04 ; ratio at 7.5e-4 = 6.440
+  sensitivity, Z-only memory (p_I = (3/2) r as pure dephasing): u_I = 3/2 + (5/4)*sqrt2 ; E_II = 29151/2 + (29361/4)*sqrt2 ;
+    p_I* = 1.7184e-04 ; leading-order ratio at 7.5e-4 = 4.465
+  [PASS] the reversal at the Helios memory rate does not depend on the schedule choice (ALAP/ASAP) or on the memory Pauli mix (depolarizing/dephasing)
+
+[10] Fault model versus arXiv:2603.04584 Sec. II
+  N0 (original model) location types: P, M, 1, 2
+  arXiv:2603.04584 Sec. II mid-circuit errors: 1Q after 1Q gates, 2Q after 2Q gates, 1Q memory errors -> types 1, 2, I
+  N_I (this revision) location types: P, M, 1, 2, I
+  [PASS] N0 is NOT the Sec. II definition: N0 has no memory locations (the 792 memory locations / 2376 memory events of the schedule are absent)
+  [PASS] N_I contains every Sec. II fault type; Theorem 1 holds in N_I, so the circuit is single-fault tolerant under the Sec. II definition (with the explicit schedule)
+  [PASS] second-order coefficients differ between N0 and N_I (five new E_tI), so Theorem 2 and C1 of N0 do not transfer to the Sec. II fault set
+
+[11] Negative controls (each mutated construction must FAIL a check)
   [REJECTED as expected] N1 drop the flag qubits of both X checks -> single faults break FT
   [REJECTED as expected] N2 drop the second X check -> single faults break FT
   [REJECTED as expected] N3 drop the Z check -> single faults break FT
@@ -111,8 +219,18 @@ PC-4814 verifier: one-T algorithm on the [[15,1,3]] quantum Reed-Muller code
   [REJECTED as expected] N9 gadget that only bounds X and Z weights separately -> whole circuit not FT (X_i Z_j output + transversal T)
   [REJECTED as expected] N10 physical T (not T^dag) -> logical phase e^{-i pi/4} != e^{i pi/4}
   [REJECTED as expected] N11 remove the T gate -> ideal P(++) = 1 != cos^2(pi/8)
-  [REJECTED as expected] N12 three-fold two-qubit error rate -> break-even certificate at s = S_RIG fails
-  [PASS] 12 of 12 negative-control mutations rejected
+  [REJECTED as expected] N12 three-fold two-qubit error rate -> C1 certificate at s = S_RIG fails
+  [REJECTED as expected] N13 drop all memory locations (model N0) at the Helios memory rate -> predicts break-even, contradicting Theorem R
+  [REJECTED as expected] N14 withdrawn P2: memory folded into an effective p_2 (2.5e-3) -> predicts break-even (ratio 0.78), contradicting the explicit schedule
+  [REJECTED as expected] N15 layer schedule that reverses two CNOTs on qubit 10 -> per-qubit order check fails
+  [REJECTED as expected] N16 claim break-even up to 1.01 p_I* -> exact sign test shows the encoded loss is larger there
+  [REJECTED as expected] N17 claim reversal already at 0.99 p_I* -> exact sign test shows break-even there
+  [REJECTED as expected] N18 Corollary C2 at p_I = 2 * 43/1000000 -> certificate fails
+  [REJECTED as expected] N19 Theorem R at p_I = p_I*/2 -> reversal certificate fails
+  [REJECTED as expected] N20 remove memory from the unencoded arm only -> u_I = 0 != 1 + (5/6) sqrt2 (unfair comparison detected)
+  [REJECTED as expected] N21 memory only on gate-active qubits (268 instead of 792 locations) -> E_II differs from proof.md
+  [REJECTED as expected] N22 claim N0 = Sec. II fault set of arXiv:2603.04584 -> event sets differ (2135 vs 4511 events)
+  [PASS] 22 of 22 negative-control mutations rejected
 
 ==============================================================================
 RESULT: ALL CHECKS PASSED

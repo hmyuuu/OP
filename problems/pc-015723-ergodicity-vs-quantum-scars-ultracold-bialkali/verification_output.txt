@@ -53,7 +53,60 @@ PASS T7e GOE linear-statistic integral int|q|(1+q^2)^-3/2 dq = 2 (antiderivative
    a=1/2  E_PT[a/(x+a)] in [0.543219296393, 0.548077732813] ; sqrt(pi a/2) in [0.886226925453, 0.886226925453]
 PASS T8 rigorous quadrature enclosure lies strictly inside [sqrt(pi a/2)-a, sqrt(pi a/2)]
 MUT-REJECTED M13 E_PT[a/(x+a)] ~ a (linear, equal-width law) at a=1/100
+------------------------------------------------------------------------
+Revision 1, point 1: finite-M law of the width index Lambda = M sum_n y_n^2
+------------------------------------------------------------------------
+PASS T9a partition formula for E[(sum y^2)^k] = brute-force composition sum (M=2..5, k<=5, beta=1,2)
+PASS T9b GOE: E Lambda = 3M/(M+2), Var Lambda = 24M^2(M-1)/((M+2)^2(M+4)(M+6)) < 24/M; GUE: 2M/(M+1), 4M^2(M-1)/((M+1)^2(M+2)(M+3)) < 4/M (exact, M=2..60,100,1000); 0 < 24 - M Var < 360/M
+PASS T9c CLT variance of sqrt(M)(Lambda-3): 24 (GOE, from E x^4=105) and 4 (GUE) :: sigma^2 = 24, 4
+   M=  10  E Lambda = 2.5000  sd Lambda in [0.818317088385, 0.818317088385]  sqrt(24/M) in [1.549193338483, 1.549193338483]
+   M=  20  E Lambda = 2.7273  sd Lambda in [0.777136740241, 0.777136740241]  sqrt(24/M) in [1.095445115010, 1.095445115010]
+   M=  50  E Lambda = 2.8846  sd Lambda in [0.599624581214, 0.599624581214]  sqrt(24/M) in [0.692820323028, 0.692820323028]
+   M= 100  E Lambda = 2.9412  sd Lambda in [0.455148844079, 0.455148844079]  sqrt(24/M) in [0.489897948557, 0.489897948557]
+   M=1000  E Lambda = 2.9940  sd Lambda in [0.153764045500, 0.153764045500]  sqrt(24/M) in [0.154919333848, 0.154919333848]
+MUT-REJECTED M14 Var Lambda = 24/M exactly at finite M (M=20)
+MUT-REJECTED M15 E Lambda = 3 exactly at finite M (M=1000)
+   GOE M=  10  P(Lambda >= 5.30) <= 0.04976 <= 1/20   (k=2, b=9/4)
+   GOE M=  10  P(Lambda >= 6.48) <= 0.00995 <= 1/100   (k=3, b=103/40)
+   GOE M=  20  P(Lambda >= 5.54) <= 0.04944 <= 1/20   (k=2, b=93/40)
+   GOE M=  20  P(Lambda >= 6.99) <= 0.00999 <= 1/100   (k=2, b=111/40)
+   GOE M=  50  P(Lambda >= 5.01) <= 0.04950 <= 1/20   (k=2, b=51/20)
+   GOE M=  50  P(Lambda >= 6.13) <= 0.00991 <= 1/100   (k=2, b=29/10)
+   GOE M= 100  P(Lambda >= 4.47) <= 0.04918 <= 1/20   (k=2, b=109/40)
+   GOE M= 100  P(Lambda >= 5.27) <= 0.00990 <= 1/100   (k=2, b=117/40)
+   GOE M=1000  P(Lambda >= 3.42) <= 0.04832 <= 1/20   (k=3, b=23/8)
+   GOE M=1000  P(Lambda >= 3.57) <= 0.00988 <= 1/100   (k=3, b=59/20)
+   GUE M=  20  P(Lambda >= 3.21) <= 0.04909 <= 1/20   (k=2, b=69/40)
+   GUE M=  20  P(Lambda >= 3.89) <= 0.00988 <= 1/100   (k=2, b=77/40)
+   GUE M= 100  P(Lambda >= 2.58) <= 0.04897 <= 1/20   (k=2, b=19/10)
+   GUE M= 100  P(Lambda >= 2.86) <= 0.00993 <= 1/100   (k=3, b=15/8)
+   GUE M=1000  P(Lambda >= 2.17) <= 0.03990 <= 1/20   (k=3, b=39/20)
+   GUE M=1000  P(Lambda >= 2.22) <= 0.00835 <= 1/100   (k=4, b=79/40)
+PASS T9d certified finite-M thresholds c_alpha(M): exact moment (Markov) bound <= alpha for all 16 table entries
+MUT-REJECTED M16 the sharp value Lambda = 3 is a moment-certified 5% threshold at M=1000
+   M=  20  n=20000  P_MC(Lambda > 3) = 0.2789  99.9% CI [0.265156885776, 0.292743114224]  (reviewer: 0.27)
+   M=1000  n=3000  P_MC(Lambda > 3) = 0.4460  99.9% CI [0.410386332212, 0.481613667788]  (reviewer: 0.46)
+PASS T9e seeded MC (GOE/Porter-Thomas): P(Lambda>3) CI contains reviewer's 0.27 (M=20), 0.46 (M=1000), and is > 0.05
+   M=  20  P_MC(Lambda >= c_0.05 = 5.54) = 0.0087  CI [0.000000000000, 0.022493114224]
+   M=1000  P_MC(Lambda >= c_0.05 = 3.42) = 0.0073  CI [0.000000000000, 0.042947001122]
+PASS T9f MC exceedance of the certified c_0.05 is consistent with <= 0.05 (M=20, 1000)
+MUT-REJECTED M17 'Lambda > 3' is a 5%-level test of GOE ergodicity at M=20 (P(Lambda>3) <= 0.05)
+PASS T9g localized doorway: E Lambda = 3M/(M_loc+2) (exact)
+PASS T9h Cantelli: P_GOE(Lambda >= 3+eps) < 24/(24 + M eps^2) -> 0 (exact, M up to 10^4)
+------------------------------------------------------------------------
+Revision 1, point 2: Proposition 7(d) with general J-block densities
+------------------------------------------------------------------------
+PASS T10a general ratios (squared): (r_ind/r0)^2 = m rho0^2/rho_tot^2, (r_mix/r0)^2 = rho0^2/rho_tot^2; density-free n*r_F/r0 = sqrt(m) or 1 (200 exact random instances)
+PASS T10b equal densities rho_J = rho_0: ratios m^(-1/2), m^(-1) (squared: 1/m, 1/m^2)
+PASS T10c (2J+1) densities, J=0..m-1: rho_tot = m^2 rho_0; ratios m^(-3/2), m^(-2) (squared: m^-3, m^-4)
+MUT-REJECTED M18 m^(-1/2) ratio for independent blocks with rho_J = (2J+1) rho_0 (m=2..8)
+MUT-REJECTED M19 independent blocks without variance addition (r_ind = s/rho_tot), m=3 unequal densities
+------------------------------------------------------------------------
+Revision 1, point 3: Theorem 3 coincides with the standard uniform-absorption result [FSS05]
+------------------------------------------------------------------------
+PASS T11a FSS05 conventions (V = sqrt(2c) v, E -> E + i Gamma/2, R = 1 - Gamma Q_gamma) reproduce Theorem 3 exactly
+MUT-REJECTED M20 FSS05 Eq.(6) with 2*Gamma instead of Gamma
 ========================================================================
-checks passed: 27/27
-negative controls rejected: 13/13
+checks passed: 39/39
+negative controls rejected: 20/20
 OVERALL: ALL CHECKS PASSED

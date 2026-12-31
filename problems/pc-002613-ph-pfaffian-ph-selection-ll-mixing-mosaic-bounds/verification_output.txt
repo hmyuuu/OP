@@ -1,0 +1,63 @@
+PC-2613 verify_all.py -- exact verifier (stdlib only, zero network)
+python major.minor = 3.14
+== Section A: shift and chiral central charge bookkeeping ==
+[PASS] A1 PH map on sphere shift S -> 2-S (N=2..200, S=-20..20)
+[PASS] A2 Pf <-> aPf and PHPf -> PHPf under (S,c) -> (2-S, 1-c)
+[PASS] A3 unique PH-fixed odd k over integers (|k|<200) :: fixed=[-1], c_half=1/2
+[PASS] A4 PH-fixed odd k modulo 16 are exactly {7, 15} :: found [7, 15]
+[PASS] A5 total kappa_xy/kappa_0: aPf 3/2, PHPf 5/2, Pf 7/2 :: PHPf=5/2, Pf=7/2, aPf=3/2
+[PASS] A6 measured 5/2 matches exactly one candidate (PHPf) :: match=['PHPf']
+[PASS] A7 kappa_0 = pi^2 k_B^2 T/(3h) from I = (pi/12) c T^2
+[PASS] A8 data relation S = 2 + k for the three candidates; PH acts as k -> -2-k on both :: k: PHPf=-1, Pf=1, aPf=-3
+[PASS] A9 Pf/aPf domain wall: net chiral c = 2, net Hall conductance difference 0 :: c_wall=2
+== Section B: exact modular data in Q(zeta_16) ==
+[PASS] B1 sqrt2 = zeta^2 + zeta^-2 squares to 2; Ising_k Gauss sum = zeta^k for all odd k; U(1)_8 Gauss sum = 2 sqrt2 zeta^2
+[PASS] B2 product Gauss sum fixes c_half mod 8 for Pf, PHPf, aPf
+[PASS] B3 electron (psi,4) is a fermion; 12 objects local to it ({1,psi}x even n, sigma x odd n)
+[PASS] B4 theta(e/4)^2 = i (Pf), 1 (PHPf), -i (aPf); fermion-parity partner flips sign
+[PASS] B5 k=7 mimics PHPf in theta(e/4)^2 but its Gauss sum is minus that of PHPf
+== Section C: exact Fock-space particle-hole algebra (M=8 orbitals, N=4) ==
+[PASS] C1 P c_j^dag P^-1 = c_j and P c_j P^-1 = c_j^dag on full Fock space (dim 256)
+[PASS] C2 P maps N=4 sector to itself, P^2 = s*I :: dim=70, s=1
+[PASS] C3 translation+momentum invariant 2-body H2: P H2 P^-1 - H2 = lam*I with lam = 0 :: lam=0, H2 nonzero=True
+[PASS] C4 3-body H3: H3 + P H3 P^-1 has no 3-particle-transfer elements (it is <=2-body) :: nonzero 3-transfer elements: H3=96, H3+PH3P^-1=0
+[PASS] C5 H_o = (H3 - P H3 P^-1)/2 is PH-odd and nonzero; H_e = H2 + (H3+PH3P^-1)/2 is PH-even
+[PASS] C6 the PH-even part H_e has no 3-particle-transfer elements
+[PASS] C7 <Phi|H_o|Phi> = 0 for PH eigenstates; <Pv|H_o|Pv> = -<v|H_o|v>; <Pv|H_e|Pv> = <v|H_e|v> :: 6 exact rational trial vectors, s=1
+[PASS] C8 min(E_Psi, E_PPsi) = <H_e>_Psi - |kappa <H_o>_Psi| exactly
+[PASS] C9 P (H_e + t H_o) P^-1 = H_e - t H_o  (spectrum even in t)
+== Section D: certified ground-state energies E0(t) of H_e + t H_o ==
+[PASS] D0 momentum sector K=2 is PH-invariant and H_e, H_o are block diagonal :: sector dim=10
+    E0(t=-1) in [-103.865676315, -103.865676315]
+    E0(t=-1/2) in [-101.015357923, -101.015357923]
+    E0(t=0) in [-100.051708771, -100.051708771]
+    E0(t=1/2) in [-101.015357923, -101.015357923]
+    E0(t=1) in [-103.865676315, -103.865676315]
+[PASS] D1 E0 even in t, strictly maximal at t=0, midpoint-concave (certified)
+== Section E: plateau paths from aPf (k=-3) to Pf (k=+1) ==
+[PASS] E1 all elementary paths (|dk|=1) visit PHPf (k=-1) :: 7 paths
+[PASS] E2 all non-Abelian-only paths with |dk|=2 visit k=-1 :: 20 paths
+[PASS] E3 every path avoiding k=-1 crosses it by a jump -2<->0 or |dk|>=3 :: 12924 paths checked
+[PASS] E4 sharpness witnesses exist: (-3,-2,0,1) and (-3,1)
+== Section F: chiral domain-wall loops ==
+[PASS] F1 Virasoro level-2 norm <h|L_2 L_-2|h> = 4h + c/2 > 0 (c>0): excitation at 2*(2 pi v/L)
+[PASS] F2 NS Majorana ring: lowest even excitation 2 (n=1), 1 (n>=2) in units 2 pi v/L, all <= 2 :: [(1, Fraction(2, 1)), (2, Fraction(1, 1)), (4, Fraction(1, 1))]
+[PASS] F3 bound 4*pi*v/L (coefficient 4/L) strictly decreasing to 0 along L=2^j
+== Section N: negative controls (mutation must be detected) ==
+[PASS] N1 aPf shift mutated to +1 -> detected
+[PASS] N2 PH shift map mutated to S -> -S -> detected
+[PASS] N3 PHPf c_half mutated to 3/2 -> detected
+[PASS] N4 Ising theta_sigma mutated to zeta^(k+1) -> detected
+[PASS] N5 U(1)_8 spins mutated to n^2/8 -> detected
+[PASS] N6 PH operator without fermionic signs -> detected
+[PASS] N7 2-body H without momentum conservation claimed PH-even -> detected
+[PASS] N8 claim P H3 P^-1 = -H3 (pure 3-body PH-odd) -> detected
+[PASS] N9 replace H_o by H3: claim P(H_e+H3)P^-1 = H_e-H3 -> detected
+[PASS] N10 odd paths with |dk|=4 allowed: claim all visit k=-1 -> detected
+[PASS] N11 thermal coefficient mutated to 1/6 -> detected
+[PASS] N12 claim mod-16 PH-fixed set is {15} only -> detected
+[PASS] N13 reversed concavity claim E0(t) > E0(0) -> detected
+[PASS] N14 claim measured 5/2 matches Pf -> detected
+== Summary ==
+checks passed: 46, failed: 0, negative controls: 14
+OVERALL: ALL CHECKS PASSED

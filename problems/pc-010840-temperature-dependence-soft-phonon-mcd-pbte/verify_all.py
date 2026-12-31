@@ -4,6 +4,11 @@ All inputs below are decimal rationals. The theorems and the drawn-curve
 facts are checked in exact rational arithmetic. The exact response (9) is
 evaluated in IEEE double precision from its partial fractions; those lines
 are labeled "float" and are numerical diagnostics, not certificates.
+Revision 2: for the two jointly adjusted realizations of (9) supplied by
+the reviewer, the ten chord-rule contrasts, their RMS error and the 25 K
+off-line ratios are enclosed in exact rational intervals. The poles are
+enclosed by Rouche's theorem, the residues by ball arithmetic, and the
+logarithms and arctangents by series with explicit tail bounds.
 """
 import cmath
 from fractions import Fraction as F
@@ -661,9 +666,407 @@ def background_scan(data, widths, lines, inflate=1, report=False):
         print("float | a 0.2, 25 K R off-line level scaled to drawn maximum", dec(top, 4),
               "kS/cm: %.3f vs drawn %s kS/cm, difference %.1f pt"
               % (level, dec(mean, 4), (level - float(mean)) * float(PT_PER_KS)))
+        print("float | fixed slice: ar 175/96, gamma c(T+30)/90, c 3.75, d 0.72; a varies")
         print("float | a   r          chordRMSE  25K R ratio  25K L ratio")
         for a, e, (rr, ll) in rows:
             print("float |", dec(a, 1), dec(AR / a), "%.6f   %.4f       %.4f" % (e, rr, ll))
+
+
+# ---- revision 2: interval certificate for jointly adjusted realizations ----
+# Reviewer parameter sets for exact (9): label, c, d, a, ar, gamma offset (K),
+# gamma divisor (K), then the quoted RMS and 25 K off-line ratios R and L.
+JOINT = (
+    ("1", "4.63", ".93", ".784", "1.72", "1.1", "89.3", ".0121", ".0071", ".0086"),
+    ("2", "3.75", ".72", ".861", "1.833", "0", "93.8", ".0132", ".0067", ".0092"),
+)
+GRID = 10**40          # rounding grid of the ball and series arithmetic
+RHO = F(1, 10**13)     # radius of each certified pole disk
+
+
+class G:
+    """Exact Gaussian rational."""
+    __slots__ = ("re", "im")
+
+    def __init__(self, re, im=0):
+        self.re, self.im = F(re), F(im)
+
+    @staticmethod
+    def of(x):
+        return x if isinstance(x, G) else G(x)
+
+    def __add__(self, o):
+        o = G.of(o)
+        return G(self.re + o.re, self.im + o.im)
+    __radd__ = __add__
+
+    def __sub__(self, o):
+        o = G.of(o)
+        return G(self.re - o.re, self.im - o.im)
+
+    def __rsub__(self, o):
+        return G.of(o) - self
+
+    def __mul__(self, o):
+        o = G.of(o)
+        return G(self.re*o.re - self.im*o.im, self.re*o.im + self.im*o.re)
+    __rmul__ = __mul__
+
+    def __truediv__(self, o):
+        o = G.of(o)
+        n = o.abs2()
+        return G((self.re*o.re + self.im*o.im)/n, (self.im*o.re - self.re*o.im)/n)
+
+    def abs2(self):
+        return self.re*self.re + self.im*self.im
+
+
+def gadd(p, q):
+    n = max(len(p), len(q))
+    return [(p[i] if i < len(p) else G(0)) + (q[i] if i < len(q) else G(0))
+            for i in range(n)]
+
+
+def gmul(p, q):
+    out = [G(0)] * (len(p) + len(q) - 1)
+    for i, x in enumerate(p):
+        for j, y in enumerate(q):
+            out[i + j] = out[i + j] + x * y
+    return out
+
+
+def geval(p, x):
+    acc = G(0)
+    for co in reversed(p):
+        acc = acc * x + co
+    return acc
+
+
+def sqrt_lo(q):
+    return F(isqrt(q.numerator * GRID**2 // q.denominator), GRID)
+
+
+def sqrt_up(q):
+    return F(isqrt(-(-q.numerator * GRID**2 // q.denominator)) + 1, GRID)
+
+
+def rnd(x):
+    return F(round(x * GRID), GRID)
+
+
+def imul(p, q):
+    v = [x*y for x in p for y in q]
+    return min(v), max(v)
+
+
+def atan_series(x, terms):
+    """Alternating series for |x| <= 1/2 with its tail bound, x rounded first."""
+    x = rnd(x)
+    s, p = F(0), x
+    for j in range(terms):
+        s += (-1)**j * p / (2*j + 1)
+        p *= x*x
+    tail = abs(x)**(2*terms + 1) / (2*terms + 1) + F(1, GRID)
+    return s - tail, s + tail
+
+
+def machin(m=239):
+    # (5+i)^4 (239-i) = 114244 (1+i), so 4 atan(1/5) - atan(1/239) = pi/4.
+    z = (G(5, 1)*G(5, 1))*(G(5, 1)*G(5, 1))*G(m, -1)
+    check(z.re == z.im > 0, "Machin identity")
+    a, b = atan_series(F(1, 5), 40), atan_series(F(1, m), 12)
+    return 16*a[0] - 4*b[1], 16*a[1] - 4*b[0]
+
+
+PI_IV = machin()
+ATAN_HALF = atan_series(F(1, 2), 70)
+
+
+def atan_iv(x):
+    """Rigorous enclosure of atan(x) for rational x."""
+    if x < 0:
+        lo, hi = atan_iv(-x)
+        return -hi, -lo
+    if x > 1:
+        lo, hi = atan_iv(1/x)
+        return PI_IV[0]/2 - hi, PI_IV[1]/2 - lo
+    if x > F(2, 5):
+        lo, hi = atan_series((x - F(1, 2)) / (1 + x/2), 40)
+        return ATAN_HALF[0] + lo, ATAN_HALF[1] + hi
+    return atan_series(x, 50)
+
+
+def atanh2(t, terms=30):
+    """2 atanh(t) for |t| <= 1/5, with rounding and tail bounds."""
+    t = rnd(t)
+    s, p = F(0), t
+    for j in range(terms):
+        s += p / (2*j + 1)
+        p *= t*t
+    tail = 2*abs(t)**(2*terms + 1) / ((2*terms + 1)*(1 - t*t)) + F(3, GRID)
+    return 2*s - tail, 2*s + tail
+
+
+LN2 = atanh2(F(1, 3), 45)
+
+
+def ln_iv(x):
+    """Rigorous enclosure of ln(x) for rational x > 0."""
+    e = x.numerator.bit_length() - x.denominator.bit_length()
+    m = x / F(2)**e
+    while m > F(3, 2):
+        m, e = m/2, e + 1
+    while m < F(3, 4):
+        m, e = m*2, e - 1
+    lo, hi = atanh2((m - 1) / (m + 1))
+    l2 = LN2 if e >= 0 else (LN2[1], LN2[0])
+    return lo + e*l2[0], hi + e*l2[1]
+
+
+def taylor_ball(p, z, rho):
+    """Ball (center, radius) containing p(w) for every |w - z| <= rho."""
+    coef, p = [], list(p)
+    while p:
+        acc, q = G(0), []
+        for co in reversed(p):
+            acc = acc*z + co
+            q.append(acc)
+        coef.append(q[-1])
+        p = q[:-1][::-1]
+    rad = sum(sqrt_up(t.abs2()) * rho**m for m, t in enumerate(coef) if m)
+    return coef[0], rad
+
+
+def ball_div(num, den):
+    (ac, ra), (bc, rb) = num, den
+    blo, bup, aup = sqrt_lo(bc.abs2()), sqrt_up(bc.abs2()), sqrt_up(ac.abs2())
+    check(blo > rb, "residue denominator")
+    q = ac / bc
+    return G(rnd(q.re), rnd(q.im)), (ra*bup + aup*rb)/((blo - rb)*blo) + F(2, GRID)
+
+
+class Certified:
+    """N/Q with every pole enclosed by Rouche's theorem and integrals of
+    -Im(N/Q) enclosed in exact rational intervals."""
+    def __init__(self, num, den, rho=RHO):
+        self.num, self.den, self.rho = num, den, rho
+        approx = roots([complex(float(z.re), float(z.im)) for z in den])
+        zs = [G(F(z.real), F(z.imag)) for z in approx]
+        lc = den[-1]
+        check(lc.im == 0 and lc.re > 0, "leading coefficient")
+        prod = [lc]
+        for z in zs:
+            prod = gmul(prod, [G(0) - z, G(1)])
+        err = gadd(den, [G(0) - x for x in prod])
+        check(err[-1].abs2() == 0, "monic error")
+        for i, zi in enumerate(zs):
+            dist = [sqrt_lo((zi - zj).abs2()) for j, zj in enumerate(zs) if j != i]
+            check(all(x > 2*rho for x in dist), "root separation")
+            low = lc.re * rho
+            for x in dist:
+                low *= x - rho
+            big = sqrt_up(zi.abs2()) + rho
+            high = sum(sqrt_up(e.abs2()) * big**k for k, e in enumerate(err))
+            check(high < low, "Rouche root enclosure")
+            check(zi.im + 2*rho < 0, "pole half-plane")
+        self.poles = zs
+        dq = [G(i)*den[i] for i in range(1, len(den))]
+        self.res = [ball_div(taylor_ball(num, z, rho), taylor_ball(dq, z, rho))
+                    for z in zs]
+
+    def absorb(self, x):
+        return -(geval(self.num, G(x)) / geval(self.den, G(x))).im
+
+    def area(self, lo, hi):
+        """Interval containing the integral of -Im(N/Q) on [lo, hi]."""
+        tot_lo = tot_hi = F(0)
+        for z, (rc, rr) in zip(self.poles, self.res):
+            y = -z.im
+            pert = 4*self.rho/y
+            a1, a2 = ln_iv((G(hi) - z).abs2()), ln_iv((G(lo) - z).abs2())
+            dln = (a1[0] - a2[1])/2 - pert, (a1[1] - a2[0])/2 + pert
+            b1, b2 = atan_iv((lo - z.re)/y), atan_iv((hi - z.re)/y)
+            darg = b1[0] - b2[1] - pert, b1[1] - b2[0] + pert
+            p = imul((rc.im - rr, rc.im + rr), dln)
+            q = imul((rc.re - rr, rc.re + rr), darg)
+            tot_lo -= p[1] + q[1]
+            tot_hi -= p[0] + q[0]
+        return tot_lo, tot_hi
+
+    def chord(self, lo, hi):
+        base = (hi - lo) * (self.absorb(lo) + self.absorb(hi)) / 2
+        a, b = self.area(lo, hi)
+        return a - base, b - base
+
+    def peak(self, lo, hi, n=400):
+        return max(self.absorb(lo + (hi - lo) * i / n) for i in range(n + 1))
+
+
+def response_exact(s, a, r, fb, k, g, c, d):
+    """Eq. (9a) with exact Gaussian rational coefficients."""
+    E = [G(-fb*fb), G(0, k), G(1)]
+    W = [G(-g*g - c*c), G(0, 2*g), G(1)]
+    Z = [G(s*d*c, g), G(1)]
+    den = gadd(gmul(E, W), [G(0)]*3 + [G(-a*a)*x for x in Z])
+    num = gadd(gmul([G(0), G(1)], W),
+               gmul([G(-r*r*fb*fb), G(0, r*r*k), G(r*r - 2*a*r)], Z))
+    return num, den
+
+
+def contrast_iv(R, L):
+    check(R[0] > 0 and L[0] > 0, "positive chord areas")
+    return (R[0] - L[1])/(R[0] + L[1]), (R[1] - L[0])/(R[1] + L[0])
+
+
+def iv_text(x, places=6):
+    return "[" + dec(F(int(x[0]*10**places), 10**places), places) + "," + \
+        dec(F(-(-x[1]*10**places // 1), 10**places), places) + "]"
+
+
+def rounds_to(x, quoted):
+    q, h = F(quoted), F(1, 2*10**(len(quoted) - 1))
+    return q - h <= x[0] and x[1] < q + h
+
+
+def joint(data, widths, lines, spec, rho=RHO, chord_m=2, inflate=1, fb250=None,
+          float_gamma=1, report=False):
+    """Certify one jointly adjusted realization of exact (9)."""
+    name, c, d, a, ar, off, scale, q_rms, q_r, q_l = spec
+    c, d, a, ar, off, scale = (F(x) for x in (c, d, a, ar, off, scale))
+    r = ar / a
+    gam = lambda t: c * (t + off) / scale
+
+    def pair(t, fb=None):
+        f = data[t][0] if fb is None else fb
+        return [Certified(*response_exact(s, a, r, f, widths[t], gam(t), c, d), rho=rho)
+                for s in (1, -1)], f, widths[t]
+    # Theorem 4 hypotheses at 250 K, exact rationals.
+    f250 = data[250][0] if fb250 is None else fb250
+    check(0 < a < 1 and r >= 1 and 0 < d <= 1 and c >= F("2.5") and f250 >= F(".89")
+          and widths[250] >= 0 and gam(250) >= 0, "sign hypotheses")
+    models25, f25, k25 = pair(25)
+    # Ten chord-rule contrasts and their RMS error, exact interval arithmetic.
+    cons, sq = [], [F(0), F(0)]
+    for t in sorted(data):
+        (R, L), f, k = pair(t) if t != 25 else (models25, f25, k25)
+        lo, hi = f - chord_m*k, f + chord_m*k
+        D = contrast_iv(R.chord(lo, hi), L.chord(lo, hi))
+        e = D[0] - data[t][1], D[1] - data[t][1]
+        e2 = (F(0) if e[0] <= 0 <= e[1] else min(e[0]**2, e[1]**2)), max(e[0]**2, e[1]**2)
+        sq = [sq[0] + e2[0], sq[1] + e2[1]]
+        cons.append(D)
+    width = max(D[1] - D[0] for D in cons)
+    check(width < F(1, 10**9), "contrast enclosure width")
+    mse = sq[0]/10, sq[1]/10
+    rms = sqrt_lo(mse[0]), sqrt_up(mse[1])
+    check(rounds_to(rms, q_rms), "quoted joint RMS")
+    # 25 K off-line ratio: mean of P on [1.10,1.24] over the 401-point grid peak.
+    ratios, gaps, factors = [], [], []
+    for L, s in zip(models25, "RL"):
+        top = L.peak(f25 - 2*k25, f25 + 2*k25)
+        lo, hi = L.area(F("1.10"), F("1.24"))
+        ratio = lo / F(".14") / top, hi / F(".14") / top
+        pts = polyline(lines[25, s])
+        dtop = max(y for x, y in pts)
+        dmean = moments(pts, F("1.10"), F("1.24"))[0] / F(".14") * inflate
+        gap = ratio[0]*dtop - dmean, ratio[1]*dtop - dmean
+        check(max(abs(gap[0]), abs(gap[1])) * PT_PER_KS < STROKE, "off-line level")
+        check(ratio[1] < F("2.1") * dmean/dtop and ratio[0] > dmean/dtop/F("2.1"),
+              "off-line factor")
+        ratios.append(ratio)
+        gaps.append(gap)
+        factors.append(float(ratio[0] * dtop / dmean))
+    check(rounds_to(ratios[0], q_r) and rounds_to(ratios[1], q_l), "quoted off-line ratios")
+    # Float evaluator of Section 4 must agree with the certificate.
+    fl = []
+    for t in sorted(data):
+        fp = [Rational(*response(s, float(a), float(r), float(data[t][0]), float(widths[t]),
+                                 float(gam(t))*float_gamma, float(c), float(d)))
+              for s in (1, -1)]
+        fl.append((fp, float(data[t][0]), float(widths[t])))
+    for D, (fp, ff, kk) in zip(cons, fl):
+        check(abs(contrast_of(fp, ff, kk, "chord", 2) - float((D[0] + D[1])/2)) < 1e-9,
+              "float versus interval")
+    if report:
+        print("set", name, "| c", dec(c, 2), "d", dec(d, 2), "a", dec(a, 3), "ar", dec(ar, 3),
+              "r", dec(r), "| gamma c(T+" + dec(off, 1) + ")/" + dec(scale, 1),
+              "| f_b f, kappa Gamma_TO, chord f+-2kappa")
+        print("  certified contrasts (interval midpoints):",
+              " ".join(dec((D[0] + D[1])/2) for D in cons))
+        print("  max contrast interval width < 1e-9; float evaluator of Section 4 within 1e-9")
+        print("  certified RMS", iv_text(rms, 8), "| quoted 0" + q_rms)
+        for s, ratio, gap in zip("RL", ratios, gaps):
+            print("  25 K off-line ratio", s, iv_text(ratio, 7), "| level minus drawn",
+                  "%+.4f kS/cm = %+.3f pt" % (float(gap[0]), float(gap[0]*PT_PER_KS)))
+        print("  25 K off-line ratio / drawn ratio: R %.3f L %.3f"
+              " | fixed slice with RMSE <= 0.0126: R >= 12, L >= 36" % tuple(factors))
+        pole = [contrast_of(fp, ff, kk, "pole", 2) for fp, ff, kk in fl]
+        full = []
+        for t, (fp, ff, kk) in zip(sorted(data), fl):
+            g, rf, cf, df = float(gam(t)), float(r), float(c), float(d)
+            part = []
+            for L, s in zip(fp, (1, -1)):
+                car = Rational([rf*rf*(1j*g + s*df*cf), rf*rf + 0j],
+                               [-g*g - cf*cf + 0j, 2j*g, 1 + 0j])
+                part.append(L.half_line() - car.half_line())
+            full.append((part[0] - part[1])/(part[0] + part[1]))
+        print("float |  exact-pole RMSE %.6f, full positive-frequency RMSE %.6f"
+              % (float_rms(pole, data)[0], float_rms(full, data)[0]))
+        ten = []
+        for t, (ff, m) in data.items():
+            ten.append((carrier(ff, t, ar*d/c, scale, off, c, d) - m)**2)
+        print("  local approximation (10) at the same parameters: RMSE",
+              root_box(sum(ten)/10))
+        # Off-line ratios at 125 K, not fitted.
+        fp, ff, kk = fl[sorted(data).index(125)]
+        o = []
+        for L, s in zip(fp, "RL"):
+            pts = polyline(lines[125, s])
+            o.append((L.area(1.10, 1.24)/.14/L.peak(ff - 2*kk, ff + 2*kk),
+                      float(moments(pts, F("1.10"), F("1.24"))[0]/F(".14")
+                            / max(y for x, y in pts))))
+        print("float |  125 K off-line ratio, model vs drawn: R %.4f vs %.4f, L %.4f vs %.4f"
+              % (o[0][0], o[0][1], o[1][0], o[1][1]))
+        # 250 K low side: Theorem 4 applies; numbers as in Section 6.
+        fp, ff, kk = fl[-1]
+        grid = [.6 + .001*i for i in range(101)]
+        low = min(fp[0].absorb(x) - fp[1].absorb(x) for x in grid)
+        check(low > 0, "Theorem 4 instance")
+        top = float(max(y for x, y in polyline(lines[250, "R"])))
+        mean = (fp[0].area(.6, .7) - fp[1].area(.6, .7))/.1/fp[0].peak(ff - 2*kk, ff + 2*kk)*top
+        print("  Theorem 4 hypotheses hold at 250 K: r", dec(r), "f_b", dec(f250),
+              "gamma", dec(gam(250)))
+        print("float |  250 K min(P_R-P_L)/F on 0.60-0.70 %.6f, scaled mean R-L %+.5f kS/cm"
+              % (low, mean))
+    return rms, ratios
+
+
+def chord_rms(data, widths, c, d, a, ar, off, scale):
+    vals = []
+    for t in sorted(data):
+        f, k, g = float(data[t][0]), float(widths[t]), c*(t + off)/scale
+        pair = [Rational(*response(s, a, ar/a, f, k, g, c, d)) for s in (1, -1)]
+        vals.append(contrast_of(pair, f, k, "chord", 2))
+    return float_rms(vals, data)[0]
+
+
+def slice_bridge(data, widths, report=False):
+    """Move set 2 back to the fixed slice of (11) one ingredient at a time."""
+    ar = float(AR)
+    rows = [("set 2 as given", 1.833, 0, 93.8),
+            ("set 2 with ar 175/96 of (11)", ar, 0, 93.8),
+            ("set 2 with gamma c(T+30)/90 of (11)", 1.833, 30, 90),
+            ("both, i.e. the fixed slice at a 0.861", ar, 30, 90)]
+    out = [chord_rms(data, widths, 3.75, .72, .861, x, o, q) for _, x, o, q in rows]
+    check(out[1] < .0135 and min(out[2], out[3]) > .048, "slice bridge")
+    if report:
+        for (label, *_), e in zip(rows, out):
+            print("float |  %s: chord RMSE %.6f" % (label, e))
+
+
+def joint_all(data, widths, lines, report=False):
+    for spec in JOINT:
+        joint(data, widths, lines, spec, report=report)
+    slice_bridge(data, widths, report=report)
 
 
 class Poly(dict):
@@ -728,6 +1131,8 @@ def run():
     exact_fit(data, widths, report=True)
     theorem4_instance(data, widths, LINES, report=True)
     background_scan(data, widths, LINES, report=True)
+    print("-- revision 2: jointly adjusted (a, ar, gamma) in exact (9), interval certificate")
+    joint_all(data, widths, LINES, report=True)
     bad = list(MARKS)
     bad[0] = (25,) + bad[0][1:]
     flipped = {(t, s): LINES[t, "R" if s == "L" else "L"] for t, s in LINES}
@@ -764,6 +1169,21 @@ def run():
          lambda: vertex_swap(data, widths, LINES)),
         ("inflate drawn background 20x", "carrier background trade-off",
          lambda: background_scan(data, widths, LINES, inflate=20)),
+        ("set 2 with the scattering law of (11)", "quoted joint RMS",
+         lambda: joint(data, widths, LINES, JOINT[1][:5] + ("30", "90") + JOINT[1][7:])),
+        ("set 2 with chord f+-5kappa", "quoted joint RMS",
+         lambda: joint(data, widths, LINES, JOINT[1], chord_m=5)),
+        ("set 1 with drawn 25 K off-line level 3x", "off-line level",
+         lambda: joint(data, widths, LINES, JOINT[0], inflate=3)),
+        ("set 1 with quoted R and L ratios swapped", "quoted off-line ratios",
+         lambda: joint(data, widths, LINES, JOINT[0][:8] + (JOINT[0][9], JOINT[0][8]))),
+        ("set 1 with f_b 0.85 at 250 K", "sign hypotheses",
+         lambda: joint(data, widths, LINES, JOINT[0], fb250=F(".85"))),
+        ("set 1 with pole disks of radius 1e-18", "Rouche root enclosure",
+         lambda: joint(data, widths, LINES, JOINT[0], rho=F(1, 10**18))),
+        ("set 2 float evaluator with gamma x1.001", "float versus interval",
+         lambda: joint(data, widths, LINES, JOINT[1], float_gamma=1.001)),
+        ("Machin identity with 238", "Machin identity", lambda: machin(238)),
     ]
     for label, expected, test in trials:
         try:
@@ -774,8 +1194,8 @@ def run():
             print("REJECT", label, "|", exc)
         else:
             raise RuntimeError("mutation survived: " + label)
-    print("PASS | 10 temperatures, 8 polylines, 9 linewidths,", len(trials),
-          "mutations rejected")
+    print("PASS | 10 temperatures, 8 polylines, 9 linewidths, 2 certified joint fits,",
+          len(trials), "mutations rejected")
 
 
 if __name__ == "__main__":

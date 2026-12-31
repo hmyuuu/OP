@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-verify_all.py -- PC-5718 (PC-005718) Partial Result verifier.
+verify_all.py -- PC-5718 (PC-005718) Partial Result verifier, revision 1.
 
 Ab-initio low-temperature shift of the modulation boundary in a cylindrical
 dipolar gas.  Contributor: Huai-Ming Yu (hmyuuu), Independent researcher.
@@ -13,6 +13,13 @@ interval arithmetic on rationals.  No floating point is used anywhere.
 Run:  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
 Exit status 0  <=>  every positive check passes AND every negative-control
 mutation is detected (its mutated claim fails).
+
+Sections:  A parameter audit;  B known inequalities (Lemmas 1-3, Thms 1-2 and
+the Falk-Bruch form they follow from);  C exact contrast thresholds (Thm 3)
+and the exact pin of chi^-1 at a crossing;  D hypothesis H1 examined
+(Landau model, certified two-mode quasi-1D eGPE model);  E first-harmonic
+versus max-min contrast.  Revision 1 withdraws the old Theorem 4 (shift
+bracket, 1/L_x law, zero-bulk-shift reading); nothing from it is computed.
 """
 import sys
 from fractions import Fraction as F
@@ -372,7 +379,7 @@ def _a7():
 
 
 # ---------------------------------------------------------------------------
-# Section B. Exact lemmas behind the sum-rule sandwich
+# Section B. Known inequalities (Lemmas 1-3, Theorems 1-2): exact checks
 # ---------------------------------------------------------------------------
 def coth_coeff_ok(c3, nmax=400):
     """Coefficientwise proof of y cosh y <= sinh y + c3*y^2 sinh y, all y>0.
@@ -580,7 +587,123 @@ def _b7():
 
 
 # ---------------------------------------------------------------------------
-# Section C. Consequences for the PC-5718 cell
+# Section B (continued). Known inequalities: Falk-Bruch form
+# ---------------------------------------------------------------------------
+def coth_iv(y):
+    """coth on an interval y > 0 (coth is decreasing; (1+e)/(1-e) increases with e = e^{-2y})."""
+    y = I.c(y)
+    if y.lo <= 0:
+        raise ValueError("coth needs y > 0")
+    e_small = exp_I(-2 * y.hi)
+    e_large = exp_I(-2 * y.lo)
+    return I(rd((1 + e_small.lo) / (1 - e_small.lo)), ru((1 + e_large.hi) / (1 - e_large.hi)))
+
+
+def phi_fb(r):
+    """Phi(r) = sqrt(r) coth(1/sqrt(r)) (Bjornberg-Ueltschi Eq. 4.13)."""
+    sr = isqrt_I(r)
+    return sr * coth_iv(sr.inv())
+
+
+def fb_ok(phi=phi_fb):
+    """Falk-Bruch (Lemma 4.2 of arXiv:2204.12896): 4g/c <= Phi(4b/c), with
+    g = S(k), b = kT chi(k), c = beta * m1 = 2 beta E_k for A = rho_{-k}/sqrt(N).
+    Spectra with a single transition frequency (two-level) are the equality
+    case (Dirac spectral measure); there the gap must enclose 0 to 1e-60."""
+    worst = None
+    nsat = 0
+    for en, beta, a in spectra():
+        S, kTchi, m1, _, _ = sumrule_terms(en, beta, a)
+        c = m1 * beta
+        if c.lo <= 0:
+            continue
+        gap = phi(4 * kTchi / c) - 4 * S / c
+        freqs = set(abs(en[j] - en[i]) for (i, j), w in a.items() if w != 0)
+        if len(freqs) == 1:
+            if gap.lo < -F(1, 10 ** 60) or gap.hi < 0:
+                return False, None, 0
+            nsat += 1
+            continue
+        if gap.lo < 0:
+            return False, None, 0
+        worst = gap.lo if worst is None else min(worst, gap.lo)
+    return True, worst, nsat
+
+
+@check("B8", "Duhamel product (A,A) with A = rho_-k/sqrt(N) equals k_B T chi(k) (pair integral, convexity bounds)")
+def _b8():
+    return duhamel_ok(F(1)), "int_0^1 e^{-(1-s)bE_m - s bE_l} ds = (e^{-bE_l}-e^{-bE_m})/(b(E_m-E_l)) inside midpoint/trapezoid bounds"
+
+
+def duhamel_ok(factor):
+    g = LCG(1969)
+    for _ in range(12):
+        Em = F(g.nxt(9), 4)
+        El = Em + F(1 + g.nxt(9), 4)
+        if g.nxt(2):
+            Em, El = El, Em
+        b = [F(1, 2), F(1), F(2)][g.nxt(3)]
+        n = 32
+        vals = [exp_I(-b * Em + F(j, n) * b * (Em - El)) for j in range(n + 1)]
+        mids = [exp_I(-b * Em + F(2 * j + 1, 2 * n) * b * (Em - El)) for j in range(n)]
+        trap = I(0)
+        for j in range(n):
+            trap = trap + (vals[j] + vals[j + 1]) * F(1, 2 * n)
+        mid = I(0)
+        for v in mids:
+            mid = mid + v * F(1, n)
+        closed = factor * (exp_I(-b * El) - exp_I(-b * Em)) / (b * (Em - El))
+        # convex integrand: midpoint <= integral <= trapezoid
+        if closed.hi < mid.lo or closed.lo > trap.hi:
+            return False
+    return True
+
+
+@check("B9", "Falk-Bruch inequality 4g/c <= Phi(4b/c) on 40 random spectra; equality for a single mode")
+def _b9():
+    ok, worst, nsat = fb_ok()
+    # single mode: S=(E/e)coth(b e/2), chi=2E/e^2 -> equality
+    E, eps, beta = F(1, 5), F(1, 2), F(3)
+    S = (E / eps) * coth_iv(I(beta * eps / 2))
+    kTchi = I(2 * E / (eps * eps)) / beta
+    c = 2 * beta * E
+    gap = phi_fb(4 * kTchi / c) - 4 * S / c
+    sat = abs(gap.lo) < F(1, 10 ** 40) and abs(gap.hi) < F(1, 10 ** 40)
+    return ok and sat, ("multi-frequency spectra: smallest certified margin " + dec_dn(worst, 8)
+                        + "; " + str(nsat) + " two-level spectra and the single-mode Bogoliubov case saturate it")
+
+
+def reductions_ok(kind):
+    """Exact algebra: (c/4)(4b/c + 1/3) = b + c/12 -> Thm 1 upper with c = 2 beta E;
+    (c/4)(sqrt(4b/c) + 4b/c) = sqrt(bc)/2 + b -> Cor 4.3 -> Thm 2 as T -> 0."""
+    g = LCG(180)
+    for _ in range(200):
+        p = F(1 + g.nxt(50), 1 + g.nxt(7))
+        q = F(1 + g.nxt(50), 1 + g.nxt(7))
+        b, c = p * p, q * q
+        if kind == "thm1":
+            beta = F(1 + g.nxt(9), 1 + g.nxt(4))
+            E = c / (2 * beta)
+            if (c / 4) * (4 * b / c + F(1, 3)) != b + E / (6 * (1 / beta)) * 1:
+                return False
+        elif kind == "cor43":
+            if (c / 4) * (2 * p / q + 4 * b / c) != p * q / 2 + b:
+                return False
+        elif kind == "bad":
+            if (c / 4) * (4 * b / c + F(1, 3)) != b + c / 6:
+                return False
+    return True
+
+
+@check("B10", "Thm 1 upper = FB + Phi(s) <= s + 1/3 ; Thm 2 = T->0 limit of FB Cor. 4.3 (exact algebra)")
+def _b10():
+    ok = reductions_ok("thm1") and reductions_ok("cor43")
+    return ok, ("Phi(s) <= s+1/3 is B1 with y = 1/sqrt(s); g <= b + c/12 = kT chi + E_k/(6kT); "
+                "g <= sqrt(bc)/2 + b = sqrt(E_k chi/2) + kT chi")
+
+
+# ---------------------------------------------------------------------------
+# Section C. Exact contrast thresholds for the PC-5718 cell (Theorem 3)
 # ---------------------------------------------------------------------------
 TAU = M["tau"](F(T_LOW_NK, 10 ** 9))
 
@@ -613,117 +736,379 @@ def _c1():
     return ok, msg
 
 
-def u_mf(a_a0):
-    # Gaussian variational width: u^2 = 1 + 2 gamma, gamma = n1D (a + a_dd/2)
-    gamma = F(N_ATOMS, LX_R0) * (F(a_a0) + ADD_A0 / 2) / (3 * ADD_A0)
-    return isqrt_I(1 + 2 * gamma), gamma
 
 
-@check("C2", "mean-field Gaussian width u = sigma^2/l_perp^2 near the boundary")
-def _c2():
-    parts = []
-    ok = True
-    for a in (A_EGPE_LX40, A_EGPE_LOPT, A_PIMC):
-        u, g = u_mf(a)
-        parts.append("a=" + dec_dn(a, 2) + ": gamma=" + show(I(g), 4) + ", u=" + show(u, 4))
-        ok = ok and inside(u, F("2.2"), F("2.4"))
-    return ok, "; ".join(parts)
+# ---------------------------------------------------------------------------
+# Section C (continued). Exact pin of chi^-1 at a crossing
+# ---------------------------------------------------------------------------
 
-
-def dfs_bracket(ueff, N=N_ATOMS, lx_r0=LX_R0, nstar=2, kappa=2, tau=TAU, c=C_TH):
-    """Finite-size estimator shift bracket, in units of a0.
-    s~ = 2 n1D r0 / (u_eff (l/r0)^2)  [eps0 per r0]."""
-    n1d_r0 = F(N, lx_r0)
-    s = I(2 * n1d_r0) / (I.c(ueff) * M["l2"])
+def pin_bounds(N, c=C_TH, tau=TAU, nstar=2, lx_r0=LX_R0):
+    """Upper bounds on the EXACT chi(k*)^-1 at any state with C_1 >= c
+    (units eps0): T=0 single slice, T>0 centroid, T>0 single slice."""
     E = Ek(nstar, lx_r0)
     Nc2 = N * c * c
-    lower = (I(4) * tau / (kappa * Nc2) - 8 * E / (Nc2 * Nc2)) / s
-    up_c = I(4) * tau / (s * Nc2)
-    up_s = I(4) * tau / (s * (Nc2 - 2 * E / (3 * tau)))
-    conv = 3 * ADD_A0           # r0 in a0
-    return lower * conv, up_c * conv, up_s * conv
+    t0 = 8 * E / I(Nc2 * Nc2)
+    tc = I(4) * tau / Nc2
+    ts = I.c(tau) / (I(Nc2) / 4 - E / (6 * tau))
+    return t0, tc, ts
 
 
-@check("C3", "finite-cell estimator shift Delta_fs (a0), T=572 nK vs T=0, N=300, kappa=2")
-def _c3():
-    rows = []
+@check("C2", "exact pin of chi^-1 where C_1 >= 0.4 (reciprocals of C1) and the N-law H1 would force")
+def _c2():
+    t0, tc, ts = pin_bounds(300)
+    t0b, tcb, _ = pin_bounds(600, lx_r0=80, nstar=4)
+    t0c, tcc, _ = pin_bounds(1200, lx_r0=160, nstar=8)
+    eps = F(1, 10 ** 30)
+    ok = (inside(t0 / t0b, 4 - eps, 4 + eps) and inside(t0 / t0c, 16 - eps, 16 + eps)
+          and inside(tc / tcb, 2 - eps, 2 + eps) and inside(tc / tcc, 4 - eps, 4 + eps)
+          and t0.hi < F("0.000172") and tc.hi < F("0.0067"))
+    return ok, ("N=300: chi^-1 <= " + show(t0, 7) + " (T=0), <= " + show(tc, 6)
+                + " (572 nK, centroid), <= " + show(ts, 6) + " (572 nK, single slice) eps0; "
+                "fixed n1D and k*: T=0 bound scales N^-2 (ratios 4, 16), T>0 bound N^-1 (ratios 2, 4). "
+                "Under H1 with N-independent (s, a_*) this forces 0 < a_N - a_* <= bound/s -> 0.")
+
+
+# ---------------------------------------------------------------------------
+# Section D. Hypothesis H1 examined (reviewer point 1)
+# ---------------------------------------------------------------------------
+def chi_positive(strict=True):
+    for en, beta, a in spectra():
+        S, kTchi, m1, _, _ = sumrule_terms(en, beta, a)
+        if strict and kTchi.lo <= 0:
+            return False
+        if not strict and kTchi.hi < 0:
+            return True
+    return strict
+
+
+@check("D1", "exact chi(k) > 0 for every spectrum (Lemma 1): H1 with s > 0 forces a_cell > a_*")
+def _d1():
+    return chi_positive(), "every term a_ml (p_m - p_l)/omega_ml >= 0; total > 0 on all 40 spectra"
+
+
+def landau_cross(s, b4, astar, c, sign=-1):
+    """e(A) = s (a - a_*) A^2 + b4 A^4 ; contrast C_1 = 2A."""
+    a_c = astar + sign * b4 * c * c / (2 * s)
+    A = c / 2
+    de = 2 * s * (a_c - astar) * A + 4 * b4 * A ** 3
+    d2e = 2 * s * (a_c - astar) + 12 * b4 * A * A
+    return a_c, de, d2e
+
+
+@check("D2", "Landau model of a continuous transition: C_1 = c at a_* - b c^2/(2s) < a_*, N-independent, chi_RPA^-1 < 0")
+def _d2():
     ok = True
-    for label, ue in (("u_eff=1", I(1)), ("u_eff=3/2", I(F(3, 2))), ("u_eff=2", I(2)),
-                      ("u_eff=u_MF(44.18)", u_mf(A_EGPE_LOPT)[0])):
-        lo, uc, us = dfs_bracket(ue)
-        rows.append(label + ": centroid " + show(I(lo.lo, uc.hi), 3) + ", single-slice "
-                    + show(I(lo.lo, us.hi), 3))
-        ok = ok and lo.lo > 0
-    return ok, " | ".join(rows)
+    for s in (F(1, 3), F(7, 5), F(2)):
+        for b4 in (F(1, 2), F(3)):
+            for astar in (F(25), F("42.37")):
+                a_c, de, d2e = landau_cross(s, b4, astar, C_TH)
+                chi_inv = s * (a_c - astar)
+                ok = ok and de == 0 and d2e > 0 and a_c < astar and chi_inv == -b4 * C_TH ** 2 / 2
+    return ok, "stationary minimum at A = c/2 exactly; a_* - a_c = b c^2/(2s) contains no N"
 
 
-@check("C4", "Delta_fs bracket overlaps the reported shifts (7.00+-0.95 same cell; 5.19+-0.95)")
-def _c4():
-    lo1, uc1, _ = dfs_bracket(I(1))
-    loM, ucM, _ = dfs_bracket(u_mf(A_EGPE_LOPT)[0])
-    same_cell = (F("6.05"), F("7.95"))
-    lopt = (F("4.24"), F("6.14"))
-    ov1 = lo1.lo <= lopt[1] and uc1.hi >= lopt[0]
-    ovM = loM.lo <= same_cell[1] and ucM.hi >= same_cell[0]
-    # and the u_eff=u_MF bracket contains the whole same-cell central value 7.00
-    cont = loM.hi < F("7.00") < ucM.lo
-    return ov1 and ovM and cont, ("u_eff=1 bracket " + show(I(lo1.lo, uc1.hi), 3)
-                                  + " overlaps [4.24,6.14]; u_eff=u_MF bracket "
-                                  + show(I(loM.lo, ucM.hi), 3) + " contains 7.00")
+# ---- quasi-1D two-mode variational eGPE model (units r0, eps0) -----------
+U_FIX = F(9, 4)                      # sigma^2 / l_perp^2, fixed
+ADD_R0 = F(1, 3)                     # a_dd / r0
+KSTAR = PI * F(1, 10)                # k* = 2 pi / (20 r0)
 
 
-def scaling_ok(power=1):
-    _, u40, _ = dfs_bracket(I(1), N=300, lx_r0=40, nstar=2)
-    _, u80, _ = dfs_bracket(I(1), N=600, lx_r0=80, nstar=4)
-    _, u160, _ = dfs_bracket(I(1), N=1200, lx_r0=160, nstar=8)
-    # centroid upper bound must scale exactly as 1/L (fixed n1D, fixed k*)
-    r1 = u40 / u80
-    r2 = u40 / u160
-    return inside(r1, F(2) ** power - F(1, 10 ** 30), F(2) ** power + F(1, 10 ** 30)) and \
-        inside(r2, F(4) ** power - F(1, 10 ** 30), F(4) ** power + F(1, 10 ** 30)), (u40, u80, u160)
+def q_of(j):
+    """Q-argument q = (j k*)^2 sigma^2 / 2 as an interval."""
+    s2 = M["l2"] * U_FIX
+    return (KSTAR * j).sq() * s2 / 2
 
 
-@check("C5", "finite-size scaling: Delta_fs upper bound = B/L_x at fixed n1D and k*")
-def _c5():
-    ok, (a, b, c) = scaling_ok(1)
-    return ok, ("u_eff=1 centroid upper bound at L_x=40,80,160 r0: " + show(a, 3) + ", "
-                + show(b, 3) + ", " + show(c, 3) + " a0")
+def Qenc(q, h=F(1, 128), T=40):
+    """Rigorous enclosure of Q(q) = q e^q E1(q) = q int_0^inf e^-t/(q+t) dt.
+    g(t) = e^-t/(q+t) is convex and decreasing: midpoint <= int <= trapezoid;
+    tail int_T^inf g <= e^-T/(q+T)."""
+    q = I.c(q)
+    n = int(T / h)
+    eh = exp_I(-h)
+    ehalf = exp_I(-h / 2)
+    trap = I(0)
+    mid = I(0)
+    e = I(1)
+    prev = I(1) / q
+    for i in range(1, n + 1):
+        em = e * ehalf                    # e^{-(i-1/2)h}
+        tm = h * (2 * i - 1) / 2
+        mid = mid + em / (q + tm)
+        e = e * eh                        # e^{-ih}
+        cur = e / (q + h * i)
+        trap = trap + (prev + cur) / 2
+        prev = cur
+    tail = exp_I(-T) / (q + T)
+    lo = mid.lo * h
+    hi = (trap.hi * h) + tail.hi
+    return q * I(rd(lo), ru(hi))
 
 
-@check("C6", "Delta_fs bracket at T = 100 nK (u_eff=1, N=300): shift persists at low T")
-def _c6():
-    t100 = M["tau"](F(1, 10 ** 7))
-    lo, uc, _ = dfs_bracket(I(1), tau=t100)
-    ok = lo.lo > 0
-    return ok, "T = 100 nK: centroid bracket " + show(I(lo.lo, uc.hi), 4) + " a0"
+QK = Qenc(q_of(1))
+Q2K = Qenc(q_of(2))
 
 
-def pimc_vs_mf_bracket(ueff, kappa=2):
-    """PIMC(T) crossing vs a noise-free mean-field T=0 boundary a_*(0):
-    Delta_fs in [4kT/(s kappa N c^2), 4kT/(s N c^2)] (centroid estimator)."""
-    n1d_r0 = F(N_ATOMS, LX_R0)
-    s = I(2 * n1d_r0) / (I.c(ueff) * M["l2"])
-    Nc2 = N_ATOMS * C_TH * C_TH
-    conv = 3 * ADD_A0
-    lo = I(4) * TAU / (s * kappa * Nc2) * conv
-    hi = I(4) * TAU / (s * Nc2) * conv
-    return lo, hi
+@check("D3", "rigorous enclosures of Q(q) = q e^q E1(q) at k* and 2k* (sigma^2 = 9/4 l_perp^2)")
+def _d3():
+    ok = inside(QK, F("0.79"), F("0.81")) and inside(Q2K, F("0.92"), F("0.94"))
+    return ok, ("q(k*) in " + show(q_of(1), 6) + ", Q(k*) in " + show(QK, 6)
+                + "; q(2k*) in " + show(q_of(2), 5) + ", Q(2k*) in " + show(Q2K, 6))
 
 
-@check("C7", "implied window for the bulk shift a_*(T)-a_*(0) = 7.00+-0.95 - Delta_fs (same cell)")
-def _c7():
-    rows = []
+class TwoMode(object):
+    """e(x; a) per particle, psi = sqrt(n1)(sqrt(1-x) + sqrt(2x) cos k* x)."""
+
+    def __init__(self, a_a0, N=N_ATOMS, lx_r0=LX_R0):
+        a = F(a_a0) / (3 * ADD_A0)                # a_s in r0
+        self.n1 = F(N, lx_r0)                     # atoms per r0
+        s2 = M["l2"] * U_FIX
+        self.Ek = KSTAR.sq() / 2
+        pref = I(2) / s2                          # 2/sigma^2 = 4 pi/(2 pi sigma^2)
+        self.V1 = pref * (a + ADD_R0 * (F(1, 2) - F(3, 2) * QK))
+        self.V2 = pref * (a + ADD_R0 * (F(1, 2) - F(3, 2) * Q2K))
+        q5 = 1 + F(3, 2) * (ADD_R0 / a) ** 2
+        a52 = isqrt_I(I(a)) * (a * a)
+        n32 = isqrt_I(I(self.n1)) * self.n1
+        sig3 = isqrt_I(s2) * s2
+        # Lambda = (4/25) gamma_QF n1^{3/2}/(pi sigma^2)^{3/2} = 512/(75 pi) a^{5/2} Q5 n1^{3/2}/sigma^3
+        self.Lam = I(F(512, 75)) * a52 * q5 * n32 / (PI * sig3)
+
+    def chi2inv(self):
+        """2 chi_RPA^-1(k*) of the uniform state = e'(0)."""
+        return self.Ek + 2 * self.n1 * self.V1 + F(15, 2) * self.Lam
+
+    def eprime(self, X):
+        X = I.c(X)
+        one_m = 1 - X
+        m5p = F(15, 4) * (2 * one_m.sq() - X.sq()) / isqrt_I(one_m)
+        return (self.Ek + 2 * self.n1 * self.V1 * (1 - 2 * X)
+                + (self.n1 / 2) * X * self.V2 + self.Lam * m5p)
+
+
+def sign_on(model, lo, hi, want_neg, depth=0):
+    """Certify e'(x) < 0 (want_neg) or > 0 on [lo, hi] by adaptive bisection."""
+    v = model.eprime(I(lo, hi))
+    if (want_neg and v.hi < 0) or ((not want_neg) and v.lo > 0):
+        return True
+    if (want_neg and v.lo >= 0) or ((not want_neg) and v.hi <= 0) or depth > 22:
+        return False
+    m = (lo + hi) / 2
+    return sign_on(model, lo, m, want_neg, depth + 1) and sign_on(model, m, hi, want_neg, depth + 1)
+
+
+def xc_bounds():
+    """x_c solves 2 sqrt(2 x (1-x)) = 0.4, i.e. x (1-x) = 1/50: x_c = (1 - sqrt(23/25))/2."""
+    r = isqrt_I(I(F(23, 25)))            # sqrt(1 - 4/50)
+    xc = (1 - r) / 2
+    return xc.lo, xc.hi
+
+
+A_STAR_LO, A_STAR_HI = F("24.90"), F("24.92")
+A_ONE, A_TWO = F("23.8"), F("24.0")
+
+
+@check("D4", "two-mode model: RPA instability a_* in [24.90, 24.92] a0 (2 chi^-1 changes sign, increasing in a)")
+def _d4():
+    lo = TwoMode(A_STAR_LO).chi2inv()
+    hi = TwoMode(A_STAR_HI).chi2inv()
+    return lo.hi < 0 < hi.lo, ("2chi^-1(24.90) in " + show(lo, 7) + ", 2chi^-1(24.92) in "
+                               + show(hi, 7) + " eps0")
+
+
+def m5_derivative_ok():
+    """M5(c) = c^5 + 10 c^3 (1-c^2) + (15/2) c (1-c^2)^2 ; claim dM5/dx = (15/4)(2c^4-(1-c^2)^2)/c
+    with x = 1 - c^2, i.e. dM5/dc = -(15/2)(2 c^4 - (1-c^2)^2). Polynomial identity, exact."""
+    def poly_mul(p, q):
+        r = [F(0)] * (len(p) + len(q) - 1)
+        for i, x in enumerate(p):
+            for j, y in enumerate(q):
+                r[i + j] += x * y
+        return r
+
+    def add(p, q):
+        n = max(len(p), len(q))
+        return [(p[i] if i < len(p) else 0) + (q[i] if i < len(q) else 0) for i in range(n)]
+    one_m_c2 = [F(1), F(0), F(-1)]
+    M5 = add(add([0, 0, 0, 0, 0, F(1)], poly_mul([0, 0, 0, F(10)], one_m_c2)),
+             poly_mul([0, F(15, 2)], poly_mul(one_m_c2, one_m_c2)))
+    dM5 = [i * M5[i] for i in range(1, len(M5))]
+    rhs = [x * F(-15, 2) for x in add([0, 0, 0, 0, F(2)], [-y for y in poly_mul(one_m_c2, one_m_c2)])]
+    n = max(len(dM5), len(rhs))
+    dM5 += [F(0)] * (n - len(dM5))
+    rhs += [F(0)] * (n - len(rhs))
+    return dM5 == rhs
+
+
+def m5_mean_ok():
+    """<(a + b cos)^5> over a period = a^5 + 5 a^3 b^2 + (15/8) a b^4, using
+    <cos^n> = C(n, n/2)/2^n (n even), 0 (n odd); with a = c, b^2 = 2x this is
+    c^5 + 10 c^3 x + (15/2) c x^2 = M5.  Exact on random rationals."""
+    g = LCG(5)
+    for _ in range(50):
+        a = F(1 + g.nxt(30), 1 + g.nxt(9))
+        b = F(g.nxt(30), 1 + g.nxt(9))
+        mean = sum(F(factorial(5), factorial(n) * factorial(5 - n)) * a ** (5 - n) * b ** n
+                   * (F(factorial(n), factorial(n // 2) ** 2 * 2 ** n) if n % 2 == 0 else 0)
+                   for n in range(6))
+        x = b * b / 2
+        if mean != a ** 5 + 10 * a ** 3 * x + F(15, 2) * a * x * x:
+            return False
+    return True
+
+
+@check("D5", "two-mode model: every minimiser has C_1 > 0.4 for a <= 23.8 a0 and C_1 < 0.4 for a >= 24.0 a0")
+def _d5():
+    xl, xh = xc_bounds()
+    m1 = TwoMode(A_ONE)
+    m2 = TwoMode(A_TWO)
+    neg = sign_on(m1, F(0), xh, True)
+    pos = sign_on(m2, xl, F(1, 3), False)
+    # monotonicity in a: d e'/da = (2/s^2)[2 n1 (1-2x) + (n1/2) x] + Lambda'(a) M5'(x), all >= 0 on [0,1/3]
+    mono = m5_mean_ok() and m5_derivative_ok() and (2 * (1 - F(1, 3)) ** 2 - F(1, 3) ** 2) == F(7, 9) and 1 - 2 * F(1, 3) > 0
+    chi_at_a2 = m2.chi2inv() / 2
+    ok = neg and pos and mono and chi_at_a2.hi < 0
+    return ok, ("x_c in " + show(I(xl, xh), 8) + "; e' < 0 on [0, x_c] at 23.8 a0, e' > 0 on [x_c, 1/3] at 24.0 a0; "
+                "so the C_1 = 0.4 point of the model lies in (23.8, 24.0) a0, at least 0.90 a0 below a_*; "
+                "chi_RPA^-1(24.0 a0) in " + show(chi_at_a2, 7) + " eps0 < 0")
+
+
+def window_for(N, lx_r0):
+    m = TwoMode(A_TWO, N=N, lx_r0=lx_r0)
+    xl, _ = xc_bounds()
+    return m.eprime(I(xl))
+
+
+@check("D6", "mean-field crossing window is the same for N = 300, 600, 1200 at fixed n1D (no 1/L_x approach to a_*)")
+def _d6():
+    w1 = window_for(300, 40)
+    w2 = window_for(600, 80)
+    w3 = window_for(1200, 160)
+    ok = (w1.lo, w1.hi) == (w2.lo, w2.hi) == (w3.lo, w3.hi)
+    return ok, "e'(x_c; 24.0 a0) = " + show(w1, 9) + " eps0 for all three cells"
+
+
+# ---------------------------------------------------------------------------
+# Section E. First-harmonic versus max-min contrast (reviewer point 2)
+# ---------------------------------------------------------------------------
+def sin_I(x, terms=40):
+    x = I.c(x)
+    s = I(0)
+    p = x
+    for n in range(terms):
+        s = s + p * F((-1) ** n, factorial(2 * n + 1))
+        p = p * x * x
+    m = max(abs(x.lo), abs(x.hi))
+    rem = m ** (2 * terms + 1) / factorial(2 * terms + 1)
+    return I(rd(s.lo - rem), ru(s.hi + rem))
+
+
+def cos_I(x, terms=40):
+    x = I.c(x)
+    s = I(0)
+    p = I(1)
+    for n in range(terms):
+        s = s + p * F((-1) ** n, factorial(2 * n))
+        p = p * x * x
+    m = max(abs(x.lo), abs(x.hi))
+    rem = m ** (2 * terms) / factorial(2 * terms)
+    return I(rd(s.lo - rem), ru(s.hi + rem))
+
+
+def trig_profile_stats(coef):
+    """f(theta) = sum_n coef[n] cos(n theta), coef[0] = 1 (mean 1).
+    Returns (first-harmonic contrast C_1 = coef[1], exact f at 0 and pi, sup bound)."""
+    f0 = sum(coef.values())
+    fpi = sum(v * (-1) ** n for n, v in coef.items())
+    bound_hi = coef.get(0, 0) + sum(abs(v) for n, v in coef.items() if n > 0)
+    bound_lo = coef.get(0, 0) - sum(abs(v) for n, v in coef.items() if n > 0)
+    return coef.get(1, F(0)), f0, fpi, bound_hi, bound_lo
+
+
+@check("E1", "no lower bound on C_1 from C_mm: f = 1 + C cos 2y has C_mm = C and C_1 = 0")
+def _e1():
     ok = True
-    for label, ue in (("u_eff=1", I(1)), ("u_eff=u_MF(44.18)", u_mf(A_EGPE_LOPT)[0])):
-        lo, hi = pimc_vs_mf_bracket(ue)
-        blo = F("6.05") - hi.hi
-        bhi = F("7.95") - lo.lo
-        rows.append(label + ": Delta_fs in " + show(I(lo.lo, hi.hi), 3) + " -> bulk shift in "
-                    + show(I(blo, bhi), 3) + " a0 (before eGPE-vs-exact correction)")
-        ok = ok and blo < bhi
-    lo, hi = pimc_vs_mf_bracket(u_mf(A_EGPE_LOPT)[0])
-    ok = ok and (F("6.05") - hi.hi) < 0      # zero bulk shift is not excluded
-    return ok, " | ".join(rows)
+    for C in (F(1, 10), F(2, 5), F(9, 10)):
+        c1, f0, fpi, bh, bl = trig_profile_stats({0: F(1), 2: C})
+        fquarter = 1 - C                       # cos(2 * pi/2) = -1
+        cmm = (bh - fquarter) / (bh + fquarter)
+        ok = ok and c1 == 0 and f0 == bh and fquarter == bl and cmm == C
+    return ok, "C_mm = 0.4 with C_1 = 0 (and C_mm = 0.1, 0.9 likewise)"
+
+
+@check("E2", "no upper bound on C_mm from C_1: f = 1 + 2A cos y + (1-2A) cos 3y >= 0 has C_mm = 1, C_1 = 2A")
+def _e2():
+    ok = True
+    for A in (F(1, 20), F(1, 10), F(1, 5), F(1, 4)):
+        c1, f0, fpi, bh, bl = trig_profile_stats({0: F(1), 1: 2 * A, 3: 1 - 2 * A})
+        cmm = (bh - fpi) / (bh + fpi)
+        ok = ok and bl == 0 and fpi == 0 and f0 == bh == 2 and cmm == 1 and c1 == 2 * A
+    return ok, "C_1 = 0.1, 0.2, 0.4, 0.5 all with C_mm = 1"
+
+
+def histograms(count=120, seed=15898):
+    g = LCG(seed)
+    out = []
+    for _ in range(count):
+        B = [6, 8, 12, 16][g.nxt(4)]
+        h = [F(g.nxt(20)) for _ in range(B)]
+        if sum(h) == 0:
+            h[0] = F(1)
+        mean = sum(h) / B
+        out.append([x / mean for x in h])
+    return out
+
+
+def hist_c1(h):
+    """|first Fourier coefficient| of a piecewise-constant profile on B equal bins (x2 = C_1)."""
+    B = len(h)
+    re = I(0)
+    im = I(0)
+    for b, v in enumerate(h):
+        th = PI * F(2 * b + 1, B)
+        re = re + cos_I(th) * v
+        im = im + sin_I(th) * v
+    mod = isqrt_I((re.sq() + im.sq()) * F(1, B * B))
+    sinc = sin_I(PI / B) / (PI / B)
+    return 2 * mod * sinc
+
+
+def lemma6_ok(kind="ok"):
+    for h in histograms():
+        fmax, fmin = max(h), min(h)
+        cmm = (fmax - fmin) / (fmax + fmin)
+        c1 = hist_c1(h)
+        if kind == "ok":
+            if cmm == 1:
+                continue
+            if (4 * cmm / (PI * (1 - cmm)) - c1).lo < 0:
+                return False
+        elif kind == "lower":                 # mutated: C_1 >= C_mm / 2
+            if (c1 - cmm / 2).hi < 0:
+                return False
+    if kind == "lower":
+        c1, f0, fpi, bh, bl = trig_profile_stats({0: F(1), 2: F(2, 5)})
+        if c1 < F(2, 5) / 2:
+            return False
+    return True
+
+
+@check("E3", "Lemma 6 (one-sided): C_1 <= 4 C_mm/(pi (1 - C_mm)) on 120 random histograms")
+def _e3():
+    up = 4 * C_TH / (PI * (1 - C_TH))
+    return lemma6_ok(), ("so C_mm = 0.4 only gives C_1 in [0, " + dec_up(up.hi, 4)
+                         + "]; the lower end 0 is attained (E1): no two-sided relation exists")
+
+
+@check("E4", "inside the two-mode ansatz only: C_mm = C_1/(1+x) (a model-restricted two-sided relation)")
+def _e4():
+    ok = True
+    for c, s in ((F(12, 13), F(5, 13)), (F(24, 25), F(7, 25)), (F(15, 17), F(8, 17))):
+        x = s * s
+        # f = (c + sqrt2 s cos)^2: max (c+sqrt2 s)^2, min (c-sqrt2 s)^2 ; C_mm / C_1 = 1/(c^2 + 2 s^2)
+        ratio = F(4) / (2 * c * c + 4 * s * s) / 2
+        ok = ok and x <= F(1, 3) and ratio == 1 / (1 + x) and c * c + s * s == 1
+    return ok, "C_mm/C_1 = 1/(1+x) in [3/4, 1] for x <= 1/3; this does not transfer to the paper's histograms"
 
 
 # ---------------------------------------------------------------------------
@@ -744,7 +1129,7 @@ def _n3():
     return rounds_to_02978(2271)
 
 
-@mutant("N4", "coth upper bound 1 + y^2/3 replaced by 1 + y^2/6 (i.e. x^2/24 in h)")
+@mutant("N4", "coth upper bound 1 + y^2/3 replaced by 1 + y^2/6 (Phi(s) <= s + 1/6)")
 def _n4():
     return coth_coeff_ok(F(1, 6))
 
@@ -779,30 +1164,92 @@ def _n10():
     return A_PIMC - A_EGPE_LX40 == F("7.10")
 
 
-@mutant("N11", "finite-size bound scaling as 1/L^2 instead of 1/L")
+@mutant("N11", "pi replaced by 22/7 must fail the pi enclosure")
 def _n11():
-    return scaling_ok(2)[0]
-
-
-@mutant("N12", "pi replaced by 22/7 must fail the pi enclosure")
-def _n12():
     return inside(I(F(22, 7)), F("3.14159265358979"), F("3.14159265358980"))
 
 
-@mutant("N13", "h-bound with 1 + x^2/24 must fail on the grid")
-def _n13():
+@mutant("N12", "h-bound with 1 + x^2/24 must fail on the grid")
+def _n12():
     return h_bounds_ok(F(1, 24))
 
 
-@mutant("N14", "ratio claim kappa=2 threshold ratio < 0.04 must fail")
-def _n14():
+@mutant("N13", "ratio claim kappa=2 threshold ratio < 0.04 must fail")
+def _n13():
     E = Ek(2)
     c0, cs, _, _ = thresholds(N_ATOMS, C_TH, TAU, E, 2)
     return (cs / c0).hi < F("0.04")
 
 
+@mutant("N14", "[pt 3] T=0 Falk-Bruch form S <= sqrt(E_k chi/2) applied at T > 0 (Phi(s) -> sqrt(s))")
+def _n14():
+    return fb_ok(phi=lambda r: isqrt_I(r))[0]
+
+
+@mutant("N15", "[pt 3] Duhamel product with a wrong factor 1/2: (A,A) = kT chi/2")
+def _n15():
+    return duhamel_ok(F(1, 2))
+
+
+@mutant("N16", "[pt 3] Thm 1 upper read as g <= b + c/6 (i.e. E_k/(3kT))")
+def _n16():
+    return reductions_ok("bad")
+
+
+@mutant("N17", "[pt 1] some exact spectrum has chi(k) < 0 (needed for chi^-1 = s(a_s - a_*) below a_*)")
+def _n17():
+    return chi_positive(strict=False)
+
+
+@mutant("N18", "[pt 1] Landau crossing above a_*: a_c = a_* + b c^2/(2s) is a stationary minimum")
+def _n18():
+    a_c, de, d2e = landau_cross(F(2), F(3), F(25), C_TH, sign=+1)
+    return de == 0 and d2e > 0
+
+
+@mutant("N19", "[pt 1] two-mode crossing at or above a_*: e' < 0 on [0, x_c] at a = 24.90 a0")
+def _n19():
+    _, xh = xc_bounds()
+    return sign_on(TwoMode(A_STAR_LO), F(0), xh, True)
+
+
+@mutant("N20", "[pt 1] chi_RPA^-1 >= 0 at the two-mode crossing window edge a = 24.0 a0")
+def _n20():
+    return TwoMode(A_TWO).chi2inv().lo >= 0
+
+
+@mutant("N21", "[pt 1] crossing window moves with L_x: e'(x_c; 24.0) at N=600, L=80 differs from N=300")
+def _n21():
+    a, b = window_for(300, 40), window_for(600, 80)
+    return (a.lo, a.hi) != (b.lo, b.hi)
+
+
+@mutant("N22", "[pt 1] H1 T=0 window scales as N^-1 instead of N^-2")
+def _n22():
+    t0 = pin_bounds(300)[0]
+    t0b = pin_bounds(600, lx_r0=80, nstar=4)[0]
+    return inside(t0 / t0b, F(2) - F(1, 10 ** 30), F(2) + F(1, 10 ** 30))
+
+
+@mutant("N23", "[pt 2] two-sided relation C_1 >= C_mm/2 for all profiles")
+def _n23():
+    return lemma6_ok("lower")
+
+
+@mutant("N24", "[pt 2] upper bound C_mm <= 2 C_1 for all profiles")
+def _n24():
+    c1, f0, fpi, bh, bl = trig_profile_stats({0: F(1), 1: F(1, 10), 3: F(9, 10)})
+    cmm = (bh - fpi) / (bh + fpi)
+    return cmm <= 2 * c1
+
+
+@mutant("N25", "[model] Q(k*) < 0.79")
+def _n25():
+    return QK.hi < F("0.79")
+
+
 def main():
-    print("PC-5718 (PC-005718) verifier -- exact rational / interval arithmetic, stdlib only")
+    print("PC-5718 (PC-005718) verifier, revision 1 -- exact rational / interval arithmetic, stdlib only")
     print("Contributor: Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu")
     print("-" * 78)
     npass = 0
