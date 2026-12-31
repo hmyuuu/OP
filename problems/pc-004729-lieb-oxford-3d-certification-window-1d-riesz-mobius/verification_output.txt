@@ -1,0 +1,46 @@
+PC-4729 partial-result verifier (stdlib, dyadic interval arithmetic, PREC=320 bits)
+pi in [3.141592653589793238462643383279, 3.141592653589793238462643383279]
+log 2 in [0.693147180559945309417232121458, 0.693147180559945309417232121458]
+
+=== main checks ===
+PASS A1 ion-sphere C0=(9/10)(4pi/3)^(1/3) in (1.45079,1.45081) :: [1.45079275, 1.45079275]
+PASS A2 bcc value (0.9-0.004071)(4pi/3)^(1/3) in (1.44422,1.44424), >1.4442 :: [1.44422953, 1.44423114]
+PASS A3 width C0-(-zeta_BCC(1)) of the 3D window in (0.00656,0.00657) :: [0.00656161, 0.00656322]
+PASS A4 relative excess (C0-bcc)/bcc in (0.44%,0.46%) :: [0.004543, 0.004544]
+PASS A5 lambda-units: C0/A3<1.9644 and bcc/A3>1.9554 (Palsson's numbers) :: [1.964356, 1.964356]
+PASS A6 A3=(3/4)(3/pi)^(1/3) in (0.7385,0.7386); 1.91175*A3>1.4119 (Seidl et al.) :: [0.738558, 0.738558]
+PASS A7 (3/5)(9pi/2)^(1/3) == (9/10)(4pi/3)^(1/3) exactly (both = (243 pi/250)^(1/3))
+PASS A8 certification window C0-1.448106085297 in (0.002686,0.002688); (W-bcc)/bcc in (0.2682%,0.2685%); SVG16 trial 1.4119 short by >0.0362 :: [0.00268667, 0.00268667]
+PASS B1 Mobius identity exact on 300 random rational maps/points
+PASS B1' Mobius covariance bookkeeping (N-1)/2 = N/2-1/2, N<=300
+PASS B2 Cauchy/circle first-order coefficient = (1/2)log(2pi), all N<=400
+PASS B3 prod_{m<N} 2sin(pi m/N) = N for 2<=N<=40 (interval width<1e-60)
+PASS B4 sum_m cos(2pi jm/N) = N[N|j]-1 and Fejer sum = r(N-r), N<=18, k<=3N
+PASS B5 Fejer polynomial identity exact in Chebyshev basis, k<=50; mean=k
+PASS B6 Hessian H_N(k)=(N/8)[k(N-k)-r(N-r)]: =0 for 1<=k<=N, <0 for k>N (N<=200,k<=10N)
+PASS C1 zeta(1/2) in (-1.46036,-1.46035) [Euler-Maclaurin, rigorous tail] :: [-1.460354667, -1.460354349]
+PASS C2 Euler-Maclaurin gives zeta(0) = -1/2 exactly (f''=0)
+PASS C3 R_1^C(1/2)=pi^(3/2)/4 (two evaluations agree) and < -zeta(1/2) :: [1.392081999, 1.392081999]
+PASS C4 U_1(1/2)=Gamma(1/4)/(2Gamma(3/4)) in (1.4793,1.4794) > -zeta(1/2); reflection check :: [1.479337559, 1.479337559]
+PASS C5 d/ds log R_1^C and d/ds log U_1 at s=0 both equal log(2pi)
+PASS C6 uniform-interval floating-lattice ratios (s=1/2) increase in N and stay < -zeta(1/2), N<=64 :: R(64) in [1.457269, 1.457269]
+
+=== negative controls (each mutated claim must FAIL) ===
+PASS mutation A_C0_below_bcc             -> check A1   FAILED as required
+PASS mutation A_LN_form                  -> check A7   FAILED as required
+PASS mutation A_window_empty             -> check A8   FAILED as required
+PASS mutation B1_wrong_weight            -> check B1   FAILED as required
+PASS mutation B1_wrong_entropy_factor    -> check B1'  FAILED as required
+PASS mutation B2_target_logpi            -> check B2   FAILED as required
+PASS mutation B2_entropy_factor_one      -> check B2   FAILED as required
+PASS mutation B3_product_N_plus_1        -> check B3   FAILED as required
+PASS mutation B4_no_mod_reduction        -> check B4   FAILED as required
+PASS mutation B5_fejer_mean_2k           -> check B5   FAILED as required
+PASS mutation B6_term3_factor            -> check B6   FAILED as required
+PASS mutation C_zeta_positive            -> check C1   FAILED as required
+PASS mutation C_cauchy_beats_ueg         -> check C3   FAILED as required
+PASS mutation C_hls_slope_logpi          -> check C5   FAILED as required
+PASS mutation C_lattice_above_ueg        -> check C6   FAILED as required
+
+summary: 36/36 records pass; 15/15 mutations detected
+OVERALL: ALL CHECKS PASSED
