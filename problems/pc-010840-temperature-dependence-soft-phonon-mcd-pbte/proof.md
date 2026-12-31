@@ -7,7 +7,8 @@
 The question is why the area contrast of the circular TO peaks changes with temperature. A large change in peak height could come from the lifetime alone. Even the area of a finite part of a line can change when weight moves across its endpoints. The following results use two observables from the same experiment, the reported contrast and the frequency-resolved conductivities. They give different tests.
 
 * For a single optically active response with arbitrary scalar dressing and a constant gyroscopic term, I derive a sharp full-area bound and a local bound using just two weighted integrals on a finite interval. The latter allows unlimited unseen spectral weight and needs no extrapolation to zero frequency.
-* A reciprocal kinetic coupling to a cyclotron band gives a simple approximate fit to the ten contrasts. I derive a minimum change in carrier density for a density-only version. I also prove a sign constraint on the **exact total** conductivity. Under the specified conditions the sign fails on the low-frequency side of the 250 K line. The failure persists when the scattering rate is allowed to vary freely.
+* A reciprocal kinetic coupling to a cyclotron band gives a simple approximate fit to the ten contrasts through its **local approximation (10)**. I derive a minimum change in carrier density for a density-only version of (10). I then evaluate the **exact response (9)** with stated parameters. With an area rule local to the line it reproduces the contrasts about as well as (10). With the full positive-frequency area it does not. At the parameters that fit, the same exact conductivity is far above the plotted curves away from the line. No mixing in the scan gives both. So the fit belongs to (10) and to local area rules, not to the model as a whole.
+* I also prove a sign constraint on the exact total conductivity (9) on the low-frequency side of the 250 K line. The plotted curves have the opposite sign there. The difference is 0.835 pt in the figure, below the 1.5 pt stroke width, and the source gives no uncertainty. The paper's own vertex picture with equal widths predicts the same sign as (9). So this test does not discriminate the carrier model. It is a tension with the plotted curves.
 
 These are conditional exclusions and a testable explanation of how a misleadingly good fit can arise. No unique microscopic origin is inferred. Sections 2 and 3 allow no helicity-dependent optical vertex. Sections 4 to 6 put one back through the induced carrier current.
 
@@ -19,7 +20,7 @@ $$
 D=\frac{S_R-S_L}{S_R+S_L},\qquad S_s=\text{area attributed to the phonon in channel }s .
 $$
 
-The source is [the PRL article](https://doi.org/10.1103/PhysRevLett.128.075901), specifically [the public v2 PDF](https://arxiv.org/pdf/2107.07616v2), pp. 2–4, Figs. 2(d), 3(a–c) and Eqs. (4)–(6). The [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1874190) has the same plotted line paths. The film is about 1.6 μm thick on (111) BaF₂. The points at 9 T use the area convention. The frequency $f$ below is the zero-field fitted TO frequency. The splitting plot is at **50 K**, a temperature absent from the contrast plot.
+The source is [the PRL article](https://doi.org/10.1103/PhysRevLett.128.075901), specifically [the public v2 PDF](https://arxiv.org/pdf/2107.07616v2), pp. 2–4, Figs. 2(d), 3(a–c) and Eqs. (4)–(6). The [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1874190) has the same plotted line paths. Its page 4 contains the six 9 T paths of Fig. 3(a) with identical vertices and transforms. The film is about 1.6 μm thick on (111) BaF₂. The points at 9 T use the area convention. The paper states only: "We used the area under the phonon peak for σR,L." The frequency $f$ below is the zero-field fitted TO frequency. The splitting plot is at **50 K**, a temperature absent from the contrast plot. The v2 PDF and the accepted manuscript contain no Supplemental Material. The publisher's supplement page returned HTTP 401 to my request, so I did not read it.
 
 ### Reconstructing the numerical input
 
@@ -30,6 +31,8 @@ To audit them independently, trace pages 2 and 3 with `mutool draw -F trace`, nu
 * `MARKS` contains the midpoint of each vertical bar in Fig. 3(b), strokes 49–58, and its counterpart in the upper half of Fig. 2(d), strokes 133, 134, 136–143. Stroke 135 is at 50 K. Map the two $x$ coordinates to $250(x_3-349.234)/73.8103$ and $75+175(x_2-381.6058)/54.2901$ kelvin. Each pair matches the listed integer temperature to within 0.002 K in plot coordinates. Convert $D=(336.174-y_3)/307.338$ and $f=0.5+(252.7458-y_2)/105.59075$. The plotted half-bars are about 0.010 and 0.001 THz respectively. No coverage probability or independence is assigned.
 * `LINES` uses Fig. 3(a) strokes 31, 33, 35 for R and 12, 14, 16 for L, ordered by increasing temperature. Each list stores the starting ordinate $y_0$ and integer offsets $(u,v)$ in thousandths of a point from the initial vertex, outward and upward. The first abscissas are 465.5361 and 440.6719. The 0.5 THz ticks are 467.0028 and 439.2052. Thus $\nu=0.5+0.3(u/1000-1.4667)/37.5485$ and $P=(201.34761-y_0+v/1000)/16.03614$. Keep vertices through the first past 1.24 THz. Use the straight drawn segments, including the small negative portion of L at 25 K. There is no clipping of negative ordinates, baseline fit or frequency extrapolation.
 * In Fig. 3(c) the two bar centers at 9 T have $x=509.4242$ and $y=330.4424,305.8738$ (strokes 101 and 105). A 0.04 THz span is 61.8548 points. Thus the plotted R frequency is lower by about 0.01589 THz. I test a gyroscopic coefficient up to 0.020 THz, a round scale above this reference. A coefficient bound at other temperatures is an assumption. With general dressing even the relation between coefficient and frequency splitting needs a model.
+* `WIDTHS` uses the error bars of $\Gamma_{\rm TO}$ in the lower half of Fig. 2(d), page 2 strokes 194–202. Each stroke starts at the lower end of a bar and rises by the listed length. Map $x$ to $10+240(x-355.5361)/82.475$ kelvin, from the ticks at 10 and 250 K. The 75 and 150 K ticks agree. Each bar matches its integer temperature to within 0.002 K. Convert the bar midpoint $y$ to $\Gamma_{\rm TO}=(313.674-y)/214.223$ THz, from the ticks at 0, 0.1 and 0.2 THz. The panel has no 225 K point. I use the mean of the 200 and 250 K values. The paper obtains these widths from Fano fits at 0 T.
+* `ZERO_FIELD_250` stores the dashed 0 T paths at 250 K, strokes 34 (R panel) and 15 (L panel), in the `LINES` format. All six 9 T paths have a 1.5 pt stroke. The dashed paths have a 1 pt stroke.
 
 For a segment clipped to $[l,h]$ with interpolated endpoints $A,B$, its integrals against $1,\nu$ are $(h-l)(A+B)/2$ and $(h-l)((2l+h)A+(l+2h)B)/6$ by direct integration. For illustration, integrating each whole displayed trace on the common subinterval $[0.50,1.24]$ gives the following results.
 
@@ -166,6 +169,8 @@ With unknown sign take the smaller. Here are the results for $h=0.80$ THz and $G
 
 The first band tests the high-frequency flank. It forces an error above 0.0407 kS/cm for a single sector and above 0.0354 for the common-sign mixture. Even the small negative L ordinates in the figure are allowed for by (5). The wider band includes the peak. These numbers are lower bounds on discrepancy from the **drawn curves**. They are not statistical rejections. A helicity-odd background, a change of optical charge, or nonlinear processing of a windowed transmission can all evade the model. The field-dependent coupling in Eq. (4) of the PRL is outside (1) when it affects the weights.
 
+The same size caveat as in Section 6 applies here. In Fig. 3(a) one kS/cm is 16.03614 pt. The single-sector bound 0.04077 kS/cm is 0.654 pt, less than the 1.5 pt stroke width of the 9 T paths. The source gives no uncertainty for these paths. Inside this band the drawn 25 K L path falls to $-0.026933$ kS/cm at 0.7568 THz, which no passive response can produce. So the flank bound is a discrepancy from the drawn coordinates of the same order as a demonstrated error of the drawn curves. It is not a demonstrated discrepancy from the measured conductivity.
+
 ## 4. Two ways to reproduce a large part of the temperature trend
 
 First use the paper's effective amplitudes as an on-shell parametrization, absorbing the 9 T field into $u=h_{\rm eff}H/Z^*$. If all other area factors are common and $u$ is real,
@@ -232,7 +237,7 @@ $$
 
 Here and below the real part is taken **after** squaring. The symmetric integral is a definition in the local approximation, with no assertion of convergence of the odd piece on a half-line. The direct background, finite bandwidth and derivative effects can matter experimentally. For $x\ll1$ and weak dressing the leading contrast is $2pd/(1+y^2)$, so increasing scattering can outweigh the increase of $f$ with temperature.
 
-For a reproducible comparison take $c=3.75$ THz and $d=0.72$ as illustrative scales, motivated by extrapolating the other film's light cyclotron mass and its approximate 0.86/0.14 projected weights. Choose
+For a reproducible comparison take $c=3.75$ THz and $d=0.72$ as illustrative scales, motivated by extrapolating the other film's light cyclotron mass and its approximate 0.86/0.14 projected weights. Its Supplement S2 B gives $m_c=(0.067\pm0.003)m_e$, which gives 3.76 THz at 9 T, and Sec. S3 gives $f_+=0.859$, $f_-=0.141$. Choose
 
 $$
 ar d/c=0.35\ {\rm THz}^{-1},\qquad
@@ -240,22 +245,85 @@ ar d/c=0.35\ {\rm THz}^{-1},\qquad
 \tag{11}
 $$
 
-These three adjustable numbers were selected by an exploratory search on these same ten points. In particular, a grid for the amplitude coefficient from 0.25 to 0.55 by 0.01, the scattering offset from 0 to 90 K by 5 K and its divisor from 60 to 130 K by 5 K gave (11) using maximum absolute error. The certificate evaluates this specific choice without assuming optimality. They are not measured scattering parameters. The product $ar=0.35c/d$ in THz units exceeds one, which is possible because $r$ need not be small. The separate $a,r$ are unconstrained by (10) at fixed product. In particular, the fit does not establish that the required Drude background or splitting is reasonable.
+These three adjustable numbers were selected by an exploratory search on these same ten points. In particular, a grid for the amplitude coefficient from 0.25 to 0.55 by 0.01, the scattering offset from 0 to 90 K by 5 K and its divisor from 60 to 130 K by 5 K gave (11) using maximum absolute error. The certificate evaluates this specific choice without assuming optimality. They are not measured scattering parameters. The product $ar=0.35c/d$ in THz units exceeds one, which is possible because $r$ need not be small. The separate $a,r$ are unconstrained by (10) at fixed product. In particular, the fit does not establish that the required Drude background or splitting is reasonable. The exact evaluation below shows that at these scales the required carrier background is far above the drawn spectra.
 
-| K | $f$ (THz) | Fig. 3(b) | $C/f^2$ in (6) | (10)–(11) |
-|---:|---:|---:|---:|---:|
-|12|0.502929|0.265928|0.272183|0.279426|
-|25|0.527343|0.276875|0.248374|0.260338|
-|75|0.634765|0.168246|0.172841|0.183845|
-|100|0.683593|0.157653|0.149319|0.152013|
-|125|0.747070|0.118703|0.125232|0.129552|
-|150|0.781249|0.104614|0.114588|0.107762|
-|175|0.820312|0.104838|0.103995|0.091599|
-|200|0.859374|0.078060|0.094800|0.078969|
-|225|0.898437|0.084923|0.086767|0.068949|
-|250|0.932616|0.054811|0.080545|0.060567|
+| K | $f$ (THz) | Fig. 3(b) | $C/f^2$ in (6) | (10)–(11) | $\Gamma_{\rm TO}$ (THz) | (9), chord rule |
+|---:|---:|---:|---:|---:|---:|---:|
+|12|0.502929|0.265928|0.272183|0.279426|0.039197|0.274599|
+|25|0.527343|0.276875|0.248374|0.260338|0.046320|0.256262|
+|75|0.634765|0.168246|0.172841|0.183845|0.081079|0.183137|
+|100|0.683593|0.157653|0.149319|0.152013|0.094517|0.151918|
+|125|0.747070|0.118703|0.125232|0.129552|0.111752|0.129903|
+|150|0.781249|0.104614|0.114588|0.107762|0.129912|0.108375|
+|175|0.820312|0.104838|0.103995|0.091599|0.150711|0.092361|
+|200|0.859374|0.078060|0.094800|0.078969|0.186993|0.080049|
+|225|0.898437|0.084923|0.086767|0.068949|0.211621|0.070005|
+|250|0.932616|0.054811|0.080545|0.060567|0.236250|0.061557|
 
 Root mean square errors, with equal weights and divisor 10, are 0.072629 for the best constant (the mean), 0.014250 for the susceptibility proxy and 0.011501 for (10)–(11). The last maximum error is about 0.01653646, larger than a plotted half-bar. These are descriptive in-sample errors for models with different numbers of parameters.
+
+**This fit is a property of the local approximation (10).** Equation (10) uses only the product $ar$, the ratio $\gamma/c$ and a vertex frozen at $f$. It fixes neither $a$, $r$, $f_b$ nor $\kappa$. It also assumes that the reported area is the symmetric Lorentzian area of the phonon pole. The next two subsections test what the exact response (9) does with stated values of these quantities. The last column of the table anticipates the result.
+
+### Does the exact response (9) give the same contrasts?
+
+**Parameters.** Keep $c=3.75$ THz, $d=0.72$, $\gamma=c(T+30\ {\rm K})/(90\ {\rm K})$ and $ar=0.35c/d=175/96$ from (11). Take $a=1/5$, so $r=875/96\approx9.114583$. Take $f_b=f$, the 0 T frequency from Fig. 2(d). Take $\kappa=\Gamma_{\rm TO}$, the 0 T Fano width from Fig. 2(d), as tabulated above. For the damped oscillator $1/D_p$ the full width at half maximum of $\operatorname{Re}\sigma$ is exactly $\kappa$. The value $a=1/5$ is the best of $a=0.1,0.2,\dots,0.9$ under the chord rule below. It was selected on these same ten contrasts.
+
+**Evaluation.** Multiply (9) by its denominators. With $z=\nu+i\gamma$ and $E=\nu^2-f_b^2+i\kappa\nu$,
+
+$$
+\frac{\sigma_s}{iF}=\frac{N_s}{Q_s},\qquad
+Q_s=E(z^2-c^2)-a^2\nu^3(z+sdc),\qquad
+N_s=\nu(z^2-c^2)+\big(r^2E-2ar\nu^2\big)(z+sdc).
+\tag{9a}
+$$
+
+After multiplying numerator and denominator by $\nu$, this is the Schur-complement identity that the verifier expands as integer polynomials. $Q_s$ is a quartic in $\nu$ with leading coefficient $1-a^2$, and $N_s$ is a cubic. For every case below all four roots of $Q_s$ lie in the lower half-plane. Partial fractions $N_s/Q_s=\sum_k\rho_k/(\nu-\nu_k)$ give every integral of $P_s=-F\operatorname{Im}(N_s/Q_s)$ on a real interval in closed form with principal complex logarithms. Each $\nu-\nu_k$ keeps a constant nonzero imaginary part along the interval, so the branch is continuous. For the half-line, $\sum_k\rho_k=(1+r^2-2ar)/(1-a^2)$ is real. So the logarithm of the cutoff drops out of the imaginary part and $\int_0^\infty P_s\,d\nu=F\operatorname{Im}\sum_k\rho_k\operatorname{Log}(-\nu_k)$. The verifier does this in double precision. At 25 and 250 K it also compares $N_s/Q_s$ with (9) as written and the window integrals with 64-panel, 40-point Gauss–Legendre quadrature. Both agree to better than $10^{-10}$. These are numerical diagnostics, not certificates.
+
+**Area rules.** Three rules act on the exact $P_s$:
+
+* *Chord rule.* $S_s=\int_{f-2\kappa}^{f+2\kappa}P_s\,d\nu$ minus the area under the straight line that joins $P_s(f\pm2\kappa)$. Here $P_s$ is the exact total, including the carrier term. This mimics a peak area above a local linear baseline.
+* *Exact-pole rule.* $S_s=\pi\operatorname{Re}\rho_s$ at the root of $Q_s$ nearest $f-i\kappa/2$. This is the symmetric Lorentzian area of the exact pole. Equation (10) is its limit with the vertex frozen at $f$ and the common slope 2.
+* *Full rule.* $S_s=\int_0^\infty(P_s-\operatorname{Re}\,iFr^2C_s)\,d\nu$, all positive-frequency weight of (9) minus its first term.
+
+| K | (10) | (9) chord | (9) exact pole | (9) full |
+|---:|---:|---:|---:|---:|
+|12|0.279426|0.274599|0.276531|0.073534|
+|25|0.260338|0.256262|0.258338|0.067301|
+|75|0.183845|0.183137|0.183899|0.042921|
+|100|0.152013|0.151918|0.152251|0.032263|
+|125|0.129552|0.129903|0.129896|0.026066|
+|150|0.107762|0.108375|0.107999|0.019043|
+|175|0.091599|0.092361|0.091735|0.014380|
+|200|0.078969|0.080049|0.078985|0.011616|
+|225|0.068949|0.070005|0.068844|0.009043|
+|250|0.060567|0.061557|0.060340|0.006883|
+
+The RMS errors against Fig. 3(b) are 0.011498 (chord, maximum 0.020612), 0.011527 (exact pole, maximum 0.018537) and 0.122034 (full, maximum 0.209574). With chord windows $f\pm\kappa$, $f\pm3\kappa$ and $f\pm5\kappa$ they are 0.011728, 0.011523 and 0.014693.
+
+So the exact response reproduces the ten contrasts about as well as (10) when the area is local to the line. It fails by a factor of ten in RMS error when the area includes the broad interference with the carrier band. The paper does not say which area it used beyond "the area under the phonon peak". The agreement is therefore conditional on a local area rule.
+
+**Theorem 4 hypotheses.** At 250 K this realization has $0<a=1/5<1$, $r=9.114583\ge1$, $0<d=0.72\le1$ with the larger cyclotron residue in R, $c=3.75\ge2.50$, $f_b=0.932616\ge0.89$, $\kappa=0.236250\ge0$ and $\gamma=11.666667\ge0$, all in THz where dimensional. The verifier checks these as exact rationals. All hypotheses hold, so (14) applies. As a consistency check, $P_R-P_L$ on a 0.001 THz grid on $[0.60,0.70]$ has minimum $0.316639F$, which is positive.
+
+### The same exact realization and the plotted spectra
+
+The chord rule removes a local linear baseline, so it is largely blind to how much carrier conductivity lies under the line. Figure 3(a) is not. At 25 K define the off-line ratio as the mean of $P_s$ on $[1.10,1.24]$ THz divided by the highest $P_s$ near the line. For the drawn curves, with the highest vertex, it is 0.013829 (R) and 0.004437 (L). For (9) the highest value is taken on a 401-point grid on $f\pm2\kappa$. The scan over $a$, at the fixed product $ar$ of (11), gives:
+
+| $a$ | $r$ | RMSE, chord rule | 25 K ratio R | 25 K ratio L |
+|---:|---:|---:|---:|---:|
+|0.1|18.229167|0.011919|0.7743|0.6035|
+|0.2|9.114583|0.011498|0.3512|0.3013|
+|0.3|6.076389|0.012588|0.1772|0.1618|
+|0.4|4.557292|0.016014|0.0995|0.0960|
+|0.5|3.645833|0.021677|0.0597|0.0611|
+|0.6|3.038194|0.028867|0.0370|0.0406|
+|0.7|2.604167|0.036838|0.0233|0.0274|
+|0.8|2.278646|0.044861|0.0147|0.0186|
+|0.9|2.025463|0.052176|0.0093|0.0125|
+
+The RMS error is at most 0.0126 only for $a\le0.3$. There the off-line ratio is at least 12 times the drawn value in R and 36 times in L. The R ratio comes within 10% of the drawn value only for $a\ge0.8$, where the RMS error is at least 0.0448. The cause is simple. The first term of (9), $r^2C_s$, has $r^2$ times the spectral weight of the bare phonon response $1/D_p$. In the scan a good contrast fit needs $a\le0.3$, hence $r\ge6.076$ and $r^2\ge36.9$. Figure 2(b) shows a similarly small off-line conductivity at 0 T.
+
+**Consequence.** No value of $a$ in this scan reproduces both the ten contrasts and the off-line level of the drawn 25 K curves. The ten-contrast fit is therefore attributed to (10), and to the exact-pole and chord rules that see only the neighborhood of the line. It is not a property of the model's full exact conductivity at the same parameters. This comparison assumes that Fig. 3(a) shows the total film conductivity with no subtracted background. It is conditional on $c$, $d$, $\gamma(T)$ and $ar$ from (11), $f_b=f$ and $\kappa=\Gamma_{\rm TO}$. It is a floating-point scan on a grid of $a$, not a proof for every $a$. Unlike the low-side sign in Section 6, the mismatch is large in the figure: at $a=0.2$ the predicted 25 K off-line level in R, scaled to the drawn R maximum of 6.6185 kS/cm, is 2.324 kS/cm against a drawn 0.0915 kS/cm. The difference is about 36 pt.
+
 ## 5. How much could density alone do?
 
 ### Theorem 3
@@ -311,11 +379,11 @@ $$
 >3.044 .
 $$
 
-Here $f_{250}>0.93$ and $f_{25}<0.53$. This proves the result uniformly over scattering rates. A carrier density that is constant or grows on warming cannot supply the fall on these assumptions. Varying $y$, the band mass, the phonon charge or the mixing per carrier changes the test.
+Here $f_{250}>0.93$ and $f_{25}<0.53$. This proves the result uniformly over scattering rates. A carrier density that is constant or grows on warming cannot supply the fall on these assumptions. Varying $y$, the band mass, the phonon charge or the mixing per carrier changes the test. Theorem 3 is a statement about the reduced model (10). Section 4 shows that the exact (9) at the scales of (11) does not match the drawn off-line conductivity, so Theorem 3 does not by itself constrain the carrier density of the film.
 
 ## 6. Exact sign obstruction on the 250 K low-frequency flank
 
-The preceding fit used a local approximation to the phonon contribution. The next test is on (9) itself, **including** the carrier background. No small-splitting, narrow-line or frozen-vertex approximation is used.
+The fit of Section 4 used a local approximation to the phonon contribution. The next result is on (9) itself, **including** the carrier background. No small-splitting, narrow-line or frozen-vertex approximation is used. Section 4 gives a realization of (9) that reproduces the contrasts under a local area rule and meets every hypothesis below at 250 K.
 
 ### Theorem 4
 
@@ -376,7 +444,7 @@ $$
 
 because $(\lambda-1)X_*<0.60$ and $\lambda X_*^2<U_*$. Thus $\operatorname{Im}(M^2/\mathcal D)\le0$. Multiplication by $iF\,2dc$ proves (14).
 
-### What fails in the published curves
+### What the 250 K low-side sign can and cannot show
 
 The exact segment integral from Section 1 gives
 
@@ -386,14 +454,47 @@ $$
 \simeq -0.05208231\ {\rm kS/cm}
 $$
 
-at 250 K. Consequently any response satisfying (14) requires **mean absolute error averaged over channels above 0.026 kS/cm** there. Indeed the integral of the sum of the absolute errors is at least the negative of the displayed difference integral. This also bounds the maximum error from below. A change in scattering alone cannot cure the sign in this parameter range. The comparison assumes that Fig. 3(a) represents the total conductivity in (9) up to a common background and the quoted discrepancy. A helicity-dependent subtraction or distortion could change this inference.
+at 250 K. Consequently any response satisfying (14) differs from the drawn curves by a **mean absolute error averaged over channels above 0.026 kS/cm** there. Indeed the integral of the sum of the absolute errors is at least the negative of the displayed difference integral. This also bounds the maximum error from below. A change in scattering alone cannot change the sign of (9) in this parameter range. The comparison assumes that Fig. 3(a) represents the total conductivity in (9) up to a common background.
+
+This is a statement about the drawn curves. Four facts limit what it shows about the film.
+
+1. **Size.** In Fig. 3(a) one kS/cm is 16.03614 pt. The mean difference is 0.835 pt. The error bound 0.026 kS/cm is 0.418 pt. Both are less than the 1.5 pt stroke width of the six 9 T paths.
+2. **No uncertainty.** The PRL main text, the v2 PDF and the accepted manuscript give no uncertainty for the curves of Fig. 3(a). The dashed 0 T curves cannot serve as a null test. At 250 K the R and L panels contain the same 23 vertices, so they are one curve drawn twice. The paper converts $T_{R,L}=T_{xx}\pm iT_{xy}$. An error in $T_{xy}$ enters the two channels with opposite signs, so $R-L$ is the quantity most exposed to it.
+3. **A drawn error of this size exists.** The drawn 25 K L path reaches $-0.026933$ kS/cm at 0.7568 THz. A passive response has $P_s\ge0$ at every frequency in each circular channel; for (9) this is the passivity identity of Section 4. So the drawn curves differ from every passive response by more than 0.0269 kS/cm somewhere, which exceeds the 0.026 kS/cm bound. This does not measure the error at 250 K. It does mean that I cannot show the curves are accurate to better than 0.026 kS/cm per channel.
+4. **The sign is not specific to the carrier model.** The paper's own vertex picture predicts the same sign.
+
+**Lemma 5 (equal-width vertex picture).** Let
+
+$$
+P_s(\nu)=A_s\,\frac{\kappa\nu^2}{(f_s^2-\nu^2)^2+\kappa^2\nu^2}+B(\nu)
+\tag{16}
+$$
+
+with a common $\kappa>0$, a common background $B$, $A_R\ge A_L\ge0$ and $f_R\le f_L$. Then $P_R(\nu)\ge P_L(\nu)$ for $0<\nu\le f_R$.
+
+**Proof.** For $0<\nu\le f_R\le f_L$ we have $0\le f_R^2-\nu^2\le f_L^2-\nu^2$. So the R denominator in (16) is not larger than the L denominator, and the R profile is not smaller. Multiply by $A_R\ge A_L$. The background cancels. ∎
+
+The same argument holds for Lorentzians in $\nu$ and for any common profile that decreases with $|\nu-f_s|$. Equation (4) of the PRL couples one phonon to the two circular fields with amplitudes $Z^*\pm hH_z$. If both circular phonons share one damping, this is (16) with equal widths. Figure 3(b) gives R the larger area at 250 K ($D=0.054811$). Figure 3(c) gives R lower by 0.015888 THz at 50 K. The splitting at 250 K is not reported. The highest drawn vertices at 250 K are at 0.932619 THz (R) and 0.937501 THz (L), one vertex spacing apart, so the drawn peaks do not contradict $f_R\le f_L$. Under these readings Lemma 5 gives $P_R\ge P_L$ on $[0.60,0.70]$, the same sign as (14). For context, at 25 K the highest drawn R vertex lies 0.024 THz above the highest L vertex, opposite in sign to Fig. 3(c) at 50 K. The drawn curves therefore do not fix the sign of the splitting at every temperature.
+
+Rough sizes follow. Scale each model so that its R maximum on $f\pm2\kappa$ equals the drawn R maximum, 0.772 kS/cm. Then compute the mean of $P_R-P_L$ on $[0.60,0.70]$ in floating point:
+
+| Picture at 250 K | Mean $R-L$ (kS/cm) |
+|:---|---:|
+| exact (9), realization of Section 4 | +0.02538 |
+| equal-width oscillators (16), $A_R/A_L=(1+D)/(1-D)$, $\kappa=\Gamma_{\rm TO}$, no splitting | +0.00873 |
+| the same with $f_L-f_R=0.015888$ THz | +0.01835 |
+| drawn curves | −0.05208 |
+
+Both pictures miss the drawn value by 0.061 to 0.077 kS/cm, about 1.0 to 1.2 pt.
+
+**Conclusion.** The 250 K low-side sign is a tension between the drawn curves and two different pictures: the exact carrier response (9) under Theorem 4, and every equal-shape pair of lines with R stronger and R not higher in frequency (Lemma 5). The second class includes the paper's vertex picture with one damping. So the sign is not evidence against the carrier mechanism in particular. It would discriminate only if the curves had uncertainties well below 0.026 kS/cm per channel, which the source does not give. Theorem 4 remains a mathematical prediction of (9). With measured uncertainties, a negative low-side difference at 250 K would exclude (9) under its hypotheses, together with the equal-width vertex picture.
 
 ## 7. Scope, external dependencies and remaining problem
 
 The analytic arguments use the spectral theorem for a self-adjoint operator with its vector probability measure, self-adjointness under bounded symmetric perturbations, Fubini's theorem, dominated convergence, Jensen's inequality and elementary calculus. The resolvent and integration identities needed here were derived explicitly. The two physical response families are hypotheses. The input from literature consists of the experiment and the dynamical model context cited above. No microscopic values of carrier density, $f_H$, $f_b$, or $g$ away from the reference are inferred from those sources. The coefficient and static-frequency bounds in Theorem 1’s application are illustrative, as are the bare-frequency and cyclotron-frequency cutoffs in Theorem 4. The empirical coefficients were chosen using the same data being summarized. The numerical comparisons are conditional on the specified plot coordinates, apart from the explicit perturbation margins. Six or more displayed decimals describe arithmetic on the artwork, not experimental precision.
 
-The offline verifier decodes markers and spectral paths, clips and integrates each segment exactly, compares squared errors as rationals, bounds square roots by adjacent multiples of $10^{-8}$, checks the rational inequalities in the four tests and expands the polynomial identities behind (9) and (15). The analytic reductions above justify the continuum bounds. The program does not prove the physical hypotheses or independently authenticate the transcribed PDF. Its negative controls each require a particular check to fail.
+The offline verifier decodes markers, spectral paths and linewidth bars, clips and integrates each segment exactly, compares squared errors as rationals, bounds square roots by adjacent multiples of $10^{-8}$, checks the rational inequalities in the four tests and expands the polynomial identities behind (9), (9a) and (15). It checks the stroke-size facts of Section 6 and the hypotheses of Theorem 4 for the Section 4 realization in exact rationals. It evaluates (9) in IEEE double precision from the partial fractions of (9a), with the cross-checks stated in Section 4. Those output lines are marked `float` and are numerical diagnostics, not certificates. The analytic reductions above justify the continuum bounds. The program does not prove the physical hypotheses or independently authenticate the transcribed PDF. Its 18 negative controls each require a particular check to fail.
 
-The results constrain two proposed mechanisms but leave open the **origin of the required helicity dependence**. In particular the sign test is conditional on the active carrier handedness and sign of mixing. Other bands, an interband contribution to the vertex, a helicity-dependent self-energy, or a window effect on transmission could be relevant. The cyclotron study cited above discusses a heavier carrier group as well as time truncation. Its parameters cannot be assumed to apply unchanged here.
+The results constrain two proposed mechanisms but leave open the **origin of the required helicity dependence**. For the carrier model, the useful constraint is the off-line conductivity of Section 4, not the 250 K sign. Both are conditional on the scales of (11). The sign test is also conditional on the active carrier handedness and sign of mixing. Other bands, an interband contribution to the vertex, a helicity-dependent self-energy, or a window effect on transmission could be relevant. The cyclotron study cited above discusses a heavier carrier group as well as time truncation. Its parameters cannot be assumed to apply unchanged here.
 
-A discriminating next measurement would combine the complex transmissions at both field signs with a broad enough frequency range to determine the carrier response on the same film at each temperature. In a direct test of (9), first constrain $c,\gamma,d,r^2 F$ away from the phonon and the bare oscillator from the even spectrum. The mixing $a$ then changes the shift, damping, asymmetry and strength together. Propagate the model through the actual time gate and peak-area procedure and predict both the low-side integral and the reported contrast at held-out temperatures. Without this information or a separately validated microscopic calculation, the small residual of (10) cannot establish a solution of the card.
+A discriminating next measurement would combine the complex transmissions at both field signs with a broad enough frequency range to determine the carrier response on the same film at each temperature. In a direct test of (9), first constrain $c,\gamma,d,r^2 F$ away from the phonon and the bare oscillator from the even spectrum. The mixing $a$ then changes the shift, damping, asymmetry and strength together. Propagate the model through the actual time gate and peak-area procedure and predict both the low-side integral and the reported contrast at held-out temperatures. The low-side integral needs a stated uncertainty well below 0.026 kS/cm per channel to discriminate. Without this information or a separately validated microscopic calculation, the small residual of (10) cannot establish a solution of the card.
