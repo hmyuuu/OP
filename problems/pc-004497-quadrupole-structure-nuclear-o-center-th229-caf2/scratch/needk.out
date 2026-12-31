@@ -1,0 +1,15 @@
+gam=1.0 sig=0.0 Lor: scalar kernel FWHM for contrast 0.10 = 0.293 MHz (nu-scale 0.994)
+gam=1.0 sig=0.0 Gau: scalar kernel FWHM for contrast 0.10 = 0.344 MHz (nu-scale 1.127)
+gam=1.0 sig=1.0 Lor: scalar kernel FWHM for contrast 0.10 = 0.361 MHz (nu-scale 0.663)
+gam=1.0 sig=1.0 Gau: scalar kernel FWHM for contrast 0.10 = 0.398 MHz (nu-scale 0.744)
+gam=1.0 sig=4.0 Lor: scalar kernel FWHM for contrast 0.10 = 0.401 MHz (nu-scale 0.254)
+gam=1.0 sig=4.0 Gau: scalar kernel FWHM for contrast 0.10 = 0.424 MHz (nu-scale 0.279)
+gam=0.0 sig=1.0 Lor: scalar kernel FWHM for contrast 0.10 = 0.437 MHz (nu-scale 1.188)
+gam=0.0 sig=1.0 Gau: scalar kernel FWHM for contrast 0.10 = 0.452 MHz (nu-scale 1.292)
+
+| tensor disorder | Lorentz kernel | Gauss kernel |
+|---|---|---|
+| 5D Cauchy (point defects only) | 0.293 MHz | 0.344 MHz |
+| Cauchy + Gaussian, sigma = 1 gamma | 0.361 MHz | 0.398 MHz |
+| Cauchy + Gaussian, sigma = 4 gamma | 0.401 MHz | 0.424 MHz |
+| pure isotropic Gaussian (Czjzek) | 0.437 MHz | 0.452 MHz |

@@ -1,0 +1,31 @@
+gam=1.0 sig=0.0 Lor kernel FWHM 0.30 MHz: nu-scale 0.983 MHz, contrast 0.091
+gam=1.0 sig=0.0 Lor kernel FWHM 0.34 MHz: nu-scale 0.929 MHz, contrast 0.046
+gam=1.0 sig=0.0 Lor kernel FWHM 0.47 MHz: nu-scale 0.797 MHz, contrast 0.000
+gam=1.0 sig=0.0 Gau kernel FWHM 0.30 MHz: nu-scale 1.203 MHz, contrast 0.222
+gam=1.0 sig=0.0 Gau kernel FWHM 0.34 MHz: nu-scale 1.132 MHz, contrast 0.108
+gam=1.0 sig=0.0 Gau kernel FWHM 0.47 MHz: nu-scale 1.022 MHz, contrast 0.000
+gam=1.0 sig=1.0 Lor kernel FWHM 0.30 MHz: nu-scale 0.724 MHz, contrast 0.206
+gam=1.0 sig=1.0 Lor kernel FWHM 0.34 MHz: nu-scale 0.683 MHz, contrast 0.132
+gam=1.0 sig=1.0 Lor kernel FWHM 0.47 MHz: nu-scale 0.576 MHz, contrast 0.009
+gam=1.0 sig=1.0 Gau kernel FWHM 0.30 MHz: nu-scale 0.867 MHz, contrast 0.441
+gam=1.0 sig=1.0 Gau kernel FWHM 0.34 MHz: nu-scale 0.811 MHz, contrast 0.283
+gam=1.0 sig=1.0 Gau kernel FWHM 0.47 MHz: nu-scale 0.696 MHz, contrast 0.004
+gam=1.0 sig=4.0 Lor kernel FWHM 0.30 MHz: nu-scale 0.281 MHz, contrast 0.252
+gam=1.0 sig=4.0 Lor kernel FWHM 0.34 MHz: nu-scale 0.270 MHz, contrast 0.182
+gam=1.0 sig=4.0 Lor kernel FWHM 0.47 MHz: nu-scale 0.237 MHz, contrast 0.040
+gam=1.0 sig=4.0 Gau kernel FWHM 0.30 MHz: nu-scale 0.313 MHz, contrast 0.461
+gam=1.0 sig=4.0 Gau kernel FWHM 0.34 MHz: nu-scale 0.300 MHz, contrast 0.314
+gam=1.0 sig=4.0 Gau kernel FWHM 0.47 MHz: nu-scale 0.270 MHz, contrast 0.035
+gam=0.0 sig=1.0 Lor kernel FWHM 0.30 MHz: nu-scale 1.385 MHz, contrast 0.344
+gam=0.0 sig=1.0 Lor kernel FWHM 0.34 MHz: nu-scale 1.324 MHz, contrast 0.259
+gam=0.0 sig=1.0 Lor kernel FWHM 0.47 MHz: nu-scale 1.146 MHz, contrast 0.064
+gam=0.0 sig=1.0 Gau kernel FWHM 0.30 MHz: nu-scale 1.551 MHz, contrast 0.617
+gam=0.0 sig=1.0 Gau kernel FWHM 0.34 MHz: nu-scale 1.474 MHz, contrast 0.470
+gam=0.0 sig=1.0 Gau kernel FWHM 0.47 MHz: nu-scale 1.273 MHz, contrast 0.063
+
+| tensor disorder | Lor 0.30 MHz | Lor 0.34 MHz | Lor 0.47 MHz | Gau 0.30 MHz | Gau 0.34 MHz | Gau 0.47 MHz |
+|---|---|---|---|---|---|---|
+| 5D Cauchy (point defects only) | 0.091 | 0.046 | 0.000 | 0.222 | 0.108 | 0.000 |
+| Cauchy + Gaussian, sigma = 1 gamma | 0.206 | 0.132 | 0.009 | 0.441 | 0.283 | 0.004 |
+| Cauchy + Gaussian, sigma = 4 gamma | 0.252 | 0.182 | 0.040 | 0.461 | 0.314 | 0.035 |
+| pure isotropic Gaussian (Czjzek) | 0.344 | 0.259 | 0.064 | 0.617 | 0.470 | 0.063 |

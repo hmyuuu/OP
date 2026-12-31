@@ -80,6 +80,7 @@ S9 [EXACT] Uniform-stress EFG for an O_h site (gradient-elastic S11, S44)
     G=13.3 V/A^2: [100] V_zz=0.0199 V/A^2/MPa -> nu_Q=0.150 MHz/MPa ; [111] V_zz=0.0467 V/A^2/MPa -> nu_Q=0.351 MHz/MPa
     G=18.9 V/A^2: [100] V_zz=0.0283 V/A^2/MPa -> nu_Q=0.213 MHz/MPa ; [111] V_zz=0.0663 V/A^2/MPa -> nu_Q=0.499 MHz/MPa
 [PASS] S9.4 conversion e*Q_g*V/h = 7.5199 MHz per (V/A^2) for Q_g = 3.11 eb
+[PASS] S9.5 strain maps: nu_Q = 17.9-25.4 kHz/ue ; Gaussian strain sigma_nu = 2.22-3.15 kHz per ue rms
 
 ==============================================================================
 S11 [FLOAT] X2 O-center: what the published 1.1 MHz width implies (non-certified numerics)
@@ -89,6 +90,7 @@ S11 [FLOAT] X2 O-center: what the published 1.1 MHz width implies (non-certified
 [PASS] S11.3 5D Hankel radial density reproduces the Cauchy closed form
 [PASS] S11.4 Cauchy + equal-scale isotropic Gaussian tensor disorder (sig=gam), 10 kHz kernel: contrast = 0.981
 [PASS] S11.5 pure isotropic Gaussian (Czjzek) tensor disorder, 10 kHz kernel: contrast = 0.986
+[PASS] S11.6 pure Gaussian tensor line: outer FWHM = 2.026 sigma_nu ; 1.1 MHz needs eps_rms = 172-245 ue (1.062 MHz: 166-237 ue)
 
 ==============================================================================
 S10 Negative controls (each mutation MUST be rejected)
@@ -101,10 +103,11 @@ S10 Negative controls (each mutation MUST be rejected)
 [REJECTED(ok)] NEG N6 certify contrast > 0.3 for a 0.3 nu3 Lorentz kernel
 [REJECTED(ok)] NEG N7 isomer spin 5/2 claimed to give total strength 4
 [REJECTED(ok)] NEG N8 c_min = r/4 + 1/20 claimed global minimum
-[PASS] S10 all 8 negative controls rejected
+[REJECTED(ok)] NEG N9 pure-Gaussian tensor line has outer FWHM = 2.355 sigma_nu (gives 148-210 ue)
+[PASS] S10 all 9 negative controls rejected
 
 ==============================================================================
 SUMMARY
 ==============================================================================
-checks run: 49 ; failed: 0
+checks run: 51 ; failed: 0
 ALL CHECKS PASSED

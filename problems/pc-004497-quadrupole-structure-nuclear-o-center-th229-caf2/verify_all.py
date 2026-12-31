@@ -742,6 +742,14 @@ for G in (13.3, 18.9):
           % (G, vzz_001, vzz_001 * nuQ, vzz_111, vzz_111 * nuQ))
 check("S9.4 conversion e*Q_g*V/h = %.4f MHz per (V/A^2) for Q_g = 3.11 eb" % (Q_G_EB * MHZ_PER_EB_V_A2),
       abs(Q_G_EB * MHZ_PER_EB_V_A2 - 7.5199) < 1e-3)
+# strain coupling (axial-equivalent E_g strain): nu_Q = e Q_g V_zz / h with V_zz = S * eps, S = (1-gamma) G.
+# Gaussian random strain (Theorem 1.5): sigma_nu = sqrt(m2) * kappa * <|U|^2>^{1/2} = sqrt(m2) * nu_Q(eps_rms).
+NUQ_PER_UE = [178.5 * G * 1e-6 * Q_G_EB * MHZ_PER_EB_V_A2 * 1000.0 for G in (13.3, 18.9)]   # kHz per microstrain
+SIGNU_PER_UE = [math.sqrt(float(m2_closed)) * v for v in NUQ_PER_UE]                        # kHz rms per microstrain rms
+check("S9.5 strain maps: nu_Q = %.1f-%.1f kHz/ue ; Gaussian strain sigma_nu = %.2f-%.2f kHz per ue rms"
+      % (NUQ_PER_UE[0], NUQ_PER_UE[1], SIGNU_PER_UE[0], SIGNU_PER_UE[1]),
+      17.5 < NUQ_PER_UE[0] < 18.5 and 25.0 < NUQ_PER_UE[1] < 25.5
+      and 2.2 < SIGNU_PER_UE[0] < 2.25 and 3.1 < SIGNU_PER_UE[1] < 3.2)
 
 
 # ===========================================================================
@@ -874,6 +882,21 @@ tabG = make_table(lambda R: R ** 4 * math.exp(-R * R / 2) / nrm)
 sc = solve_scale(tabG, K, TARGET)
 con, vp = contrast_at(tabG, scaled(K, sc))
 check("S11.5 pure isotropic Gaussian (Czjzek) tensor disorder, 10 kHz kernel: contrast = %.3f" % con, con > 0.9)
+# S11.6 pure Gaussian tensor disorder (unit variance per U component, no kernel): the line is a doublet,
+# so its outer FWHM is NOT 2.355 sigma_nu.  sigma_nu = sqrt(5 m2) exactly (Theorem 1.5, <|U|^2> = 5).
+hG, TG_ = tabG
+ipk = max(range(len(TG_)), key=lambda i: TG_[i])
+half = TG_[ipk] / 2
+j = ipk
+while TG_[j + 1] > half:
+    j += 1
+x_half = (j + (TG_[j] - half) / (TG_[j] - TG_[j + 1])) * hG
+RATIO_G = 2 * x_half / math.sqrt(5 * float(m2_closed))
+EPS_G = [1.1e3 / RATIO_G / v for v in (SIGNU_PER_UE[1], SIGNU_PER_UE[0])]      # ue rms, 1.1 MHz FWHM
+EPS_G2 = [1.062e3 / RATIO_G / v for v in (SIGNU_PER_UE[1], SIGNU_PER_UE[0])]   # ue rms, 1.062 MHz FWHM
+check("S11.6 pure Gaussian tensor line: outer FWHM = %.3f sigma_nu ; 1.1 MHz needs eps_rms = %.0f-%.0f ue"
+      " (1.062 MHz: %.0f-%.0f ue)" % (RATIO_G, EPS_G[0], EPS_G[1], EPS_G2[0], EPS_G2[1]),
+      1.98 < RATIO_G < 2.07 and 165 < EPS_G[0] < 180 and 235 < EPS_G[1] < 250)
 
 
 # ===========================================================================
@@ -921,6 +944,8 @@ tot_bad = sum(sum(cg_exact(IG, mg, Fr(1), Fr(q), Fr(5, 2), me2)[0] ** 2 * cg_exa
 neg("N7 isomer spin 5/2 claimed to give total strength 4", tot_bad != 4)
 # N8: claim hole robustness with c_min computed from the wrong branch (mid, s=+ at eta=0: r/4+1/20) as the global min
 neg("N8 c_min = r/4 + 1/20 claimed global minimum", float(Fr(1, 5) - R_Q / 4) < float(R_Q / 4 + Fr(1, 20)))
+# N9: treat the pure-Gaussian tensor line as a Gaussian profile (FWHM = 2.355 sigma_nu, the Revision-1 error)
+neg("N9 pure-Gaussian tensor line has outer FWHM = 2.355 sigma_nu (gives 148-210 ue)", abs(RATIO_G - 2.3548) > 0.2)
 check("S10 all %d negative controls rejected" % len(NEG), all(NEG))
 
 hdr("SUMMARY")

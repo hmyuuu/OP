@@ -1,0 +1,7 @@
+[(0.0, 0.0), (0.054325, 0.054325), (0.212207, 0.212207), (0.250359, 0.250359), (0.2173, 0.2173), (0.174018, 0.174018), (0.13751, 0.13751), (0.109515, 0.109515), (0.088459, 0.088459), (0.072547, 0.072547), (0.060368, 0.060368)]
+gam=1.0 sig=0.0 : scale=1.633 MHz contrast=0.968 peaks +-0.229 MHz
+gam=1.0 sig=0.5 : scale=1.454 MHz contrast=0.976 peaks +-0.233 MHz
+gam=1.0 sig=1.0 : scale=1.131 MHz contrast=0.981 peaks +-0.271 MHz
+gam=1.0 sig=2.0 : scale=0.728 MHz contrast=0.983 peaks +-0.297 MHz
+gam=1.0 sig=4.0 : scale=0.393 MHz contrast=0.982 peaks +-0.236 MHz
+gam=0.0 sig=1.0 : scale=1.890 MHz contrast=0.986 peaks +-0.340 MHz
