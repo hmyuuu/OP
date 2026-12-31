@@ -1,0 +1,160 @@
+PC-4013 / PC-004013 partial-result verifier (exact + interval arithmetic)
+Contributor: Huai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver
+
+==============================================================================
+SECTION A. Assignment of the five measured optical-rotation lines
+==============================================================================
+  all M1-allowed 4f6 6s2 7F_J -> 5D_J' pairs (|dJ|<=1, not 0-0):
+    J -> J'   sigma/cm^-1    lambda_vac/nm   lambda_air/nm
+    0 -> 1      15914.55         628.356         628.182
+    1 -> 0      14272.32         700.657         700.464
+    1 -> 1      15621.97         640.124         639.947
+    1 -> 2      17571.71         569.097         568.939
+    2 -> 1      15102.63         662.136         661.954
+    2 -> 2      17052.37         586.429         586.266
+    2 -> 3      19383.84         515.894         515.750
+    3 -> 2      16374.74         610.697         610.528
+    3 -> 3      18706.21         534.582         534.433
+    4 -> 3      17922.67         557.953         557.798
+  nearest pair for each measured wavelength (Lucas et al. 1998):
+    662 nm : 7F2 -> 5D1  (air 661.95 nm; next candidate 22.1 nm away)
+    628 nm : 7F0 -> 5D1  (air 628.18 nm; next candidate 11.9 nm away)
+    611 nm : 7F3 -> 5D2  (air 610.53 nm; next candidate 17.2 nm away)
+    569 nm : 7F1 -> 5D2  (air 568.94 nm; next candidate 11.2 nm away)
+    558 nm : 7F4 -> 5D3  (air 557.80 nm; next candidate 10.9 nm away)
+  [PASS] A1 five lines = 7F2-5D1, 7F0-5D1, 7F3-5D2, 7F1-5D2, 7F4-5D3 (unique, <0.5 nm)
+  [PASS] A2 upper levels: 662 & 628 share 5D1; 611 & 569 share 5D2; all |dJ| = 1
+  [PASS] A3 7F1 -> 5D0 at 14272.32 cm^-1 (701 nm) consistent with arXiv:2605.22318
+==============================================================================
+SECTION B. Exact structure of the 7F0 -> 5D0 amplitude (I = 7/2)
+==============================================================================
+  [PASS] B1 <I M'|I_q|I M> = (-1)^(I-M') (I 1 I;-M' q M) sqrt(I(I+1)(2I+1)) for all M,M',q
+  [PASS] B2 [I_x, I_y] = i I_z exactly (I = 7/2)
+  [PASS] B3 {1 0 1; I I I}^2 = 1/(3(2I+1)); Eq.(21) prefactor (1/3)sqrt(I(I+1)(2I+1)) = sqrt(14)
+     6j{1 0 1;7/2 7/2 7/2} = 1/12*sqrt(6) ; prefactor = 1*sqrt(14)
+     using |<5D0 I||d_NSD||7F0 I>| = 3e-13 kappa e a0 (arXiv:2605.22318, order of magnitude):
+       D = <||d||>/sqrt(I(I+1)(2I+1)) = [2.672e-14, 2.673e-14] kappa e a0
+       stretched component |<I,I|d_z|I,I>| = I*D = [9.354e-14, 9.355e-14] kappa e a0
+       published spread [2.25e-14, 3e-13] -> D in [2.004e-15, 2.673e-14] kappa e a0
+  [PASS] B4 D = 2.673e-14, stretched = 9.354e-14 (kappa e a0), from 3e-13/sqrt(126)
+  [PASS] B5 <J=0||T^k||J=0> = 0 for k=1,2,3 (no NSI-E1, M1, E2, vector/tensor Stark at zeroth order)
+==============================================================================
+SECTION C. PV-Stark interference on a J=0 -> J=0 line (exact, I = 7/2)
+==============================================================================
+  [PASS] C1 zeta-linear part of A^dag A and A A^dag = a0 zeta (E x s).I, s = i eps x eps*
+  [PASS] C2 linear polarisation: zeta-linear excitation rate vanishes for ANY ground density matrix
+  [PASS] C3 linear pump + unpolarised ground state: no zeta-linear term anywhere in rho(5D0)
+  [PASS] C4 linear pump + polarised ground state: zeta-linear rho_e = i a0 zeta (E.eps)[eps.I, rho_g]
+  [PASS] C5 hfs-induced M1' x PV, linear light: rho_e gets -zeta m (k.I) (orientation along k; invisible to alignment probes)
+  [PASS] C6 hfs-induced M1' x PV, circular light: CD = -(2/3) zeta m I(I+1)(2I+1)(k.s)
+  [PASS] C7 Eq.(4) invariant (eps_p.eps_pr)((E x eps_p).eps_pr) appears only through beta' (J-mixing vector polarisability)
+       (constant of proportionality for I=7/2, per unit zeta*beta': 112)
+  [PASS] C8 Eq.(3) invariant (eps.B)(eps.E x B) appears only via Zeeman J-mixing betaB, and only x M
+==============================================================================
+SECTION D. Hyperfine x weak-charge (NSI) leakage into the 0 -> 0 amplitude
+==============================================================================
+  [PASS] D1 branch A (7F1 admixture in 7F0): leakage = c (eps.I), |c| = (1/3)|d t/dE|, exact
+       explicit constant c/(d t/dE) = -1/3
+  [PASS] D2 branch B (5D1 admixture in 5D0): leakage = c (eps.I), |c| = (1/3)|t d/dE|, exact
+       explicit constant c/(t d/dE) = -1/3
+  [PASS] D3 electric-quadrupole (J=2) and magnetic-octupole (J=3) admixtures give zero E1 to J=0
+  [PASS] D4 the (1/3)(eps.I) leakage law holds for I = 3/2, 5/2, 9/2 as well (I-independent)
+==============================================================================
+SECTION E. Elliott-Stevens hyperfine algebra for 4f6 7F and 5D (exact)
+==============================================================================
+  [PASS] E1 <3m|C2_0|3m> = (12-3m^2)/45; stretched f6 7F: sum s_z C2_0 = 1/6; CG<10 20|10> = -sqrt(2/5)
+  [PASS] E2 Elliott-Stevens xi(f6 7F) = -1/135 reproduces the electron-level stretched value 1/3
+  [PASS] E3 7F_J, J=1..6: A_J/P = 1/2 (orbit) + 1/2 (contact) + xi(24 - 3J(J+1)/4) (spin-dipolar)
+  [PASS] E4 7F1<-7F0: <L> = -<S>, <X> = <S>/6, |<1||S||0>| = 2 sqrt(3); hence <7F1||T||7F0> = -P(5/6 + kcp) 2 sqrt(3)
+  [PASS] E5 5D1<-5D0 (L=S=2): <L> = -<S>, |<1||S||0>| = sqrt(6)
+==============================================================================
+SECTION F. Semi-empirical numbers (rational interval arithmetic)
+==============================================================================
+  A(7F1, 149Sm) = A(147) mu149/mu147 (+-1% anomaly) = [-2.8015e+01, -2.7274e+01] MHz
+  |<7F1||T||7F0>| (149Sm, kcp in [0,1/4])         = [2.362e+02, 5.047e+02] MHz
+  F=I matrix element W = sqrt(63)|P|(5/6+kcp)       = [5.412e+02, 1.157e+03] MHz
+  admixture eta = W / dE(7F1-7F0), dE = 292.58 cm^-1 = [6.170e-05, 1.319e-04]
+  2(mu0/4pi) muB muN/(h a0^3) = 9.54107e+01 MHz;  implied <r^-3>_eff(4f) in [4.54e+00, 7.31e+00] a0^-3
+  [PASS] F1 eta(149Sm) lies in [6.1e-5, 1.32e-4]; <r^-3>_eff bracket within [4.5, 7.4] a0^-3
+  Q_W(149Sm) = -81.745 ; Q_W(147Sm) = -79.765 (tree-level SM, C1u=-0.1887, C1d=0.3419)
+  branch-A leakage  kappa_leak^A = c_A (k_701/Sigma):
+     c_A(149Sm) = [7.337e-04, 1.568e-03] ;  c_A(147Sm) = [8.792e-04, 1.829e-03]
+  for comparison kappa_hf(FK, Eq.35) = [-4.700e-03, -4.683e-03] (149) , [-5.644e-03, -5.623e-03] (147)
+  [PASS] F2 c_A(149Sm) in [7e-4, 1.6e-3]: the 7F1 branch equals the FK term when k_701/Sigma ~ 3-7
+  branch-B (5D1 admixture), from R_628 = -7(16)e-8 (95% |R| <= 3.84e-07):
+     |E1_PV(7F0->5D1)| <= 2.24e-10 e a0 ; |D_leak^B| <= 1.07e-15 e a0
+     |kappa_leak^B| <= 3.98e-02 (central NSD value) ; <= 5.31e-01 (smallest published NSD value)
+  [PASS] F3 measured R_628 bounds the 5D1-branch leakage: |kappa_leak^B| < 0.04 (central NSD)
+  hfs-induced M1' coefficient m (per unit I, 149Sm): 7F1 branch [2.42e-06, 6.24e-06], 5D1 branch <= 7.60e-07,
+     total m in [1.66e-06, 7.00e-06] mu_B = [6.07e-09, 2.56e-08] e a0
+  effective R(0-0) = D/m for kappa = 0.1 and the central NSD value: [1.0e-07, 4.5e-07]
+  [PASS] F4 m(149Sm) in [1e-6, 1e-5] mu_B (hyperfine-suppressed M1', quantified)
+  reduced M1' = m sqrt(I(I+1)(2I+1)) = [6.81e-08, 2.87e-07] e a0 ; E2' (arXiv:2605.22318, Q=0.075(8) b) = [5.36e-11, 6.64e-11] e a0
+  ratio M1'/E2' = [1.02e+03, 5.35e+03]
+  [PASS] F6 the 7F1-mediated M1' exceeds the E2' background of arXiv:2605.22318 by > 500x (149Sm)
+  NSD/M1'-background per kappa: Sm [1.04e-06, 4.41e-06] ; Cs 3.43e-06 ; Sm/Cs = [3.05e-01, 1.29e+00]
+  [PASS] F7 with M1' included, Sm NSD-to-hfs-background ratio is 0.3-1.4 x Cs (not 1e2-1e3 x)
+  Zeeman J-mixing per tesla: 7F1 into 7F0 3.199e-03 ; 5D1 into 5D0 [4.903e-04, 4.904e-04]
+  [PASS] F5 eta_Z(7F0) = 3.20e-3 per T, eta_Z(5D0) = 4.90e-4 per T
+==============================================================================
+SECTION G. Five optical-rotation lines: model-independent content
+==============================================================================
+  natural Sm: <N> = 88.4481 ; isotope-averaged Q_W = -83.179
+  662 nm  7F2->5D1 : |R|_95 <= 5.63e-08 ; |E1_PV| <= 9.66e-11 e a0 ; |k| <= 1.17e-12 e a0/|Q_W| (= 10.1 x Cs) ; 2-sigma threshold k > 7.42e-13
+  628 nm  7F0->5D1 : |R|_95 <= 3.84e-07 ; |E1_PV| <= 2.24e-10 e a0 ; |k| <= 2.70e-12 e a0/|Q_W| (= 23.4 x Cs) ; 2-sigma threshold k > 1.82e-12
+  611 nm  7F3->5D2 : |R|_95 <= 2.17e-07
+  569 nm  7F1->5D2 : |R|_95 <= 7.58e-07
+  558 nm  7F4->5D3 : |R|_95 <= 2.96e-07
+  [PASS] G1 662 nm: |E1_PV| <= 9.66e-11 e a0 and |k| <= 1.17e-12 e a0 per |Q_W| (95%, natural Sm)
+  [PASS] G2 a 2-sigma detection of Q_W(SM) at 662 nm needs |k| > 7.4e-13 (> 6x the Cs 6s-7s factor)
+  conversion rule:  Q_W = R |M1| / k ;  with |k| below threshold, no Q_W constraint results.
+==============================================================================
+SECTION H. 147Sm/149Sm ratio: atomic-theory residuals and physics content
+==============================================================================
+  dR/R (147 vs 149) = -4.827e-03 ; size factor beta*dR/R = [8.93e-04, 1.38e-03]
+  [PASS] H1 nuclear-size correction to Sigma(147)/Sigma(149) is +(0.9..1.4)e-3
+  single-particle kappa: kappa_A(149) = [4.946e-02, 4.947e-02], kappa_ax = 0.0500, kappa(149) = [9.476e-02, 9.479e-02], kappa(147) = [9.337e-02, 9.340e-02]
+  ratio r_kappa = kappa(147)/kappa(149) = [9.8519e-01, 9.8557e-01]
+  doubling g_n changes r by [1.63e-03, 2.25e-03] (absolute)
+  [PASS] H2 the ratio is almost blind to the anapole coupling: |r(2g_n) - r(g_n)| < 4e-3
+  long-range hf leakage enters r as (kappa_hf^long/kappa)(149) x [1.95e-01, 2.05e-01]
+  [PASS] H3 leakage residual factor (mu147 Q147 kappa149)/(mu149 Q149 kappa147) - 1 in [0.19, 0.21]
+  d(kappa_A)/kappa_A = (kappa/kappa_A) d(Sigma)/Sigma with kappa/kappa_A = [1.915e+00, 1.917e+00]
+  [PASS] H4 kappa/kappa_A in [1.9, 1.95]: a 50% anapole determination needs Sigma to <= 26%
+==============================================================================
+SECTION J. Level-separation benchmark (experiment vs CI [9spdfg])
+==============================================================================
+  state   E_n-E(5D0) exp   CI      |  E_n-E(7F0) exp   CI     ratio CI/exp
+  9G1o      -565.40     -4059     |   13999.50    11789   0.8421
+  9F1o       298.95     -3097     |   14863.85    12751   0.8579
+  7G1o      1085.65     -2363     |   15650.55    13485   0.8616
+  5D1o      1547.43     -1887     |   16112.33    13961   0.8665
+  7D1o      2125.86     -1462     |   16690.76    14386   0.8619
+  CI places 5D0 above all five J=1 intermediates; experiment places it between 9G1o and 9F1o.
+  dominant R2 denominator (9F1o): exp 298.95 cm^-1 vs CI -3097 cm^-1
+  [PASS] J1 4 of 5 R2-term denominators change sign; R1 denominators are 13-16% too small in CI
+  [PASS] J2 with experimental energies, denominator uncertainty < 1e-4 (relative): 6.7e-05
+  |<9G1o||d||7F0>| from f = 1/800 : [1.714e-01, 1.715e-01] e a0
+  |<9F1o||d||7F0>| from f = 141/50000 : [2.499e-01, 2.500e-01] e a0
+==============================================================================
+SECTION K. Spectator-core theorem: exact model (32 odd states)
+==============================================================================
+  [PASS] K1 no core-valence coupling: every NSI and NSD amplitude between 4f6 6s2-type states is 0
+  [PASS] K2 J_v-conserving core-valence coupling: all NSI amplitudes 0, NSD 0->0 amplitude nonzero
+  [PASS] K3 J_v-breaking coupling switches on NSI 'F->D' (c0->d1) and 'F->F' (c0->c1) amplitudes
+       example: NSI(c0 -> d1_x, q=x) = 0 + 460191778940360171/2097128160697463881592 i
+==============================================================================
+SECTION N. Negative controls (deliberate mutations; each must FAIL)
+==============================================================================
+  [FAILED as expected] N1 5D1 energy shifted by +300 cm^-1 -> assignment check
+  [FAILED as expected] N2 PV amplitude given the Stark phase (no factor i) -> 'linear light gives no PV rate'
+  [FAILED as expected] N3 xi -> +1/135 -> stretched spin-dipolar consistency
+  [FAILED as expected] N4 leakage law with factor 1/2 instead of 1/3 -> explicit construction
+  [FAILED as expected] N5 'NSI = 0' asserted with J_v-breaking coupling -> spectator model
+  [FAILED as expected] N6 CI 5D0 energy used as 'experiment' -> 4 sign flips expected
+  [FAILED as expected] N7 Eq.(21) prefactor with a single 6j -> sqrt(14) check
+  [FAILED as expected] N8 rank-2 admixture replaced by rank-1 -> 'no E1 to J=0' check
+  [FAILED as expected] N9 off-diagonal hfs replaced by the diagonal |A(7F1)| -> 'M1'/E2' > 500' check
+==============================================================================
+SUMMARY: 43/43 positive checks passed; 9/9 negative controls failed as expected.
+OVERALL: ALL VERIFIED
