@@ -1,0 +1,57 @@
+PC-3293 verifier: beyond-dipole magneto-optical cross-response of D6h benzene
+exact arithmetic: Fraction, Q(sqrt3); intervals: rational, outward rounded
+
+[PASS] A1_group_and_table
+       |D6h| = 24; 12 characters orthonormal (complete table)
+[PASS] A2_basis_function_labels
+       basis labels confirmed: z (A2u), (x,y) (E1u), Rz (A2g), (x2-y2,xy) (E2g)
+[PASS] A3_site_representations
+       C1s = A1g + B1u + E1u + E2g ; radial p_r = A1g + B1u + E1u + E2g ; tangential p_t = A2g + B2u + E1u + E2g ; p_z(pi) = A2u + B2g + E1g + E2u
+[PASS] A4_final_state_selection_table
+       sigma* virtuals reachable from C1s by L_z (A2g states): ['A2g', 'B2u', 'E1u', 'E2g'] ; by x (E1u): ['A1g', 'A2g', 'B1u', 'B2u', 'E1u', 'E2g'] ; pi* (A2u,B2g,E1g,E2u) reachable by neither; L_z-dark but x-bright: ['A1g', 'B1u']
+[PASS] A5_no_go_ED_EQ_into_Lz
+       <L_z(A2g) x Q_xy(E2g)>_A1g = 0 ; <L_z x x(E1u)>_A1g = 0 ; <L_z x L_z>_A1g = 1
+[PASS] A6_D2h_subduction
+       A2g -> B1g ; E2g -> Ag + B1g ; so L_z and Q_xy share B1g of D2h
+[PASS] B1_A2g_projection_vs_Bessel_degrees_0_to_9
+       A2g part of x^ (iky)^n/n! equals the J1 (m=0) + J6 (m=+-6) Bessel form for n=0..9; A1g part = 0
+[PASS] B2_degree1_is_exactly_MD_plus_EQ
+       ik y p_x = -(ik/2) L_z [A2g, = magnetic dipole] + (ik/2)(y p_x + x p_y) [E2g, = electric quadrupole]
+[PASS] B3_even_orders_are_ungerade
+       operator x^ y^n p_x is gerade for odd n and ungerade for even n (no A2g part at even n)
+[PASS] C1_flux_form_factor
+       disk average of e^{iky} over radius r = 2J1(kr)/(kr) = F(kr) (8 series orders exact)
+[PASS] D1_Lz_on_offcentre_spherical_orbital
+       L_z(origin) phi(|r-R_a|) = (R_a x p)_z phi exactly (on-site rho x p phi = 0)
+[PASS] D2_one_centre_integrals
+       <p_t|L_z|1s_a> ~ 8pi/s^4 ; <p_t|rho^2 L_z|1s_a>/<p_t|L_z|1s_a> = 20/s^2 ; <d_rt|rho_r L_z|1s_a>/<p_t|L_z|1s_a> = (4/s^2)(c_d/c_p) ; p_r, s, l>=3 channels give 0
+[PASS] D3_core_residual_norms
+       ||d_t phi||^2 = pi/(3 zeta), ||rho_r d_t phi||^2 = pi/(5 zeta^3), <rho^2>_{d_t phi} = 3/zeta^2
+[PASS] E1_photon_wavevector
+       k(283 eV) = [0.14341, 0.14342] 1/A (arXiv:2609.16441 quotes 0.144)
+[PASS] E2_form_factor_and_predicted_ratio
+       270 eV: kR=[0.1874, 0.1943] h(kR)=[-0.00472, -0.00438] |dL/L_MD| in [0.0043, 0.0053] ; 278 eV: kR=[0.1930, 0.2001] h(kR)=[-0.00501, -0.00464] |dL/L_MD| in [0.0046, 0.0056] ; 290 eV: kR=[0.2013, 0.2087] h(kR)=[-0.00545, -0.00505] |dL/L_MD| in [0.0050, 0.0061]
+[PASS] E3_contrast_requires_dominant_onsite_d
+       observed contrast C >= 2.705 (by eye); <r^4>/<r^2> <= 1.3642 R^2; O(k^4) tau <= 0.00246; exact-theory factor <= 1.1737; needs |delta| >= 0.394; |delta| <= 0.1417/lambda  =>  lambda <= 0.359 bohr
+[PASS] E4_time_domain_magnitude
+       by-eye |FMC-MD|/|L_z| at the L_z maximum in [0.0214, 0.0462] ; exact D6h core prediction <= 0.00610 ; ratio >= 3.51
+[PASS] E5_fourier_resolution_note
+       2*pi*hbar / (0.2 fs) = [20.67, 20.68] eV (window shown in Fig. 6 vs. 12 eV peak spacing)
+
+negative controls (each must FAIL at least one check):
+  [CAUGHT] char_A1_instead_A2   use the A1g character where A2g is required -> failing: A1_group_and_table, A2_basis_function_labels, A3_site_representations, A4_final_state_selection_table, A6_D2h_subduction, B1_A2g_projection_vs_Bessel_degrees_0_to_9, B2_degree1_is_exactly_MD_plus_EQ
+  [CAUGHT] C4v_group            replace the C6 generator by a C4 rotation -> failing: A1_group_and_table, A2_basis_function_labels, A3_site_representations, A4_final_state_selection_table, A5_no_go_ED_EQ_into_Lz, B1_A2g_projection_vs_Bessel_degrees_0_to_9, B2_degree1_is_exactly_MD_plus_EQ
+  [CAUGHT] MD_factor_1          magnetic-dipole term without the factor 1/2 -> failing: B2_degree1_is_exactly_MD_plus_EQ
+  [CAUGHT] J1_coeff             wrong J1 series denominator 2^n j! j! -> failing: B1_A2g_projection_vs_Bessel_degrees_0_to_9
+  [CAUGHT] drop_m6              omit the m=+-6 Bessel harmonics -> failing: B1_A2g_projection_vs_Bessel_degrees_0_to_9
+  [CAUGHT] EQ_is_A2g            pretend the xy quadrupole is A2g -> failing: A5_no_go_ED_EQ_into_Lz
+  [CAUGHT] pi_star_active       treat site p_z functions as sigma_h-even -> failing: A3_site_representations, A4_final_state_selection_table
+  [CAUGHT] hbarc_typo           hbar c digits transposed (1937.27 eV A) -> failing: E1_photon_wavevector
+  [CAUGHT] sign_h               flux form-factor correction with the wrong sign -> failing: E2_form_factor_and_predicted_ratio
+  [CAUGHT] sto_norm             wrong 2p STO normalisation beta^3/pi -> failing: D2_one_centre_integrals
+  [CAUGHT] radial_integral      d-channel radial integral halved -> failing: D2_one_centre_integrals
+  [CAUGHT] disk_moment          disk average missing its factor 2 -> failing: C1_flux_form_factor
+  [CAUGHT] D2h_labels           B1g of D2h mislabelled as xz -> failing: A6_D2h_subduction
+
+checks passed: 18/18 ; negative controls caught: 13/13
+ALL VERIFICATIONS PASSED

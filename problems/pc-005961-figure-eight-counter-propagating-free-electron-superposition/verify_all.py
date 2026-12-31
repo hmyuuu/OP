@@ -5,14 +5,18 @@ Counter-propagating 100 keV electron interferometer ("C2x/PxT figure-eight desig
 Author: Huai-Ming Yu (Independent researcher, https://github.com/hmyuuu).
 
 Properties:
-  * Python standard library only (fractions, math.isqrt, sys).
+  * Python standard library only (fractions, math, sys).
   * No network, no files read or written, no threads, no randomness except a
     fixed-seed integer LCG. The output is deterministic.
-  * Exact arithmetic with fractions.Fraction for all geometric, algebraic and
-    matrix identities.
+  * Exact arithmetic with fractions.Fraction for the closed central orbit (lines and
+    circular arcs), its symmetries, the linear dispersion maps and all matrix identities.
+    Path integrals are exact in the form r + a*angle_A + t*angle_T with rational r, a, t.
   * Outward-rounded dyadic interval arithmetic (precision 2^-200) for sqrt, ln,
-    asinh and pi. Each printed interval encloses the true value, given that the
-    measured CODATA constants lie in their +/-3 sigma bands.
+    asinh, atan and pi. Each printed interval encloses the true value, given that the
+    measured CODATA constants lie in their +/-3 sigma bands. Quantities that depend on the
+    splitter angle use one rational angle inside the enclosure of asin(lambda/d_220).
+  * Lines marked [NUMERICAL] (off-energy trace C20, whole-device Coulomb phases F6-F12) use
+    binary64 arithmetic. They are tested against closed forms, not interval-enclosed.
   * Every main check must pass. Every negative-control mutation must be
     detected (the mutated check must FAIL). The exit code is 0 only if both hold.
 
@@ -20,6 +24,7 @@ Run:  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I -B verify_all.py
 """
 from fractions import Fraction as F
 from math import isqrt
+import math
 import sys
 
 # ---------------------------------------------------------------------------
@@ -422,243 +427,525 @@ check("B4 v < c and beta in (0.548, 0.549)", beta.within(F("0.548"), F("0.549"))
 negctl("non-relativistic momentum pc=sqrt(2 T mc^2) violates E^2=(pc)^2+(mc^2)^2",
        lambda: (Etot * Etot - (2 * Iv(T) * mc2) - mc2 * mc2).contains(0))
 
-# splitter: Si(220) +/-g at normal incidence, sin(theta) = lambda/d220, d220 = a/sqrt(8)
+# splitter: Si(220) +/-g pair at symmetric (normal) incidence. Transverse momentum hbar*g, g = 2 pi/d220,
+# so sin(theta) = lambda/d220. theta is the deflection of one beam (= 2 theta_Bragg).
 d220 = a_si / Iv(8).sqrt()
 sin_split = lam / d220
 print("  d_220(Si) [m] in", fmt(d220))
-print("  sin(theta_split) = lambda/d_220 in", fmt(sin_split))
-sep50 = 2 * F("0.05") * sin_split   # small-angle separation after 50 mm (tan ~ sin, rel. err < 2e-4)
-print("  arm separation after 50 mm drift ~ 2*L*sin(theta) [m] in", fmt(sep50, 6))
-Bmag = Brho / F("0.002")
-print("  dipole field for 2 mm bend radius [T] in", fmt(Bmag, 6))
-check("B5 split angle sin(theta) in (0.019, 0.020)", sin_split.within(F("0.019"), F("0.020")))
+print("  sin(theta) = lambda/d_220 in", fmt(sin_split))
+check("B5 deflection sin(theta) in (0.0192, 0.0193) and theta = 2 theta_Bragg: lambda = 2 d sin(theta_B)",
+      sin_split.within(F("0.0192"), F("0.0193")) and
+      (2 * (sin_split / 2) * ((1 - sin_split * sin_split / 4).sqrt())).within(F("0.0192"), F("0.0193")))
 
 # ---------------------------------------------------------------------------
-section("C. Exact geometry of the polygonal design (units: mm; plane y = 0)")
-X, H = F(6), F(8)
-S = (X, F(0), F(0))
-Tv = (F(0), F(0), H)
-Bv = (F(0), F(0), -H)
-R = (-X, F(0), F(0))
-U = [S, Tv, Bv, R]
-D = [S, Bv, Tv, R]
+section("C. Closed central orbit with circular bends (units: mm; plane y = 0)")
 
 
-def sub3(a, b):
-    return tuple(a[i] - b[i] for i in range(3))
+def rat_angle(band_iv):
+    """Smallest-tolerance rational Pythagorean pair (sin, cos) with sin inside the interval band."""
+    mid = (band_iv.lo + band_iv.hi) / 2
+    c_mid = 1 - mid * mid / 2 - mid ** 4 / 8
+    t0 = mid / (1 + c_mid)                     # tan(theta/2) to about 1e-11
+    for n in range(3, 12):
+        t = t0.limit_denominator(10 ** n)
+        sn, cs = 2 * t / (1 + t * t), (1 - t * t) / (1 + t * t)
+        if band_iv.contains(sn):
+            return sn, cs
+    raise AssertionError("no rational angle found")
 
 
-def add3(a, b):
-    return tuple(a[i] + b[i] for i in range(3))
+s_th, c_th = rat_angle(sin_split)
+s_ps, c_ps = F(3, 5), F(4, 5)                  # leg angle psi: 3-4-5
+DR, Z0, RT, RA = F(50), F(8), F(2), F(10)      # drift S-A, half segment, radius of T and B, radius of A magnets
 
 
-def sc3(s, a):
-    return tuple(F(s) * a[i] for i in range(3))
+def solve_leg(sn, cs, drift=DR):
+    """Closure equations: return (leg length A->T, X = distance S - z-axis)."""
+    leg = (Z0 + RT * c_ps - drift * sn - RA * (cs - c_ps)) / s_ps
+    x = RT * (1 + s_ps) + leg * c_ps + RA * (s_ps - sn) + drift * cs
+    return leg, x
 
 
-def dot3(a, b):
-    return sum(a[i] * b[i] for i in range(3))
+LEG, X = solve_leg(s_th, c_th)
 
-
+# --- 3-vector helpers (used for the Lorentz force) and 2-vectors (x, z) as complex numbers
 def cross3(a, b):
     return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
-def exact_len(a, b):
-    d2 = dot3(sub3(b, a), sub3(b, a))
-    n, dd = d2.numerator, d2.denominator
-    rn, rd = isqrt(n), isqrt(dd)
-    assert rn * rn == n and rd * rd == dd, "segment length not rational"
-    return F(rn, rd)
+def turn_sense(direc, By):
+    """+1: electron (q=-1) turns counter-clockwise in the (x,z) plane (x right, z up); -1: clockwise."""
+    vxB = cross3((direc[0], F(0), direc[1]), (F(0), F(By), F(0)))
+    Fx, Fz = -vxB[0], -vxB[2]
+    ccw = (-direc[1], direc[0])
+    d = Fx * ccw[0] + Fz * ccw[1]
+    assert d != 0
+    return 1 if d > 0 else -1
 
 
-def path_len_iv(P):
-    tot = Iv(0)
-    for i in range(len(P) - 1):
-        d = sub3(P[i + 1], P[i])
-        tot = tot + Iv(dot3(d, d)).sqrt()
+ROT = {"A": cmul((c_ps, s_ps), (c_th, -s_th)),       # psi - theta
+       "T": cmul((F(0), F(1)), (c_ps, s_ps))}        # 90 deg + psi
+RAD = {"A": RA, "T": RT}
+# magnet: (kind, B_y sign).  UR = upper right, UL = upper left, LR/LL lower.
+FIELDS = {"A_UR": +1, "A_UL": +1, "T": -1, "B": +1, "A_LR": -1, "A_LL": -1}
+SEQ_U = ["A_UR", "T", "B", "A_LL"]
+SEQ_D = ["A_LR", "B", "T", "A_UL"]
+
+
+def kind(name):
+    return "A" if name[0] == "A" and len(name) > 1 else "T"
+
+
+def build(seq, start_dir, xs, drift, leg, fields=FIELDS, seglen=2 * Z0):
+    """Integrate the central orbit forward from S. Elements:
+       ('L', p0, dir, length) or ('A', centre, rho, e0, sense, kind, magnet)."""
+    p, d = (xs, F(0)), start_dir
+    els = []
+    lens = [drift, leg, seglen, leg, drift]
+    for i in range(5):
+        els.append(("L", p, d, lens[i]))
+        p = cadd(p, cmul(C(lens[i]), d))
+        if i < 4:
+            nm = seq[i]
+            k = kind(nm)
+            sg = turn_sense(d, fields[nm])
+            rho = RAD[k]
+            nrm = cmul(C(0, sg), d)                      # unit vector to the centre of curvature
+            cen = cadd(p, cmul(C(rho), nrm))
+            e0 = cmul(C(-1), nrm)
+            els.append(("A", cen, rho, e0, sg, k, nm))
+            rot = ROT[k] if sg > 0 else cconj(ROT[k])
+            p = cadd(cen, cmul(C(rho), cmul(e0, rot)))
+            d = cmul(d, rot)
+    return els, p, d
+
+
+U, endU, dirU = build(SEQ_U, (-c_th, s_th), X, DR, LEG)
+D, endD, dirD = build(SEQ_D, (-c_th, -s_th), X, DR, LEG)
+
+# angles (interval)
+
+
+def atan_iv(x):
+    """atan of a rational 0 < x <= 1 (two halvings, then alternating series)."""
+    y = Iv(x)
+    for _ in range(3):
+        y = y / (1 + (1 + y * y).sqrt())
+    lo = atan_small(y.lo, 60)
+    hi = atan_small(y.hi, 60)
+    return 8 * Iv(rdn(lo[0] - lo[1]), rup(hi[0] + hi[1]))
+
+
+th_iv, ps_iv = atan_iv(s_th / c_th), atan_iv(s_ps / c_ps)
+ANG = {"A": ps_iv - th_iv, "T": PI / 2 + ps_iv}
+
+
+class Lin:
+    """Exact number r + a*angle(A) + t*angle(T) with rational r, a, t."""
+    def __init__(self, r=0, a=0, t=0):
+        self.v = (F(r), F(a), F(t))
+
+    def __add__(self, o):
+        o = o if isinstance(o, Lin) else Lin(o)
+        return Lin(*[x + y for x, y in zip(self.v, o.v)])
+
+    def __sub__(self, o):
+        return self + (o if isinstance(o, Lin) else Lin(o)).scale(-1)
+
+    def scale(self, q):
+        return Lin(*[F(q) * x for x in self.v])
+
+    def __eq__(self, o):
+        o = o if isinstance(o, Lin) else Lin(o)
+        return self.v == o.v
+
+    def iv(self):
+        return Iv(self.v[0]) + self.v[1] * ANG["A"] + self.v[2] * ANG["T"]
+
+
+def angc(k, coef):
+    return Lin(0, coef, 0) if k == "A" else Lin(0, 0, coef)
+
+
+def arc_ends(el):
+    _, cen, rho, e0, sg, k, _n = el
+    e1 = cmul(e0, ROT[k] if sg > 0 else cconj(ROT[k]))
+    return e0, e1
+
+
+def length(P):
+    tot = Lin()
+    for el in P:
+        tot = tot + (Lin(el[3]) if el[0] == "L" else angc(el[5], el[2]))
     return tot
 
 
-def path_len(P):
-    return sum(exact_len(P[i], P[i + 1]) for i in range(len(P) - 1))
-
-
-def point_at(P, s):
-    s = F(s)
-    for i in range(len(P) - 1):
-        L = exact_len(P[i], P[i + 1])
-        if s <= L:
-            return add3(P[i], sc3(s / L, sub3(P[i + 1], P[i]))), sc3(1 / L, sub3(P[i + 1], P[i]))
-        s -= L
-    raise AssertionError("beyond path")
-
-
-def C2x(p):
-    return (p[0], -p[1], -p[2])
-
-
-def Pix(p):
-    return (-p[0], p[1], p[2])
-
-
-LU, LD = path_len(U), path_len(D)
-print("  arm lengths L_U = %s mm, L_D = %s mm" % (LU, LD))
-check("C1 equal arm lengths (exact)", LU == LD == 2 * exact_len(S, Tv) + 2 * H)
-samples = [F(k, 4) for k in range(0, 4 * int(LU) + 1)]
-ok_c2x = all(point_at(D, s)[0] == C2x(point_at(U, s)[0]) for s in samples)
-ok_pix = all(point_at(D, s)[0] == Pix(point_at(U, LU - s)[0]) for s in samples)
-check("C2 D(t) = C2x U(t) at all %d sample times (exact)" % len(samples), ok_c2x)
-check("C3 D(t) = Pi_x U(T - t) at all sample times (exact)", ok_pix)
-sc = exact_len(S, Tv) + H
-pu, du = point_at(U, sc)
-pd, dd_ = point_at(D, sc)
-check("C4 both packets at the centre (0,0,0) at the same time s = %s mm" % sc, pu == pd == (0, 0, 0))
-check("C5 directions there are -z (U) and +z (D): exactly opposite momenta", du == (0, 0, -1) and dd_ == (0, 0, 1))
-
-
-def loop_of(Up, Dp):
-    return Up + list(reversed(Dp))[1:]
-
-
-def oriented_area_y(P):
-    """y-component of (1/2) closed-loop integral r x dr for a polygon in the xz-plane: z dx - x dz."""
-    A = F(0)
-    for i in range(len(P) - 1):
-        (x1, _, z1), (x2, _, z2) = P[i], P[i + 1]
-        A += (z1 * x2 - x1 * z2)
-    return A / 2
-
-
-def moment_x(P):
-    # integral over enclosed (oriented) region of x dA, via closed integral of (x^2/2) dz
-    M = F(0)
-    for i in range(len(P) - 1):
-        (x1, _, z1), (x2, _, z2) = P[i], P[i + 1]
-        M += (z2 - z1) * (x1 * x1 + x1 * x2 + x2 * x2) / 6
-    return M
-
-
-def moment_z(P):
-    M = F(0)
-    for i in range(len(P) - 1):
-        (x1, _, z1), (x2, _, z2) = P[i], P[i + 1]
-        M -= (x2 - x1) * (z1 * z1 + z1 * z2 + z2 * z2) / 6
-    return M
-
-
-def centroid_int(P):
-    tot = (F(0), F(0), F(0))
-    for i in range(len(P) - 1):
-        L = exact_len(P[i], P[i + 1])
-        tot = add3(tot, sc3(L / 2, add3(P[i], P[i + 1])))
+def integ(P, what):
+    """Exact path integrals. what: 'x','z','xz' (weight ds) or 'area' (z dx - x dz)/2,
+       'Mx' x^2/2 dz, 'Mz' -z^2/2 dx."""
+    tot = Lin()
+    for el in P:
+        if el[0] == "L":
+            (x1, z1), L = el[1], el[3]
+            dx, dz = el[2][0] * L, el[2][1] * L
+            x2, z2 = x1 + dx, z1 + dz
+            if what == "x":
+                tot = tot + L * (x1 + x2) / 2
+            elif what == "z":
+                tot = tot + L * (z1 + z2) / 2
+            elif what == "xz":
+                tot = tot + L * (x1 * z1 + (x1 * dz + z1 * dx) / 2 + dx * dz / 3)
+            elif what == "area":
+                tot = tot + (z1 * x2 - x1 * z2) / 2
+            elif what == "Mx":
+                tot = tot + dz * (x1 * x1 + x1 * x2 + x2 * x2) / 6
+            elif what == "Mz":
+                tot = tot + (-dx) * (z1 * z1 + z1 * z2 + z2 * z2) / 6
+            continue
+        _, (cx, cz), r, _e, sg, k, _n = el
+        (c0, s0), (c1, s1) = arc_ends(el)
+        dS, dC = s1 - s0, c1 - c0                     # brackets of sin and cos
+        iC, iS = dS, -dC                              # int cos, int sin over the signed angle
+        phi = angc(k, sg)
+        dSC = s1 * c1 - s0 * c0
+        iCC = (phi + dSC).scale(F(1, 2))
+        iSS = (phi - dSC).scale(F(1, 2))
+        iSC = (s1 * s1 - s0 * s0) / 2
+        iC3 = dS - (s1 ** 3 - s0 ** 3) / 3
+        iS3 = -dC + (c1 ** 3 - c0 ** 3) / 3
+        if what == "x":
+            tot = tot + (phi.scale(cx) + r * iC).scale(r * sg)
+        elif what == "z":
+            tot = tot + (phi.scale(cz) + r * iS).scale(r * sg)
+        elif what == "xz":
+            tot = tot + (phi.scale(cx * cz) + (cx * r * iS + cz * r * iC + r * r * iSC)).scale(r * sg)
+        elif what == "area":
+            tot = tot + (phi.scale(r) + (cz * iS + cx * iC)).scale(-r / 2)
+        elif what == "Mx":
+            tot = tot + (iCC.scale(2 * cx * r) + (cx * cx * iC + r * r * iC3)).scale(r / 2)
+        elif what == "Mz":
+            tot = tot + (iSS.scale(2 * cz * r) + (cz * cz * iS + r * r * iS3)).scale(r / 2)
     return tot
 
 
-def xz_int(P):
-    tot = F(0)
-    for i in range(len(P) - 1):
-        L = exact_len(P[i], P[i + 1])
-        (x1, _, z1), (x2, _, z2) = P[i], P[i + 1]
-        # integral_0^1 (x1+(x2-x1)u)(z1+(z2-z1)u) du * L
-        tot += L * (x1 * z1 + (x1 * (z2 - z1) + z1 * (x2 - x1)) / 2 + (x2 - x1) * (z2 - z1) / 3)
-    return tot
+def samples(P, n=8):
+    """Exact (position, direction) samples: each line and each arc is cut at rational points.
+       Arc points use e0*(1+i u)^2/(1+u^2), u = k*tan(turn/2)/n, so they are exact."""
+    out = []
+    for el in P:
+        for k_ in range(n + 1):
+            if el[0] == "L":
+                out.append((cadd(el[1], cmul(C(el[3] * F(k_, n)), el[2])), el[2]))
+            else:
+                _, cen, r, e0, sg, k, _n = el
+                rc, rs = ROT[k]
+                t = rs / (1 + rc) * F(k_, n) * sg
+                rot = ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
+                ex = cmul(e0, rot)
+                out.append((cadd(cen, cmul(C(r), ex)), cmul(C(0, sg), ex)))
+    return out
 
 
-loop = loop_of(U, D)
-A_loop = oriented_area_y(loop)
-lobeR = oriented_area_y([S, Tv, Bv, S])
-lobeL = oriented_area_y([Bv, R, Tv, Bv])
-print("  oriented lobe areas: right %s mm^2, left %s mm^2" % (lobeR, lobeL))
-check("C6 oriented area of loop U - D is exactly 0 (figure-eight)", A_loop == 0 and lobeR == -lobeL != 0)
-dcen = sub3(centroid_int(U), centroid_int(D))
-check("C7 time-weighted centroid difference int_U r ds - int_D r ds = 0 (exact)", dcen == (0, 0, 0))
-Mx, Mz = moment_x(loop), moment_z(loop)
-print("  first moments of the oriented loop area: M_x = %s mm^3, M_z = %s mm^3" % (Mx, Mz))
-check("C8 |M_x| = (2/3) X^2 H and M_z = 0", abs(Mx) == F(2, 3) * X * X * H and Mz == 0)
-Qu, Qd = xz_int(U), xz_int(D)
-print("  int_U x z ds = %s mm^3, int_D x z ds = %s mm^3" % (Qu, Qd))
-check("C9 int_U xz ds - int_D xz ds = 2 l X H / 3", Qu - Qd == 2 * exact_len(S, Tv) * X * H / 3)
+print("  splitter deflection: rational representative sin(theta) = %s" % s_th)
+print("    = %s, inside the enclosure of lambda/d_220" % dec(s_th, 10, False))
+print("  chosen:  drift S-A 50 mm; rho_A = 10 mm; leg slope sin(psi) = 3/5; rho_T = 2 mm; common straight segment 16 mm")
+print("  solved:  leg A-T [mm] in", fmt(LEG, 8), "; X = |x_S| = |x_R| [mm] in", fmt(X, 8))
+print("  theta [mrad] in", fmt(1000 * th_iv, 7), "; psi [mrad] in", fmt(1000 * ps_iv, 7))
+print("  bend A: turn psi - theta [rad] in", fmt(ANG["A"], 7), ", arc [mm] in", fmt(RA * ANG["A"], 7))
+print("  bend T: turn pi/2 + psi [rad] in", fmt(ANG["T"], 7), ", arc [mm] in", fmt(RT * ANG["T"], 7))
+print("  nodes along arm U (x, z) [mm], direction (dx, dz):")
+names = ["S -> drift", "A_UR arc", "leg A-T", "T arc", "segment", "B arc", "leg B-A", "A_LL arc", "drift -> R"]
+su = samples(U, 1)
+for i, nm in enumerate(names):
+    (px_, pz_), (dx_, dz_) = su[2 * i]
+    (qx_, qz_), _d = su[2 * i + 1]
+    print("    %-11s (%9.5f, %9.5f) -> (%9.5f, %9.5f)  dir (%8.5f, %8.5f)"
+          % (nm, px_, pz_, qx_, qz_, dx_, dz_))
+sepA = 2 * DR * s_th
+print("  arm separation at the end of the 50 mm drift [mm] in", fmt(sepA, 7))
+check("C1 both central orbits, integrated from S through the magnets, end exactly on R = (-X, 0)",
+      endU == endD == (-X, F(0)))
+check("C2 arms leave S at +/-theta and reach R at +/-theta, with p sin(theta) = hbar g (interval)",
+      U[0][2] == (-c_th, s_th) and D[0][2] == (-c_th, -s_th) and dirU == (-c_th, s_th) and
+      dirD == (-c_th, -s_th) and ((h / lam) * s_th).overlaps(h / d220))
+seg = [el for el in U if el[0] == "L"][2]
+segD = [el for el in D if el[0] == "L"][2]
+check("C3 the common straight segment is x = 0 from z = +8 to z = -8 mm (16 mm, fillets excluded), U down and D up",
+      seg[1:] == ((0, Z0), (0, -1), 16) and segD[1:] == ((0, -Z0), (0, 1), 16))
+check("C4 joints are continuous in position and direction; every drift length is positive",
+      all(su[2 * i + 1] == su[2 * i + 2] for i in range(8)) and all(el[3] > 0 for el in U if el[0] == "L"))
+LU, LD = length(U), length(D)
+arm_iv = LU.iv()
+print("  arm length [mm] in", fmt(arm_iv, 9), "= 100 + 2*leg + 16 + 20*(psi-theta) + 4*(pi/2+psi)")
+check("C5 equal arm lengths (exact, as r + a*angle_A + t*angle_T)", LU == LD == Lin(2 * DR + 2 * LEG + 2 * Z0, 2 * RA, 2 * RT))
 
-# Magnet polarity: electron (q = -1) Lorentz force F = -(v x B) must point along the turn.
+
+def reverse(P):
+    """The same curve traversed backwards (exact element list)."""
+    out_ = []
+    for el in reversed(P):
+        if el[0] == "L":
+            out_.append(("L", cadd(el[1], cmul(C(el[3]), el[2])), cmul(C(-1), el[2]), el[3]))
+        else:
+            out_.append(("A", el[1], el[2], arc_ends(el)[1], -el[4], el[5], el[6]))
+    return out_
 
 
-def turn_ok(vin, vout, Bf):
-    Fv = sc3(-1, cross3(vin, Bf))
-    n = sub3(sc3(dot3(vin, vin), vout), sc3(dot3(vout, vin), vin))
-    return cross3(Fv, n) == (0, 0, 0) and dot3(Fv, n) > 0
+sU, sD = samples(U), samples(D)
+sR = [(p, (-d[0], -d[1])) for p, d in samples(reverse(U))]      # (U(T - t), v_U(T - t)) at the same t
+nS = len(sU)
+check("C6 D(t) = C2x U(t), position and direction, at %d equal-time points on lines and arcs (exact)" % nS,
+      all(q == (p[0], -p[1]) and dq == (dp[0], -dp[1]) for (p, dp), (q, dq) in zip(sU, sD)))
+check("C7 D(t) = Pi_x U(T - t) at the same points (exact)",
+      all(q == (-p[0], p[1]) for (p, _a), (q, _b) in zip(sR, sD)))
+check("C8 U(T - t) = -U(t) and v_U(T - t) = v_U(t) (exact)",
+      all(q == (-p[0], -p[1]) and dq == dp for (p, dp), (q, dq) in zip(sR, sU)))
+mU, mD = sU[4 * 9 + 4], sD[4 * 9 + 4]
+check("C9 both arms are at the centre (0,0) at half the arm length, with directions -z (U) and +z (D)",
+      mU == ((0, 0), (0, -1)) and mD == ((0, 0), (0, 1)))
+aU, aD = integ(U, "area"), integ(D, "area")
+half_r = U[:4] + [("L", (F(0), Z0), (F(0), F(-1)), Z0)]        # S -> centre along U; closing chord is radial
+lobe = integ(half_r, "area").scale(2)
+lobe_iv = lobe.iv()
+print("  oriented lobe area (right lobe) [mm^2] in", fmt(lobe_iv, 8), "; left lobe is the exact negative")
+check("C10 oriented area of the loop U - D is exactly 0 (figure eight), lobes are not 0",
+      aU - aD == 0 and (lobe_iv.gt(0) or lobe_iv.lt(0)))
+check("C11 int_U r ds = int_D r ds (exact), so uniform-field phases balance",
+      integ(U, "x") == integ(D, "x") and integ(U, "z") == integ(D, "z"))
+Mx, Mz = integ(U, "Mx") - integ(D, "Mx"), integ(U, "Mz") - integ(D, "Mz")
+Mx_iv = Mx.iv()
+if Mx_iv.hi < 0:
+    Mx_iv = -Mx_iv
+print("  first moment of the oriented loop area: |M_x| [mm^3] in", fmt(Mx_iv, 8), "; M_z = 0 exactly")
 
 
-B_top = (F(0), F(-1), F(0))
-B_bot = C2x(B_top)          # C2x is a proper rotation: B(R r) = R B(r)
-d_ST, d_TB, d_BR = sub3(Tv, S), sub3(Bv, Tv), sub3(R, Bv)
-d_SB, d_BT, d_TR = sub3(Bv, S), sub3(Tv, Bv), sub3(R, Tv)
+def chord_moment(P, n):
+    pts = [p for p, _d in samples(P, n)]
+    return sum((q[1] - p[1]) * (p[0] ** 2 + p[0] * q[0] + q[0] ** 2) / 6 for p, q in zip(pts, pts[1:]))
 
 
-def magnets_ok(Bt, Bb):
-    return (turn_ok(d_ST, d_TB, Bt) and turn_ok(d_BT, d_TR, Bt) and
-            turn_ok(d_TB, d_BR, Bb) and turn_ok(d_SB, d_BT, Bb))
+chord = abs(chord_moment(U, 200) - chord_moment(D, 200))
+check("C12 M_z = 0 exactly; |M_x| agrees with an independent 200-chord polygon to 1e-5 relative",
+      Mz == 0 and (Mx_iv - chord).within(-chord / 10 ** 5, chord / 10 ** 5))
+Qd = integ(U, "xz") - integ(D, "xz")
+Q_iv = Qd.iv()
+if Q_iv.hi < 0:
+    Q_iv = -Q_iv
+print("  |int_U xz ds - int_D xz ds| [mm^3] in", fmt(Q_iv, 8))
+check("C13 int_D xz ds = -int_U xz ds (exact), difference not 0", integ(D, "xz") == integ(U, "xz").scale(-1) and Q_iv.gt(0))
+
+# magnets
+check("C14 fields: C2x image (B_y -> -B_y for z -> -z) and Pi_x image (B_y -> B_y for x -> -x) of every magnet",
+      FIELDS["T"] == -FIELDS["B"] and FIELDS["A_UR"] == -FIELDS["A_LR"] and FIELDS["A_UL"] == -FIELDS["A_LL"] and
+      FIELDS["A_UR"] == FIELDS["A_UL"] and FIELDS["A_LR"] == FIELDS["A_LL"])
 
 
-check("C10 one top dipole turns U in (from S) and D out (to R); C2x-image bottom dipole does the converse",
-      magnets_ok(B_top, B_bot))
-check("C11 top dipole obeys Pi_x T symmetry: B(Pi_x r) = Pi_x B(r) for uniform B_y", Pix(B_top) == B_top)
-interior = [F(2 * k + 1, 8) for k in range(0, 4 * int(LU))]   # never on a vertex
-dmid_ok = all(point_at(U, LU - s)[1] == point_at(U, s)[1] for s in interior)
-inv_ok = all(point_at(U, LU - s)[0] == sc3(-1, point_at(U, s)[0]) for s in samples)
-check("C12 U(T - t) = -U(t) (inversion) and velocity palindrome v_U(T - t) = v_U(t)", inv_ok and dmid_ok)
+def poles_ok():
+    """Sector pole pieces: arcs inside, straight parts outside (upper half; lower half by C2x)."""
+    A_c = U[1][1]                                     # centre of the A_UR arc
 
-negctl("Sagnac-type layout (recombine on the split side) has zero loop area",
-       lambda: oriented_area_y(loop_of([S, Tv, Bv, S], [S, Bv, Tv, S])) == 0)
-R2 = (-X + 1, F(0), F(0))
-negctl("recombiner displaced by 1 mm keeps loop area 0 and centroid balance",
-       lambda: oriented_area_y(loop_of([S, Tv, Bv, R2], [S, Bv, Tv, R2])) == 0 and
-       sub3(centroid_int([S, Tv, Bv, R2]), centroid_int([S, Bv, Tv, R2])) == (0, 0, 0))
-S2 = (X, F(0), F(1))
-negctl("splitter displaced 1 mm along z keeps equal arm lengths (interval test)",
-       lambda: not (path_len_iv([S2, Tv, Bv, R]) - path_len_iv([S2, Bv, Tv, R])).gt(0) and
-       not (path_len_iv([S2, Tv, Bv, R]) - path_len_iv([S2, Bv, Tv, R])).lt(0))
-negctl("bottom dipole with the same polarity as the top dipole still routes both arms",
-       lambda: magnets_ok(B_top, B_top))
+    def in_T(p):
+        x_, z_ = abs(p[0]), p[1]
+        # boundary: z >= 8 and beyond the ray from (2, 8) with slope 4/3 (normal to the leg)
+        return Z0 <= z_ <= 11 and (x_ - RT) * c_ps - (z_ - Z0) * s_ps <= 0
+
+    def in_A(p):
+        x_, z_ = abs(p[0]) - A_c[0], p[1] - A_c[1]    # between the two normals, pole from z = 0.5 to 4 mm
+        return (-x_) * c_ps + z_ * s_ps <= 0 and (-x_) * c_th + z_ * s_th >= 0 and F(1, 2) <= p[1] <= 4
+    ok = True
+    for P in (U, D):
+        for el in P:
+            pts = [p for p, _d in samples([el], 16)]
+            inner = pts[1:-1]
+            if el[0] == "L":
+                ok &= not any(in_T(p) or in_A(p) for p in inner)
+            elif el[6] == "T":
+                ok &= all(in_T(p) for p in pts)
+            elif el[6] in ("A_UR", "A_UL"):
+                ok &= all(in_A(p) for p in pts)
+    return ok
+
+
+check("C15 every arc lies inside its sector pole, every drift, leg and the segment lie outside (exact samples)", poles_ok())
+quad_len = F(2)
+check("C16 the 2 mm quadrupoles fit at the leg midpoints, > 4 mm clear of both bends", (LEG - quad_len) / 2 > 4)
+# The reviewer's arithmetic for the ORIGINAL polygon (X = 6, H = 8, legs 10 mm, rho = 2 mm)
+old_turn = cmul((F(0), F(1)), (F(3, 5), F(4, 5)))          # 90 deg + 53.13 deg
+old_fillet = 2 * old_turn[1] / (1 + old_turn[0])           # rho*tan(turn/2)
+old_straight = 16 - 2 * old_fillet
+old_arc = 2 * (PI / 2 + atan_iv(F(3, 4)).__neg__() + PI / 2)   # rho*(pi/2 + 53.13 deg)
+old_arm = 2 * (10 - old_fillet) + 2 * old_arc + old_straight
+print("  original layout with 2 mm bends: fillet %s mm per side, straight segment %s mm, arm [mm] in %s"
+      % (old_fillet, old_straight, fmt(old_arm, 5)))
+check("C17 reviewer point 1 reproduced for the original layout: fillet 6 mm, straight 4 mm, arm 22 mm (not 36)",
+      old_fillet == 6 and old_straight == 4 and old_arm.within(F("21.9"), F("22.1")))
+
+negctl("original polygon: the leg S-T (10 mm, slope 4/5) leaves S at the splitter angle", lambda: sin_split.contains(F(4, 5)))
+negctl("original polygon: 2 mm bends leave a 16 mm common straight segment", lambda: old_straight == 16)
+negctl("drift shortened to 40 mm, other dimensions kept: orbit still has x = 0 segment and ends on R",
+       lambda: build(SEQ_U, (-c_th, s_th), X, F(40), LEG)[1] == (-X, 0) and
+       build(SEQ_U, (-c_th, s_th), X, F(40), LEG)[0][4][1] == (0, Z0))
+s_half, c_half = rat_angle(sin_split / 2)
+negctl("splitter deflection theta_Bragg instead of 2 theta_Bragg with the same dimensions still closes on R",
+       lambda: build(SEQ_U, (-c_half, s_half), X, DR, LEG)[1] == (-X, 0))
+negctl("arm length computed from the sharp-corner polygon (tangent vertices) equals the true arm length",
+       lambda: not Iv(2 * (DR + RA * ROT["A"][1] / (1 + ROT["A"][0])) + 2 * (LEG + RA * ROT["A"][1] / (1 + ROT["A"][0])
+                      + RT * ROT["T"][1] / (1 + ROT["T"][0])) + 2 * (Z0 + RT * ROT["T"][1] / (1 + ROT["T"][0]))).gt(arm_iv))
+negctl("B magnet with the same polarity as T still routes arm U to R",
+       lambda: build(SEQ_U, (-c_th, s_th), X, DR, LEG, dict(FIELDS, B=-1))[1] == (-X, 0))
+negctl("Sagnac-type loop (both lobes with the same sign) has zero area", lambda: lobe.scale(2) == 0)
+U_off, _p, _d = build(SEQ_U, (-c_th, s_th), X, DR, LEG)
+D_off = [el for el in D]
+U_off[-1] = ("L", U_off[-1][1], U_off[-1][2], DR - 1)
+D_off[-1] = ("L", D_off[-1][1], D_off[-1][2], DR - 1)
+negctl("recombiner plane 1 mm early: the arms still meet at one point", lambda: samples(U_off)[-1][0] == samples(D_off)[-1][0])
+
+# ---------------------------------------------------------------------------
+section("C'. Energy closure at R: first-order dispersion of the closed layout")
+# Coordinates (q, q', delta): q = offset to the left of the direction of motion, delta = dp/p. Exact rationals.
+
+
+def rm(A_, B_):
+    return [[sum(A_[i][k_] * B_[k_][j] for k_ in range(3)) for j in range(3)] for i in range(3)]
+
+
+def m_drift(L):
+    return [[F(1), F(L), F(0)], [F(0), F(1), F(0)], [F(0), F(0), F(1)]]
+
+
+def m_sector(r, rot, sg):
+    cs, sn = rot                      # normal entry and exit; outside of a CCW bend (sg=+1) is q < 0
+    return [[cs, r * sn, -sg * r * (1 - cs)], [-sn / r, cs, -sg * sn], [F(0), F(0), F(1)]]
+
+
+def m_lens(P):
+    return [[F(1), F(0), F(0)], [-F(P), F(1), F(0)], [F(0), F(0), F(1)]]
+
+
+m_cryst = [[F(1), F(0), F(0)], [F(0), F(1), s_th / c_th], [F(0), F(0), F(1)]]   # fixed kick +hbar*g at S
+m_cryst_R = [[F(1), F(0), F(0)], [F(0), F(1), -s_th / c_th], [F(0), F(0), F(1)]]   # fixed kick -hbar*g at R
+
+
+def half_map(P):
+    M_ = m_cryst
+    for E_ in [m_drift(DR), m_sector(RA, ROT["A"], -1), m_drift(LEG / 2), m_lens(P), m_drift(LEG / 2),
+               m_sector(RT, ROT["T"], +1), m_drift(Z0)]:
+        M_ = rm(E_, M_)
+    return M_
+
+
+def full_map(P):
+    M_ = half_map(P)
+    for E_ in [m_drift(Z0), m_sector(RT, ROT["T"], -1), m_drift(LEG / 2), m_lens(P), m_drift(LEG / 2),
+               m_sector(RA, ROT["A"], +1), m_drift(DR), m_cryst_R]:
+        M_ = rm(E_, M_)
+    return M_
+
+
+w0, w1 = half_map(0)[0][2], half_map(1)[0][2]
+Pq = -w0 / (w1 - w0)                                  # lens power [1/mm] with zero dispersion at the centre
+M0, M1 = full_map(0), full_map(Pq)
+print("  without quadrupoles: dispersion at R  dq/ddelta = %s mm, dq'/ddelta = %s" % (dec(M0[0][2], 6, False), dec(M0[1][2], 5, False)))
+print("  quadrupole at each leg midpoint: 1/f = %s /mm, f = %s mm" % (dec(Pq, 7, False), dec(1 / Pq, 6, False)))
+Gq = Brho * Pq * 1000 / (quad_len / 1000)
+print("  gradient for 2 mm effective length [T/m] in", fmt(Gq, 5))
+print("  bend-plane map S->R with quadrupoles: (q|q) = %s, (q|q') = %s mm, (q'|q) = %s /mm"
+      % (dec(M1[0][0], 5, False), dec(M1[0][1], 5, False), dec(M1[1][0], 4, False)))
+print("  centre of the segment, with quadrupoles: dx/ddelta = %s, |dx'/ddelta| = %s"
+      % (half_map(Pq)[0][2], dec(abs(half_map(Pq)[1][2]), 5, False)))
+check("C18 with 1/f = P the position and angle dispersion at R (after the crystal) are both exactly 0", M1[0][2] == 0 and M1[1][2] == 0)
+Kr = [[F(-1), F(0), F(0)], [F(0), F(1), F(0)], [F(0), F(0), F(1)]]
+MKm = rm(M1, Kr)
+MK0 = rm(M0, Kr)
+one3 = [[F(int(i == j)) for j in range(3)] for i in range(3)]
+check("C19 inversion symmetry gives (M K)^2 = 1 with and without quadrupoles (exact)", rm(MKm, MKm) == one3 and rm(MK0, MK0) == one3)
+negctl("layout without the quadrupoles recombines all energies at R", lambda: M0[0][2] == 0 and M0[1][2] == 0)
+
+# independent nonlinear trace in binary64: circles of radius rho(1+delta), sector edges, thin quadrupoles
+
+
+def trace(dl, P):
+    s_, c_ = float(s_th), float(c_th)
+    sp_, cp_ = 0.6, 0.8
+    P = float(P)
+    p = 1.0 + dl
+    X_, D_, r_, ra_, z0_ = float(X), float(DR), float(RT), float(RA), float(Z0)
+    CA = tuple(float(q) for q in U[1][1])
+    A0 = (X_ - D_ * c_, D_ * s_)
+    A1 = (CA[0] - ra_ * sp_, CA[1] - ra_ * cp_)
+    CT, PT = (r_, z0_), (r_ * (1 + sp_), z0_ + r_ * cp_)
+    Q_ = ((A1[0] + PT[0]) / 2, (A1[1] + PT[1]) / 2)
+    st = {"p": (X_, 0.0), "d": (-math.sqrt(1 - (s_ / p) ** 2), s_ / p)}
+
+    def to_line(C0, n):
+        x_, d_ = st["p"], st["d"]
+        t = ((C0[0] - x_[0]) * n[0] + (C0[1] - x_[1]) * n[1]) / (d_[0] * n[0] + d_[1] * n[1])
+        st["p"] = (x_[0] + t * d_[0], x_[1] + t * d_[1])
+
+    def mag(C0, n, R_, sg, goal):
+        x_, d_ = st["p"], st["d"]
+        cx, cz = x_[0] - sg * R_ * d_[1], x_[1] + sg * R_ * d_[0]
+        m = (-n[1], n[0])
+        ex, ez = C0[0] - cx, C0[1] - cz
+        bb = ex * m[0] + ez * m[1]
+        q = math.sqrt(bb * bb - ex * ex - ez * ez + R_ * R_)
+        cand = [(C0[0] + t * m[0], C0[1] + t * m[1]) for t in (-bb + q, -bb - q)]
+        y = min(cand, key=lambda w_: (w_[0] - goal[0]) ** 2 + (w_[1] - goal[1]) ** 2)
+        st["p"], st["d"] = y, (-sg * (y[1] - cz) / R_, sg * (y[0] - cx) / R_)
+
+    def quad(C0, n):
+        to_line(C0, n)
+        nl = (-n[1], n[0])
+        q = (st["p"][0] - C0[0]) * nl[0] + (st["p"][1] - C0[1]) * nl[1]
+        pl = p * (st["d"][0] * nl[0] + st["d"][1] * nl[1]) - P * q
+        pa = math.sqrt(p * p - pl * pl)
+        st["d"] = ((pa * n[0] + pl * nl[0]) / p, (pa * n[1] + pl * nl[1]) / p)
+
+    def neg(a):
+        return (-a[0], -a[1])
+    ut, up_, dn = (-c_, s_), (-cp_, sp_), (0.0, -1.0)
+    to_line(CA, ut)
+    mag(CA, up_, ra_ * p, -1, A1)
+    quad(Q_, up_)
+    to_line(CT, up_)
+    mag(CT, dn, r_ * p, 1, (0.0, z0_))
+    to_line(neg(CT), dn)
+    mag(neg(CT), up_, r_ * p, -1, neg(PT))
+    quad(neg(Q_), up_)
+    to_line(neg(CA), up_)
+    mag(neg(CA), ut, ra_ * p, 1, neg(A0))
+    to_line((-X_, 0.0), (1.0, 0.0))
+    return st["p"][1], p * st["d"][1] - s_
+
+
+h_ = 1e-6
+eta0 = (trace(h_, 0)[0] - trace(-h_, 0)[0]) / (2 * h_)
+eta1 = (trace(h_, Pq)[0] - trace(-h_, Pq)[0]) / (2 * h_)
+t566 = (trace(h_, Pq)[0] + trace(-h_, Pq)[0]) / (2 * h_ * h_)
+print("  [NUMERICAL] nonlinear off-energy trace: |dz/ddelta| = %.3f mm without, |dz/ddelta| < 1e-4 mm with quadrupoles;"
+      " second order |z| = %.2e mm * delta^2" % (abs(eta0), abs(t566)))
+check("C20 nonlinear trace: central orbit hits R to 1e-9 mm and confirms both dispersion values (dz = dq/cos(theta))",
+      abs(trace(0.0, Pq)[0]) < 1e-9 and abs(abs(eta0) - abs(float(M0[0][2] / c_th))) < 1e-3 and abs(eta1) < 1e-4)
 
 # ---------------------------------------------------------------------------
 section("D. Spin-rotation pairing along arm U (planar design)")
-# Direction sequence (unit vectors, exact 3-4-5): beam enters along -x, leaves along -x.
-u = lambda vec: sc3(1 / exact_len((0, 0, 0), vec), vec)
-dirs = [(-1, 0, 0), u(d_ST), u(d_TB), u(d_BR), (-1, 0, 0)]
-dirs = [tuple(F(x) for x in d) for d in dirs]
-types = ["mag", "mag", "mag", "mag"]        # bend element type at S, T, B, R
-
-
-def rot_c(a, b):
-    """In-plane rotation a->b as an exact unit complex number in the (x,z) plane."""
-    za = C(a[0], a[2])
-    zb = C(b[0], b[2])
-    return cmul(zb, cconj(za))
-
-
-bends = [rot_c(dirs[i], dirs[i + 1]) for i in range(4)]
+bends = [ROT[el[5]] if el[4] > 0 else cconj(ROT[el[5]]) for el in U if el[0] == "A"]
+bends = [cmul((c_th, -s_th), C(1))] + bends + [cmul((c_th, s_th), C(1))]    # crystal deflections at S and R
+types = ["crystal", "mag", "mag", "mag", "mag", "crystal"]
 
 
 def spin_pairing_ok(tps):
     n = len(bends)
-    for i in range(n):
-        j = n - 1 - i
-        if tps[i] != tps[j]:
-            return False
-        if cmul(bends[i], bends[j]) != C(1):
-            return False
-    return True
+    return all(tps[i] == tps[n - 1 - i] and cmul(bends[i], bends[n - 1 - i]) == C(1) for i in range(n))
 
 
 prod = C(1)
 for b in bends:
     prod = cmul(prod, b)
-check("D1 net momentum rotation along U is the identity", prod == C(1))
-check("D2 bends pair as (S,R), (T,B): equal element type, opposite angle -> net spin rotation 0",
-      spin_pairing_ok(types))
-negctl("recombiner-side bend made electrostatic while splitter-side bend is magnetic",
-       lambda: spin_pairing_ok(["mag", "mag", "mag", "el"]))
+check("D1 net momentum rotation along U is the identity (on axis before S and after R)", prod == C(1))
+check("D2 bends pair as (S,R), (A_UR,A_LL), (T,B): equal type, opposite angle -> net spin rotation 0", spin_pairing_ok(types))
+negctl("recombiner-side bend A_LL made electrostatic while A_UR is magnetic",
+       lambda: spin_pairing_ok(["crystal", "mag", "mag", "mag", "el", "crystal"]))
 
 # ---------------------------------------------------------------------------
 section("E. Certification of the off-diagonal element (finite exact instances)")
@@ -783,9 +1070,7 @@ def mixing_channel_contracts():
 negctl("an arm-mixing (non arm-preserving) channel cannot create U-D coherence", mixing_channel_contracts)
 
 # ---------------------------------------------------------------------------
-section("F. Coulomb pair phase: counter- vs co-propagating (straight-line eikonal model)")
-# F1: Lorentz-invariance identity at rational beta: prefactor (1+b^2)/(2b) = 1/w, w = 2b/(1+b^2),
-#     and gamma_w = gamma^2 (1+b^2)
+section("F. Coulomb pair phase for the closed device")
 ok_lor = True
 for bq in [F(1, 2), F(3, 5), F(548, 1000), F(9, 10), F(1, 7)]:
     w = 2 * bq / (1 + bq * bq)
@@ -793,76 +1078,294 @@ for bq in [F(1, 2), F(3, 5), F(548, 1000), F(9, 10), F(1, 7)]:
     ok_lor &= ((1 + bq * bq) / (2 * bq) == 1 / w)
     ok_lor &= (1 / (1 - w * w) == (g2 * (1 + bq * bq)) ** 2)
 check("F1 lab-frame prefactor (1+beta^2)/(2 beta) equals 1/w_rel and gamma_rel = gamma^2(1+beta^2) (exact)", ok_lor)
-# F2: asinh(a) - asinh(b) <= ln(a/b) for a >= b > 0 (grid, interval-rigorous)
 grid = [F(1, 10), F(1, 3), F(1), F(2), F(7), F(50), F(1000), F(123456)]
 ok_ineq = True
 nineq = 0
 for aa in grid:
     for bb in grid:
         if aa > bb:
-            lhs = Iv(aa).asinh() - Iv(bb).asinh()
-            rhs = Iv(aa / bb).ln()
-            ok_ineq &= lhs.lt(rhs)
+            ok_ineq &= (Iv(aa).asinh() - Iv(bb).asinh()).lt(Iv(aa / bb).ln())
             nineq += 1
 check("F2 asinh(a) - asinh(b) < ln(a/b) on %d grid pairs (interval-rigorous)" % nineq, ok_ineq)
+
+print("  -- F.1 pair offset b on the shared line (finite beam radius) --")
+
+
+def euler_gamma():
+    n = 400
+    H_ = Iv(0)
+    for k_ in range(1, n + 1):
+        H_ = H_ + Iv(F(1, k_))
+    m = H_ - Iv(n).ln() - F(1, 2 * n) + F(1, 12 * n * n)
+    return Iv(m.lo - F(1, 120 * n ** 4), m.hi)      # Euler-Maclaurin, alternating remainder
+
+
+EG = euler_gamma()
+bstar = F("0.0015")                                 # mm
+wrad = (F("1.0009e-3"), F("1.0010e-3"))             # mm
+check("F3 Gaussian beams with rms radius w = 1.001 um per axis have log-mean pair offset exp<ln b> = 2w exp(-gamma_E/2) = 1.5 um",
+      EG.within(F("0.57721566"), F("0.57721567")) and
+      (Iv(2 * wrad[0]).ln() - EG / 2).lt(Iv(bstar).ln()) and (Iv(2 * wrad[1]).ln() - EG / 2).gt(Iv(bstar).ln()))
 Kc = alpha * (1 + beta * beta) / beta
-Lc, dc = F(1), F("0.001")
-argF = gam * Lc / dc
-Phi_full = Kc * argF.asinh()
-Phi_half = Kc * (argF / 2).asinh()
-var = Phi_full - Phi_half
+sdK = Kc * PI / (2 * Iv(6).sqrt())
+print("  K = alpha (1+beta^2)/beta in", fmt(Kc))
+print("  rms spread of the cross-arm phase from the random offset, K pi/(2 sqrt 6) [rad] in", fmt(sdK, 5))
+
+print("  -- F.2 common segment only (closed form): L = 16 mm, both pair types on the same line with the same b = 1.5 um --")
+Lseg = 2 * Z0
+
+
+def seg_same(sv, L=Lseg, b_=bstar):
+    return alpha * (L - sv) / (beta * gam * (gam * gam * Iv(sv) * sv + Iv(b_) * b_).sqrt())
+
+
+def seg_cross(sv, L=Lseg, b_=bstar):
+    return Kc * (gam * (Iv(L) - sv) / b_).asinh()
+
+
+S_LIST = [F(1), F(2), F(4), F(8), F(12), F(15)]
+print("    s [mm]   Phi_same [rad]               Phi_cross [rad]              chi = same - cross [rad]")
+for sv in S_LIST:
+    a_, b_ = seg_same(sv), seg_cross(sv)
+    print("    %5s    %s  %s  %s" % (sv, fmt(a_, 5), fmt(b_, 5), fmt(a_ - b_, 5)))
+Phi_full, Phi_half = seg_cross(F(0)), seg_cross(Lseg / 2)
 bound = Kc * Iv(2).ln()
-print("  K = alpha (1+beta^2)/beta              in", fmt(Kc))
-print("  Phi(meet at centre), L=1 m, d=1 mm [rad] in", fmt(Phi_full))
-print("  Phi(meet at |z_m| = L/4)          [rad] in", fmt(Phi_half))
-print("  bound K ln 2 for eta = 1/2         [rad] in", fmt(bound))
-check("F3 variation over meeting points |z_m| <= L/4 is below K ln 2 (eta=1/2)", var.lt(bound))
-check("F4 K ln 2 < 0.0121 rad (separation-insensitive to 1.2 percent of a radian)", bound.lt(F("0.0121")))
-negctl("halved bound (K ln 2)/2 still dominates the variation", lambda: not var.gt(bound / 2))
+print("  Phi_ctr(meet at centre) [rad] in", fmt(Phi_full, 7), "; Phi_ctr(|z_m| = 4 mm) in", fmt(Phi_half, 7))
+print("  bound K ln 2 for eta = 1/2 [rad] in", fmt(bound, 7))
+check("F4 Theorem 4 on the real segment: variation over |z_m| <= 4 mm is below K ln 2 < 0.0121 rad",
+      all((Iv(g_ * Lseg / bstar).asinh() - Iv(g_ * Lseg / 2 / bstar).asinh()).lt(Iv(2).ln()) for g_ in (gam.lo, gam.hi))
+      and bound.lt(F("0.0121")))
+negctl("halved bound (K ln 2)/2 still dominates the variation", lambda: not (Phi_full - Phi_half).gt(bound / 2))
+check("F5 segment only: same-arm phase changes by > 0.018 rad between s = 4 and 8 mm, cross-arm phase by < K ln(3/2)",
+      (seg_same(F(4)) - seg_same(F(8))).gt(F("0.018")) and
+      all((Iv(g_ * 12 / bstar).asinh() - Iv(g_ * 8 / bstar).asinh()).lt(Iv(F(3, 2)).ln()) for g_ in (gam.lo, gam.hi)))
+
+print("  -- F.3 whole device, S to R, on the actual lines and arcs [NUMERICAL, binary64 quadrature] --")
+fAL = float((alpha.lo + alpha.hi) / 2)
+fBE = float((beta.lo + beta.hi) / 2)
+fGA = float((gam.lo + gam.hi) / 2)
+fK = float((Kc.lo + Kc.hi) / 2)
 
 
-def Phi_co(s, dd, L, rel=True):
-    g = gam if rel else Iv(1)
-    return alpha * (L - s) / (beta * g * (g * g * Iv(s) * s + Iv(dd) * dd).sqrt())
+class FPath:
+    """Binary64 copy of an exact element list; straight continuation outside [0, L] (used only for root finding)."""
+    def __init__(self, P):
+        self.el, self.br = [], [0.0]
+        for el in P:
+            if el[0] == "L":
+                ln_ = float(el[3])
+                self.el.append((0, float(el[1][0]), float(el[1][1]), float(el[2][0]), float(el[2][1])))
+            else:
+                a_ = ANG[el[5]]
+                r = float(el[2])
+                ln_ = r * float((a_.lo + a_.hi) / 2)
+                self.el.append((1, float(el[1][0]), float(el[1][1]), r, math.atan2(float(el[3][1]), float(el[3][0])), el[4]))
+            self.br.append(self.br[-1] + ln_)
+        self.L = self.br[-1]
+
+    def __call__(self, u_):
+        i, n = 0, len(self.el)
+        while i < n - 1 and u_ > self.br[i + 1]:
+            i += 1
+        q, w_ = self.el[i], u_ - self.br[i]
+        if q[0] == 0:
+            return q[1] + q[3] * w_, q[2] + q[4] * w_, q[3], q[4]
+        a_ = q[4] + q[5] * w_ / q[3]
+        return q[1] + q[3] * math.cos(a_), q[2] + q[3] * math.sin(a_), -q[5] * math.sin(a_), q[5] * math.cos(a_)
 
 
+def gauss(n):
+    xs, ws = [], []
+    for i in range(n):
+        x = math.cos(math.pi * (i + 0.75) / (n + 0.5))
+        for _ in range(60):
+            p0, p1 = 1.0, x
+            for k_ in range(2, n + 1):
+                p0, p1 = p1, ((2 * k_ - 1) * x * p1 - (k_ - 1) * p0) / k_
+            dp = n * (x * p1 - p0) / (x * x - 1)
+            dx = p1 / dp
+            x -= dx
+            if abs(dx) < 1e-15:
+                break
+        xs.append(x)
+        ws.append(2 / ((1 - x * x) * dp * dp))
+    return xs, ws
+
+
+GL8, GL12 = gauss(8), gauss(12)
+
+
+def light_root(P2, x1, z1, b_, u0, eps):
+    """Coordinate u2 = u0 - eps*beta*R of particle 2 on the past (eps=+1) or future (eps=-1) light cone of (x1,z1)."""
+    lo_, hi_, R_ = 0.0, 2000.0, 1.0
+    for _ in range(200):
+        x2, z2, dx, dz = P2(u0 - eps * fBE * R_)
+        X_, Z_ = x1 - x2, z1 - z2
+        rr = math.sqrt(X_ * X_ + Z_ * Z_ + b_ * b_)
+        f_ = rr - R_
+        if f_ > 0:
+            lo_ = R_
+        else:
+            hi_ = R_
+        Rn = R_ - f_ / ((X_ * dx + Z_ * dz) * eps * fBE / rr - 1)
+        if not (lo_ <= Rn <= hi_):
+            Rn = 0.5 * (lo_ + hi_)
+        done = abs(Rn - R_) < 1e-14 * (1 + R_)
+        R_ = Rn
+        if done:
+            break
+    return R_, u0 - eps * fBE * R_
+
+
+def pair_phase(P1, P2, sv, b_, tol=1e-8, rule=GL8, cur=-1.0):
+    """|phase| of e1 on P1 (ahead by sv in time*v) and e2 on P2, both events between S and R:
+       alpha/beta * integral du1 (1/2) sum_{ret,adv} (1 - b1.b2)/(R -/+ R.b2)."""
+    tot = 0.0
+    for eps in (1, -1):
+        def g(t):
+            x1, z1, ux, uz = P1(t)
+            R_, u2 = light_root(P2, x1, z1, b_, t - sv, eps)
+            x2, z2, wx, wz = P2(u2)
+            return (1 + cur * fBE * fBE * (ux * wx + uz * wz)) / (R_ - eps * fBE * ((x1 - x2) * wx + (z1 - z2) * wz))
+        cuts = list(P1.br)
+        im = []
+        for u2 in P2.br:
+            x2, z2, _a, _b = P2(u2)
+            im.append(light_root(P1, x2, z2, b_, u2 + sv, -eps)[1])
+        lo_, hi_ = max(0.0, im[0]), min(P1.L, im[-1])
+        if hi_ <= lo_:
+            continue
+        m = (P1.L + sv) / 2                      # equal-time meeting point of counter-propagating pairs
+        cuts += im + [m]
+        k_ = b_ if b_ > 0 else 1.0
+        while k_ < 4:
+            cuts += [m - k_, m + k_]
+            k_ *= 3
+        pts = sorted({q for q in cuts if lo_ < q < hi_} | {lo_, hi_})
+
+        def G(a_, c_):
+            hh, mm_ = (c_ - a_) / 2, (a_ + c_) / 2
+            return hh * sum(w_ * g(mm_ + hh * x_) for x_, w_ in zip(*rule))
+
+        def ad(a_, c_, I_, dep):
+            mm_ = (a_ + c_) / 2
+            I1, I2 = G(a_, mm_), G(mm_, c_)
+            if dep > 40 or abs(I1 + I2 - I_) < tol:
+                return I1 + I2
+            return ad(a_, mm_, I1, dep + 1) + ad(mm_, c_, I2, dep + 1)
+        for a_, c_ in zip(pts, pts[1:]):
+            if c_ - a_ > 1e-13:
+                tot += ad(a_, c_, G(a_, c_), 0)
+    return fAL / fBE * 0.5 * tot
+
+
+# engine tests on straight lines with known closed forms
+Ld = FPath([("L", (F(0), Z0), (F(0), F(-1)), Lseg)])
+Lu = FPath([("L", (F(0), -Z0), (F(0), F(1)), Lseg)])
+fb = float(bstar)
+
+
+def exact_same(sv, L=16.0):          # both light-cone events on the line, b = 0
+    return fAL * (L - fGA ** 2 * sv) / (fBE * fGA ** 2 * sv)
+
+
+def exact_head_on(b_, L=16.0):       # meeting at the centre: |T| + beta sqrt(T^2+b^2) <= L
+    lo_, hi_ = 0.0, L
+    for _ in range(200):
+        m = (lo_ + hi_) / 2
+        if m + fBE * math.sqrt(m * m + b_ * b_) < L:
+            lo_ = m
+        else:
+            hi_ = m
+    return fK * math.asinh(lo_ / b_)
+
+
+check("F6 engine equals the closed form for co-moving pairs on a line (s = 1, 5 mm), relative error < 1e-9",
+      all(abs(pair_phase(Ld, Ld, q, 0.0) / exact_same(q) - 1) < 1e-9 for q in (1.0, 5.0)))
+check("F7 engine equals the closed form K asinh(T*/b) for a head-on pair (b = 1.5 um, 1 mm), relative error < 1e-7",
+      all(abs(pair_phase(Ld, Lu, 0.0, q) / exact_head_on(q) - 1) < 1e-7 for q in (fb, 1.0)))
+negctl("engine with the wrong sign of the current-current term passes the head-on closed form",
+       lambda: abs(pair_phase(Ld, Lu, 0.0, fb, cur=1.0) / exact_head_on(fb) - 1) < 1e-7)
+
+PU, PD = FPath(U), FPath(D)
+print("    arm length used: %.6f mm; b = 1.5 um for BOTH pair types; s = v * (arrival delay)" % PU.L)
+print("    s [mm]   Phi_same   Phi_cross        chi")
+DEV_S = [0.5, 1.0, 2.0, 4.0, 8.0, 12.0, 15.0, 20.0, 30.0, 50.0, 100.0]
+dev = {}
+for q in DEV_S:
+    a_, b_ = pair_phase(PU, PU, q, fb), pair_phase(PU, PD, q, fb)
+    dev[q] = (a_, b_)
+    print("    %5.1f   %9.5f  %9.5f  %9.5f" % (q, a_, b_, a_ - b_ + 0.0 if abs(a_ - b_) > 5e-6 else 0.0))
+
+
+def chi(q, b_=fb):
+    return pair_phase(PU, PU, q, b_, 1e-7) - pair_phase(PU, PD, q, b_, 1e-7)
+
+
+check("F8 Theorem 5(a): Phi_UU = Phi_DD and Phi_UD = Phi_DU, and exchange of integration particle (s -> -s) agrees, to 1e-7 rad",
+      all(abs(pair_phase(PD, PD, q, fb) - dev[q][0]) < 1e-7 and abs(pair_phase(PD, PU, q, fb) - dev[q][1]) < 1e-7 and
+          abs(pair_phase(PU, PU, -q, fb) - dev[q][0]) < 1e-7 and abs(pair_phase(PU, PD, -q, fb) - dev[q][1]) < 1e-7
+          for q in (1.0, 4.0, 12.0, 30.0)))
+check("F9 a finer rule (12-point Gauss, tolerance 1e-10) reproduces Phi_same and Phi_cross to 1e-7 rad",
+      all(abs(pair_phase(PU, P2, q, fb, 1e-10, GL12) - dev[q][i]) < 1e-7
+          for q in (1.0, 8.0, 15.0) for i, P2 in enumerate((PU, PD))))
+slope = (pair_phase(PU, PD, 8.0, fb / 2) - pair_phase(PU, PD, 8.0, 2 * fb)) / math.log(4.0)
+check("F10 dPhi_cross/d ln b = -K on the device (head-on logarithm), relative error < 1e-4; Phi_same is b-independent to 1e-5 rad",
+      abs(slope / fK - 1) < 1e-4 and abs(pair_phase(PU, PU, 8.0, 2 * fb) - dev[8.0][0]) < 1e-5)
+lo_, hi_ = 2.0, 4.0
+for _ in range(20):
+    mm_ = (lo_ + hi_) / 2
+    if chi(mm_) > 0:
+        lo_ = mm_
+    else:
+        hi_ = mm_
+print("    chi changes sign at s = %.3f mm" % lo_)
+dsame, dcross = dev[4.0][0] - dev[15.0][0], dev[4.0][1] - dev[15.0][1]
+print("    change from s = 4 to 15 mm: Phi_same %.5f, Phi_cross %.5f, chi %.5f -> %.5f rad"
+      % (dsame, dcross, dev[4.0][0] - dev[4.0][1], dev[15.0][0] - dev[15.0][1]))
+check("F11 NEGATIVE FINDING on the device: from s = 4 to 15 mm Phi_same and Phi_cross both change by > 0.18 rad, chi by > 0.07 rad",
+      dsame > 0.18 and dcross > 0.18 and abs((dev[4.0][0] - dev[4.0][1]) - (dev[15.0][0] - dev[15.0][1])) > 0.07)
+negctl("the segment bound K ln(3/2) also limits the whole-device cross-arm change from s = 4 to 8 mm",
+       lambda: dev[4.0][1] - dev[8.0][1] <= fK * math.log(1.5))
+negctl("original Remark 4.3 geometry (same-arm d = 0, cross-arm d = 1 mm) gives the device chi(8 mm) within 0.01 rad",
+       lambda: abs((pair_phase(PU, PU, 8.0, 0.0) - pair_phase(PU, PD, 8.0, 1.0)) - (dev[8.0][0] - dev[8.0][1])) < 0.01)
+negctl("the 1 m / 1 mm parallel-line cross phase equals the device cross phase at s = 8 mm within 0.05 rad",
+       lambda: abs(float((Kc * (gam * F(1000) / 1).asinh()).lo) - dev[8.0][1]) < 0.05)
+
+print("  -- F.4 single-electron fringe: Coulomb dephasing by a random second electron --")
+edges = [0.05]
+while edges[-1] * 1.3 < 2.0:
+    edges.append(edges[-1] * 1.3)
+edges += [2.0, 3.0, 5.0, 8.0, 12.0, 14.0, 15.0, 15.5, 15.8, 16.0, 16.2, 16.5, 17.0, 18.0, 20.0, 25.0, 35.0, 60.0, 120.0, 250.0]
+
+
+def deph(rule):
+    tot = 0.0
+    for a_, c_ in zip(edges, edges[1:]):
+        hh, mm_ = (c_ - a_) / 2, (a_ + c_) / 2
+        tot += hh * sum(w_ * (1 - math.cos(chi(mm_ + hh * x_))) for x_, w_ in zip(*rule))
+    return tot
+
+
+J8, J5 = deph(GL8), deph(gauss(6))
+print("    J = int (1 - cos chi(s)) ds = %.3f mm (s > 0.05 mm), plus at most 0.1 mm from s < 0.05 mm" % J8)
+fv, fe = float((v.lo + v.hi) / 2), float(e)
+loss = 2 * 1e-12 / (fe * fv) * (J8 + 0.1) * 1e-3
+print("    1 pA: Coulomb visibility factor exp(-2 I J/(e v)) >= 1 - %.2e" % loss)
+Imax = math.log(1 / 0.9) * fe * fv / (2 * (J8 + 0.1) * 1e-3)
+print("    current for a Coulomb visibility factor 0.9 (same model): %.2f nA" % (Imax * 1e9))
+check("F12 quadrature of J is stable (6- vs 8-point rule) to 2 percent and the 1 pA Coulomb visibility loss is < 3e-4",
+      abs(J8 - J5) < 0.02 * J8 and loss < 3e-4)
+
+print("  -- F.5 BENCHMARK ONLY (parallel lines, not this device) --")
 p051 = alpha * F(1) / (beta * F("0.026"))
-print("  Even-Haim et al. example (2.6 cm, 1 m), non-relativistic [rad] in", fmt(p051, 6))
+print("  Even-Haim et al. example (s = 2.6 cm, L = 1 m), non-relativistic [rad] in", fmt(p051, 6))
 print("  same example with co-moving relativistic factor 1/gamma^2  [rad] in", fmt(p051 / (gam * gam), 6))
-check("F5 reproduces the quoted 0.51 rad of arXiv:2507.09243 (non-relativistic formula)",
+check("F13 benchmark: the co-moving formula reproduces the quoted 0.51 rad of arXiv:2507.09243",
       p051.within(F("0.505"), F("0.515")))
-pc1 = Phi_co(F("0.01"), dc, Lc)
-pc4 = Phi_co(F("0.04"), dc, Lc)
-print("  co-propagating pair phase, s = 1 cm / 4 cm [rad]:", fmt(pc1, 6), fmt(pc4, 6))
-check("F6 co-propagating pair phase changes by > 0.5 rad between s = 1 cm and 4 cm", (pc1 - pc4).gt(F("0.5")))
-negctl("co-propagating pair phase obeys the same separation-independent bound K ln 2",
-       lambda: not (pc1 - pc4).gt(bound))
-# F7: honest residual. In free space the twisting strength of a pair is the difference
-# chi(s) = Phi_same(s) - Phi_cross(s): same-arm pairs co-move on one line at separation s
-# (shared-segment time (L-s)/v), cross-arm pairs meet at z_m = s/2 (X = L - s).
-
-
-def Phi_same(s, L):
-    return alpha * (L - s) / (beta * gam * gam * Iv(s))
-
-
-def Phi_cross(s, L, dd):
-    return Kc * (gam * (Iv(L) - s) / dd).asinh()
-
-
-s1, s2 = F("0.1"), F("0.5")
-ps1, ps2 = Phi_same(s1, Lc), Phi_same(s2, Lc)
-px1, px2 = Phi_cross(s1, Lc, dc), Phi_cross(s2, Lc, dc)
-print("  free space, L = 1 m, d = 1 mm: Phi_same(0.1 m), Phi_same(0.5 m) [rad]:", fmt(ps1, 6), fmt(ps2, 6))
-print("  free space, L = 1 m, d = 1 mm: Phi_cross(0.1 m), Phi_cross(0.5 m) [rad]:", fmt(px1, 6), fmt(px2, 6))
-print("  twisting chi = Phi_same - Phi_cross at 0.1 m, 0.5 m [rad]:", fmt(ps1 - px1, 6), fmt(ps2 - px2, 6))
-check("F7 cross-arm term varies by < K ln(9/5) between s = 0.1 m and 0.5 m (log-robust)",
-      (px1 - px2).lt(Kc * Iv(F(9, 5)).ln()))
-check("F8 RESIDUAL (negative finding): same-arm term varies by > 0.07 rad over the same range",
-      (ps1 - ps2).gt(F("0.07")))
 
 # ---------------------------------------------------------------------------
-section("G. Coherence budget numbers for the design point")
+section("G. Coherence budget numbers for the closed layout")
 hb_e = hbar / e                                  # V s
 ln2 = Iv(2).ln()
 out = {}
@@ -878,34 +1381,67 @@ amir = F("0.001")
 expo = (2 * amir / out[F("0.3")][1]) * (2 * amir / out[F("0.3")][1]) / 2
 print("  one-sided mirror 1 mm from the crossing: visibility exponent in", fmt(expo, 6))
 check("G2 one-sided mirror layout: Gaussian visibility factor exp(-x) with x > 10^6", expo.gt(F(10) ** 6))
-Lm = F(LU) / 1000                               # m
-Tarm = Iv(Lm) / v
+Tarm = (arm_iv / 1000) / v
 rate = Iv(F("1e-12")) / e
 occ = 2 * rate * Tarm
-print("  transit time of one arm [s] in", fmt(Tarm, 6), "; crossing time [s] in", fmt(Iv(F(sc) / 1000) / v, 6))
+print("  transit time of one arm [s] in", fmt(Tarm, 6), "; crossing time [s] in", fmt(Tarm / 2, 6))
 print("  1 pA: P(another electron inside during transit) <= 2 r T in", fmt(occ, 6))
-check("G3 single-electron regime at 1 pA: overlap probability < 3e-3", occ.lt(F("3e-3")))
+check("G3 single-electron regime at 1 pA: overlap probability < 1.3e-2", occ.lt(F("1.3e-2")))
 e_hb = 1 / hb_e                                  # 1/(T m^2)
-Mx_m = Iv(abs(Mx)) / F(10) ** 9
-grad_sens = e_hb * Mx_m                          # rad per (T/m)
+grad_sens = e_hb * (Mx_iv / F(10) ** 9)          # rad per (T/m)
 Gtol = F("0.1") / grad_sens
-A_sag = Iv(2 * abs(lobeR)) / F(10) ** 6          # m^2, Sagnac-type comparison loop
+A_lobe = lobe_iv if lobe_iv.lo > 0 else -lobe_iv
+A_sag = 2 * A_lobe / F(10) ** 6                  # m^2, Sagnac-type comparison loop
 B_sag = F("0.1") / (e_hb * A_sag)
 print("  e/hbar [1/(T m^2)] in", fmt(e_hb))
 print("  figure-eight: phase per unit gradient dB_y/dx [rad/(T/m)] in", fmt(grad_sens, 6))
 print("  figure-eight: gradient-noise tolerance for 0.1 rad [T/m] in", fmt(Gtol, 6))
-print("  Sagnac-type loop (area %s mm^2): uniform-field tolerance for 0.1 rad [T] in %s" % (2 * abs(lobeR), fmt(B_sag, 6)))
-check("G4 figure-eight rejects uniform B; gradient tolerance > 0.3 nT/m", Gtol.gt(F("3e-10")))
+print("  Sagnac-type loop (area 2 x lobe) [mm^2] in", fmt(2 * A_lobe, 6), ": uniform-field tolerance for 0.1 rad [T] in", fmt(B_sag, 6))
+check("G4 gradient tolerance of the closed layout lies in (1e-11, 1e-10) T/m", Gtol.within(F("1e-11"), F("1e-10")))
 check("G5 Sagnac-type comparison loop would need uniform-field stability < 1 pT", B_sag.lt(F("1e-12")))
+negctl("the original polygon tolerance 3.43e-10 T/m still holds for the closed layout", lambda: not Gtol.lt(F("3.42e-10")))
 rot_sens = 2 * Etot * e * A_sag / (hbar * c * c)
 print("  Sagnac-type loop rotation sensitivity [rad per rad/s] in", fmt(rot_sens, 6), "(figure-eight: 0 at first order)")
-quad_sens = (e_hb / v) * (Iv(abs(Qu - Qd)) / F(10) ** 9)
+quad_sens = (e_hb / v) * (Q_iv / F(10) ** 9)
 print("  electric quadrupole K_xz sensitivity [rad per V/m^2] in", fmt(quad_sens, 6))
 knob = e_hb * (Iv(F("0.001")) / v)
-print("  phase knob: 1 mm electrode on one arm [rad per V] in", fmt(knob, 6))
-Ey_sens = e_hb * F("0.001") * (Iv(2 * H / 1000) / v)
-print("  offset variant (d = 1 mm, 16 mm segment): uniform E_y sensitivity [rad per V/m] in", fmt(Ey_sens, 6))
+print("  phase knob: 1 mm electrode on one leg [rad per V] in", fmt(knob, 6))
 check("G6 phase-knob scale is between 1e3 and 1e5 rad/V", knob.within(F(1000), F(100000)))
+print("  magnet fields [T]: T and B (2 mm radius) in", fmt(Brho / F("0.002"), 6), "; A magnets (10 mm radius) in", fmt(Brho / F("0.010"), 6))
+k0 = 2 * PI / lam                                # 1/m
+
+
+def kick(P, name):
+    """(p_out - p_in)/p of an arm at a magnet, exact; 0 if the arm does not pass it."""
+    for i, el in enumerate(P):
+        if el[0] == "A" and el[6] == name:
+            return csub(P[i + 1][2], P[i - 1][2])
+    return C(0)
+
+
+def rel_kick(name):
+    return csub(kick(U, name), kick(D, name))
+
+
+tot_k = C(0)
+for nm in FIELDS:
+    tot_k = cadd(tot_k, rel_kick(nm))
+kT, kA = rel_kick("T"), rel_kick("A_UR")
+sensT = k0 * abs(kT[0])
+sensA = k0 * Iv(cabs2(kA)).sqrt()
+sensX = 4 * PI / d220
+print("  rigid-shift phase, T magnet along x [rad/pm] in", fmt(sensT / F(10) ** 12, 5), "; 0.1 rad at [pm]", fmt(F(10) ** 11 / sensT, 4))
+print("  rigid-shift phase, one A magnet, worst direction [rad/pm] in", fmt(sensA / F(10) ** 12, 5), "; 0.1 rad at [pm]", fmt(F(10) ** 11 / sensA, 4))
+print("  rigid-shift phase, crystal S against R along z [rad/pm] in", fmt(sensX / F(10) ** 12, 5), "; 0.1 rad at [pm]", fmt(F(10) ** 11 / sensX, 4))
+check("G7 common translation of all magnets gives 0; T shift along z gives 0; T and B shifts along x cancel when equal (exact)",
+      tot_k == (0, 0) and kT[1] == 0 and kT[0] == -rel_kick("B")[0] != 0)
+negctl("a 1 pm shift of the T magnet along x changes the phase by less than 0.1 rad", lambda: (sensT / F(10) ** 12).lt(F("0.1")))
+sig3 = out[F("0.3")][0]
+shear = 2 * abs(M0[0][2]) * sig3 / Erho
+tilt = 2 * abs(M0[1][2]) * sig3 / Erho
+print("  without quadrupoles, 1-sigma energy (0.3 eV FWHM): arm shear at R [mm] in", fmt(shear, 4), ", relative tilt [rad] in", fmt(tilt, 4),
+      ", fringe period lambda/tilt [m] in", fmt(lam / tilt, 4))
+check("G8 without quadrupoles the 1-sigma shear at R exceeds 0.5 um, so the achromatic condition C18 is needed", shear.gt(F("0.0005")))
 
 # ---------------------------------------------------------------------------
 print("")

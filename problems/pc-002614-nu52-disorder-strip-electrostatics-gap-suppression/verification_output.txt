@@ -1,0 +1,70 @@
+==============================================================================
+PC-2614 verifier: strip law + saddle-network map for the nu=5/2 gap
+==============================================================================
+Section 0: constants
+[PASS] C0.1 e, h, kB are the exact SI 2019 values
+[PASS] C0.2 hbar = h/(2 pi) matches NIST 1.054571817e-34 to 10 digits  -- 1.054571818e-34
+[PASS] C0.3 l0^2 = nu/(2 pi n) equals hbar/(eB) with B = n h/(nu e)
+[PASS] C0.4 Gauss-Legendre sanity: int_0^1 x^7 dx = 1/8
+
+Section 1: Lemma 1 (strip electrostatics)
+[PASS] L1.1 closed form F(z) = Cauchy transform of strip+metal charge (6 points)  -- max |F_num - F_closed| = 1.58e-15
+[PASS] L1.2 boundary values: strip charge n'x, zero field in metal, metal charge formula
+[PASS] L1.3 charge density continuous at strip edges (no inverse-sqrt edge singularity)
+[PASS] L1.4 potential jump across strip V = pi^2 e n' a^2 / eps (Gaussian)  -- V_num=9.86960440109 V_claim=9.86960440109
+[PASS] L1.5 SI form: e* V = Delta when a^2 = 4 eps0 eps_r Delta/(pi e e* g)
+[PASS] L1.6 lambda^2 = (a/l_q)^2 = delta_s/(pi^2 g l0^3), delta_s = Delta_s/(e^2/4 pi eps l0); q and eps_r drop out
+
+Section 2: Lemma 2 (Gaussian donor landscape)
+[PASS] L2.1 <dn^2> = N/(8 pi d^2) exactly
+[PASS] L2.2 <|grad n|^2> = 3N/(16 pi d^4) exactly
+[PASS] L2.3 <(lap n)^2> = 15N/(16 pi d^6) exactly
+[PASS] L2.4 numeric q-integral agrees with 3/(16 pi d^4) at d=0.37
+[PASS] L2.5 background impurities |z|>zc: <|grad n|^2> = N_B/(8 pi zc^3)
+[PASS] L2.6 contour-weighted mean of a ~ g^{-1/2} equals Gamma(5/4)/Gamma(3/2) * a(g_rms)  -- factor = 1.0227657
+
+Section 3: saddle-network map (d'Ambrumenil-Halperin-Morf model)
+[PASS] M3.1 reproduces DHM table: a/l_q=1.7 -> Di/Ds=0.80, Di/Ti=5.4 ; a/l_q=0.84 -> 0.25, 1.0  -- got 1.7:(0.80011, 5.4505) 0.84:(0.25534, 1.0052)
+[PASS] M3.2 quadrature converged (two resolutions agree to < 1e-6)  -- diff 2.7e-08
+[PASS] M3.3 weak-tunneling limit: a/l_q = 6 gives Di/Ds > 0.99  -- 0.992752
+[PASS] M3.4 Di/Ds and Di/Ti strictly increase with a/l_q on the grid 0.8,1.0,1.2,1.5,2.0,3.0
+      table  a/l_q : Di/Ds : Di/Ti
+       0.80 : 0.2227 : 0.8802
+       1.00 : 0.3951 : 1.6067
+       1.20 : 0.5580 : 2.5588
+       1.50 : 0.7291 : 4.2471
+       2.00 : 0.8674 : 7.3014
+       3.00 : 0.9541 : 13.7916
+[PASS] M3.5 a/l_q=1.7: activated window T_u/T_d <= 2.5 and 1/T_i ~ 0.6/T_u + 0.4/T_d (10%)  -- T_u/T_d=2.2182, ratio=1.0041
+
+Section 4: tests on published data
+[PASS] T4.1 5/2 vs 7/2 (same sample): strip law predicts R=1; DHM rounded data give R in [0.86827, 1.1015], point 0.97661
+[PASS] T4.2 same test from measured (Delta_i, Delta_i/T_i) via our map: R in [0.87666, 1.1374], point 1.0011
+      map inversion: 5/2 -> a/l_q=1.6917, Ds=0.4012 K ; 7/2 -> a/l_q=0.83839, Ds=0.1378 K
+      nu=5/2: l0=15.77 nm, E_C=82.143 K, delta_s=0.00487, g=4.353e+19 m^-3, N_eff=2.081e+09 cm^-2
+      nu=7/2: l0=18.659 nm, E_C=69.423 K, delta_s=0.002017, g=4.458e+19 m^-3, N_eff=2.182e+09 cm^-2
+[PASS] T4.3 N_eff(5/2) and N_eff(7/2) agree within 10% and both lie in [1e9, 4e9] cm^-2  -- ratio=0.95377
+[PASS] T4.4 N_eff/n < 0.02 (remote-charge landscape far smoother than uncorrelated donors)  -- 0.01301
+[PASS] T4.5 if charges were uncorrelated with N = n: a/l_q=0.5741 and Di/Ds=0.08045 (< 0.2, outside DHM-valid range; activated 5/2 transport essentially lost)
+      LLL g (m^-3): 1/3:2.034e+21, 2/5:1.085e+21, 3/7:1.014e+21, 4/9:7.917e+20, 5/11:1.422e+21
+[PASS] T4.6 NEGATIVE FINDING recorded: one common g does NOT fit the LLL hierarchy (spread of inferred g = 2.569 > 2)
+[PASS] T4.7 Gamma(5/2) = 0.68 K splits into saddle-gap part 0.6 K + tunneling part 0.08 K (tunneling = Ds(1-F(lambda)))
+[PASS] T4.8 CAVEAT recorded: curvature parameter a*sqrt(5)/d = 0.7493 for 5/2 (a = 53.62 nm) is < 1 but not << 1
+[PASS] T4.9 NEGATIVE FINDING recorded: (e/4)^2/(eps 2a) = 0.755 K at 5/2 (Dh-Eatt=0.245 vs Ds=0.40) and 1.291 K > Dh=0.85 K at 7/2
+
+Section 5: negative-control mutations (each must be REJECTED)
+[REJECTED] NEG N1 strip closed form with sqrt sign flipped
+[REJECTED] NEG N2 potential jump prefactor pi instead of pi^2
+[REJECTED] NEG N3 gradient moment with q^2 instead of q^3 integrand
+[REJECTED] NEG N4 background-impurity coefficient 1/16 instead of 1/8
+[REJECTED] NEG N5 contour factor without length weighting (Gamma(3/4))
+[REJECTED] NEG N6 saddle map with alpha = pi lambda^2 (factor 2 dropped)
+[REJECTED] NEG N7 saddle map without tunneling (step transmission)
+[REJECTED] NEG N8 arithmetic mean of saddle conductances instead of Dykhne log-mean
+[REJECTED] NEG N9 5/2-vs-7/2 test with l0 independent of nu (nu ratio dropped)
+[REJECTED] NEG N10 5/2-vs-7/2 map test with l0^2 ~ 1/nu (inverted ratio)
+[REJECTED] NEG N11 magnetic length l0^2 = nu/(pi n)
+[REJECTED] NEG N12 N_eff with d^2 instead of d^4 (claims same window)
+
+SUMMARY: positive checks passed 30/30 ; negative controls rejected 12/12
+OVERALL: ALL CHECKS PASSED

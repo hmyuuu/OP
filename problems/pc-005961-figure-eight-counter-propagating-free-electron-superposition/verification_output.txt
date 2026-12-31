@@ -27,37 +27,75 @@ Arithmetic: exact Fraction + outward-rounded dyadic intervals (2^-200).
   [PASS] B4 v < c and beta in (0.548, 0.549)
   [DETECTED] NC: non-relativistic momentum pc=sqrt(2 T mc^2) violates E^2=(pc)^2+(mc^2)^2
   d_220(Si) [m] in [1.920155621e-10, 1.920155811e-10]
-  sin(theta_split) = lambda/d_220 in [1.927675134e-02, 1.927675326e-02]
-  arm separation after 50 mm drift ~ 2*L*sin(theta) [m] in [1.92767e-03, 1.92768e-03]
-  dipole field for 2 mm bend radius [T] in [5.58657e-01, 5.58658e-01]
-  [PASS] B5 split angle sin(theta) in (0.019, 0.020)
+  sin(theta) = lambda/d_220 in [1.927675134e-02, 1.927675326e-02]
+  [PASS] B5 deflection sin(theta) in (0.0192, 0.0193) and theta = 2 theta_Bragg: lambda = 2 d sin(theta_B)
 
-== C. Exact geometry of the polygonal design (units: mm; plane y = 0)
-  arm lengths L_U = 36 mm, L_D = 36 mm
-  [PASS] C1 equal arm lengths (exact)
-  [PASS] C2 D(t) = C2x U(t) at all 145 sample times (exact)
-  [PASS] C3 D(t) = Pi_x U(T - t) at all sample times (exact)
-  [PASS] C4 both packets at the centre (0,0,0) at the same time s = 18 mm
-  [PASS] C5 directions there are -z (U) and +z (D): exactly opposite momenta
-  oriented lobe areas: right -48 mm^2, left 48 mm^2
-  [PASS] C6 oriented area of loop U - D is exactly 0 (figure-eight)
-  [PASS] C7 time-weighted centroid difference int_U r ds - int_D r ds = 0 (exact)
-  first moments of the oriented loop area: M_x = 192 mm^3, M_z = 0 mm^3
-  [PASS] C8 |M_x| = (2/3) X^2 H and M_z = 0
-  int_U x z ds = 160 mm^3, int_D x z ds = -160 mm^3
-  [PASS] C9 int_U xz ds - int_D xz ds = 2 l X H / 3
-  [PASS] C10 one top dipole turns U in (from S) and D out (to R); C2x-image bottom dipole does the converse
-  [PASS] C11 top dipole obeys Pi_x T symmetry: B(Pi_x r) = Pi_x B(r) for uniform B_y
-  [PASS] C12 U(T - t) = -U(t) (inversion) and velocity palindrome v_U(T - t) = v_U(t)
-  [DETECTED] NC: Sagnac-type layout (recombine on the split side) has zero loop area
-  [DETECTED] NC: recombiner displaced by 1 mm keeps loop area 0 and centroid balance
-  [DETECTED] NC: splitter displaced 1 mm along z keeps equal arm lengths (interval test)
-  [DETECTED] NC: bottom dipole with the same polarity as the top dipole still routes both arms
+== C. Closed central orbit with circular bends (units: mm; plane y = 0)
+  splitter deflection: rational representative sin(theta) = 182943492/9490369117
+    = 1.927675201e-02, inside the enclosure of lambda/d_220
+  chosen:  drift S-A 50 mm; rho_A = 10 mm; leg slope sin(psi) = 3/5; rho_T = 2 mm; common straight segment 16 mm
+  solved:  leg A-T [mm] in [1.1063367e+01, 1.1063368e+01] ; X = |x_S| = |x_R| [mm] in [6.7848635e+01, 6.7848636e+01]
+  theta [mrad] in [1.927794e+01, 1.927795e+01] ; psi [mrad] in [6.435011e+02, 6.435012e+02]
+  bend A: turn psi - theta [rad] in [6.242231e-01, 6.242232e-01] , arc [mm] in [6.242231e+00, 6.242232e+00]
+  bend T: turn pi/2 + psi [rad] in [2.214297e+00, 2.214298e+00] , arc [mm] in [4.428594e+00, 4.428595e+00]
+  nodes along arm U (x, z) [mm], direction (dx, dz):
+    S -> drift  ( 67.84864,   0.00000) -> ( 17.85793,   0.96384)  dir (-0.99981,  0.01928)
+    A_UR arc    ( 17.85793,   0.96384) -> ( 12.05069,   2.96198)  dir (-0.99981,  0.01928)
+    leg A-T     ( 12.05069,   2.96198) -> (  3.20000,   9.60000)  dir (-0.80000,  0.60000)
+    T arc       (  3.20000,   9.60000) -> (  0.00000,   8.00000)  dir (-0.80000,  0.60000)
+    segment     (  0.00000,   8.00000) -> (  0.00000,  -8.00000)  dir ( 0.00000, -1.00000)
+    B arc       (  0.00000,  -8.00000) -> ( -3.20000,  -9.60000)  dir ( 0.00000, -1.00000)
+    leg B-A     ( -3.20000,  -9.60000) -> (-12.05069,  -2.96198)  dir (-0.80000,  0.60000)
+    A_LL arc    (-12.05069,  -2.96198) -> (-17.85793,  -0.96384)  dir (-0.80000,  0.60000)
+    drift -> R  (-17.85793,  -0.96384) -> (-67.84864,   0.00000)  dir (-0.99981,  0.01928)
+  arm separation at the end of the 50 mm drift [mm] in [1.927675e+00, 1.927676e+00]
+  [PASS] C1 both central orbits, integrated from S through the magnets, end exactly on R = (-X, 0)
+  [PASS] C2 arms leave S at +/-theta and reach R at +/-theta, with p sin(theta) = hbar g (interval)
+  [PASS] C3 the common straight segment is x = 0 from z = +8 to z = -8 mm (16 mm, fillets excluded), U down and D up
+  [PASS] C4 joints are continuous in position and direction; every drift length is positive
+  arm length [mm] in [1.59468388e+02, 1.59468389e+02] = 100 + 2*leg + 16 + 20*(psi-theta) + 4*(pi/2+psi)
+  [PASS] C5 equal arm lengths (exact, as r + a*angle_A + t*angle_T)
+  [PASS] C6 D(t) = C2x U(t), position and direction, at 81 equal-time points on lines and arcs (exact)
+  [PASS] C7 D(t) = Pi_x U(T - t) at the same points (exact)
+  [PASS] C8 U(T - t) = -U(t) and v_U(T - t) = v_U(t) (exact)
+  [PASS] C9 both arms are at the centre (0,0) at half the arm length, with directions -z (U) and +z (D)
+  oriented lobe area (right lobe) [mm^2] in [-2.4016488e+02, -2.4016487e+02] ; left lobe is the exact negative
+  [PASS] C10 oriented area of the loop U - D is exactly 0 (figure eight), lobes are not 0
+  [PASS] C11 int_U r ds = int_D r ds (exact), so uniform-field phases balance
+  first moment of the oriented loop area: |M_x| [mm^3] in [5.5914528e+03, 5.5914529e+03] ; M_z = 0 exactly
+  [PASS] C12 M_z = 0 exactly; |M_x| agrees with an independent 200-chord polygon to 1e-5 relative
+  |int_U xz ds - int_D xz ds| [mm^3] in [6.0429129e+03, 6.0429130e+03]
+  [PASS] C13 int_D xz ds = -int_U xz ds (exact), difference not 0
+  [PASS] C14 fields: C2x image (B_y -> -B_y for z -> -z) and Pi_x image (B_y -> B_y for x -> -x) of every magnet
+  [PASS] C15 every arc lies inside its sector pole, every drift, leg and the segment lie outside (exact samples)
+  [PASS] C16 the 2 mm quadrupoles fit at the leg midpoints, > 4 mm clear of both bends
+  original layout with 2 mm bends: fillet 6 mm per side, straight segment 4 mm, arm [mm] in [2.1992e+01, 2.1993e+01]
+  [PASS] C17 reviewer point 1 reproduced for the original layout: fillet 6 mm, straight 4 mm, arm 22 mm (not 36)
+  [DETECTED] NC: original polygon: the leg S-T (10 mm, slope 4/5) leaves S at the splitter angle
+  [DETECTED] NC: original polygon: 2 mm bends leave a 16 mm common straight segment
+  [DETECTED] NC: drift shortened to 40 mm, other dimensions kept: orbit still has x = 0 segment and ends on R
+  [DETECTED] NC: splitter deflection theta_Bragg instead of 2 theta_Bragg with the same dimensions still closes on R
+  [DETECTED] NC: arm length computed from the sharp-corner polygon (tangent vertices) equals the true arm length
+  [DETECTED] NC: B magnet with the same polarity as T still routes arm U to R
+  [DETECTED] NC: Sagnac-type loop (both lobes with the same sign) has zero area
+  [DETECTED] NC: recombiner plane 1 mm early: the arms still meet at one point
+
+== C'. Energy closure at R: first-order dispersion of the closed layout
+  without quadrupoles: dispersion at R  dq/ddelta = 7.12526e+02 mm, dq'/ddelta = 2.7623e+00
+  quadrupole at each leg midpoint: 1/f = 3.193004e-01 /mm, f = 3.13184e+00 mm
+  gradient for 2 mm effective length [T/m] in [1.7837e+02, 1.7838e+02]
+  bend-plane map S->R with quadrupoles: (q|q) = 1.5404e+02, (q|q') = 8.7278e+03 mm, (q'|q) = 2.718e+00 /mm
+  centre of the segment, with quadrupoles: dx/ddelta = 0, |dx'/ddelta| = 5.5383e-01
+  [PASS] C18 with 1/f = P the position and angle dispersion at R (after the crystal) are both exactly 0
+  [PASS] C19 inversion symmetry gives (M K)^2 = 1 with and without quadrupoles (exact)
+  [DETECTED] NC: layout without the quadrupoles recombines all energies at R
+  [NUMERICAL] nonlinear off-energy trace: |dz/ddelta| = 712.659 mm without, |dz/ddelta| < 1e-4 mm with quadrupoles; second order |z| = 2.14e+03 mm * delta^2
+  [PASS] C20 nonlinear trace: central orbit hits R to 1e-9 mm and confirms both dispersion values (dz = dq/cos(theta))
 
 == D. Spin-rotation pairing along arm U (planar design)
-  [PASS] D1 net momentum rotation along U is the identity
-  [PASS] D2 bends pair as (S,R), (T,B): equal element type, opposite angle -> net spin rotation 0
-  [DETECTED] NC: recombiner-side bend made electrostatic while splitter-side bend is magnetic
+  [PASS] D1 net momentum rotation along U is the identity (on axis before S and after R)
+  [PASS] D2 bends pair as (S,R), (A_UR,A_LL), (T,B): equal type, opposite angle -> net spin rotation 0
+  [DETECTED] NC: recombiner-side bend A_LL made electrostatic while A_UR is magnetic
 
 == E. Certification of the off-diagonal element (finite exact instances)
   [PASS] E1 P(phi) = a p_U + d p_D + 2 Re(b* c e^{-i phi}) on 200 random exact instances
@@ -69,48 +107,90 @@ Arithmetic: exact Fraction + outward-rounded dyadic intervals (2^-200).
   [PASS] E6 ||sum_i A_i X B_i^dag||_1 <= ||X||_1 on 120 instances (arm-preserving channels)
   [DETECTED] NC: an arm-mixing (non arm-preserving) channel cannot create U-D coherence
 
-== F. Coulomb pair phase: counter- vs co-propagating (straight-line eikonal model)
+== F. Coulomb pair phase for the closed device
   [PASS] F1 lab-frame prefactor (1+beta^2)/(2 beta) equals 1/w_rel and gamma_rel = gamma^2(1+beta^2) (exact)
   [PASS] F2 asinh(a) - asinh(b) < ln(a/b) on 28 grid pairs (interval-rigorous)
-  K = alpha (1+beta^2)/beta              in [1.731153291e-02, 1.731153300e-02]
-  Phi(meet at centre), L=1 m, d=1 mm [rad] in [1.346773267e-01, 1.346773274e-01]
-  Phi(meet at |z_m| = L/4)          [rad] in [1.226778955e-01, 1.226778962e-01]
-  bound K ln 2 for eta = 1/2         [rad] in [1.199944023e-02, 1.199944029e-02]
-  [PASS] F3 variation over meeting points |z_m| <= L/4 is below K ln 2 (eta=1/2)
-  [PASS] F4 K ln 2 < 0.0121 rad (separation-insensitive to 1.2 percent of a radian)
+  -- F.1 pair offset b on the shared line (finite beam radius) --
+  [PASS] F3 Gaussian beams with rms radius w = 1.001 um per axis have log-mean pair offset exp<ln b> = 2w exp(-gamma_E/2) = 1.5 um
+  K = alpha (1+beta^2)/beta in [1.731153291e-02, 1.731153300e-02]
+  rms spread of the cross-arm phase from the random offset, K pi/(2 sqrt 6) [rad] in [1.1101e-02, 1.1102e-02]
+  -- F.2 common segment only (closed form): L = 16 mm, both pair types on the same line with the same b = 1.5 um --
+    s [mm]   Phi_same [rad]               Phi_cross [rad]              chi = same - cross [rad]
+        1    [1.3965e-01, 1.3966e-01]  [1.7453e-01, 1.7454e-01]  [-3.4883e-02, -3.4882e-02]
+        2    [6.5172e-02, 6.5173e-02]  [1.7334e-01, 1.7335e-01]  [-1.0818e-01, -1.0817e-01]
+        4    [2.7931e-02, 2.7932e-02]  [1.7067e-01, 1.7068e-01]  [-1.4275e-01, -1.4274e-01]
+        8    [9.3104e-03, 9.3105e-03]  [1.6365e-01, 1.6366e-01]  [-1.5435e-01, -1.5434e-01]
+       12    [3.1034e-03, 3.1035e-03]  [1.5165e-01, 1.5166e-01]  [-1.4856e-01, -1.4855e-01]
+       15    [6.2069e-04, 6.2070e-04]  [1.2765e-01, 1.2766e-01]  [-1.2704e-01, -1.2703e-01]
+  Phi_ctr(meet at centre) [rad] in [1.756558e-01, 1.756559e-01] ; Phi_ctr(|z_m| = 4 mm) in [1.636564e-01, 1.636565e-01]
+  bound K ln 2 for eta = 1/2 [rad] in [1.199944e-02, 1.199945e-02]
+  [PASS] F4 Theorem 4 on the real segment: variation over |z_m| <= 4 mm is below K ln 2 < 0.0121 rad
   [DETECTED] NC: halved bound (K ln 2)/2 still dominates the variation
-  Even-Haim et al. example (2.6 cm, 1 m), non-relativistic [rad] in [5.11960e-01, 5.11961e-01]
+  [PASS] F5 segment only: same-arm phase changes by > 0.018 rad between s = 4 and 8 mm, cross-arm phase by < K ln(3/2)
+  -- F.3 whole device, S to R, on the actual lines and arcs [NUMERICAL, binary64 quadrature] --
+  [PASS] F6 engine equals the closed form for co-moving pairs on a line (s = 1, 5 mm), relative error < 1e-9
+  [PASS] F7 engine equals the closed form K asinh(T*/b) for a head-on pair (b = 1.5 um, 1 mm), relative error < 1e-7
+  [DETECTED] NC: engine with the wrong sign of the current-current term passes the head-on closed form
+    arm length used: 159.468388 mm; b = 1.5 um for BOTH pair types; s = v * (arrival delay)
+    s [mm]   Phi_same   Phi_cross        chi
+      0.5     2.96038    1.32724    1.63314
+      1.0     1.47862    0.95870    0.51991
+      2.0     0.73965    0.65065    0.08900
+      4.0     0.37297    0.43827   -0.06530
+      8.0     0.19330    0.31318   -0.11988
+     12.0     0.13345    0.26918   -0.13573
+     15.0     0.10903    0.25289   -0.14385
+     20.0     0.08384    0.11427   -0.03043
+     30.0     0.05683    0.06023   -0.00340
+     50.0     0.02935    0.02994   -0.00059
+    100.0     0.00675    0.00673    0.00002
+  [PASS] F8 Theorem 5(a): Phi_UU = Phi_DD and Phi_UD = Phi_DU, and exchange of integration particle (s -> -s) agrees, to 1e-7 rad
+  [PASS] F9 a finer rule (12-point Gauss, tolerance 1e-10) reproduces Phi_same and Phi_cross to 1e-7 rad
+  [PASS] F10 dPhi_cross/d ln b = -K on the device (head-on logarithm), relative error < 1e-4; Phi_same is b-independent to 1e-5 rad
+    chi changes sign at s = 2.730 mm
+    change from s = 4 to 15 mm: Phi_same 0.26394, Phi_cross 0.18539, chi -0.06530 -> -0.14385 rad
+  [PASS] F11 NEGATIVE FINDING on the device: from s = 4 to 15 mm Phi_same and Phi_cross both change by > 0.18 rad, chi by > 0.07 rad
+  [DETECTED] NC: the segment bound K ln(3/2) also limits the whole-device cross-arm change from s = 4 to 8 mm
+  [DETECTED] NC: original Remark 4.3 geometry (same-arm d = 0, cross-arm d = 1 mm) gives the device chi(8 mm) within 0.01 rad
+  [DETECTED] NC: the 1 m / 1 mm parallel-line cross phase equals the device cross phase at s = 8 mm within 0.05 rad
+  -- F.4 single-electron fringe: Coulomb dephasing by a random second electron --
+    J = int (1 - cos chi(s)) ds = 0.938 mm (s > 0.05 mm), plus at most 0.1 mm from s < 0.05 mm
+    1 pA: Coulomb visibility factor exp(-2 I J/(e v)) >= 1 - 7.88e-05
+    current for a Coulomb visibility factor 0.9 (same model): 1.34 nA
+  [PASS] F12 quadrature of J is stable (6- vs 8-point rule) to 2 percent and the 1 pA Coulomb visibility loss is < 3e-4
+  -- F.5 BENCHMARK ONLY (parallel lines, not this device) --
+  Even-Haim et al. example (s = 2.6 cm, L = 1 m), non-relativistic [rad] in [5.11960e-01, 5.11961e-01]
   same example with co-moving relativistic factor 1/gamma^2  [rad] in [3.58092e-01, 3.58093e-01]
-  [PASS] F5 reproduces the quoted 0.51 rad of arXiv:2507.09243 (non-relativistic formula)
-  co-propagating pair phase, s = 1 cm / 4 cm [rad]: [9.18523e-01, 9.18524e-01] [2.23401e-01, 2.23402e-01]
-  [PASS] F6 co-propagating pair phase changes by > 0.5 rad between s = 1 cm and 4 cm
-  [DETECTED] NC: co-propagating pair phase obeys the same separation-independent bound K ln 2
-  free space, L = 1 m, d = 1 mm: Phi_same(0.1 m), Phi_same(0.5 m) [rad]: [8.37937e-02, 8.37938e-02] [9.31041e-03, 9.31042e-03]
-  free space, L = 1 m, d = 1 mm: Phi_cross(0.1 m), Phi_cross(0.5 m) [rad]: [1.32853e-01, 1.32854e-01] [1.22677e-01, 1.22678e-01]
-  twisting chi = Phi_same - Phi_cross at 0.1 m, 0.5 m [rad]: [-4.90597e-02, -4.90596e-02] [-1.13368e-01, -1.13367e-01]
-  [PASS] F7 cross-arm term varies by < K ln(9/5) between s = 0.1 m and 0.5 m (log-robust)
-  [PASS] F8 RESIDUAL (negative finding): same-arm term varies by > 0.07 rad over the same range
+  [PASS] F13 benchmark: the co-moving formula reproduces the quoted 0.51 rad of arXiv:2507.09243
 
-== G. Coherence budget numbers for the design point
+== G. Coherence budget numbers for the closed layout
   FWHM 3e-01 eV: sigma_E [eV] in [1.27398e-01, 1.27399e-01]; hbar v/sigma_E [m] in [8.49138e-07, 8.49139e-07]; dL_max(V>=0.9) [m] in [3.89791e-07, 3.89792e-07]
   FWHM 7e-01 eV: sigma_E [eV] in [2.97262e-01, 2.97263e-01]; hbar v/sigma_E [m] in [3.63916e-07, 3.63917e-07]; dL_max(V>=0.9) [m] in [1.67053e-07, 1.67054e-07]
   [PASS] G1 chromatic path tolerance for 0.3 eV FWHM lies in (0.3, 0.5) um
   one-sided mirror 1 mm from the crossing: visibility exponent in [2.77378e+06, 2.77379e+06]
   [PASS] G2 one-sided mirror layout: Gaussian visibility factor exp(-x) with x > 10^6
-  transit time of one arm [s] in [2.19041e-10, 2.19042e-10] ; crossing time [s] in [1.09520e-10, 1.09521e-10]
-  1 pA: P(another electron inside during transit) <= 2 r T in [2.73429e-03, 2.73430e-03]
-  [PASS] G3 single-electron regime at 1 pA: overlap probability < 3e-3
+  transit time of one arm [s] in [9.70282e-10, 9.70283e-10] ; crossing time [s] in [4.85141e-10, 4.85142e-10]
+  1 pA: P(another electron inside during transit) <= 2 r T in [1.21120e-02, 1.21121e-02]
+  [PASS] G3 single-electron regime at 1 pA: overlap probability < 1.3e-2
   e/hbar [1/(T m^2)] in [1.519267447e+15, 1.519267448e+15]
-  figure-eight: phase per unit gradient dB_y/dx [rad/(T/m)] in [2.91699e+08, 2.91700e+08]
-  figure-eight: gradient-noise tolerance for 0.1 rad [T/m] in [3.42818e-10, 3.42819e-10]
-  Sagnac-type loop (area 96 mm^2): uniform-field tolerance for 0.1 rad [T] in [6.85637e-13, 6.85638e-13]
-  [PASS] G4 figure-eight rejects uniform B; gradient tolerance > 0.3 nT/m
+  figure-eight: phase per unit gradient dB_y/dx [rad/(T/m)] in [8.49491e+09, 8.49492e+09]
+  figure-eight: gradient-noise tolerance for 0.1 rad [T/m] in [1.17717e-11, 1.17718e-11]
+  Sagnac-type loop (area 2 x lobe) [mm^2] in [4.80329e+02, 4.80330e+02] : uniform-field tolerance for 0.1 rad [T] in [1.37033e-13, 1.37034e-13]
+  [PASS] G4 gradient tolerance of the closed layout lies in (1e-11, 1e-10) T/m
   [PASS] G5 Sagnac-type comparison loop would need uniform-field stability < 1 pT
-  Sagnac-type loop rotation sensitivity [rad per rad/s] in [1.98305e+00, 1.98306e+00] (figure-eight: 0 at first order)
-  electric quadrupole K_xz sensitivity [rad per V/m^2] in [2.95806e+00, 2.95807e+00]
-  phase knob: 1 mm electrode on one arm [rad per V] in [9.24395e+03, 9.24396e+03]
-  offset variant (d = 1 mm, 16 mm segment): uniform E_y sensitivity [rad per V/m] in [1.47903e+02, 1.47904e+02]
+  [DETECTED] NC: the original polygon tolerance 3.43e-10 T/m still holds for the closed layout
+  Sagnac-type loop rotation sensitivity [rad per rad/s] in [9.92208e+00, 9.92209e+00] (figure-eight: 0 at first order)
+  electric quadrupole K_xz sensitivity [rad per V/m^2] in [5.58604e+01, 5.58605e+01]
+  phase knob: 1 mm electrode on one leg [rad per V] in [9.24395e+03, 9.24396e+03]
   [PASS] G6 phase-knob scale is between 1e3 and 1e5 rad/V
+  magnet fields [T]: T and B (2 mm radius) in [5.58657e-01, 5.58658e-01] ; A magnets (10 mm radius) in [1.11731e-01, 1.11732e-01]
+  rigid-shift phase, T magnet along x [rad/pm] in [2.7159e+00, 2.7160e+00] ; 0.1 rad at [pm] [3.681e-02, 3.682e-02]
+  rigid-shift phase, one A magnet, worst direction [rad/pm] in [1.0424e+00, 1.0425e+00] ; 0.1 rad at [pm] [9.592e-02, 9.593e-02]
+  rigid-shift phase, crystal S against R along z [rad/pm] in [6.5444e-02, 6.5445e-02] ; 0.1 rad at [pm] [1.528e+00, 1.529e+00]
+  [PASS] G7 common translation of all magnets gives 0; T shift along z gives 0; T and B shifts along x cancel when equal (exact)
+  [DETECTED] NC: a 1 pm shift of the T magnet along x changes the phase by less than 0.1 rad
+  without quadrupoles, 1-sigma energy (0.3 eV FWHM): arm shear at R [mm] in [9.886e-04, 9.887e-04] , relative tilt [rad] in [3.832e-06, 3.833e-06] , fringe period lambda/tilt [m] in [9.657e-07, 9.658e-07]
+  [PASS] G8 without quadrupoles the 1-sigma shear at R exceeds 0.5 um, so the achromatic condition C18 is needed
 
-SUMMARY: 44/44 main checks passed; 11/11 negative-control mutations detected.
+SUMMARY: 59/59 main checks passed; 21/21 negative-control mutations detected.
 RESULT: ALL CHECKS PASSED
