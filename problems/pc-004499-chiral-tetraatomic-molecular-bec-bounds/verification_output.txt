@@ -1,0 +1,105 @@
+========================================================================
+PC-4499 verifier: chiral tetraatomic BEC -- partial result checks
+========================================================================
+
+[A1] Nuclear data sanity: spin half-integer <=> mass number odd; abundances sum to 1
+PASS A1 nuclear data consistent (A=Z+N, 2I odd iff A odd, sum ab = 1)
+
+[A2] Theorem 1 (quantum statistics census, exact)
+  HSOH   isotopologues= 48 bosonic= 24  natural-abundance boson fraction=0.9918993482
+  H2S2   isotopologues= 64 bosonic= 32  natural-abundance boson fraction=0.9848893739
+  H2Se2  isotopologues=144 bosonic= 72  natural-abundance boson fraction=0.858878239
+  H2Te2  isotopologues=256 bosonic=128  natural-abundance boson fraction=0.8533097414
+PASS A2 enumeration count and closed form (1+prod(1-2p_odd))/2 agree
+PASS A3 all 36 homo-isotopic H2X2 (X=S,Se,Te) isotopologues are bosons
+  1H-32S-16O-1H          boson
+  2H-32S-16O-1H          fermion
+  2H-32S-16O-2H          boson
+  1H-33S-16O-1H          fermion
+  1H-32S-18O-1H          boson
+  1H-80Se-80Se-1H        boson
+  1H-80Se-77Se-1H        fermion
+  1H-78Se-80Se-1H        boson
+  1H-130Te-130Te-1H      boson
+  1H-130Te-125Te-1H      fermion
+  2H-128Te-130Te-1H      fermion
+PASS A4 named isotopologues classified as stated in proof.md
+  most abundant bosonic isotopologue (natural abundance):
+    HSOH   1H-32S-16O-1H          fraction 0.947374
+    H2S2   1H-32S-32S-1H          fraction 0.902102
+    H2Se2  1H-80Se-80Se-1H        fraction 0.246059
+    H2Te2  1H-130Te-130Te-1H      fraction 0.116118
+PASS A5 most abundant bosonic isotopologues are 1H-32S-16O-1H, 1H-32S-32S-1H, 1H-80Se-80Se-1H, 1H-130Te-130Te-1H
+
+[A6] Lemma 2 (nuclear-spin weight of the J=0 tunnelling doublet of homo-isotopic H2X2)
+  1H2-32S2:g=1, 2H2-32S2:g=6, 1H2-77Se2:g=10, 1H2-80Se2:g=1, 2H2-77Se2:g=15, 2H2-80Se2:g=6, 1H2-125Te2:g=10, 1H2-130Te2:g=1, 2H2-125Te2:g=15, 2H2-130Te2:g=6
+PASS A6 every homo-isotopic H2X2 has g>=1 for both J=0 tunnelling components
+PASS A7 specific weights: 1H2-80Se2 g=1, 2H2-80Se2 g=6, 1H2-77Se2 g=10, 1H2-125Te2 g=10
+
+[B1] Interaction energy identity (polynomial identity, grid proof)
+PASS B1 g nL^2/2 + g nR^2/2 + gLR nL nR = (n^2/4)[(g+gLR) + (g-gLR) z^2]
+
+[B2] Mean-field energy per particle e(z) = -(D/2)sqrt(1-z^2) - (eps/2) z - (Lam D/4) z^2
+PASS B2 stationarity: z0=eps/sqrt(D^2+eps^2) at Lam=0; z*=+-sqrt(1-1/Lam^2) for Lam>1; e''(0)=(D/2)(1-Lam)
+PASS B3 response bound |z| <= |eps|/(D(1-Lam)) brackets the minimiser at 5 rational test points
+
+[B4] Rigorous enclosure of zeta(3/2) and the constant C(eta) = 4 eta^(1/3) zeta(3/2)^(2/3)
+  zeta(3/2) in [2.6123753431, 2.61237535428]
+PASS B4a zeta(3/2) enclosure inside [2.6123, 2.6124]
+PASS B4b zeta(3/2)^(2/3) <= 1.89681
+  C(eta=1/1000) <= 0.758724
+  C(eta=1/100) <= 1.6346253
+  C(eta=1/10) <= 3.5216857
+PASS B4c C(1/100) <= 1.6352 and C(1/10) <= 3.5217
+
+[B5] Theorem 4 algebra: 8 pi hbar^2 eta^(1/3) n^(2/3) / m = 4 eta^(1/3) zeta^(2/3) kB Tc  when  n = zeta (m kB Tc / (2 pi hbar^2))^(3/2)
+PASS B5 Lambda <= 8 pi hbar^2 n a_max/(m D) <= 4 eta^(1/3) zeta^(2/3) kB Tc / D
+
+[B6] Corollary 4: maximal tunnelling splitting compatible with Lambda >= 1  (Dmax/h = C(eta) kB Tc / h)
+  eta      Tc         Dmax/h (Hz) upper bound
+  1/1000   1e-07 K    1580.92
+  1/1000   1e-06 K    15809.2
+  1/1000   1e-05 K    158092
+  1/100    1e-07 K    3406.01
+  1/100    1e-06 K    34060.1
+  1/100    1e-05 K    340601
+  1/10     1e-07 K    7338
+  1/10     1e-06 K    73380
+  1/10     1e-05 K    733800
+PASS B6 worst case in table (eta=1/10, Tc=10 uK): Dmax/h < 734 kHz
+
+[B7] Application to HSOH (input datum, see proof.md Sec. 6)
+  Lambda_max(HSOH; eta<=1/10, Tc<=10 uK) <= 0.01223 ; amplification 1/(1-Lambda) <= 1.0123814
+PASS B7 HSOH: Lambda <= 1/80 and amplification factor < 1.013 in any dilute BEC with Tc <= 10 uK
+
+[B8] Lemma 6 (stationary-chirality bound) applied to the parameters of the posing paper arXiv:2606.08717
+PASS B8a Lemma 6 eigenvector identity <sz> = +-B/sqrt(A^2+B^2) (exact, A=3,B=4)
+  HSOH   eps=0.012    delta=6e+07   |z|_stationary <= 2e-10 (Lam=0), 2e-10 (Lam=200 Hz)
+  H2Se2  eps=6        delta=3e+04   |z|_stationary <= 0.0002 (Lam=0), 0.0002007 (Lam=200 Hz)
+  H2Te2  eps=90       delta=900     |z|_stationary <= 0.1 (Lam=0), 0.1125 (Lam=200 Hz)
+PASS B8b with the paper's own parameters and Lam=200 Hz: stationary |z| <= 2.1e-10 (HSOH), 2.1e-4 (H2Se2), 0.1125 (H2Te2)
+PASS B8c stationary states of the coherent model obey the bound (sanity)
+
+[B9] Corollary 5 feasibility map: Dmax/D for literature splittings (D/h: H2S2 ~6e4, H2Se2 ~3e4, H2Te2 ~9e2 Hz; computed values, see README)
+  HSOH   Dmax/D at (eta,Tc)=(1e-2,100nK),(1e-2,1uK),(1e-1,10uK): 5.677e-05, 0.0005677, 0.01223
+  H2S2   Dmax/D at (eta,Tc)=(1e-2,100nK),(1e-2,1uK),(1e-1,10uK): 0.05677, 0.5677, 12.23
+  H2Se2  Dmax/D at (eta,Tc)=(1e-2,100nK),(1e-2,1uK),(1e-1,10uK): 0.1135, 1.135, 24.46
+  H2Te2  Dmax/D at (eta,Tc)=(1e-2,100nK),(1e-2,1uK),(1e-1,10uK): 3.784, 37.84, 815.3
+PASS B9 at (eta=1e-2, Tc=100 nK) only H2Te2 has Dmax/D > 1; HSOH has Dmax/D < 1 even at (1e-1, 10 uK)
+
+[NC] Negative controls: each planted mutation must make its check FAIL
+DETECTED NC1 'boson iff all nuclear spins integer' replaces fermion-count parity
+DETECTED NC2 same-species interaction without factor 1/2
+DETECTED NC3 bifurcation point z* = sqrt(1-1/Lam)
+DETECTED NC4 response bound multiplied by (1-Lam) instead of divided
+DETECTED NC5 constant 2 instead of 4 in Theorem 4
+DETECTED NC6 nuclear-spin sign sigma_P forced to +1 (1H2-80Se2 g must be 1)
+DETECTED NC7 zeta(3/2) claimed <= 2.6120
+DETECTED NC8 eta^(1/3) for eta=1/100 rounded down to 0.215
+  Lambda_max(HSOH; eta<=1/10, Tc<=10 uK) <= 1.223 ; amplification 1/(1-Lambda) <= -4.4842968
+DETECTED NC9 HSOH splitting taken 100x smaller (0.6 MHz): Lambda<1/80 must fail
+DETECTED NC10 classical L/R Boltzmann occupation (rate-equation picture, T=1 nK) replaces the quantum stationary state
+PASS NC all 10 negative-control mutations detected
+
+SUMMARY: 21/21 checks passed
+ALL CHECKS PASSED
