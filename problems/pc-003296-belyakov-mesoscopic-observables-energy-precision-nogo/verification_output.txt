@@ -1,0 +1,40 @@
+PC-3296 verifier: exact checks for Theorem A / Proposition B / Corollary C
+toy model: ring L=4, spin 1/2, N_up=3, N_down=1, V=[3, 1, 2, 1], ||V||_1=7, sector dim=16
+pi enclosure width < 1e-30: True
+-- Part I/II: checks --
+[PASS] T1  Gamma(U)* n_k Gamma(U) = n_pi(k)
+[PASS] T2  n_exc swap rules (same type / opposite type)
+[PASS] T3  kinetic excess = sum |eps-mu| n_exc (mu in shell gap)
+[PASS] T4  exact leg expansion of Gamma(U)* V Gamma(U)
+[PASS] T5  one-leg U*P terms vanish in momentum eigenstates; R1 = -sum O_l(P)
+[PASS] T6  fermionic trace bound A(P) <= omega ||V||_1 N
+[PASS] T7  Cauchy-Schwarz bounds: one-leg, R2, R3, R4
+[PASS] T8  |K delta_x|^2 <= 8 m
+[PASS] T9  random-subset averaging of the linear one-leg term
+[PASS] T10 <V>_FFG <= ||V||_1 rho^2 L / 2 and <T> >= T_FFG
+[PASS] T11 rigorous rational enclosure of pi (Machin)
+[PASS] T12 mode-density constants (pi tracked exactly)
+[PASS] T13 exponent bookkeeping for alpha in (0, 1/27)
+[PASS] T14 two-variable Markov selection (t = 3)
+[PASS] T15 summed excess factor 6 and window constant 6/(2pi)^3
+[PASS] T16 lattice-point count sanity (not a proof step)
+-- Part III: negative controls (each must FAIL its target check) --
+[DETECTED] M1  T1 with identity instead of pi
+[DETECTED] M2  T2 opposite-type rule replaced by same-type rule
+[DETECTED] M3  T3 with mu_up outside the shell gap
+[DETECTED] M4  T4 dropping the one-K terms
+[DETECTED] M5  T5 on a non-momentum-eigenstate
+[DETECTED] M6  T5 with a fixed-point 'swap' (pi = id)
+[DETECTED] M7  T6 without the factor omega = |Omega|/L
+[DETECTED] M8  T7 with Cauchy-Schwarz constant 1/64 instead of 1/4
+[DETECTED] M9  T8 with 2m instead of 8m
+[DETECTED] M10 T9 with averaging factor M/(|Omega|-1)
+[DETECTED] M11 T10 with constant 1/4 instead of 1/2
+[DETECTED] M12 T12 with omega_in = rho_sigma/4
+[DETECTED] M13 T13 with alpha up to 1/4
+[DETECTED] M14 T14 with Markov factor t = 3/2
+[DETECTED] M15 T15 with Markov factor 1
+[DETECTED] M16 T16 with tolerance 1e-6
+checks passed: 16/16
+mutations detected: 16/16
+OVERALL: PASS
