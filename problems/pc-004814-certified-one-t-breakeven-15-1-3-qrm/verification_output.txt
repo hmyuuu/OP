@@ -1,0 +1,119 @@
+==============================================================================
+PC-4814 verifier: one-T algorithm on the [[15,1,3]] quantum Reed-Muller code
+==============================================================================
+
+[1] Code checks ([[15,1,3]] quantum Reed-Muller code)
+  [PASS] all X-type and Z-type generators commute
+  [PASS] rank HX = 4, rank HZ = 10, so k = 15 - 14 = 1
+  [PASS] X_L = X^15 and Z_L = Z^15 commute with the stabilizers and anticommute
+  [PASS] exhaustive distances: d_Z = 3, d_X = 7
+  [PASS] codeword weights mod 8: |0_L> support {0}, |1_L> support {7}; so (T^dag)^{x15} = diag(1, e^{-7 i pi/4}) = diag(1, e^{i pi/4}) = logical T
+  [PASS] decoder corrects every single Z error (every single readout flip)
+  [PASS] every weight-2 Z error causes a logical readout flip (so d_Z = 3 is tight)
+  [PASS] X-stabilizer patterns are invisible; the all-ones pattern is a logical flip
+
+[2] Preparation gadget for |+_L> (encoder + verification)
+  gadget: 20 qubits per block, 52 CNOTs (encoder 30), 5 verification measurements
+  [PASS] every verification outcome is deterministic (+1) in the fault-free gadget
+  [PASS] X checks are elements of C5 (stabilizers of |+_L>), Z check is in the code's Z group
+  [PASS] encoder output stabilizer group = <C5 (X-type), C_Z (Z-type)>: state is |+_L>
+  [PASS] after verification the data block is still exactly |+_L> (ancillas disentangled)
+
+[3] Logical-level checks of the encoded circuit
+  [PASS] logical state before T is |+>_A|+>_B, so X_L^B stabilizes it (C5 reduction valid)
+  [PASS] transversal CNOT preserves both codes and maps X_L^A -> X_L^A X_L^B, Z_L^B -> Z_L^A Z_L^B
+  [PASS] fault-free X readout: zero syndrome, decoded value = parity = X_L eigenvalue
+  [PASS] ideal logical output: P(++) = cos^2(pi/8) = 1/2+sqrt2/4, P(--) = sin^2(pi/8), P(+-) = P(-+) = 0
+  [PASS] P(++) is irrational, so no Clifford circuit (dyadic probabilities) reproduces it
+
+[4] Theorem 1: exhaustive single-fault analysis
+  prep gadget: 805 single-fault events, 662 rejected, 143 accepted
+  [PASS] prep gadget: every accepted single fault leaves an error on <= 1 data qubit (correctable; also safe under the later transversal T)
+  encoded circuit: 40 qubits, 134 CNOTs, 15 T gates, 229 fault locations, 2135 single-fault events
+  single faults: 1324 rejected by verification, 811 accepted and harmless, 0 accepted and harmful
+  [PASS] WHOLE-CIRCUIT FAULT TOLERANCE: no single fault anywhere (prep, verification, transversal CNOT/T, readout) changes the decoded output
+  [PASS] exact coherent computation: every accepted single fault gives exactly the ideal logical output distribution
+  [PASS] transversal CNOT / T / readout gadgets: a single internal fault leaves a one-qubit error per block
+
+[5] Exact enumeration of all pairs of fault events
+  [PASS] exact coherent-branch formula: every accepted pair whose branches agree has exactly the loss of its logical flip (in particular benign pairs have loss 0)
+  E_tt' = exact second-order loss coefficients  [cos^2(pi/8) - P_succ ~ sum E p_t p_t']
+    E[P,P] = 2 + (49/4)*sqrt2  (~19.3241)
+    E[P,M] = 98 + (49)*sqrt2  (~167.2965)
+    E[P,1] = 0 + (98/3)*sqrt2  (~46.1976)
+    E[P,2] = 1711/20 + (21649/240)*sqrt2  (~213.1180)
+    E[M,M] = 105 + (105/2)*sqrt2  (~179.2462)
+    E[M,1] = 140 + (70)*sqrt2  (~238.9949)
+    E[M,2] = 4927/15 + (1991/12)*sqrt2  (~563.1083)
+    E[1,1] = 0 + (70/3)*sqrt2  (~32.9983)
+    E[1,2] = 1456/15 + (1624/15)*sqrt2  (~250.1789)
+    E[2,2] = 373921/1800 + (45739/300)*sqrt2  (~423.3496)
+  [PASS] exact loss coefficients equal the values recorded in proof.md
+  [PASS] no accepted pair has negative loss, so the bound D equals the exact coefficient E
+  2263930 pairs of events at distinct locations, 237684 accepted-and-malignant
+  K_tt' = sum over malignant pairs of (1/k_t)(1/k_t')  [P(malignant) ~ sum K p_t p_t']
+    K[P,P] = 94  (~94.0000)
+    K[P,M] = 392  (~392.0000)
+    K[P,1] = 392/3  (~130.6667)
+    K[P,2] = 9166/15  (~611.0667)
+    K[M,M] = 210  (~210.0000)
+    K[M,1] = 280  (~280.0000)
+    K[M,2] = 14254/15  (~950.2667)
+    K[1,1] = 140/3  (~46.6667)
+    K[1,2] = 5656/15  (~377.0667)
+    K[2,2] = 194948/225  (~866.4356)
+  [PASS] pair coefficients equal the values recorded in proof.md (exact Fractions)
+  first-order rejection rate per attempt (both blocks): 26 p_P, 10 p_M, 1288/15 p_2
+
+[6] Exact unencoded run (same circuit on 2 physical qubits)
+  [PASS] fault-free unencoded P(++) = cos^2(pi/8)
+    first-order loss coefficient u_P = 1 + (1/2)*sqrt2
+    first-order loss coefficient u_M = 1 + (1/2)*sqrt2
+    first-order loss coefficient u_1 = 0 + (1/3)*sqrt2
+    first-order loss coefficient u_2 = 8/15 + (8/15)*sqrt2
+  [PASS] u_P = u_M = 2 cos^2(pi/8), u_2 = (8/15)(1+sqrt2), u_1 = sqrt2/3 (exact)
+
+[7] Break-even analysis at Helios component-level rates
+  p_1 = 3.7500e-05, p_2 = 9.8750e-04, p_P = 2.4000e-04, p_M = 2.4000e-04
+  Helios component rates:
+    encoded loss, exact 2nd-order term   sum E p p = 6.2975e-04
+    encoded loss, bound  sum D p p (dev>=0) = 6.2975e-04 ; sum K p p = 1.2728e-03
+    unencoded loss, exact 1st-order term sum u p = 2.1086e-03
+  [PASS] LEADING ORDER at Helios component rates: encoded loss < unencoded loss (exact ratio 0.299; bound ratio 0.299)
+  first-order discard probability per joint preparation attempt: 9.343e-02
+  [PASS] predicted discard rate per attempt is 9-10 %
+  [PASS] per-shot variance of the success indicator ~ cos^2 sin^2 = 1/8
+  shots per arm for a 3-sigma separation of P_succ (leading order): 1.03e+06
+  shots per arm for a 5-sigma separation of P_succ (leading order): 2.86e+06
+  Lambda (sum of all location rates) = 1.5209e-01, Lambda_prep = 1.1470e-01
+  [PASS] linear term of the exact unencoded loss polynomial equals sum u_t p_t
+  [PASS] RIGOROUS (Theorem 2): for every s in (0, 27/20], P_succ(encoded) > P_succ(unencoded) with p_t = s * p_t(Helios)  [exact interval proof, 400 pieces]
+  [PASS] the certificate method stops at s = 27/20 (next grid point 7/5 is not certified)
+  System-level scenario (p_2 = 5/4 * eps_eff,2Q = 2.5000e-03):
+    encoded loss, exact 2nd-order term   sum E p p = 3.1588e-03
+    encoded loss, bound  sum D p p (dev>=0) = 3.1588e-03 ; sum K p p = 6.4312e-03
+    unencoded loss, exact 1st-order term sum u p = 4.0560e-03
+  [PASS] system-level rates: exact leading order still predicts break-even (ratio 0.779), but this point (s = 2.532) lies outside the rigorous range
+  leading-order p_2 break-even threshold (other rates at Helios values):
+    by K: 1.6070e-03 ; by D: 3.1829e-03 ; exact 2nd-order coefficient: 3.1829e-03
+    as average 2Q infidelity r_2 = (4/5) p_2: 1.286e-03 ; 2.546e-03 ; 2.546e-03
+  [PASS] Helios component p_2 < p_2*(K) <= p_2*(exact); system-level p_2 < p_2*(exact)
+
+[8] Negative controls (each mutated construction must FAIL a check)
+  [REJECTED as expected] N1 drop the flag qubits of both X checks -> single faults break FT
+  [REJECTED as expected] N2 drop the second X check -> single faults break FT
+  [REJECTED as expected] N3 drop the Z check -> single faults break FT
+  [REJECTED as expected] N4 reorder the encoder (last CNOT first) -> single faults break FT
+  [REJECTED as expected] N5 delete one encoder CNOT -> verification no longer deterministic / state not |+_L>
+  [REJECTED as expected] N6 Z check on a non-stabilizer support -> ideal run rejected at random
+  [REJECTED as expected] N7 readout without Hamming correction -> single readout flips break FT
+  [REJECTED as expected] N8 omit the X->XZ branching of the transversal T -> pair coefficients differ
+  [REJECTED as expected] N9 gadget that only bounds X and Z weights separately -> whole circuit not FT (X_i Z_j output + transversal T)
+  [REJECTED as expected] N10 physical T (not T^dag) -> logical phase e^{-i pi/4} != e^{i pi/4}
+  [REJECTED as expected] N11 remove the T gate -> ideal P(++) = 1 != cos^2(pi/8)
+  [REJECTED as expected] N12 three-fold two-qubit error rate -> break-even certificate at s = S_RIG fails
+  [PASS] 12 of 12 negative-control mutations rejected
+
+==============================================================================
+RESULT: ALL CHECKS PASSED
+==============================================================================
