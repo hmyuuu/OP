@@ -1,0 +1,45 @@
+PASS PC-90604 fusion generation, twist support, quartic dimension and conductor 35
+PASS rank frontier 71952364 at so(56) level 16, with published sieve as input
+PASS Atlas D.4 at t=0: product rank 544376060452224, maximum Lie factor rank 52451256
+Exact column certificates modulo 281
+C6 k=28 tuples=12 h_min=8 probes=2 rank=12
+C7 k=27 tuples=31 h_min=6 probes=3 rank=31
+C8 k=26 tuples=106 h_min=7 probes=12 rank=106
+C9 k=25 tuples=202 h_min=7 probes=17 rank=202
+A7 k=27 tuples=19 h_min=6 columns=10 rank=10
+A8 k=26 tuples=23 h_min=6 columns=12 rank=12
+A9 k=25 tuples=55 h_min=8 columns=6 rank=6
+D6 k=25 tuples=2 h_min=10 columns=2 rank=2
+B6 k=24 tuples=4 h_min=7 columns=2 rank=2
+D7 k=23 tuples=1 h_min=- columns=1 rank=vacuum only
+B7 k=22 tuples=2 h_min=11 columns=1 rank=1
+D8 k=21 tuples=1 h_min=- columns=1 rank=vacuum only
+B8 k=20 tuples=12 h_min=6 columns=7 rank=7
+D9 k=19 tuples=1 h_min=- columns=1 rank=vacuum only
+D5 k=62 tuples=5 h_min=30 columns=3 rank=3
+D6 k=60 tuples=33 h_min=8 columns=9 rank=9
+D7 k=58 tuples=96 h_min=6 columns=51 rank=51
+B7 k=57 tuples=1 h_min=- columns=1 rank=vacuum only
+F4 k=26 tuples=2 h_min=6 columns=2 rank=2
+E6 k=58 tuples=14 h_min=13 columns=9 rank=9
+E7 k=17 tuples=1 h_min=- columns=1 rank=vacuum only
+E7 k=52 tuples=20 h_min=6 columns=10 rank=10
+E7 k=87 tuples=1 h_min=- columns=1 rank=vacuum only
+E8 k=5 tuples=1 h_min=- columns=1 rank=vacuum only
+E8 k=40 tuples=2 h_min=18 columns=2 rank=2
+E8 k=75 tuples=1 h_min=- columns=1 rank=vacuum only
+REJECT new boson
+REJECT changed fusion entry
+REJECT wrong dimension expression
+REJECT wrong constant coefficient
+REJECT overstated cutoff
+REJECT missing D7
+REJECT composite modulus
+REJECT root of smaller order
+REJECT current used as probe
+REJECT excess probe norm
+REJECT deleted vacuum
+REJECT insufficient equations
+REJECT lost D7 harmonic
+PASS 13 negative controls
+PASS all finite checks for the partial result

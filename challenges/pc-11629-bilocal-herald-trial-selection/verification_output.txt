@@ -1,0 +1,21 @@
+PASS  two singlets + Bell projection = Eq. (30), 64/64 cells, I=J=1/2
+PASS  h=1/2, V=1, posterior type determinant=1/4, both source marginals uniform
+PASS  64 success + 16 failure cells, selected S^2=2, all-attempt S^2=1
+PASS  all five vertices of the two affine pieces in (h,hV)
+PASS  h=1/5, V=1, selected S^2=2, all-attempt S^2=2/5
+PASS  h=3/4, V=2/3, selected S^2=4/3, all-attempt S^2=1
+PASS  h=99/100, V=50/99, selected S^2=100/99, all-attempt S^2=1
+PASS  h=1, V=1/2, selected S^2=1, all-attempt S^2=1
+REJECT  correlated sources [product sources]
+REJECT  keep everything [herald rate]
+REJECT  gate on left type [left marginal]
+REJECT  gate on right type [right marginal]
+REJECT  keep opposite types [posterior determinant]
+REJECT  ignore x [success table]
+REJECT  ignore z [success table]
+REJECT  flip parity [success table]
+REJECT  swap relay bits [success table]
+REJECT  bias unused bit [success table]
+REJECT  pin Alice output [erasure table]
+REJECT  bias noise branch [success table]
+PASS  12/12 negative controls rejected as expected
