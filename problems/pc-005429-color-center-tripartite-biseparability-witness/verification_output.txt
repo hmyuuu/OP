@@ -1,0 +1,28 @@
+PASS cavity Gram and phase map, 48 computational-basis Pauli actions
+PASS direct seven-setting expectation = 167/4000
+PASS mixed singleton block, F=27/100 C=51/200 S=167/4000 mode threshold=1453/1800
+PASS constructive completions, pure cuts consume 1/75 per pair, mixed residual and zero branches
+PASS 343 capacity triples, 201 aggregate endpoints/checks, 64 sharp products
+PASS 128 score vertices, cutoff=79/2000 exponent=7200/361
+REJECT duplicate cavity column - mode Gram
+REJECT bad emitter phase - mode Gram
+REJECT no spectator - Pauli operator
+REJECT inverted imaginary part - Pauli operator
+REJECT negative YY - Pauli operator
+REJECT missing cut - singleton sum
+REJECT excess vacuum - vacuum budget
+REJECT overspent edge - pair budget
+REJECT lost directed weight - PPT minor
+REJECT extra triple - trace
+REJECT indefinite block - full determinant
+REJECT triangle-only rule - capacity optimum
+REJECT wrong aggregate slope - aggregate endpoint
+REJECT sign factor - sign identity
+REJECT stronger false coefficient - sharp product
+REJECT wrong mode - W fidelity
+REJECT pool pairs - linear witness
+REJECT change lambda - linear witness
+REJECT shorter sample - tail exponent
+REJECT misweighted settings - setting probabilities
+REJECT larger readout error - decision threshold
+PASS all positive checks and 21 negative controls
