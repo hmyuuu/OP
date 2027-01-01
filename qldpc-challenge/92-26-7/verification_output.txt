@@ -1,0 +1,62 @@
+=== check_submission_scope (rc=0) ===
+submission scope ok
+
+=== check_authorship (rc=0) ===
+ok    codes/92-26-7.json: PR author @hmyuuu is listed
+
+=== check_codes_format (rc=0) ===
+codes format ok (1 file(s) checked)
+
+=== check_certs (rc=0) ===
+ok: 12297 certificates valid 10979 solver, 1318 proof_log, 0 formal; 2188 partial
+
+=== check_tree_consistency (rc=0) ===
+ok: every artifact names an existing entry
+
+=== check_orphans (rc=0) ===
+clean: no orphaned circuits, stray repro files, or .dem bloat
+
+=== check_size_budget (rc=0) ===
+ok: circuits=415620333 bytes, docs=0 bytes
+
+=== check_added_blobs (rc=0) ===
+added blobs ok (3 added or modified file(s) checked against origin/main)
+
+=== check_frontier_enforce (rc=0) ===
+1 new entry: each holds a point of its own
+
+=== board_tests (rc=0) ===
+[1m============================= test session starts ==============================[0m
+platform darwin -- Python 3.13.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: <REDACTED_LOCAL_ENV>
+configfile: pyproject.toml
+collected 4155 items / 4135 deselected / 2 skipped / 20 selected
+
+verify/test_cert_levels.py [32m.[0m[32m.[0m[32m                                            [ 10%][0m
+verify/test_family_tag_consistency.py [32m.[0m[32m.[0m[32m                                 [ 20%][0m
+verify/test_frontier_consistency.py [32m.[0m[32m                                    [ 25%][0m
+verify/test_replay_formal.py [32m.[0m[32m                                           [ 30%][0m
+verify/test_replay_proofs.py [32m.[0m[32m.[0m[32m                                          [ 40%][0m
+verify/test_signature_invariance.py [32m.[0m[32m                                    [ 45%][0m
+research/certs/test_certification_queue.py [32m.[0m[32m                             [ 50%][0m
+research/certs/test_certify_sweep.py [33ms[0m[32m                                   [ 55%][0m
+research/certs/test_stabilizer_crosscheck.py [32m.[0m[32m                           [ 60%][0m
+research/cost/test_measure.py [32m.[0m[32m                                          [ 65%][0m
+research/provenance/test_board_screen.py [32m.[0m[32m                               [ 70%][0m
+research/test_derive_provenance.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                  [ 90%][0m
+research/test_multisize.py [32m.[0m[32m                                             [ 95%][0m
+site/test_gate_display.py [32m.[0m[32m                                              [100%][0m
+
+[32m========== [32m[1m19 passed[0m, [33m3 skipped[0m, [33m4135 deselected[0m[32m in 108.23s (0:01:48)[0m[32m ==========[0m
+
+=== verify_single_and_dups (rc=0) ===
+PASS verify_single_and_dups: 92-26-7 keys=3 dups=0
+
+=== gate_changed_seed_1001 (rc=0) ===
+refutation seed = 1001  (reproduce: uv run --extra research python verify/gate_changed.py --seed 1001 <files>; the fast pass is also wall-clock capped, see fast_trials in the receipt)
+
+ok       codes/92-26-7.json (deep, fast x 5406000 (no python RIS seed); diff: new): no logical lighter than 7
+
+=== check_prose (rc=0) ===
+prose check ok (1 file(s) checked)
+
