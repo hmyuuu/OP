@@ -1,0 +1,22 @@
+PC-14197 | exact rational finite certificates
+PASS dB gap in (9.2103e-11, 9.2104e-11); k=0.99995 alias, k=0.99996 separated
+PASS alpha=1/20 lower bounds >9.78e20 pairs (u=l=1), >9.78e22 (u=l=1/10)
+PASS optical state pairs: 90 aliases, 108 separated cases
+PASS purification overlaps, coherent displacements, p=3/2 and p=2 budgets
+PASS loss endpoints, angle/error corners, vacuum gains, blocks and medians
+REJECT db       | dB scale
+REJECT sample   | sample exponent
+REJECT barrier  | T matching
+REJECT phase    | seed deficit
+REJECT psd      | density PSD
+REJECT loss     | power attenuation
+REJECT dephase  | residual deficit
+REJECT overlap  | purification overlap
+REJECT shift    | displacement gap
+REJECT ratio    | null score
+REJECT angle    | angle reconstruction
+REJECT clip     | vacuum normalization
+REJECT tail     | block tail
+REJECT noise    | block noise
+REJECT median   | median confidence
+PASS 15/15 negative controls; all finite checks passed
