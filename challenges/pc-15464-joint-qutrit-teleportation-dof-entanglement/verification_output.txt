@@ -1,0 +1,23 @@
+PASS four binary links: 256 branches, weight 1/256 each, total 1
+  Bell Gram = I; all 81 matrix units preserved; no leakage
+PASS two qutrits per photon: 81 branches, weight 1/81 each, total 1
+  Bell Gram = I; all 81 matrix units preserved; no leakage
+  6/6 two-qutrit reductions = I_9/9 (all entries checked)
+PASS ideal normalized Choi overlap 1 > 8/9 for Schmidt number <= 8
+REJECT 01 p=2 encoding collision [encoding]
+REJECT 02 p=2 swap outputs [wrong output]
+REJECT 03 p=2 flip one Bell pair [wrong output]
+REJECT 04 p=2 omit shift [wrong output]
+REJECT 05 p=2 omit phase [relative phase]
+REJECT 06 p=2 phase on resource [relative phase]
+REJECT 07 p=2 drop last outcome [outcome coverage]
+REJECT 08 p=2 repeat first outcome [outcome coverage]
+REJECT 09 p=2 wrong normalization [trace preservation]
+REJECT 10 p=3 parallel rows [Schmidt spectrum]
+REJECT 11 p=3 two matched Bell pairs [two-body marginal]
+REJECT 12 p=3 unmixed first digit [two-body marginal]
+REJECT 13 p=3 omit inverse [wrong output]
+REJECT 14 p=3 wrong shift sign [wrong output]
+REJECT 15 p=3 wrong phase sign [relative phase]
+REJECT 16 p=3 phase on resource [relative phase]
+PASS 16/16 negative controls rejected as expected

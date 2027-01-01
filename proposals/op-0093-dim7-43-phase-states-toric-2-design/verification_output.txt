@@ -1,0 +1,33 @@
+PASS d=2, N=3: 16 moments and 3 overlaps
+PASS d=3, N=7: 81 moments and 21 overlaps
+PASS d=4, N=13: 256 moments and 78 overlaps
+PASS d=5, N=21: 625 moments and 210 overlaps
+PASS d=6, N=31: 1296 moments and 465 overlaps
+PASS d=7: 43 characters, 505 frequencies, weight 1/43, overlap^2 6/49
+PASS conditional Haar completion: 2401 entries, masses 7/8 and 7 x 1/56
+PASS 2401 moments each: 48 cyclic rays and 49 quadratic-phase rays
+  group (43,) sizes 1..7: (1, 42, 798, 7616, 27300, 12600, 0)
+  group (44,) sizes 1..7: (1, 42, 780, 7120, 23700, 9720, 0)
+  group (2, 22) sizes 1..7: (1, 40, 660, 4800, 10500, 1080, 0)
+  group (45,) sizes 1..7: (1, 44, 882, 9056, 36690, 22932, 0)
+  group (3, 15) sizes 1..7: (1, 44, 888, 9344, 39240, 24192, 0)
+  group (46,) sizes 1..7: (1, 44, 858, 8272, 30140, 15048, 0)
+  group (47,) sizes 1..7: (1, 46, 966, 10488, 46690, 37536, 0)
+  group (48,) sizes 1..7: (1, 46, 948, 9920, 41460, 28752, 56)
+PASS minimum within finite subgroup or coset constructions: 48
+REJECT 01 omit one character (character count)
+REJECT 02 uniform mass 1/42 (square row normalization)
+REJECT 03 wrong overlap offset (overlap identity)
+REJECT 04 missing basis mass (total mass)
+REJECT 05 normalized 50 equal weights (Haar tensor)
+REJECT 06 drop last ray (moment)
+REJECT 07 duplicate after global rephasing (projective repetition)
+REJECT 08 truncate a coordinate (shape)
+REJECT 09 one phase step (moment)
+REJECT 10 replace mark 42 by 41 (moment)
+REJECT 11 reuse marks modulo 43 (moment)
+REJECT 12 repeat a coordinate (moment)
+REJECT 13 impose equality overlaps on 48 rays (pair overlap)
+REJECT 14 replace quadratic with cubic (moment)
+PASS 14/14 negative controls rejected
+Unrestricted 43-ray existence remains undecided by these checks.
