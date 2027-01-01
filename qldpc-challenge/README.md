@@ -188,6 +188,7 @@ Every entry passed our full 13-check local CI-parity mirror (`pr-checks.yml` + `
 | `116-37-5` | CSS | `[[116,37,5]]` | w=6 / weight-6/local-2d-bilayer | exact | [#19906](https://github.com/unitaryfoundation/qldpc-challenge/pull/19906) | open | GPT-6.3 Astra (codex) | [`116-37-5/`](./116-37-5/) |
 | `118-39-5` | CSS | `[[118,39,5]]` | w=6 / weight-6/local-2d-bilayer | exact | [#19907](https://github.com/unitaryfoundation/qldpc-challenge/pull/19907) | open | GPT-6.3 Astra (codex) | [`118-39-5/`](./118-39-5/) |
 | `95-29-7` | CSS | `[[95,29,7]]` | w=8 / weight-8/unrestricted | exact | [#19908](https://github.com/unitaryfoundation/qldpc-challenge/pull/19908) | open | GPT-6.3 Astra (codex) | [`95-29-7/`](./95-29-7/) |
+| `94-27-7` | CSS | `[[94,27,7]]` | w=8 / weight-8/unrestricted | exact | [#19909](https://github.com/unitaryfoundation/qldpc-challenge/pull/19909) | open | GPT-6.3 Astra (codex) | [`94-27-7/`](./94-27-7/) |
 
 ## Contributor
 
